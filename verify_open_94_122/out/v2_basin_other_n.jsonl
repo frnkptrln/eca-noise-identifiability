@@ -1,0 +1,8 @@
+{"n": 26, "basin": 171, "levels": 2, "candidates": 3874, "tmax": 120, "pairs": 0, "distinct_y": 0, "occ101_counts": [], "sec": 0.0, "equal_ThZ_precise": true}
+{"n": 28, "basin": 279, "levels": 2, "candidates": 6636, "tmax": 120, "pairs": 0, "distinct_y": 0, "occ101_counts": [], "sec": 0.0, "equal_ThZ_precise": true}
+{"n": 34, "basin": 886, "levels": 2, "candidates": 25772, "tmax": 120, "pairs": 0, "distinct_y": 0, "occ101_counts": [], "sec": 0.0, "equal_ThZ_precise": true}
+{"n": 38, "basin": 1978, "levels": 2, "candidates": 64220, "tmax": 120, "pairs": 0, "distinct_y": 0, "occ101_counts": [], "sec": 0.1, "equal_ThZ_precise": true}
+{"n": 40, "basin": 3008, "levels": 5, "candidates": 103920, "tmax": 120, "pairs": 0, "distinct_y": 0, "occ101_counts": [], "sec": 0.2, "equal_ThZ_precise": true}
+{"n": 44, "basin": 6463, "levels": 2, "candidates": 243716, "tmax": 120, "pairs": 0, "distinct_y": 0, "occ101_counts": [], "sec": 0.7, "equal_ThZ_precise": true}
+{"n": 48, "basin": 23689, "levels": 9, "candidates": 1006416, "tmax": 120, "pairs": 0, "distinct_y": 0, "occ101_counts": [], "sec": 3.7, "equal_ThZ_precise": true}
+{"n": 56, "basin": 71263, "levels": 5, "candidates": 3419640, "tmax": 120, "pairs": 0, "distinct_y": 0, "occ101_counts": [], "sec": 14.9, "equal_ThZ_precise": true}

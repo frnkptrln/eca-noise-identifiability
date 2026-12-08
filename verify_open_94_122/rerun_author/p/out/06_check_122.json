@@ -1,0 +1,465 @@
+{
+ "P1a": {
+  "statement": "isolated one -> 1 0 1 one step later",
+  "range": "n = 3..18, all states",
+  "cases": 1114111,
+  "violations": 0
+ },
+ "P1b": {
+  "statement": "isolated one in F y has zeros at distance 0, 2 and an isolated parent at distance 1 in y",
+  "range": "n = 3..18, all states",
+  "cases": 835587,
+  "violations": 0
+ },
+ "P1c": {
+  "statement": "child j+1 (j-1) of an isolated one j is isolated iff y_(j+3) = 0 (y_(j-3) = 0)",
+  "range": "n = 3..18, all states",
+  "cases": 1114111,
+  "violations": 0
+ },
+ "P2": {
+  "statement": "number of chains does not increase",
+  "range": "n = 3..18, all states",
+  "cases": 523890,
+  "violations": 0
+ },
+ "P3": {
+  "statement": "a shrinking end stays shrinking",
+  "range": "n = 3..18, all states",
+  "cases": 557026,
+  "violations": 0
+ },
+ "P4": {
+  "statement": "every state except 1^n contains 010 or has a flip containing 010",
+  "range": "n = 3..18, all states",
+  "cases": 524264,
+  "violations": 0
+ },
+ "P2b": {
+  "statement": "child sets: sizes m - 1 + l + r, disjoint, union = I(F y); equal chain numbers => chains of F y = child sets",
+  "range": "n = 3..14, all states with an isolated one",
+  "cases": 26516,
+  "violations": 0
+ },
+ "TC": {
+  "statement": "every periodic state with 010 is a checkerboard state",
+  "range": "n = 3..24, all states",
+  "cases": 24744,
+  "violations": 0,
+  "per_n": {
+   "3": {
+    "periodic_states": 1,
+    "periodic_with_010": 0
+   },
+   "4": {
+    "periodic_states": 7,
+    "periodic_with_010": 2
+   },
+   "5": {
+    "periodic_states": 11,
+    "periodic_with_010": 0
+   },
+   "6": {
+    "periodic_states": 9,
+    "periodic_with_010": 2
+   },
+   "7": {
+    "periodic_states": 1,
+    "periodic_with_010": 0
+   },
+   "8": {
+    "periodic_states": 31,
+    "periodic_with_010": 2
+   },
+   "9": {
+    "periodic_states": 73,
+    "periodic_with_010": 0
+   },
+   "10": {
+    "periodic_states": 83,
+    "periodic_with_010": 2
+   },
+   "11": {
+    "periodic_states": 89,
+    "periodic_with_010": 0
+   },
+   "12": {
+    "periodic_states": 193,
+    "periodic_with_010": 2
+   },
+   "13": {
+    "periodic_states": 287,
+    "periodic_with_010": 0
+   },
+   "14": {
+    "periodic_states": 199,
+    "periodic_with_010": 2
+   },
+   "15": {
+    "periodic_states": 101,
+    "periodic_with_010": 0
+   },
+   "16": {
+    "periodic_states": 559,
+    "periodic_with_010": 2
+   },
+   "17": {
+    "periodic_states": 1123,
+    "periodic_with_010": 0
+   },
+   "18": {
+    "periodic_states": 1233,
+    "periodic_with_010": 2
+   },
+   "19": {
+    "periodic_states": 1293,
+    "periodic_with_010": 0
+   },
+   "20": {
+    "periodic_states": 2987,
+    "periodic_with_010": 2
+   },
+   "21": {
+    "periodic_states": 5335,
+    "periodic_with_010": 0
+   },
+   "22": {
+    "periodic_states": 4315,
+    "periodic_with_010": 2
+   },
+   "23": {
+    "periodic_states": 2301,
+    "periodic_with_010": 0
+   },
+   "24": {
+    "periodic_states": 4513,
+    "periodic_with_010": 2
+   }
+  }
+ },
+ "TD": {
+  "statement": "010 on the closed class iff n even and the checkerboard is in it; mechanisms.csv: k_010 = 1 at odd n",
+  "range": "n = 5..22 (ring.g1) and the rule-122 rows of mechanisms.csv (n = 8..22)",
+  "cases": 33,
+  "violations": 0,
+  "g1": [
+   {
+    "n": 5,
+    "cycles": 6,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     2
+    ],
+    "checkerboard_in_closed": null,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 6,
+    "cycles": 5,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     1,
+     3,
+     4,
+     6,
+     7
+    ],
+    "checkerboard_in_closed": true,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 7,
+    "cycles": 1,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "checkerboard_in_closed": null,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 8,
+    "cycles": 8,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [],
+    "checkerboard_in_closed": true,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 9,
+    "cycles": 19,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     2
+    ],
+    "checkerboard_in_closed": null,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 10,
+    "cycles": 27,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     2
+    ],
+    "checkerboard_in_closed": false,
+    "zero_in_closed": false,
+    "ok": true
+   },
+   {
+    "n": 11,
+    "cycles": 25,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     2
+    ],
+    "checkerboard_in_closed": null,
+    "zero_in_closed": false,
+    "ok": true
+   },
+   {
+    "n": 12,
+    "cycles": 21,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [],
+    "checkerboard_in_closed": true,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 13,
+    "cycles": 29,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     2
+    ],
+    "checkerboard_in_closed": null,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 14,
+    "cycles": 46,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     1,
+     3,
+     4,
+     6,
+     7
+    ],
+    "checkerboard_in_closed": true,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 15,
+    "cycles": 51,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "checkerboard_in_closed": null,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 16,
+    "cycles": 80,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [],
+    "checkerboard_in_closed": true,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 17,
+    "cycles": 120,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     2
+    ],
+    "checkerboard_in_closed": null,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 18,
+    "cycles": 167,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     2
+    ],
+    "checkerboard_in_closed": false,
+    "zero_in_closed": false,
+    "ok": true
+   },
+   {
+    "n": 19,
+    "cycles": 229,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     2
+    ],
+    "checkerboard_in_closed": null,
+    "zero_in_closed": false,
+    "ok": true
+   },
+   {
+    "n": 20,
+    "cycles": 289,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [],
+    "checkerboard_in_closed": true,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 21,
+    "cycles": 379,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [
+     2
+    ],
+    "checkerboard_in_closed": null,
+    "zero_in_closed": true,
+    "ok": true
+   },
+   {
+    "n": 22,
+    "cycles": 466,
+    "closed_classes": 1,
+    "codes_missing_on_closed": [],
+    "checkerboard_in_closed": true,
+    "zero_in_closed": true,
+    "ok": true
+   }
+  ],
+  "mechanisms_csv": [
+   {
+    "n": 8,
+    "kstar": 0,
+    "k_c": "0-0-0-0-0-0-0-0",
+    "k_010": 0,
+    "ok": true
+   },
+   {
+    "n": 9,
+    "kstar": 1,
+    "k_c": "0-0-1-0-0-0-0-0",
+    "k_010": 1,
+    "ok": true
+   },
+   {
+    "n": 10,
+    "kstar": 1,
+    "k_c": "0-0-1-0-0-0-0-0",
+    "k_010": 1,
+    "ok": true
+   },
+   {
+    "n": 11,
+    "kstar": 1,
+    "k_c": "0-0-1-0-0-0-0-0",
+    "k_010": 1,
+    "ok": true
+   },
+   {
+    "n": 12,
+    "kstar": 0,
+    "k_c": "0-0-0-0-0-0-0-0",
+    "k_010": 0,
+    "ok": true
+   },
+   {
+    "n": 13,
+    "kstar": 1,
+    "k_c": "0-0-1-0-0-0-0-0",
+    "k_010": 1,
+    "ok": true
+   },
+   {
+    "n": 14,
+    "kstar": 1,
+    "k_c": "0-1-0-1-1-0-1-1",
+    "k_010": 0,
+    "ok": true
+   },
+   {
+    "n": 15,
+    "kstar": 1,
+    "k_c": "0-1-1-1-1-1-1-1",
+    "k_010": 1,
+    "ok": true
+   },
+   {
+    "n": 16,
+    "kstar": 0,
+    "k_c": "0-0-0-0-0-0-0-0",
+    "k_010": 0,
+    "ok": true
+   },
+   {
+    "n": 17,
+    "kstar": 1,
+    "k_c": "0-0-1-0-0-0-0-0",
+    "k_010": 1,
+    "ok": true
+   },
+   {
+    "n": 18,
+    "kstar": 1,
+    "k_c": "0-0-1-0-0-0-0-0",
+    "k_010": 1,
+    "ok": true
+   },
+   {
+    "n": 19,
+    "kstar": 1,
+    "k_c": "0-0-1-0-0-0-0-0",
+    "k_010": 1,
+    "ok": true
+   },
+   {
+    "n": 20,
+    "kstar": 0,
+    "k_c": "0-0-0-0-0-0-0-0",
+    "k_010": 0,
+    "ok": true
+   },
+   {
+    "n": 21,
+    "kstar": 1,
+    "k_c": "0-0-1-0-0-0-0-0",
+    "k_010": 1,
+    "ok": true
+   },
+   {
+    "n": 22,
+    "kstar": 0,
+    "k_c": "0-0-0-0-0-0-0-0",
+    "k_010": 0,
+    "ok": true
+   }
+  ]
+ },
+ "_all_pass": true,
+ "_wall_s": 2.1
+}
