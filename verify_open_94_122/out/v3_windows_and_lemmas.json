@@ -1,0 +1,1273 @@
+{
+ "W": [
+  {
+   "l": 1,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 2,
+   "live": 2,
+   "orbits": 1,
+   "lens": [
+    2
+   ],
+   "ok": true
+  },
+  {
+   "l": 3,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 4,
+   "live": 3,
+   "orbits": 1,
+   "lens": [
+    3
+   ],
+   "ok": true
+  },
+  {
+   "l": 5,
+   "live": 2,
+   "orbits": 1,
+   "lens": [
+    2
+   ],
+   "ok": true
+  },
+  {
+   "l": 6,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 7,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 8,
+   "live": 2,
+   "orbits": 1,
+   "lens": [
+    2
+   ],
+   "ok": true
+  },
+  {
+   "l": 9,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 10,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 11,
+   "live": 2,
+   "orbits": 1,
+   "lens": [
+    2
+   ],
+   "ok": true
+  },
+  {
+   "l": 12,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 13,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 14,
+   "live": 2,
+   "orbits": 1,
+   "lens": [
+    2
+   ],
+   "ok": true
+  },
+  {
+   "l": 15,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 16,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 17,
+   "live": 2,
+   "orbits": 1,
+   "lens": [
+    2
+   ],
+   "ok": true
+  },
+  {
+   "l": 18,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 19,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 20,
+   "live": 2,
+   "orbits": 1,
+   "lens": [
+    2
+   ],
+   "ok": true
+  },
+  {
+   "l": 21,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  },
+  {
+   "l": 22,
+   "live": 0,
+   "orbits": 0,
+   "lens": [],
+   "ok": true
+  }
+ ],
+ "E": [
+  {
+   "n": 3,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 4,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 5,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 6,
+   "periodic_without_101": 7,
+   "violations": 0
+  },
+  {
+   "n": 7,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 8,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 9,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 10,
+   "periodic_without_101": 31,
+   "violations": 0
+  },
+  {
+   "n": 11,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 12,
+   "periodic_without_101": 31,
+   "violations": 0
+  },
+  {
+   "n": 13,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 14,
+   "periodic_without_101": 127,
+   "violations": 0
+  },
+  {
+   "n": 15,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 16,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 17,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 18,
+   "periodic_without_101": 511,
+   "violations": 0
+  },
+  {
+   "n": 19,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 20,
+   "periodic_without_101": 511,
+   "violations": 0
+  },
+  {
+   "n": 21,
+   "periodic_without_101": 1,
+   "violations": 0
+  },
+  {
+   "n": 22,
+   "periodic_without_101": 2047,
+   "violations": 0
+  }
+ ],
+ "P": [
+  {
+   "n": 8,
+   "single_101_periodic": 16,
+   "equal_pred": true
+  },
+  {
+   "n": 9,
+   "single_101_periodic": 0,
+   "equal_pred": true
+  },
+  {
+   "n": 10,
+   "single_101_periodic": 0,
+   "equal_pred": true
+  },
+  {
+   "n": 11,
+   "single_101_periodic": 22,
+   "equal_pred": true
+  },
+  {
+   "n": 12,
+   "single_101_periodic": 0,
+   "equal_pred": true
+  },
+  {
+   "n": 13,
+   "single_101_periodic": 0,
+   "equal_pred": true
+  },
+  {
+   "n": 14,
+   "single_101_periodic": 28,
+   "equal_pred": true
+  },
+  {
+   "n": 15,
+   "single_101_periodic": 0,
+   "equal_pred": true
+  },
+  {
+   "n": 16,
+   "single_101_periodic": 0,
+   "equal_pred": true
+  },
+  {
+   "n": 17,
+   "single_101_periodic": 34,
+   "equal_pred": true
+  },
+  {
+   "n": 18,
+   "single_101_periodic": 0,
+   "equal_pred": true
+  },
+  {
+   "n": 19,
+   "single_101_periodic": 0,
+   "equal_pred": true
+  },
+  {
+   "n": 20,
+   "single_101_periodic": 40,
+   "equal_pred": true
+  },
+  {
+   "n": 21,
+   "single_101_periodic": 0,
+   "equal_pred": true
+  },
+  {
+   "n": 22,
+   "single_101_periodic": 0,
+   "equal_pred": true
+  }
+ ],
+ "L4w": {
+  "cases": 1200,
+  "violations": [],
+  "nviol": 0
+ },
+ "L5": [
+  {
+   "h": 2,
+   "cases": 8,
+   "violations": 0
+  },
+  {
+   "h": 3,
+   "cases": 16,
+   "violations": 0
+  },
+  {
+   "h": 4,
+   "cases": 32,
+   "violations": 0
+  },
+  {
+   "h": 5,
+   "cases": 64,
+   "violations": 0
+  },
+  {
+   "h": 6,
+   "cases": 128,
+   "violations": 0
+  },
+  {
+   "h": 7,
+   "cases": 256,
+   "violations": 0
+  },
+  {
+   "h": 8,
+   "cases": 512,
+   "violations": 0
+  },
+  {
+   "h": 9,
+   "cases": 1024,
+   "violations": 0
+  },
+  {
+   "h": 10,
+   "cases": 2048,
+   "violations": 0
+  },
+  {
+   "h": 11,
+   "cases": 4096,
+   "violations": 0
+  }
+ ],
+ "L6": [
+  {
+   "n": 8,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": true,
+   "pow2": true,
+   "transient": 4,
+   "period": 1,
+   "mode": "exact",
+   "ok": true
+  },
+  {
+   "n": 14,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": 1,
+   "period": 14,
+   "mode": "exact",
+   "ok": true
+  },
+  {
+   "n": 20,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": 2,
+   "period": 12,
+   "mode": "exact",
+   "ok": true
+  },
+  {
+   "n": 26,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": 1,
+   "period": 126,
+   "mode": "exact",
+   "ok": true
+  },
+  {
+   "n": 32,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": true,
+   "pow2": true,
+   "transient": 16,
+   "period": 1,
+   "mode": "exact",
+   "ok": true
+  },
+  {
+   "n": 38,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": 1,
+   "period": 1022,
+   "mode": "exact",
+   "ok": true
+  },
+  {
+   "n": 44,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": 2,
+   "period": 124,
+   "mode": "exact",
+   "ok": true
+  },
+  {
+   "n": 50,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": 1,
+   "period": 2046,
+   "mode": "exact",
+   "ok": true
+  },
+  {
+   "n": 56,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": 4,
+   "period": 56,
+   "mode": "exact",
+   "ok": true
+  },
+  {
+   "n": 62,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": 1,
+   "period": 62,
+   "mode": "exact",
+   "ok": true
+  },
+  {
+   "n": 68,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": 2,
+   "period": 60,
+   "mode": "exact",
+   "ok": true
+  },
+  {
+   "n": 74,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 80,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 86,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 92,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 98,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 104,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 110,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 116,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 122,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 128,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": true,
+   "pow2": true,
+   "transient": 64,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 134,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 140,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 146,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 152,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 158,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 164,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 170,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 176,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 182,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 188,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 194,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 200,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 206,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 212,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 218,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 224,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 230,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 236,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 242,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 248,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 254,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 260,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 266,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 272,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 278,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 284,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 290,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 296,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 302,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 308,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 314,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 320,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 326,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 332,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 338,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 344,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 350,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 356,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 362,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 368,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 374,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 380,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 386,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 392,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 398,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 404,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 410,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 416,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 422,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 428,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 434,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 440,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 446,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 452,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 458,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 464,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 470,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 476,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 482,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 488,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 494,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 500,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 506,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 512,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": true,
+   "pow2": true,
+   "transient": 256,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  },
+  {
+   "n": 518,
+   "F_Z_eq_sigma_Zp": true,
+   "dies": false,
+   "pow2": false,
+   "transient": null,
+   "period": null,
+   "mode": "bounded 4n",
+   "ok": true
+  }
+ ],
+ "sec": 3.1
+}

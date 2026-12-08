@@ -1,0 +1,26 @@
+L4w: range k = 1..200 (n = 6k+5 and n = 6k+2): cases 2400, violations 0
+L6: range k = 2..683 (n = 14..4100); identities for k <= 400: cases 682, violations 0  {'n_where_Z_ends_in_zero_and_steps': [(32, 16), (128, 64), (512, 256), (2048, 1024)]}
+L1: range n = 3..20, all states: cases 8301231, violations 0
+L2: range even n = 4..24: cases 359832, violations 0
+L3: range n = 4..20, all (x, j): cases 3330979, violations 0
+L5: range even n = 4..24, all v, p = 0, 1: cases 8188, violations 0
+  n 8 {'periodic_states': 43, 'periodic_without_101': 1, 'entry_pairs_found': 32, 'entry_pairs_predicted': 32} ok
+  n 9 {'periodic_states': 58, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 10 {'periodic_states': 158, 'periodic_without_101': 31, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 11 {'periodic_states': 144, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 12 {'periodic_states': 348, 'periodic_without_101': 31, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 13 {'periodic_states': 404, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 14 {'periodic_states': 871, 'periodic_without_101': 127, 'entry_pairs_found': 56, 'entry_pairs_predicted': 56} ok
+  n 15 {'periodic_states': 1189, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 16 {'periodic_states': 1723, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 17 {'periodic_states': 3112, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 18 {'periodic_states': 4998, 'periodic_without_101': 511, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 19 {'periodic_states': 7677, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 20 {'periodic_states': 12498, 'periodic_without_101': 511, 'entry_pairs_found': 80, 'entry_pairs_predicted': 80} ok
+  n 21 {'periodic_states': 18988, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 22 {'periodic_states': 33388, 'periodic_without_101': 2047, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 23 {'periodic_states': 48301, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+  n 24 {'periodic_states': 80116, 'periodic_without_101': 511, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0} ok
+L4: range n = 8..24, brute force over all states: cases 17, violations 0  {'per_n': {8: {'periodic_states': 43, 'periodic_without_101': 1, 'entry_pairs_found': 32, 'entry_pairs_predicted': 32}, 9: {'periodic_states': 58, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 10: {'periodic_states': 158, 'periodic_without_101': 31, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 11: {'periodic_states': 144, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 12: {'periodic_states': 348, 'periodic_without_101': 31, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 13: {'periodic_states': 404, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 14: {'periodic_states': 871, 'periodic_without_101': 127, 'entry_pairs_found': 56, 'entry_pairs_predicted': 56}, 15: {'periodic_states': 1189, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 16: {'periodic_states': 1723, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 17: {'periodic_states': 3112, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 18: {'periodic_states': 4998, 'periodic_without_101': 511, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 19: {'periodic_states': 7677, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 20: {'periodic_states': 12498, 'periodic_without_101': 511, 'entry_pairs_found': 80, 'entry_pairs_predicted': 80}, 21: {'periodic_states': 18988, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 22: {'periodic_states': 33388, 'periodic_without_101': 2047, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 23: {'periodic_states': 48301, 'periodic_without_101': 1, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}, 24: {'periodic_states': 80116, 'periodic_without_101': 511, 'entry_pairs_found': 0, 'entry_pairs_predicted': 0}}}
+L0: range n = 8..24, brute force: cases 79328, violations 0
+ALL PASS 27.1 s

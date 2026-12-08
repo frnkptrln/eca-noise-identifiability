@@ -1,0 +1,2 @@
+{"script": "09_seed_122_odd.py", "odd_n_tested": 304, "n_min": 3, "n_max_consecutive": 601, "extra": [1023, 2047, 4095, 8191], "violations": {"S1": [], "S2": [], "S3": []}, "n_with_F_pow_n_minus_1_equal_all_ones": [3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095, 8191], "S4_all_single_flips_of_zero_end_in_zero": {"3": true, "7": true, "15": true}, "all_pass": true, "wall_s": 11.8}
+ALL PASS

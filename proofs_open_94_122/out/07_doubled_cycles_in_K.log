@@ -1,0 +1,8 @@
+{"n": 14, "k": 2, "h": 7, "two_power_in_h": 1, "periodic_doubled_states": 126, "cycles_without_101_in_K": 7, "transient_of_Z": 1, "period_of_cycle_of_Z": 14, "zero_in_K": false}
+{"n": 20, "k": 3, "h": 10, "two_power_in_h": 2, "periodic_doubled_states": 510, "cycles_without_101_in_K": 10, "transient_of_Z": 2, "period_of_cycle_of_Z": 12, "zero_in_K": false}
+{"n": 26, "k": 4, "h": 13, "two_power_in_h": 1, "periodic_doubled_states": 8190, "cycles_without_101_in_K": 13, "transient_of_Z": 1, "period_of_cycle_of_Z": 126, "zero_in_K": false}
+{"n": 38, "k": 6, "h": 19, "two_power_in_h": 1, "periodic_doubled_states": 524286, "cycles_without_101_in_K": 19, "transient_of_Z": 1, "period_of_cycle_of_Z": 1022, "zero_in_K": false}
+{"n": 44, "k": 7, "h": 22, "two_power_in_h": 2, "periodic_doubled_states": 2097150, "cycles_without_101_in_K": 22, "transient_of_Z": 2, "period_of_cycle_of_Z": 124, "zero_in_K": false}
+{"n": 56, "k": 9, "h": 28, "two_power_in_h": 4, "periodic_doubled_states": 33554430, "cycles_without_101_in_K": 28, "transient_of_Z": 4, "period_of_cycle_of_Z": 56, "zero_in_K": false}
+{"n": 62, "k": 10, "h": 31, "two_power_in_h": 1, "periodic_doubled_states": 2147483646, "cycles_without_101_in_K": 31, "transient_of_Z": 1, "period_of_cycle_of_Z": 62, "zero_in_K": false}
+{"n": 68, "k": 11, "h": 34, "two_power_in_h": 2, "periodic_doubled_states": 8589934590, "cycles_without_101_in_K": 34, "transient_of_Z": 2, "period_of_cycle_of_Z": 60, "zero_in_K": false}

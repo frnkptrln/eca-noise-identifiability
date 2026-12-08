@@ -1,0 +1,438 @@
+{
+ "script": "05_chain_pow2.py",
+ "rows": [
+  {
+   "n": 8,
+   "k": 1,
+   "is_power_of_two": true,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "zero",
+   "z_steps_to_zero": 4,
+   "other_pairs": {
+    "beta_c": [
+     "zero",
+     4
+    ],
+    "beta_c_plus_1": [
+     "zero",
+     3
+    ],
+    "alpha_c_minus_1": [
+     "zero",
+     3
+    ]
+   },
+   "refreeze_flips_to_block_word": 2,
+   "block_word_short_long": [
+    1,
+    2
+   ],
+   "block_word_prefix": "01101101",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 0.0
+  },
+  {
+   "n": 14,
+   "k": 2,
+   "is_power_of_two": false,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "open",
+   "z_steps_to_zero": null,
+   "other_pairs": {
+    "beta_c": [
+     "open",
+     null
+    ],
+    "beta_c_plus_1": [
+     "open",
+     null
+    ],
+    "alpha_c_minus_1": [
+     "open",
+     null
+    ]
+   },
+   "refreeze_flips_to_block_word": 4,
+   "block_word_short_long": [
+    1,
+    4
+   ],
+   "block_word_prefix": "01101101101101",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 0.0
+  },
+  {
+   "n": 20,
+   "k": 3,
+   "is_power_of_two": false,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "open",
+   "z_steps_to_zero": null,
+   "other_pairs": {
+    "beta_c": [
+     "open",
+     null
+    ],
+    "beta_c_plus_1": [
+     "open",
+     null
+    ],
+    "alpha_c_minus_1": [
+     "open",
+     null
+    ]
+   },
+   "refreeze_flips_to_block_word": 6,
+   "block_word_short_long": [
+    1,
+    6
+   ],
+   "block_word_prefix": "01101101101101101101",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 0.0
+  },
+  {
+   "n": 26,
+   "k": 4,
+   "is_power_of_two": false,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "open",
+   "z_steps_to_zero": null,
+   "other_pairs": {
+    "beta_c": [
+     "open",
+     null
+    ],
+    "beta_c_plus_1": [
+     "open",
+     null
+    ],
+    "alpha_c_minus_1": [
+     "open",
+     null
+    ]
+   },
+   "refreeze_flips_to_block_word": 8,
+   "block_word_short_long": [
+    1,
+    8
+   ],
+   "block_word_prefix": "01101101101101101101101101",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 0.0
+  },
+  {
+   "n": 32,
+   "k": 5,
+   "is_power_of_two": true,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "zero",
+   "z_steps_to_zero": 16,
+   "other_pairs": {
+    "beta_c": [
+     "zero",
+     16
+    ],
+    "beta_c_plus_1": [
+     "zero",
+     15
+    ],
+    "alpha_c_minus_1": [
+     "zero",
+     15
+    ]
+   },
+   "refreeze_flips_to_block_word": 10,
+   "block_word_short_long": [
+    1,
+    10
+   ],
+   "block_word_prefix": "01101101101101101101101101101101",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 0.0
+  },
+  {
+   "n": 38,
+   "k": 6,
+   "is_power_of_two": false,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "open",
+   "z_steps_to_zero": null,
+   "other_pairs": {
+    "beta_c": [
+     "open",
+     null
+    ],
+    "beta_c_plus_1": [
+     "open",
+     null
+    ],
+    "alpha_c_minus_1": [
+     "open",
+     null
+    ]
+   },
+   "refreeze_flips_to_block_word": 12,
+   "block_word_short_long": [
+    1,
+    12
+   ],
+   "block_word_prefix": "01101101101101101101101101101101101101",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 0.0
+  },
+  {
+   "n": 56,
+   "k": 9,
+   "is_power_of_two": false,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "open",
+   "z_steps_to_zero": null,
+   "other_pairs": {
+    "beta_c": [
+     "open",
+     null
+    ],
+    "beta_c_plus_1": [
+     "open",
+     null
+    ],
+    "alpha_c_minus_1": [
+     "open",
+     null
+    ]
+   },
+   "refreeze_flips_to_block_word": 18,
+   "block_word_short_long": [
+    1,
+    18
+   ],
+   "block_word_prefix": "0110110110110110110110110110110110110110",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 0.0
+  },
+  {
+   "n": 104,
+   "k": 17,
+   "is_power_of_two": false,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "open",
+   "z_steps_to_zero": null,
+   "other_pairs": {
+    "beta_c": [
+     "open",
+     null
+    ],
+    "beta_c_plus_1": [
+     "open",
+     null
+    ],
+    "alpha_c_minus_1": [
+     "open",
+     null
+    ]
+   },
+   "refreeze_flips_to_block_word": 34,
+   "block_word_short_long": [
+    1,
+    34
+   ],
+   "block_word_prefix": "0110110110110110110110110110110110110110",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 0.0
+  },
+  {
+   "n": 128,
+   "k": 21,
+   "is_power_of_two": true,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "zero",
+   "z_steps_to_zero": 64,
+   "other_pairs": {
+    "beta_c": [
+     "zero",
+     64
+    ],
+    "beta_c_plus_1": [
+     "zero",
+     63
+    ],
+    "alpha_c_minus_1": [
+     "zero",
+     63
+    ]
+   },
+   "refreeze_flips_to_block_word": 42,
+   "block_word_short_long": [
+    1,
+    42
+   ],
+   "block_word_prefix": "0110110110110110110110110110110110110110",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 0.0
+  },
+  {
+   "n": 512,
+   "k": 85,
+   "is_power_of_two": true,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "zero",
+   "z_steps_to_zero": 256,
+   "other_pairs": {
+    "beta_c": [
+     "zero",
+     256
+    ],
+    "beta_c_plus_1": [
+     "zero",
+     255
+    ],
+    "alpha_c_minus_1": [
+     "zero",
+     255
+    ]
+   },
+   "refreeze_flips_to_block_word": 170,
+   "block_word_short_long": [
+    1,
+    170
+   ],
+   "block_word_prefix": "0110110110110110110110110110110110110110",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 0.03
+  },
+  {
+   "n": 2048,
+   "k": 341,
+   "is_power_of_two": true,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "zero",
+   "z_steps_to_zero": 1024,
+   "other_pairs": {
+    "beta_c": [
+     "zero",
+     1024
+    ],
+    "beta_c_plus_1": [
+     "zero",
+     1023
+    ],
+    "alpha_c_minus_1": [
+     "zero",
+     1023
+    ]
+   },
+   "refreeze_flips_to_block_word": 682,
+   "block_word_short_long": [
+    1,
+    682
+   ],
+   "block_word_prefix": "0110110110110110110110110110110110110110",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 0.52
+  },
+  {
+   "n": 8192,
+   "k": 1365,
+   "is_power_of_two": true,
+   "y_alpha_occurrences": [
+    0
+   ],
+   "y_alpha_period_2": true,
+   "F_y_alpha_is_y_beta": true,
+   "z_word_ok": true,
+   "z_runs_all_even": true,
+   "z_fate_within_4n_steps": "zero",
+   "z_steps_to_zero": 4096,
+   "other_pairs": {
+    "beta_c": [
+     "zero",
+     4096
+    ],
+    "beta_c_plus_1": [
+     "zero",
+     4095
+    ],
+    "alpha_c_minus_1": [
+     "zero",
+     4095
+    ]
+   },
+   "refreeze_flips_to_block_word": 2730,
+   "block_word_short_long": [
+    1,
+    2730
+   ],
+   "block_word_prefix": "0110110110110110110110110110110110110110",
+   "consistent_with_theorem_Z": true,
+   "wall_s": 10.75
+  }
+ ],
+ "all_ok": true
+}
