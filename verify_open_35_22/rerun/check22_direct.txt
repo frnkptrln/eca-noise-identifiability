@@ -1,0 +1,11 @@
+rule 22 n= 3 m=  1 gamma_min=  0 |Sel|=  1 zero_selected=1 zero_alone=1 seed_returns=1 radius(0)=None k_v=[0, 1, 1, 2, 1, 2, 2, 1] k*=2  OK
+rule 22 n= 4 m=  5 gamma_min=  4 |Sel|=  1 zero_selected=1 zero_alone=1 seed_returns=1 radius(0)=2 k_v=[0, 1, 1, 1, 1, 1, 1, 1] k*=1  OK
+rule 22 n= 5 m=  1 gamma_min=  0 |Sel|=  1 zero_selected=1 zero_alone=1 seed_returns=1 radius(0)=None k_v=[0, 1, 1, 1, 1, 1, 1, 1] k*=1  OK
+rule 22 n= 6 m=  3 gamma_min=  2 |Sel|=  1 zero_selected=1 zero_alone=1 seed_returns=1 radius(0)=2 k_v=[0, 1, 1, 1, 1, 1, 1, 1] k*=1  OK
+rule 22 n= 7 m=  3 gamma_min=  2 |Sel|=  1 zero_selected=1 zero_alone=1 seed_returns=1 radius(0)=2 k_v=[0, 1, 1, 1, 1, 1, 1, 1] k*=1  OK
+rule 22 n= 8 m= 13 gamma_min= 12 |Sel|=  1 zero_selected=1 zero_alone=1 seed_returns=1 radius(0)=2 k_v=[0, 1, 1, 1, 1, 1, 1, 1] k*=1  OK
+rule 22 n= 9 m= 10 gamma_min=  9 |Sel|= 10 zero_selected=1 zero_alone=0 seed_returns=0 radius(0)=1 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  OK
+rule 22 n=10 m= 28 gamma_min= 27 |Sel|= 26 zero_selected=1 zero_alone=0 seed_returns=0 radius(0)=1 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  OK
+rule 22 n=11 m= 25 gamma_min= 24 |Sel|= 25 zero_selected=1 zero_alone=0 seed_returns=0 radius(0)=1 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  OK
+rule 22 n=12 m= 23 gamma_min= 22 |Sel|= 19 zero_selected=1 zero_alone=0 seed_returns=0 radius(0)=1 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  OK
+ALL OK

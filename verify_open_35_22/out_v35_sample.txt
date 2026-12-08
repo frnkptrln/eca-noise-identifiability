@@ -1,0 +1,10 @@
+n=19 sampled so far 300, failures 0
+n=20 sampled so far 571, failures 0
+n=21 sampled so far 871, failures 0
+n=23 sampled so far 1171, failures 0
+n=26 sampled so far 1437, failures 0
+n=31 sampled so far 1737, failures 0
+n=37 sampled so far 2037, failures 0
+n=48 sampled so far 2314, failures 0
+n=64 sampled so far 2598, failures 0
+ALL OK

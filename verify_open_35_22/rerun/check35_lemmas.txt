@@ -1,0 +1,221 @@
+n= 3  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n= 3  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n= 3  L1  F(0)=1, F(1)=0                                                                      OK
+n= 3  L2  F(S) in S and F^2 = sigma on S                         |S|=3                        OK
+n= 3  L3  F = sigma^-1 on W                                      |W|=3                        OK
+n= 3  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n= 3  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n= 3  L5  periodic states = {0,1} u S u W                        |Per|=5                      OK
+n= 3  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n= 3  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n= 3  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n= 3  L6  2 kappa <= n for all x                                                              OK
+n= 3  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n= 3  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n= 4  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n= 4  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n= 4  L1  F(0)=1, F(1)=0                                                                      OK
+n= 4  L2  F(S) in S and F^2 = sigma on S                         |S|=8                        OK
+n= 4  L3  F = sigma^-1 on W                                      |W|=2                        OK
+n= 4  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n= 4  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n= 4  L5  periodic states = {0,1} u S u W                        |Per|=12                     OK
+n= 4  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n= 4  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n= 4  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n= 4  L6  2 kappa <= n for all x                                                              OK
+n= 4  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n= 4  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n= 5  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n= 5  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n= 5  L1  F(0)=1, F(1)=0                                                                      OK
+n= 5  L2  F(S) in S and F^2 = sigma on S                         |S|=15                       OK
+n= 5  L3  F = sigma^-1 on W                                      |W|=5                        OK
+n= 5  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n= 5  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n= 5  L5  periodic states = {0,1} u S u W                        |Per|=22                     OK
+n= 5  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n= 5  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n= 5  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n= 5  L6  2 kappa <= n for all x                                                              OK
+n= 5  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n= 5  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n= 6  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n= 6  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n= 6  L1  F(0)=1, F(1)=0                                                                      OK
+n= 6  L2  F(S) in S and F^2 = sigma on S                         |S|=27                       OK
+n= 6  L3  F = sigma^-1 on W                                      |W|=5                        OK
+n= 6  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n= 6  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n= 6  L5  periodic states = {0,1} u S u W                        |Per|=31                     OK
+n= 6  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n= 6  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n= 6  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n= 6  L6  2 kappa <= n for all x                                                              OK
+n= 6  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n= 6  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n= 7  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n= 7  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n= 7  L1  F(0)=1, F(1)=0                                                                      OK
+n= 7  L2  F(S) in S and F^2 = sigma on S                         |S|=49                       OK
+n= 7  L3  F = sigma^-1 on W                                      |W|=7                        OK
+n= 7  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n= 7  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n= 7  L5  periodic states = {0,1} u S u W                        |Per|=58                     OK
+n= 7  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n= 7  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n= 7  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n= 7  L6  2 kappa <= n for all x                                                              OK
+n= 7  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n= 7  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n= 8  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n= 8  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n= 8  L1  F(0)=1, F(1)=0                                                                      OK
+n= 8  L2  F(S) in S and F^2 = sigma on S                         |S|=88                       OK
+n= 8  L3  F = sigma^-1 on W                                      |W|=10                       OK
+n= 8  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n= 8  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n= 8  L5  periodic states = {0,1} u S u W                        |Per|=100                    OK
+n= 8  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n= 8  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n= 8  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n= 8  L6  2 kappa <= n for all x                                                              OK
+n= 8  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n= 8  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n= 9  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n= 9  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n= 9  L1  F(0)=1, F(1)=0                                                                      OK
+n= 9  L2  F(S) in S and F^2 = sigma on S                         |S|=156                      OK
+n= 9  L3  F = sigma^-1 on W                                      |W|=12                       OK
+n= 9  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n= 9  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n= 9  L5  periodic states = {0,1} u S u W                        |Per|=167                    OK
+n= 9  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n= 9  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n= 9  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n= 9  L6  2 kappa <= n for all x                                                              OK
+n= 9  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n= 9  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n=10  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n=10  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n=10  L1  F(0)=1, F(1)=0                                                                      OK
+n=10  L2  F(S) in S and F^2 = sigma on S                         |S|=275                      OK
+n=10  L3  F = sigma^-1 on W                                      |W|=17                       OK
+n=10  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n=10  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n=10  L5  periodic states = {0,1} u S u W                        |Per|=294                    OK
+n=10  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n=10  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n=10  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n=10  L6  2 kappa <= n for all x                                                              OK
+n=10  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n=10  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n=11  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n=11  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n=11  L1  F(0)=1, F(1)=0                                                                      OK
+n=11  L2  F(S) in S and F^2 = sigma on S                         |S|=484                      OK
+n=11  L3  F = sigma^-1 on W                                      |W|=22                       OK
+n=11  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n=11  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n=11  L5  periodic states = {0,1} u S u W                        |Per|=508                    OK
+n=11  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n=11  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n=11  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n=11  L6  2 kappa <= n for all x                                                              OK
+n=11  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n=11  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n=12  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n=12  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n=12  L1  F(0)=1, F(1)=0                                                                      OK
+n=12  L2  F(S) in S and F^2 = sigma on S                         |S|=851                      OK
+n=12  L3  F = sigma^-1 on W                                      |W|=29                       OK
+n=12  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n=12  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n=12  L5  periodic states = {0,1} u S u W                        |Per|=879                    OK
+n=12  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n=12  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n=12  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n=12  L6  2 kappa <= n for all x                                                              OK
+n=12  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n=12  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n=13  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n=13  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n=13  L1  F(0)=1, F(1)=0                                                                      OK
+n=13  L2  F(S) in S and F^2 = sigma on S                         |S|=1495                     OK
+n=13  L3  F = sigma^-1 on W                                      |W|=39                       OK
+n=13  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n=13  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n=13  L5  periodic states = {0,1} u S u W                        |Per|=1536                   OK
+n=13  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n=13  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n=13  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n=13  L6  2 kappa <= n for all x                                                              OK
+n=13  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n=13  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n=14  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n=14  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n=14  L1  F(0)=1, F(1)=0                                                                      OK
+n=14  L2  F(S) in S and F^2 = sigma on S                         |S|=2625                     OK
+n=14  L3  F = sigma^-1 on W                                      |W|=51                       OK
+n=14  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n=14  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n=14  L5  periodic states = {0,1} u S u W                        |Per|=2678                   OK
+n=14  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n=14  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n=14  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n=14  L6  2 kappa <= n for all x                                                              OK
+n=14  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n=14  L1  run map (S_i, P_i, Q_i) for every non-constant x                                    OK
+n=15  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n=15  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n=15  L1  F(0)=1, F(1)=0                                                                      OK
+n=15  L2  F(S) in S and F^2 = sigma on S                         |S|=4608                     OK
+n=15  L3  F = sigma^-1 on W                                      |W|=68                       OK
+n=15  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n=15  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n=15  L5  periodic states = {0,1} u S u W                        |Per|=4675                   OK
+n=15  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n=15  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n=15  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n=15  L6  2 kappa <= n for all x                                                              OK
+n=15  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n=16  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n=16  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n=16  L1  F(0)=1, F(1)=0                                                                      OK
+n=16  L2  F(S) in S and F^2 = sigma on S                         |S|=8088                     OK
+n=16  L3  F = sigma^-1 on W                                      |W|=90                       OK
+n=16  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n=16  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n=16  L5  periodic states = {0,1} u S u W                        |Per|=8180                   OK
+n=16  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n=16  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n=16  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n=16  L6  2 kappa <= n for all x                                                              OK
+n=16  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n=17  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n=17  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n=17  L1  F(0)=1, F(1)=0                                                                      OK
+n=17  L2  F(S) in S and F^2 = sigma on S                         |S|=14195                    OK
+n=17  L3  F = sigma^-1 on W                                      |W|=119                      OK
+n=17  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n=17  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n=17  L5  periodic states = {0,1} u S u W                        |Per|=14316                  OK
+n=17  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n=17  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n=17  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n=17  L6  2 kappa <= n for all x                                                              OK
+n=17  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+n=18  f = [b=0 and (a,c)!=(1,0)]                                                              OK
+n=18  L1  kappa(Fx)=kappa(x), Fx non-constant (x non-const)                                   OK
+n=18  L1  F(0)=1, F(1)=0                                                                      OK
+n=18  L2  F(S) in S and F^2 = sigma on S                         |S|=24912                    OK
+n=18  L3  F = sigma^-1 on W                                      |W|=158                      OK
+n=18  L3  |S and W| = 3 if 3|n else 0                                                         OK
+n=18  L4  c(Fx) = #0101(x) <= c(x) (x non-const)                                              OK
+n=18  L5  periodic states = {0,1} u S u W                        |Per|=25069                  OK
+n=18  L6  S: 3 kappa <= n, '=' iff in W                                                       OK
+n=18  L6  W: c = 3 kappa - n, 2 kappa <= n <= 3 kappa                                         OK
+n=18  L6  periodic x contains 101 iff 3 kappa > n                                             OK
+n=18  L6  2 kappa <= n for all x                                                              OK
+n=18  L7  kappa(x+e_j)-kappa(x) = 0 / +1 / -1 by neighbours                                   OK
+ALL OK

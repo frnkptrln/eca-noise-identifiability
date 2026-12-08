@@ -1,0 +1,13 @@
+rule 35 n=4: repo cycles=3 n_selected=3 gamma_min=2 k_c=0-0-0-0-0-0-0-0 kstar=0 cover=01234567 | here k_v=0-0-0-0-0-0-0-0 |Sel|=3  OK
+rule 35 n=5: repo cycles=4 n_selected=4 gamma_min=3 k_c=0-0-0-0-0-0-0-0 kstar=0 cover=01234567 | here k_v=0-0-0-0-0-0-0-0 |Sel|=4  OK
+rule 35 n=6: repo cycles=5 n_selected=4 gamma_min=4 k_c=0-0-0-0-0-1-0-0 kstar=1 cover=0123467 | here k_v=0-0-0-0-0-1-0-0 |Sel|=4  OK
+rule 35 n=7: repo cycles=6 n_selected=6 gamma_min=5 k_c=0-0-0-0-0-0-0-0 kstar=0 cover=01234567 | here k_v=0-0-0-0-0-0-0-0 |Sel|=6  OK
+rule 35 n=8: repo cycles=9 n_selected=8 gamma_min=8 k_c=0-0-0-0-0-0-0-0 kstar=0 cover=01234567 | here k_v=0-0-0-0-0-0-0-0 |Sel|=8  OK
+rule 35 n=9: repo cycles=12 n_selected=11 gamma_min=11 k_c=0-0-0-0-0-1-0-0 kstar=1 cover=0123467 | here k_v=0-0-0-0-0-1-0-0 |Sel|=11  OK
+rule 22 n=4: repo cycles=5 n_selected=1 gamma_min=4 k_c=0-1-1-1-1-1-1-1 kstar=1 cover=0 | here k_v=0-1-1-1-1-1-1-1 |Sel|=1  OK
+rule 22 n=5: repo cycles=1 n_selected=1 gamma_min=0 k_c=0-1-1-1-1-1-1-1 kstar=1 cover=0 | here k_v=0-1-1-1-1-1-1-1 |Sel|=1  OK
+rule 22 n=6: repo cycles=3 n_selected=1 gamma_min=2 k_c=0-1-1-1-1-1-1-1 kstar=1 cover=0 | here k_v=0-1-1-1-1-1-1-1 |Sel|=1  OK
+rule 22 n=7: repo cycles=3 n_selected=1 gamma_min=2 k_c=0-1-1-1-1-1-1-1 kstar=1 cover=0 | here k_v=0-1-1-1-1-1-1-1 |Sel|=1  OK
+rule 22 n=8: repo cycles=13 n_selected=1 gamma_min=12 k_c=0-1-1-1-1-1-1-1 kstar=1 cover=0 | here k_v=0-1-1-1-1-1-1-1 |Sel|=1  OK
+rule 22 n=9: repo cycles=10 n_selected=10 gamma_min=9 k_c=0-0-0-0-0-0-0-0 kstar=0 cover=01234567 | here k_v=0-0-0-0-0-0-0-0 |Sel|=10  OK
+ALL OK

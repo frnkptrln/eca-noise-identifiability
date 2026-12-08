@@ -1,0 +1,13 @@
+check22_direct.txt identical
+check22_graph.txt DIFFERS
+check22_seed.txt identical
+check35_blocks_csv.txt identical
+check35_direct.txt identical
+check35_graph.txt identical
+check35_lemmas.txt identical
+check35_random.txt identical
+crosscheck_repo.txt identical
+
+real	0m37.319s
+user	0m35.386s
+sys	0m1.764s

@@ -1,0 +1,1 @@
+rule 35 n 16: m=264 closed_classes=1 closed_sizes=[260] |Sel|=260 gmin=263 k*=0 kv={'000': 0, '001': 0, '010': 0, '011': 0, '100': 0, '101': 0, '110': 0, '111': 0} G1(V==1)==G1(lem:edge):True Sel==unique_closed:True
