@@ -1,0 +1,21 @@
+n=3 m=2 |L|=2 unselected=0 hops_checked=0 codes_on_L=01247 OK
+n=4 m=3 |L|=3 unselected=0 hops_checked=0 codes_on_L=01234567 OK
+n=5 m=4 |L|=4 unselected=0 hops_checked=5 codes_on_L=01234567 OK
+n=6 m=5 |L|=4 unselected=1 hops_checked=0 codes_on_L=0123467 OK
+n=7 m=6 |L|=6 unselected=0 hops_checked=7 codes_on_L=01234567 OK
+n=8 m=9 |L|=8 unselected=1 hops_checked=16 codes_on_L=01234567 OK
+n=9 m=12 |L|=11 unselected=1 hops_checked=9 codes_on_L=0123467 OK
+n=10 m=19 |L|=18 unselected=1 hops_checked=30 codes_on_L=01234567 OK
+n=11 m=26 |L|=25 unselected=1 hops_checked=44 codes_on_L=01234567 OK
+n=12 m=42 |L|=39 unselected=3 hops_checked=48 codes_on_L=0123467 OK
+n=13 m=63 |L|=62 unselected=1 hops_checked=91 codes_on_L=01234567 OK
+n=14 m=102 |L|=98 unselected=4 hops_checked=126 codes_on_L=01234567 OK
+n=15 m=164 |L|=159 unselected=5 hops_checked=165 codes_on_L=0123467 OK
+n=16 m=264 |L|=260 unselected=4 hops_checked=256 codes_on_L=01234567 OK
+n=17 m=429 |L|=423 unselected=6 hops_checked=357 codes_on_L=01234567 OK
+n=18 m=710 |L|=700 unselected=10 hops_checked=486 codes_on_L=0123467 OK
+ALL OK
+
+real	0m2.556s
+user	0m2.517s
+sys	0m0.032s

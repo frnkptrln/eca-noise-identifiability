@@ -1,0 +1,27 @@
+rule 35 n=8: own m=9 sel=8 gmin=8 k*=0 k_c=0-0-0-0-0-0-0-0 | csv 9 8 8 0 0-0-0-0-0-0-0-0 OK
+rule 35 n=9: own m=12 sel=11 gmin=11 k*=1 k_c=0-0-0-0-0-1-0-0 | csv 12 11 11 1 0-0-0-0-0-1-0-0 OK
+rule 35 n=10: own m=19 sel=18 gmin=18 k*=0 k_c=0-0-0-0-0-0-0-0 | csv 19 18 18 0 0-0-0-0-0-0-0-0 OK
+rule 35 n=11: own m=26 sel=25 gmin=25 k*=0 k_c=0-0-0-0-0-0-0-0 | csv 26 25 25 0 0-0-0-0-0-0-0-0 OK
+rule 35 n=12: own m=42 sel=39 gmin=41 k*=1 k_c=0-0-0-0-0-1-0-0 | csv 42 39 41 1 0-0-0-0-0-1-0-0 OK
+rule 35 n=13: own m=63 sel=62 gmin=62 k*=0 k_c=0-0-0-0-0-0-0-0 | csv 63 62 62 0 0-0-0-0-0-0-0-0 OK
+rule 35 n=14: own m=102 sel=98 gmin=101 k*=0 k_c=0-0-0-0-0-0-0-0 | csv 102 98 101 0 0-0-0-0-0-0-0-0 OK
+rule 35 n=15: own m=164 sel=159 gmin=163 k*=1 k_c=0-0-0-0-0-1-0-0 | csv 164 159 163 1 0-0-0-0-0-1-0-0 OK
+rule 35 n=16: own m=264 sel=260 gmin=263 k*=0 k_c=0-0-0-0-0-0-0-0 | csv 264 260 263 0 0-0-0-0-0-0-0-0 OK
+rule 35 n=17: own m=429 sel=423 gmin=428 k*=0 k_c=0-0-0-0-0-0-0-0 | csv 429 423 428 0 0-0-0-0-0-0-0-0 OK
+rule 35 n=18: own m=710 sel=700 gmin=709 k*=1 k_c=0-0-0-0-0-1-0-0 | csv 710 700 709 1 0-0-0-0-0-1-0-0 OK
+rule 22 n=8: own m=13 |K|=1 cover=0 k*>=1:True | csv 13 1 0 1 gmin=12 OK
+rule 22 n=9: own m=10 |K|=10 cover=01234567 k*>=1:False | csv 10 10 01234567 0 gmin=9 OK
+rule 22 n=10: own m=28 |K|=26 cover=01234567 k*>=1:False | csv 28 26 01234567 0 gmin=27 OK
+rule 22 n=11: own m=25 |K|=25 cover=01234567 k*>=1:False | csv 25 25 01234567 0 gmin=24 OK
+rule 22 n=12: own m=23 |K|=19 cover=01234567 k*>=1:False | csv 23 19 01234567 0 gmin=22 OK
+rule 22 n=13: own m=14 |K|=14 cover=01234567 k*>=1:False | csv 14 14 01234567 0 gmin=13 OK
+rule 22 n=14: own m=19 |K|=1 cover=0 k*>=1:True | csv 19 1 0 1 gmin=18 OK
+rule 22 n=15: own m=7 |K|=1 cover=0 k*>=1:True | csv 7 1 0 1 gmin=6 OK
+rule 22 n=16: own m=45 |K|=1 cover=0 k*>=1:True | csv 45 1 0 1 gmin=44 OK
+rule 22 n=17: own m=52 |K|=35 cover=01234567 k*>=1:False | csv 52 35 01234567 0 gmin=51 OK
+rule 22 n=18: own m=84 |K|=82 cover=01234567 k*>=1:False | csv 84 82 01234567 0 gmin=83 OK
+rule 22 n=19: own m=115 |K|=115 cover=01234567 k*>=1:False | csv 115 115 01234567 0 gmin=114 OK
+rule 22 n=20: own m=170 |K|=136 cover=01234567 k*>=1:False | csv 170 136 01234567 0 gmin=169 OK
+rule 22 n=21: own m=114 |K|=112 cover=01234567 k*>=1:False | csv 114 112 01234567 0 gmin=113 OK
+rule 22 n=22: own m=108 |K|=104 cover=01234567 k*>=1:False | csv 108 104 01234567 0 gmin=107 OK
+ALL OK

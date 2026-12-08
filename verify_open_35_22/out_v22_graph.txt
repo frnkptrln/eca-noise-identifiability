@@ -1,0 +1,25 @@
+n=3 m=1 R(n)=True max_dist_to_0=0 closed_sizes=[1] zero_selected_alone=True seed_returns=True codes_on_K=000 kstar>=1:True
+n=4 m=5 R(n)=True max_dist_to_0=1 closed_sizes=[1] zero_selected_alone=True seed_returns=True codes_on_K=000 kstar>=1:True
+n=5 m=1 R(n)=True max_dist_to_0=0 closed_sizes=[1] zero_selected_alone=True seed_returns=True codes_on_K=000 kstar>=1:True
+n=6 m=3 R(n)=True max_dist_to_0=1 closed_sizes=[1] zero_selected_alone=True seed_returns=True codes_on_K=000 kstar>=1:True
+n=7 m=3 R(n)=True max_dist_to_0=1 closed_sizes=[1] zero_selected_alone=True seed_returns=True codes_on_K=000 kstar>=1:True
+n=8 m=13 R(n)=True max_dist_to_0=1 closed_sizes=[1] zero_selected_alone=True seed_returns=True codes_on_K=000 kstar>=1:True
+n=9 m=10 R(n)=True max_dist_to_0=1 closed_sizes=[10] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+n=10 m=28 R(n)=True max_dist_to_0=1 closed_sizes=[26] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+n=11 m=25 R(n)=True max_dist_to_0=2 closed_sizes=[25] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+n=12 m=23 R(n)=True max_dist_to_0=1 closed_sizes=[19] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+n=13 m=14 R(n)=True max_dist_to_0=1 closed_sizes=[14] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+n=14 m=19 R(n)=True max_dist_to_0=1 closed_sizes=[1] zero_selected_alone=True seed_returns=True codes_on_K=000 kstar>=1:True
+n=15 m=7 R(n)=True max_dist_to_0=1 closed_sizes=[1] zero_selected_alone=True seed_returns=True codes_on_K=000 kstar>=1:True
+n=16 m=45 R(n)=True max_dist_to_0=2 closed_sizes=[1] zero_selected_alone=True seed_returns=True codes_on_K=000 kstar>=1:True
+n=17 m=52 R(n)=True max_dist_to_0=1 closed_sizes=[35] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+n=18 m=84 R(n)=True max_dist_to_0=2 closed_sizes=[82] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+n=19 m=115 R(n)=True max_dist_to_0=2 closed_sizes=[115] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+n=20 m=170 R(n)=True max_dist_to_0=2 closed_sizes=[136] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+n=21 m=114 R(n)=True max_dist_to_0=2 closed_sizes=[112] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+n=22 m=108 R(n)=True max_dist_to_0=2 closed_sizes=[104] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+n=23 m=95 R(n)=True max_dist_to_0=2 closed_sizes=[49] zero_selected_alone=False seed_returns=False codes_on_K=000001010011100101110111 kstar>=1:False
+
+real	0m44.210s
+user	0m33.775s
+sys	0m7.459s

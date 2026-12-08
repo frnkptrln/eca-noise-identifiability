@@ -1,0 +1,152 @@
+(a) L22.2 line: y_t = R_t (t even), R_t + R_{t-1} (t odd), t <= 1024                                        OK
+(b) L22.3 ring orbit = line orbit for 2t+1 <= n, n = 3..200                                                 OK
+(c) P22.4 n = 3 = 2^k-1, k = 2: seed dies at time 2^(k-1) = 2                time=2                         OK
+(c) P22.4 n = 4 = 2^k, k = 2: seed dies at time 2^(k-1) = 2                  time=2                         OK
+(c) P22.4 n = 6 = 2^k-2, k = 3: seed dies at time 2^(k-1) = 4                time=4                         OK
+(c) P22.4 n = 7 = 2^k-1, k = 3: seed dies at time 2^(k-1) = 4                time=4                         OK
+(c) P22.4 n = 8 = 2^k, k = 3: seed dies at time 2^(k-1) = 4                  time=4                         OK
+(c) P22.4 n = 14 = 2^k-2, k = 4: seed dies at time 2^(k-1) = 8               time=8                         OK
+(c) P22.4 n = 15 = 2^k-1, k = 4: seed dies at time 2^(k-1) = 8               time=8                         OK
+(c) P22.4 n = 16 = 2^k, k = 4: seed dies at time 2^(k-1) = 8                 time=8                         OK
+(c) P22.4 n = 30 = 2^k-2, k = 5: seed dies at time 2^(k-1) = 16              time=16                        OK
+(c) P22.4 n = 31 = 2^k-1, k = 5: seed dies at time 2^(k-1) = 16              time=16                        OK
+(c) P22.4 n = 32 = 2^k, k = 5: seed dies at time 2^(k-1) = 16                time=16                        OK
+(c) P22.4 n = 62 = 2^k-2, k = 6: seed dies at time 2^(k-1) = 32              time=32                        OK
+(c) P22.4 n = 63 = 2^k-1, k = 6: seed dies at time 2^(k-1) = 32              time=32                        OK
+(c) P22.4 n = 64 = 2^k, k = 6: seed dies at time 2^(k-1) = 32                time=32                        OK
+(c) P22.4 n = 126 = 2^k-2, k = 7: seed dies at time 2^(k-1) = 64             time=64                        OK
+(c) P22.4 n = 127 = 2^k-1, k = 7: seed dies at time 2^(k-1) = 64             time=64                        OK
+(c) P22.4 n = 128 = 2^k, k = 7: seed dies at time 2^(k-1) = 64               time=64                        OK
+(c) P22.4 n = 254 = 2^k-2, k = 8: seed dies at time 2^(k-1) = 128            time=128                       OK
+(c) P22.4 n = 255 = 2^k-1, k = 8: seed dies at time 2^(k-1) = 128            time=128                       OK
+(c) P22.4 n = 256 = 2^k, k = 8: seed dies at time 2^(k-1) = 128              time=128                       OK
+(c) P22.4 n = 510 = 2^k-2, k = 9: seed dies at time 2^(k-1) = 256            time=256                       OK
+(c) P22.4 n = 511 = 2^k-1, k = 9: seed dies at time 2^(k-1) = 256            time=256                       OK
+(c) P22.4 n = 512 = 2^k, k = 9: seed dies at time 2^(k-1) = 256              time=256                       OK
+(c) P22.4 n = 1022 = 2^k-2, k = 10: seed dies at time 2^(k-1) = 512          time=512                       OK
+(c) P22.4 n = 1023 = 2^k-1, k = 10: seed dies at time 2^(k-1) = 512          time=512                       OK
+(c) P22.4 n = 1024 = 2^k, k = 10: seed dies at time 2^(k-1) = 512            time=512                       OK
+(c) P22.4 n = 2046 = 2^k-2, k = 11: seed dies at time 2^(k-1) = 1024         time=1024                      OK
+(c) P22.4 n = 2047 = 2^k-1, k = 11: seed dies at time 2^(k-1) = 1024         time=1024                      OK
+(c) P22.4 n = 2048 = 2^k, k = 11: seed dies at time 2^(k-1) = 1024           time=1024                      OK
+(c) P22.4 n = 4094 = 2^k-2, k = 12: seed dies at time 2^(k-1) = 2048         time=2048                      OK
+(c) P22.4 n = 4095 = 2^k-1, k = 12: seed dies at time 2^(k-1) = 2048         time=2048                      OK
+(c) P22.4 n = 4096 = 2^k, k = 12: seed dies at time 2^(k-1) = 2048           time=2048                      OK
+(c) P22.4 n = 8190 = 2^k-2, k = 13: seed dies at time 2^(k-1) = 4096         time=4096                      OK
+(c) P22.4 n = 8191 = 2^k-1, k = 13: seed dies at time 2^(k-1) = 4096         time=4096                      OK
+(c) P22.4 n = 8192 = 2^k, k = 13: seed dies at time 2^(k-1) = 4096           time=4096                      OK
+(d) P22.5 n = 4: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                  OK
+(d) P22.5 n = 8: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                  OK
+(d) P22.5 n = 12: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 12: the seed orbit ends on a cycle without the state 0         period=4                       OK
+(e) L22.6 n = 12: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                 OK
+(d) P22.5 n = 16: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 20: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 20: the seed orbit ends on a cycle without the state 0         period=12                      OK
+(e) L22.6 n = 20: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                 OK
+(d) P22.5 n = 24: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 24: the seed orbit ends on a cycle without the state 0         period=8                       OK
+(e) L22.6 n = 24: seed cycle contains all 8 codes and a state e_p + e_(p+8)                                 OK
+(d) P22.5 n = 28: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 28: the seed orbit ends on a cycle without the state 0         period=28                      OK
+(e) L22.6 n = 28: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                 OK
+(d) P22.5 n = 32: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 36: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 36: the seed orbit ends on a cycle without the state 0         period=28                      OK
+(e) L22.6 n = 36: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                 OK
+(d) P22.5 n = 40: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 40: the seed orbit ends on a cycle without the state 0         period=24                      OK
+(e) L22.6 n = 40: seed cycle contains all 8 codes and a state e_p + e_(p+8)                                 OK
+(d) P22.5 n = 44: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 44: the seed orbit ends on a cycle without the state 0         period=124                     OK
+(e) L22.6 n = 44: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                 OK
+(d) P22.5 n = 48: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 48: the seed orbit ends on a cycle without the state 0         period=16                      OK
+(e) L22.6 n = 48: seed cycle contains all 8 codes and a state e_p + e_(p+16)                                OK
+(d) P22.5 n = 52: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 52: the seed orbit ends on a cycle without the state 0         period=252                     OK
+(e) L22.6 n = 52: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                 OK
+(d) P22.5 n = 56: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 56: the seed orbit ends on a cycle without the state 0         period=56                      OK
+(e) L22.6 n = 56: seed cycle contains all 8 codes and a state e_p + e_(p+8)                                 OK
+(d) P22.5 n = 60: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 60: the seed orbit ends on a cycle without the state 0         period=60                      OK
+(e) L22.6 n = 60: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                 OK
+(d) P22.5 n = 64: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 68: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 68: the seed orbit ends on a cycle without the state 0         period=60                      OK
+(e) L22.6 n = 68: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                 OK
+(d) P22.5 n = 72: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 72: the seed orbit ends on a cycle without the state 0         period=56                      OK
+(e) L22.6 n = 72: seed cycle contains all 8 codes and a state e_p + e_(p+8)                                 OK
+(d) P22.5 n = 76: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 76: the seed orbit ends on a cycle without the state 0         period=2044                    OK
+(e) L22.6 n = 76: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                 OK
+(d) P22.5 n = 80: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 80: the seed orbit ends on a cycle without the state 0         period=48                      OK
+(e) L22.6 n = 80: seed cycle contains all 8 codes and a state e_p + e_(p+16)                                OK
+(d) P22.5 n = 84: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 84: the seed orbit ends on a cycle without the state 0         period=252                     OK
+(e) L22.6 n = 84: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                 OK
+(d) P22.5 n = 88: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 88: the seed orbit ends on a cycle without the state 0         period=248                     OK
+(e) L22.6 n = 88: seed cycle contains all 8 codes and a state e_p + e_(p+8)                                 OK
+(d) P22.5 n = 92: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 92: the seed orbit ends on a cycle without the state 0         period=8188                    OK
+(e) L22.6 n = 92: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                 OK
+(d) P22.5 n = 96: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                 OK
+(d) P22.5 n = 96: the seed orbit ends on a cycle without the state 0         period=32                      OK
+(e) L22.6 n = 96: seed cycle contains all 8 codes and a state e_p + e_(p+32)                                OK
+(d) P22.5 n = 100: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 100: the seed orbit ends on a cycle without the state 0        period=4092                    OK
+(e) L22.6 n = 100: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                OK
+(d) P22.5 n = 104: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 104: the seed orbit ends on a cycle without the state 0        period=504                     OK
+(e) L22.6 n = 104: seed cycle contains all 8 codes and a state e_p + e_(p+8)                                OK
+(d) P22.5 n = 108: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 108: the seed orbit ends on a cycle without the state 0        period=2044                    OK
+(e) L22.6 n = 108: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                OK
+(d) P22.5 n = 112: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 112: the seed orbit ends on a cycle without the state 0        period=112                     OK
+(e) L22.6 n = 112: seed cycle contains all 8 codes and a state e_p + e_(p+16)                                OK
+(d) P22.5 n = 116: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 116: the seed orbit ends on a cycle without the state 0        period=65532                   OK
+(e) L22.6 n = 116: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                OK
+(d) P22.5 n = 120: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 120: the seed orbit ends on a cycle without the state 0        period=120                     OK
+(e) L22.6 n = 120: seed cycle contains all 8 codes and a state e_p + e_(p+8)                                OK
+(d) P22.5 n = 124: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 124: the seed orbit ends on a cycle without the state 0        period=124                     OK
+(e) L22.6 n = 124: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                OK
+(d) P22.5 n = 128: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 132: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 132: the seed orbit ends on a cycle without the state 0        period=124                     OK
+(e) L22.6 n = 132: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                OK
+(d) P22.5 n = 136: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 136: the seed orbit ends on a cycle without the state 0        period=120                     OK
+(e) L22.6 n = 136: seed cycle contains all 8 codes and a state e_p + e_(p+8)                                OK
+(d) P22.5 n = 140: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 140: the seed orbit ends on a cycle without the state 0        period=16380                   OK
+(e) L22.6 n = 140: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                OK
+(d) P22.5 n = 144: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 144: the seed orbit ends on a cycle without the state 0        period=112                     OK
+(e) L22.6 n = 144: seed cycle contains all 8 codes and a state e_p + e_(p+16)                                OK
+(d) P22.5 n = 148: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 148: the seed orbit ends on a cycle without the state 0        period=349524                  OK
+(e) L22.6 n = 148: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                OK
+(d) P22.5 n = 152: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 152: the seed orbit ends on a cycle without the state 0        period=4088                    OK
+(e) L22.6 n = 152: seed cycle contains all 8 codes and a state e_p + e_(p+8)                                OK
+(d) P22.5 n = 156: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 156: the seed orbit ends on a cycle without the state 0        period=16380                   OK
+(e) L22.6 n = 156: seed cycle contains all 8 codes and a state e_p + e_(p+4)                                OK
+(d) P22.5 n = 160: seed orbit = R_t / R_t + R_(t-1), t <= 4n                                                OK
+(d) P22.5 n = 160: the seed orbit ends on a cycle without the state 0        period=96                      OK
+(e) L22.6 n = 160: seed cycle contains all 8 codes and a state e_p + e_(p+32)                                OK
+(f) seed orbit returns to 0 at n = [3, 4, 5, 6, 7, 8, 14, 15, 16, 30, 31, 32, 61, 62, 63, 64] ; not decided within CAP: []
+    families 2^k-2, 2^k-1, 2^k in 3..64: [3, 4, 6, 7, 8, 14, 15, 16, 30, 31, 32, 62, 63, 64] ; returns outside the families: [5, 61]
+(f) every n of the families returns (n <= 64)                                                               OK
+(g) seed_orbits.csv: every n of the families returns, at time 2^(k-1)        n checked=19                   OK
+(g) seed_orbits.csv: no return flagged at 4 | n, n not a power of two                                       OK
+    seed_orbits.csv: returns outside the families at n = [5, 61, 121, 125, 253] ; rows marked capped (undetermined there): 31
+ALL OK

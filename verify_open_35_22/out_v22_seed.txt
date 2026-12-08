@@ -1,0 +1,38 @@
+k=2 n=3: seed dies at t=2, claimed 2^(k-1)=2 OK
+k=2 n=4: seed dies at t=2, claimed 2^(k-1)=2 OK
+k=3 n=6: seed dies at t=4, claimed 2^(k-1)=4 OK
+k=3 n=7: seed dies at t=4, claimed 2^(k-1)=4 OK
+k=3 n=8: seed dies at t=4, claimed 2^(k-1)=4 OK
+k=4 n=14: seed dies at t=8, claimed 2^(k-1)=8 OK
+k=4 n=15: seed dies at t=8, claimed 2^(k-1)=8 OK
+k=4 n=16: seed dies at t=8, claimed 2^(k-1)=8 OK
+k=5 n=30: seed dies at t=16, claimed 2^(k-1)=16 OK
+k=5 n=31: seed dies at t=16, claimed 2^(k-1)=16 OK
+k=5 n=32: seed dies at t=16, claimed 2^(k-1)=16 OK
+k=6 n=62: seed dies at t=32, claimed 2^(k-1)=32 OK
+k=6 n=63: seed dies at t=32, claimed 2^(k-1)=32 OK
+k=6 n=64: seed dies at t=32, claimed 2^(k-1)=32 OK
+k=7 n=126: seed dies at t=64, claimed 2^(k-1)=64 OK
+k=7 n=127: seed dies at t=64, claimed 2^(k-1)=64 OK
+k=7 n=128: seed dies at t=64, claimed 2^(k-1)=64 OK
+k=8 n=254: seed dies at t=128, claimed 2^(k-1)=128 OK
+k=8 n=255: seed dies at t=128, claimed 2^(k-1)=128 OK
+k=8 n=256: seed dies at t=128, claimed 2^(k-1)=128 OK
+k=9 n=510: seed dies at t=256, claimed 2^(k-1)=256 OK
+k=9 n=511: seed dies at t=256, claimed 2^(k-1)=256 OK
+k=9 n=512: seed dies at t=256, claimed 2^(k-1)=256 OK
+k=10 n=1022: seed dies at t=512, claimed 2^(k-1)=512 OK
+k=10 n=1023: seed dies at t=512, claimed 2^(k-1)=512 OK
+k=10 n=1024: seed dies at t=512, claimed 2^(k-1)=512 OK
+k=11 n=2046: seed dies at t=1024, claimed 2^(k-1)=1024 OK
+k=11 n=2047: seed dies at t=1024, claimed 2^(k-1)=1024 OK
+k=11 n=2048: seed dies at t=1024, claimed 2^(k-1)=1024 OK
+k=12 n=4094: seed dies at t=2048, claimed 2^(k-1)=2048 OK
+k=12 n=4095: seed dies at t=2048, claimed 2^(k-1)=2048 OK
+k=12 n=4096: seed dies at t=2048, claimed 2^(k-1)=2048 OK
+return set n=3..64: [3, 4, 5, 6, 7, 8, 14, 15, 16, 30, 31, 32, 61, 62, 63, 64]
+ALL OK
+
+real	0m0.802s
+user	0m0.333s
+sys	0m0.044s
