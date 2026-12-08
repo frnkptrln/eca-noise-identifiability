@@ -1,0 +1,55 @@
+rule_table : Rule_table
+lemma_R : Lemma_R
+wallCount_even : WallCount_even
+delta_cpl_flip : Delta_cpl_flip
+isolated_interior_iff : Isolated_interior_iff
+rule184_226_local : Rule184_226_local
+g226_refl : G226_refl
+lemma_wall : Lemma_wall
+lemma_cons : Lemma_cons
+lemma_flip : Lemma_flip
+lemma_pairs : Lemma_pairs
+lemma_pww : Lemma_pww
+lemma_per_ab : Lemma_per_ab
+rotZ_spec : RotZ_spec
+lemma_per_c : Lemma_per_c
+lemma_half : Lemma_half
+theorem_crystal : Theorem_crystal
+corollary_div : Corollary_div
+proposition_heal : Proposition_heal
+w_levels : W_levels
+lemma_levels : Lemma_levels
+corollary_ndiv_k : Corollary_ndiv_k
+theorem_main : Theorem_main
+lemma_slides : Lemma_slides
+lemma_Z : Lemma_Z
+theorem_levels : Theorem_levels
+corollary_ndiv : Corollary_ndiv
+'RingSize.Rule43_142.rule_table' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.lemma_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.wallCount_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.delta_cpl_flip' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.isolated_interior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.rule184_226_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.g226_refl' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.lemma_wall' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.lemma_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_pww' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_per_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.rotZ_spec' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.lemma_per_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.theorem_crystal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.corollary_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.proposition_heal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.w_levels' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.lemma_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.corollary_ndiv_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.theorem_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_slides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.theorem_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.corollary_ndiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

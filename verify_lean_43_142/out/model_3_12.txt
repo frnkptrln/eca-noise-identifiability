@@ -1,0 +1,238 @@
+ok   rule  43 n= 3 m=   3 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+     rule  43 n= 3 not in fw_sweep.csv
+ok   rule  43 n= 3 Lemma_slides(a) Lean form (6 pairs x,q)
+ok   rule  43 n= 3 Lemma_slides(b) Lean form (6 pairs x,q)
+ok   rule 142 n= 3 m=   3 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+     rule 142 n= 3 not in fw_sweep.csv
+ok   rule 142 n= 3 Lemma_slides(a) Lean form (6 pairs x,q)
+ok   rule 142 n= 3 Lemma_slides(b) Lean form (6 pairs x,q)
+ok   rule  43 n= 4 m=   3 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule  43 n= 4 m=   3 Theorem_crystal(1): X is a cycle with 4 states
+ok   rule  43 n= 4 m=   3 Theorem_crystal(1): every flip of a state of X ends on X
+ok   rule  43 n= 4 m=   3 Theorem_crystal(1): V(X,C')>=2, no G1 edge leaves X
+ok   rule  43 n= 4 m=   3 Theorem_crystal(2): monotone G1 path of |w-n/2|/2 edges from every cycle
+ok   rule  43 n= 4 m=   3 Theorem_crystal(3): {X} is the only closed class
+ok   rule  43 n= 4 m=   3 Corollary_div: Sel={X}, gmin=m-1
+ok   rule  43 n= 4 m=   3 Corollary_div: k_v=[1, 0, 1, 0, 0, 1, 0, 1], k*=1
+ok   rule  43 n= 4 m=   3 Proposition_heal (8 left, 8 right cases)
+ok   rule  43 n= 4 m=   3 Theorem_main: k*=1
+ok   rule  43 n= 4 fw_sweep.csv: m=3 gmin=2 n_stable=1 k*=1 k_c=1-0-1-0-0-1-0-1 | model m=3 gmin=2 nsel=1 k=1-0-1-0-0-1-0-1
+ok   rule  43 n= 4 Lemma_slides(a) Lean form (8 pairs x,q)
+ok   rule  43 n= 4 Lemma_slides(b) Lean form (8 pairs x,q)
+ok   rule 142 n= 4 m=   5 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule 142 n= 4 m=   5 Theorem_crystal(1): X is a cycle with 4 states
+ok   rule 142 n= 4 m=   5 Theorem_crystal(1): every flip of a state of X ends on X
+ok   rule 142 n= 4 m=   5 Theorem_crystal(1): V(X,C')>=2, no G1 edge leaves X
+ok   rule 142 n= 4 m=   5 Theorem_crystal(2): monotone G1 path of |w-n/2|/2 edges from every cycle
+ok   rule 142 n= 4 m=   5 Theorem_crystal(3): {X} is the only closed class
+ok   rule 142 n= 4 m=   5 Corollary_div: Sel={X}, gmin=m-1
+ok   rule 142 n= 4 m=   5 Corollary_div: k_v=[1, 0, 1, 0, 0, 1, 0, 1], k*=1
+ok   rule 142 n= 4 m=   5 Proposition_heal (8 left, 8 right cases)
+ok   rule 142 n= 4 m=   5 Theorem_main: k*=1
+ok   rule 142 n= 4 fw_sweep.csv: m=5 gmin=4 n_stable=1 k*=1 k_c=1-0-1-0-0-1-0-1 | model m=5 gmin=4 nsel=1 k=1-0-1-0-0-1-0-1
+ok   rule 142 n= 4 Lemma_slides(a) Lean form (8 pairs x,q)
+ok   rule 142 n= 4 Lemma_slides(b) Lean form (8 pairs x,q)
+ok   rule  43 n= 5 m=   4 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule  43 n= 5 m=   4 Lemma_levels(a)
+ok   rule  43 n= 5 m=   4 Lemma_levels(b)
+ok   rule  43 n= 5 m=   4 Lemma_levels(c) (lower 1, upper 2 cycles)
+ok   rule  43 n= 5 m=   4 Theorem_levels: K is the only closed class (|K|=3)
+ok   rule  43 n= 5 m=   4 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule  43 n= 5 m=   4 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule  43 n= 5 m=   4 Lemma_Z (Lean form, 10 states)
+ok   rule  43 n= 5 m=   4 paper's z: length n, no isolated cell, w_- walls
+ok   rule  43 n= 5 m=   4 Theorem_main: k*=0
+ok   rule  43 n= 5 fw_sweep.csv: m=4 gmin=3 n_stable=3 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=4 gmin=3 nsel=3 k=0-0-0-0-0-0-0-0
+ok   rule  43 n= 5 Lemma_slides(a) Lean form (20 pairs x,q)
+ok   rule  43 n= 5 Lemma_slides(b) Lean form (30 pairs x,q)
+ok   rule 142 n= 5 m=   5 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule 142 n= 5 m=   5 Lemma_levels(a)
+ok   rule 142 n= 5 m=   5 Lemma_levels(b)
+ok   rule 142 n= 5 m=   5 Lemma_levels(c) (lower 2, upper 1 cycles)
+ok   rule 142 n= 5 m=   5 Theorem_levels: K is the only closed class (|K|=3)
+ok   rule 142 n= 5 m=   5 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule 142 n= 5 m=   5 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule 142 n= 5 m=   5 Lemma_Z (Lean form, 10 states)
+ok   rule 142 n= 5 m=   5 paper's z: length n, no isolated cell, w_- walls
+ok   rule 142 n= 5 m=   5 Theorem_main: k*=0
+ok   rule 142 n= 5 fw_sweep.csv: m=5 gmin=4 n_stable=3 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=5 gmin=4 nsel=3 k=0-0-0-0-0-0-0-0
+ok   rule 142 n= 5 Lemma_slides(a) Lean form (20 pairs x,q)
+ok   rule 142 n= 5 Lemma_slides(b) Lean form (30 pairs x,q)
+ok   rule  43 n= 6 m=  10 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule  43 n= 6 m=  10 Lemma_levels(a)
+ok   rule  43 n= 6 m=  10 Lemma_levels(b)
+ok   rule  43 n= 6 m=  10 Lemma_levels(c) (lower 4, upper 4 cycles)
+ok   rule  43 n= 6 m=  10 Theorem_levels: K is the only closed class (|K|=8)
+ok   rule  43 n= 6 m=  10 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule  43 n= 6 m=  10 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule  43 n= 6 m=  10 Lemma_Z (Lean form, 18 states)
+ok   rule  43 n= 6 m=  10 paper's z: length n, no isolated cell, w_- walls
+ok   rule  43 n= 6 m=  10 Theorem_main: k*=0
+ok   rule  43 n= 6 fw_sweep.csv: m=10 gmin=9 n_stable=8 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=10 gmin=9 nsel=8 k=0-0-0-0-0-0-0-0
+ok   rule  43 n= 6 Lemma_slides(a) Lean form (48 pairs x,q)
+ok   rule  43 n= 6 Lemma_slides(b) Lean form (48 pairs x,q)
+ok   rule 142 n= 6 m=  10 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule 142 n= 6 m=  10 Lemma_levels(a)
+ok   rule 142 n= 6 m=  10 Lemma_levels(b)
+ok   rule 142 n= 6 m=  10 Lemma_levels(c) (lower 3, upper 3 cycles)
+ok   rule 142 n= 6 m=  10 Theorem_levels: K is the only closed class (|K|=6)
+ok   rule 142 n= 6 m=  10 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule 142 n= 6 m=  10 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule 142 n= 6 m=  10 Lemma_Z (Lean form, 18 states)
+ok   rule 142 n= 6 m=  10 paper's z: length n, no isolated cell, w_- walls
+ok   rule 142 n= 6 m=  10 Theorem_main: k*=0
+ok   rule 142 n= 6 fw_sweep.csv: m=10 gmin=9 n_stable=6 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=10 gmin=9 nsel=6 k=0-0-0-0-0-0-0-0
+ok   rule 142 n= 6 Lemma_slides(a) Lean form (48 pairs x,q)
+ok   rule 142 n= 6 Lemma_slides(b) Lean form (48 pairs x,q)
+ok   rule  43 n= 7 m=   7 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule  43 n= 7 m=   7 Lemma_levels(a)
+ok   rule  43 n= 7 m=   7 Lemma_levels(b)
+ok   rule  43 n= 7 m=   7 Lemma_levels(c) (lower 2, upper 2 cycles)
+ok   rule  43 n= 7 m=   7 Theorem_levels: K is the only closed class (|K|=4)
+ok   rule  43 n= 7 m=   7 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule  43 n= 7 m=   7 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule  43 n= 7 m=   7 Lemma_Z (Lean form, 28 states)
+ok   rule  43 n= 7 m=   7 paper's z: length n, no isolated cell, w_- walls
+ok   rule  43 n= 7 m=   7 Theorem_main: k*=0
+ok   rule  43 n= 7 fw_sweep.csv: m=7 gmin=6 n_stable=4 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=7 gmin=6 nsel=4 k=0-0-0-0-0-0-0-0
+ok   rule  43 n= 7 Lemma_slides(a) Lean form (98 pairs x,q)
+ok   rule  43 n= 7 Lemma_slides(b) Lean form (84 pairs x,q)
+ok   rule 142 n= 7 m=   8 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule 142 n= 7 m=   8 Lemma_levels(a)
+ok   rule 142 n= 7 m=   8 Lemma_levels(b)
+ok   rule 142 n= 7 m=   8 Lemma_levels(c) (lower 4, upper 1 cycles)
+ok   rule 142 n= 7 m=   8 Theorem_levels: K is the only closed class (|K|=5)
+ok   rule 142 n= 7 m=   8 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule 142 n= 7 m=   8 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule 142 n= 7 m=   8 Lemma_Z (Lean form, 28 states)
+ok   rule 142 n= 7 m=   8 paper's z: length n, no isolated cell, w_- walls
+ok   rule 142 n= 7 m=   8 Theorem_main: k*=0
+ok   rule 142 n= 7 fw_sweep.csv: m=8 gmin=7 n_stable=5 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=8 gmin=7 nsel=5 k=0-0-0-0-0-0-0-0
+ok   rule 142 n= 7 Lemma_slides(a) Lean form (98 pairs x,q)
+ok   rule 142 n= 7 Lemma_slides(b) Lean form (84 pairs x,q)
+ok   rule  43 n= 8 m=  13 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule  43 n= 8 m=  13 Theorem_crystal(1): X is a cycle with 4 states
+ok   rule  43 n= 8 m=  13 Theorem_crystal(1): every flip of a state of X ends on X
+ok   rule  43 n= 8 m=  13 Theorem_crystal(1): V(X,C')>=2, no G1 edge leaves X
+ok   rule  43 n= 8 m=  13 Theorem_crystal(2): monotone G1 path of |w-n/2|/2 edges from every cycle
+ok   rule  43 n= 8 m=  13 Theorem_crystal(3): {X} is the only closed class
+ok   rule  43 n= 8 m=  13 Corollary_div: Sel={X}, gmin=m-1
+ok   rule  43 n= 8 m=  13 Corollary_div: k_v=[1, 0, 1, 0, 0, 1, 0, 1], k*=1
+ok   rule  43 n= 8 m=  13 Proposition_heal (16 left, 16 right cases)
+ok   rule  43 n= 8 m=  13 Theorem_main: k*=1
+ok   rule  43 n= 8 fw_sweep.csv: m=13 gmin=12 n_stable=1 k*=1 k_c=1-0-1-0-0-1-0-1 | model m=13 gmin=12 nsel=1 k=1-0-1-0-0-1-0-1
+ok   rule  43 n= 8 Lemma_slides(a) Lean form (176 pairs x,q)
+ok   rule  43 n= 8 Lemma_slides(b) Lean form (176 pairs x,q)
+ok   rule 142 n= 8 m=  15 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule 142 n= 8 m=  15 Theorem_crystal(1): X is a cycle with 4 states
+ok   rule 142 n= 8 m=  15 Theorem_crystal(1): every flip of a state of X ends on X
+ok   rule 142 n= 8 m=  15 Theorem_crystal(1): V(X,C')>=2, no G1 edge leaves X
+ok   rule 142 n= 8 m=  15 Theorem_crystal(2): monotone G1 path of |w-n/2|/2 edges from every cycle
+ok   rule 142 n= 8 m=  15 Theorem_crystal(3): {X} is the only closed class
+ok   rule 142 n= 8 m=  15 Corollary_div: Sel={X}, gmin=m-1
+ok   rule 142 n= 8 m=  15 Corollary_div: k_v=[1, 0, 1, 0, 0, 1, 0, 1], k*=1
+ok   rule 142 n= 8 m=  15 Proposition_heal (16 left, 16 right cases)
+ok   rule 142 n= 8 m=  15 Theorem_main: k*=1
+ok   rule 142 n= 8 fw_sweep.csv: m=15 gmin=14 n_stable=1 k*=1 k_c=1-0-1-0-0-1-0-1 | model m=15 gmin=14 nsel=1 k=1-0-1-0-0-1-0-1
+ok   rule 142 n= 8 Lemma_slides(a) Lean form (176 pairs x,q)
+ok   rule 142 n= 8 Lemma_slides(b) Lean form (176 pairs x,q)
+ok   rule  43 n= 9 m=  15 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule  43 n= 9 m=  15 Lemma_levels(a)
+ok   rule  43 n= 9 m=  15 Lemma_levels(b)
+ok   rule  43 n= 9 m=  15 Lemma_levels(c) (lower 1, upper 8 cycles)
+ok   rule  43 n= 9 m=  15 Theorem_levels: K is the only closed class (|K|=9)
+ok   rule  43 n= 9 m=  15 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule  43 n= 9 m=  15 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule  43 n= 9 m=  15 Lemma_Z (Lean form, 18 states)
+ok   rule  43 n= 9 m=  15 paper's z: length n, no isolated cell, w_- walls
+ok   rule  43 n= 9 m=  15 Theorem_main: k*=0
+ok   rule  43 n= 9 fw_sweep.csv: m=15 gmin=14 n_stable=9 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=15 gmin=14 nsel=9 k=0-0-0-0-0-0-0-0
+ok   rule  43 n= 9 Lemma_slides(a) Lean form (306 pairs x,q)
+ok   rule  43 n= 9 Lemma_slides(b) Lean form (306 pairs x,q)
+ok   rule 142 n= 9 m=  15 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule 142 n= 9 m=  15 Lemma_levels(a)
+ok   rule 142 n= 9 m=  15 Lemma_levels(b)
+ok   rule 142 n= 9 m=  15 Lemma_levels(c) (lower 2, upper 4 cycles)
+ok   rule 142 n= 9 m=  15 Theorem_levels: K is the only closed class (|K|=6)
+ok   rule 142 n= 9 m=  15 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule 142 n= 9 m=  15 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule 142 n= 9 m=  15 Lemma_Z (Lean form, 18 states)
+ok   rule 142 n= 9 m=  15 paper's z: length n, no isolated cell, w_- walls
+ok   rule 142 n= 9 m=  15 Theorem_main: k*=0
+ok   rule 142 n= 9 fw_sweep.csv: m=15 gmin=14 n_stable=6 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=15 gmin=14 nsel=6 k=0-0-0-0-0-0-0-0
+ok   rule 142 n= 9 Lemma_slides(a) Lean form (306 pairs x,q)
+ok   rule 142 n= 9 Lemma_slides(b) Lean form (306 pairs x,q)
+ok   rule  43 n=10 m=  28 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule  43 n=10 m=  28 Lemma_levels(a)
+ok   rule  43 n=10 m=  28 Lemma_levels(b)
+ok   rule  43 n=10 m=  28 Lemma_levels(c) (lower 5, upper 5 cycles)
+ok   rule  43 n=10 m=  28 Theorem_levels: K is the only closed class (|K|=10)
+ok   rule  43 n=10 m=  28 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule  43 n=10 m=  28 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule  43 n=10 m=  28 Lemma_Z (Lean form, 50 states)
+ok   rule  43 n=10 m=  28 paper's z: length n, no isolated cell, w_- walls
+ok   rule  43 n=10 m=  28 Theorem_main: k*=0
+ok   rule  43 n=10 fw_sweep.csv: m=28 gmin=27 n_stable=10 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=28 gmin=27 nsel=10 k=0-0-0-0-0-0-0-0
+ok   rule  43 n=10 Lemma_slides(a) Lean form (540 pairs x,q)
+ok   rule  43 n=10 Lemma_slides(b) Lean form (540 pairs x,q)
+ok   rule 142 n=10 m=  30 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule 142 n=10 m=  30 Lemma_levels(a)
+ok   rule 142 n=10 m=  30 Lemma_levels(b)
+ok   rule 142 n=10 m=  30 Lemma_levels(c) (lower 6, upper 6 cycles)
+ok   rule 142 n=10 m=  30 Theorem_levels: K is the only closed class (|K|=12)
+ok   rule 142 n=10 m=  30 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule 142 n=10 m=  30 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule 142 n=10 m=  30 Lemma_Z (Lean form, 50 states)
+ok   rule 142 n=10 m=  30 paper's z: length n, no isolated cell, w_- walls
+ok   rule 142 n=10 m=  30 Theorem_main: k*=0
+ok   rule 142 n=10 fw_sweep.csv: m=30 gmin=29 n_stable=12 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=30 gmin=29 nsel=12 k=0-0-0-0-0-0-0-0
+ok   rule 142 n=10 Lemma_slides(a) Lean form (540 pairs x,q)
+ok   rule 142 n=10 Lemma_slides(b) Lean form (540 pairs x,q)
+ok   rule  43 n=11 m=  28 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule  43 n=11 m=  28 Lemma_levels(a)
+ok   rule  43 n=11 m=  28 Lemma_levels(b)
+ok   rule  43 n=11 m=  28 Lemma_levels(c) (lower 5, upper 2 cycles)
+ok   rule  43 n=11 m=  28 Theorem_levels: K is the only closed class (|K|=7)
+ok   rule  43 n=11 m=  28 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule  43 n=11 m=  28 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule  43 n=11 m=  28 Lemma_Z (Lean form, 110 states)
+ok   rule  43 n=11 m=  28 paper's z: length n, no isolated cell, w_- walls
+ok   rule  43 n=11 m=  28 Theorem_main: k*=0
+ok   rule  43 n=11 fw_sweep.csv: m=28 gmin=27 n_stable=7 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=28 gmin=27 nsel=7 k=0-0-0-0-0-0-0-0
+ok   rule 142 n=11 m=  29 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule 142 n=11 m=  29 Lemma_levels(a)
+ok   rule 142 n=11 m=  29 Lemma_levels(b)
+ok   rule 142 n=11 m=  29 Lemma_levels(c) (lower 10, upper 1 cycles)
+ok   rule 142 n=11 m=  29 Theorem_levels: K is the only closed class (|K|=11)
+ok   rule 142 n=11 m=  29 Corollary_ndiv: Sel=K, gmin=m-1
+ok   rule 142 n=11 m=  29 Corollary_ndiv: all codes in K, k_v=0, k*=0
+ok   rule 142 n=11 m=  29 Lemma_Z (Lean form, 110 states)
+ok   rule 142 n=11 m=  29 paper's z: length n, no isolated cell, w_- walls
+ok   rule 142 n=11 m=  29 Theorem_main: k*=0
+ok   rule 142 n=11 fw_sweep.csv: m=29 gmin=28 n_stable=11 k*=0 k_c=0-0-0-0-0-0-0-0 | model m=29 gmin=28 nsel=11 k=0-0-0-0-0-0-0-0
+ok   rule  43 n=12 m=  61 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule  43 n=12 m=  61 Theorem_crystal(1): X is a cycle with 4 states
+ok   rule  43 n=12 m=  61 Theorem_crystal(1): every flip of a state of X ends on X
+ok   rule  43 n=12 m=  61 Theorem_crystal(1): V(X,C')>=2, no G1 edge leaves X
+ok   rule  43 n=12 m=  61 Theorem_crystal(2): monotone G1 path of |w-n/2|/2 edges from every cycle
+ok   rule  43 n=12 m=  61 Theorem_crystal(3): {X} is the only closed class
+ok   rule  43 n=12 m=  61 Corollary_div: Sel={X}, gmin=m-1
+ok   rule  43 n=12 m=  61 Corollary_div: k_v=[1, 0, 1, 0, 0, 1, 0, 1], k*=1
+ok   rule  43 n=12 m=  61 Proposition_heal (24 left, 24 right cases)
+ok   rule  43 n=12 m=  61 Theorem_main: k*=1
+ok   rule  43 n=12 fw_sweep.csv: m=61 gmin=60 n_stable=1 k*=1 k_c=1-0-1-0-0-1-0-1 | model m=61 gmin=60 nsel=1 k=1-0-1-0-0-1-0-1
+ok   rule 142 n=12 m=  61 Lemma_per_ab(a): periodic iff no isolated or no interior cell
+ok   rule 142 n=12 m=  61 Theorem_crystal(1): X is a cycle with 4 states
+ok   rule 142 n=12 m=  61 Theorem_crystal(1): every flip of a state of X ends on X
+ok   rule 142 n=12 m=  61 Theorem_crystal(1): V(X,C')>=2, no G1 edge leaves X
+ok   rule 142 n=12 m=  61 Theorem_crystal(2): monotone G1 path of |w-n/2|/2 edges from every cycle
+ok   rule 142 n=12 m=  61 Theorem_crystal(3): {X} is the only closed class
+ok   rule 142 n=12 m=  61 Corollary_div: Sel={X}, gmin=m-1
+ok   rule 142 n=12 m=  61 Corollary_div: k_v=[1, 0, 1, 0, 0, 1, 0, 1], k*=1
+ok   rule 142 n=12 m=  61 Proposition_heal (24 left, 24 right cases)
+ok   rule 142 n=12 m=  61 Theorem_main: k*=1
+ok   rule 142 n=12 fw_sweep.csv: m=61 gmin=60 n_stable=1 k*=1 k_c=1-0-1-0-0-1-0-1 | model m=61 gmin=60 nsel=1 k=1-0-1-0-0-1-0-1
+
+real	0m0.798s
+user	0m0.746s
+sys	0m0.040s
