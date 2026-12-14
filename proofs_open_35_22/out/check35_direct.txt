@@ -1,0 +1,39 @@
+rule 35 n= 3 m=  2 gamma_min=  1 |Sel|=  2 k_v=[0, 0, 0, 1, 0, 1, 1, 0] k*=1  Sel = {kappa <= ceil(n/3)}, gamma_min = m-1, k_v as in Theorem 35: OK
+rule 35 n= 4 m=  3 gamma_min=  2 |Sel|=  3 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  Sel = {kappa <= ceil(n/3)}, gamma_min = m-1, k_v as in Theorem 35: OK
+rule 35 n= 5 m=  4 gamma_min=  3 |Sel|=  4 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  Sel = {kappa <= ceil(n/3)}, gamma_min = m-1, k_v as in Theorem 35: OK
+rule 35 n= 6 m=  5 gamma_min=  4 |Sel|=  4 k_v=[0, 0, 0, 0, 0, 1, 0, 0] k*=1  Sel = {kappa <= ceil(n/3)}, gamma_min = m-1, k_v as in Theorem 35: OK
+rule 35 n= 7 m=  6 gamma_min=  5 |Sel|=  6 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  Sel = {kappa <= ceil(n/3)}, gamma_min = m-1, k_v as in Theorem 35: OK
+rule 35 n= 8 m=  9 gamma_min=  8 |Sel|=  8 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  Sel = {kappa <= ceil(n/3)}, gamma_min = m-1, k_v as in Theorem 35: OK
+rule 35 n= 9 m= 12 gamma_min= 11 |Sel|= 11 k_v=[0, 0, 0, 0, 0, 1, 0, 0] k*=1  Sel = {kappa <= ceil(n/3)}, gamma_min = m-1, k_v as in Theorem 35: OK
+rule 35 n=10 m= 19 gamma_min= 18 |Sel|= 18 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  Sel = {kappa <= ceil(n/3)}, gamma_min = m-1, k_v as in Theorem 35: OK
+rule 35 n=11 m= 26 gamma_min= 25 |Sel|= 25 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  Sel = {kappa <= ceil(n/3)}, gamma_min = m-1, k_v as in Theorem 35: OK
+rule 35 n=12 m= 42 gamma_min= 41 |Sel|= 39 k_v=[0, 0, 0, 0, 0, 1, 0, 0] k*=1  Sel = {kappa <= ceil(n/3)}, gamma_min = m-1, k_v as in Theorem 35: OK
+rule 35 n=13 m= 63 gamma_min= 62 |Sel|= 62 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  Sel = {kappa <= ceil(n/3)}, gamma_min = m-1, k_v as in Theorem 35: OK
+rule  49 n= 3 m=  2 k_v=[0, 0, 0, 1, 0, 1, 1, 0] k*=1  k* = [3|n]: OK
+rule  49 n= 4 m=  3 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule  49 n= 5 m=  4 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule  49 n= 6 m=  5 k_v=[0, 0, 0, 0, 0, 1, 0, 0] k*=1  k* = [3|n]: OK
+rule  49 n= 7 m=  6 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule  49 n= 8 m=  9 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule  49 n= 9 m= 12 k_v=[0, 0, 0, 0, 0, 1, 0, 0] k*=1  k* = [3|n]: OK
+rule  49 n=10 m= 19 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule  49 n=11 m= 26 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule  59 n= 3 m=  2 k_v=[0, 1, 1, 0, 1, 0, 0, 0] k*=1  k* = [3|n]: OK
+rule  59 n= 4 m=  3 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule  59 n= 5 m=  4 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule  59 n= 6 m=  5 k_v=[0, 0, 1, 0, 0, 0, 0, 0] k*=1  k* = [3|n]: OK
+rule  59 n= 7 m=  6 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule  59 n= 8 m=  9 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule  59 n= 9 m= 12 k_v=[0, 0, 1, 0, 0, 0, 0, 0] k*=1  k* = [3|n]: OK
+rule  59 n=10 m= 19 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule  59 n=11 m= 26 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule 115 n= 3 m=  2 k_v=[0, 1, 1, 0, 1, 0, 0, 0] k*=1  k* = [3|n]: OK
+rule 115 n= 4 m=  3 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule 115 n= 5 m=  4 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule 115 n= 6 m=  5 k_v=[0, 0, 1, 0, 0, 0, 0, 0] k*=1  k* = [3|n]: OK
+rule 115 n= 7 m=  6 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule 115 n= 8 m=  9 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule 115 n= 9 m= 12 k_v=[0, 0, 1, 0, 0, 0, 0, 0] k*=1  k* = [3|n]: OK
+rule 115 n=10 m= 19 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+rule 115 n=11 m= 26 k_v=[0, 0, 0, 0, 0, 0, 0, 0] k*=0  k* = [3|n]: OK
+ALL OK

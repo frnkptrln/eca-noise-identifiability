@@ -1,0 +1,7 @@
+n=19 m=1168 |L|=1160 unselected=8 hops_checked=703 codes_on_L=01234567 OK
+n=20 m=1944 |L|=1929 unselected=15 hops_checked=980 codes_on_L=01234567 OK
+ALL OK
+
+real	0m11.626s
+user	0m9.908s
+sys	0m0.059s

@@ -1,0 +1,4 @@
+rule 43 substituted, n=8: 250 failed checks; first: ['periodic set != {0,1} u S u W', 'F^2 != sigma on S']
+rule 49 substituted, n=8: 210 failed checks; first: ['F^2 != sigma on S', 'F != sigma^-1 on W']
+rule 34 substituted, n=8: 145 failed checks; first: ['F on constants', 'periodic set != {0,1} u S u W']
+rule 33 substituted, n=8: checker aborted (ValueError), i.e. detected

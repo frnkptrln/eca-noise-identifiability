@@ -1,0 +1,224 @@
+n= 3  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n= 3  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n= 3  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n= 3  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n= 3  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n= 3  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=0                            OK
+n= 3  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n= 3  T   G1 has exactly one closed class                                m=2                                OK
+n= 3  T   closed class K = L                                             |K|=2                              OK
+n= 3  T   cycles outside K = W-cycles with c >= a0+3                     outside=0                          OK
+n= 3  T   #cycles outside K = necklace count                             formula=0                          OK
+n= 3  T   codes on K                                                     codes=01247                        OK
+n= 3  T   every missing code is contained in a flip of a state of K      missing=[3, 5, 6]                  OK
+n= 4  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n= 4  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n= 4  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n= 4  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n= 4  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n= 4  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=0                            OK
+n= 4  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n= 4  T   G1 has exactly one closed class                                m=3                                OK
+n= 4  T   closed class K = L                                             |K|=3                              OK
+n= 4  T   cycles outside K = W-cycles with c >= a0+3                     outside=0                          OK
+n= 4  T   #cycles outside K = necklace count                             formula=0                          OK
+n= 4  T   codes on K                                                     codes=01234567                     OK
+n= 4  T   every missing code is contained in a flip of a state of K      missing=[]                         OK
+n= 5  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n= 5  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n= 5  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n= 5  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n= 5  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n= 5  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=5                            OK
+n= 5  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n= 5  T   G1 has exactly one closed class                                m=4                                OK
+n= 5  T   closed class K = L                                             |K|=4                              OK
+n= 5  T   cycles outside K = W-cycles with c >= a0+3                     outside=0                          OK
+n= 5  T   #cycles outside K = necklace count                             formula=0                          OK
+n= 5  T   codes on K                                                     codes=01234567                     OK
+n= 5  T   every missing code is contained in a flip of a state of K      missing=[]                         OK
+n= 6  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n= 6  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n= 6  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n= 6  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n= 6  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n= 6  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=0                            OK
+n= 6  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n= 6  T   G1 has exactly one closed class                                m=5                                OK
+n= 6  T   closed class K = L                                             |K|=4                              OK
+n= 6  T   cycles outside K = W-cycles with c >= a0+3                     outside=1                          OK
+n= 6  T   #cycles outside K = necklace count                             formula=1                          OK
+n= 6  T   codes on K                                                     codes=0123467                      OK
+n= 6  T   every missing code is contained in a flip of a state of K      missing=[5]                        OK
+n= 7  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n= 7  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n= 7  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n= 7  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n= 7  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n= 7  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=7                            OK
+n= 7  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n= 7  T   G1 has exactly one closed class                                m=6                                OK
+n= 7  T   closed class K = L                                             |K|=6                              OK
+n= 7  T   cycles outside K = W-cycles with c >= a0+3                     outside=0                          OK
+n= 7  T   #cycles outside K = necklace count                             formula=0                          OK
+n= 7  T   codes on K                                                     codes=01234567                     OK
+n= 7  T   every missing code is contained in a flip of a state of K      missing=[]                         OK
+n= 8  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n= 8  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n= 8  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n= 8  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n= 8  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n= 8  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=16                           OK
+n= 8  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n= 8  T   G1 has exactly one closed class                                m=9                                OK
+n= 8  T   closed class K = L                                             |K|=8                              OK
+n= 8  T   cycles outside K = W-cycles with c >= a0+3                     outside=1                          OK
+n= 8  T   #cycles outside K = necklace count                             formula=1                          OK
+n= 8  T   codes on K                                                     codes=01234567                     OK
+n= 8  T   every missing code is contained in a flip of a state of K      missing=[]                         OK
+n= 8  CSV mechanisms.csv: cycles, n_selected, cover, kstar, gamma_min    csv: m=9 sel=8 k*=0                OK
+n= 9  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n= 9  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n= 9  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n= 9  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n= 9  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n= 9  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=9                            OK
+n= 9  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n= 9  T   G1 has exactly one closed class                                m=12                               OK
+n= 9  T   closed class K = L                                             |K|=11                             OK
+n= 9  T   cycles outside K = W-cycles with c >= a0+3                     outside=1                          OK
+n= 9  T   #cycles outside K = necklace count                             formula=1                          OK
+n= 9  T   codes on K                                                     codes=0123467                      OK
+n= 9  T   every missing code is contained in a flip of a state of K      missing=[5]                        OK
+n= 9  CSV mechanisms.csv: cycles, n_selected, cover, kstar, gamma_min    csv: m=12 sel=11 k*=1              OK
+n=10  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n=10  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n=10  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n=10  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n=10  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n=10  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=30                           OK
+n=10  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n=10  T   G1 has exactly one closed class                                m=19                               OK
+n=10  T   closed class K = L                                             |K|=18                             OK
+n=10  T   cycles outside K = W-cycles with c >= a0+3                     outside=1                          OK
+n=10  T   #cycles outside K = necklace count                             formula=1                          OK
+n=10  T   codes on K                                                     codes=01234567                     OK
+n=10  T   every missing code is contained in a flip of a state of K      missing=[]                         OK
+n=10  CSV mechanisms.csv: cycles, n_selected, cover, kstar, gamma_min    csv: m=19 sel=18 k*=0              OK
+n=11  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n=11  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n=11  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n=11  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n=11  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n=11  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=44                           OK
+n=11  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n=11  T   G1 has exactly one closed class                                m=26                               OK
+n=11  T   closed class K = L                                             |K|=25                             OK
+n=11  T   cycles outside K = W-cycles with c >= a0+3                     outside=1                          OK
+n=11  T   #cycles outside K = necklace count                             formula=1                          OK
+n=11  T   codes on K                                                     codes=01234567                     OK
+n=11  T   every missing code is contained in a flip of a state of K      missing=[]                         OK
+n=11  CSV mechanisms.csv: cycles, n_selected, cover, kstar, gamma_min    csv: m=26 sel=25 k*=0              OK
+n=12  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n=12  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n=12  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n=12  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n=12  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n=12  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=48                           OK
+n=12  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n=12  T   G1 has exactly one closed class                                m=42                               OK
+n=12  T   closed class K = L                                             |K|=39                             OK
+n=12  T   cycles outside K = W-cycles with c >= a0+3                     outside=3                          OK
+n=12  T   #cycles outside K = necklace count                             formula=3                          OK
+n=12  T   codes on K                                                     codes=0123467                      OK
+n=12  T   every missing code is contained in a flip of a state of K      missing=[5]                        OK
+n=12  CSV mechanisms.csv: cycles, n_selected, cover, kstar, gamma_min    csv: m=42 sel=39 k*=1              OK
+n=13  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n=13  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n=13  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n=13  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n=13  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n=13  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=91                           OK
+n=13  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n=13  T   G1 has exactly one closed class                                m=63                               OK
+n=13  T   closed class K = L                                             |K|=62                             OK
+n=13  T   cycles outside K = W-cycles with c >= a0+3                     outside=1                          OK
+n=13  T   #cycles outside K = necklace count                             formula=1                          OK
+n=13  T   codes on K                                                     codes=01234567                     OK
+n=13  T   every missing code is contained in a flip of a state of K      missing=[]                         OK
+n=13  CSV mechanisms.csv: cycles, n_selected, cover, kstar, gamma_min    csv: m=63 sel=62 k*=0              OK
+n=14  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n=14  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n=14  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n=14  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n=14  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n=14  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=126                          OK
+n=14  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n=14  T   G1 has exactly one closed class                                m=102                              OK
+n=14  T   closed class K = L                                             |K|=98                             OK
+n=14  T   cycles outside K = W-cycles with c >= a0+3                     outside=4                          OK
+n=14  T   #cycles outside K = necklace count                             formula=4                          OK
+n=14  T   codes on K                                                     codes=01234567                     OK
+n=14  T   every missing code is contained in a flip of a state of K      missing=[]                         OK
+n=14  CSV mechanisms.csv: cycles, n_selected, cover, kstar, gamma_min    csv: m=102 sel=98 k*=0             OK
+n=15  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n=15  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n=15  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n=15  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n=15  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n=15  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=165                          OK
+n=15  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n=15  T   G1 has exactly one closed class                                m=164                              OK
+n=15  T   closed class K = L                                             |K|=159                            OK
+n=15  T   cycles outside K = W-cycles with c >= a0+3                     outside=5                          OK
+n=15  T   #cycles outside K = necklace count                             formula=5                          OK
+n=15  T   codes on K                                                     codes=0123467                      OK
+n=15  T   every missing code is contained in a flip of a state of K      missing=[5]                        OK
+n=15  CSV mechanisms.csv: cycles, n_selected, cover, kstar, gamma_min    csv: m=164 sel=159 k*=1            OK
+n=16  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n=16  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n=16  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n=16  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n=16  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n=16  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=256                          OK
+n=16  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n=16  T   G1 has exactly one closed class                                m=264                              OK
+n=16  T   closed class K = L                                             |K|=260                            OK
+n=16  T   cycles outside K = W-cycles with c >= a0+3                     outside=4                          OK
+n=16  T   #cycles outside K = necklace count                             formula=4                          OK
+n=16  T   codes on K                                                     codes=01234567                     OK
+n=16  T   every missing code is contained in a flip of a state of K      missing=[]                         OK
+n=16  CSV mechanisms.csv: cycles, n_selected, cover, kstar, gamma_min    csv: m=264 sel=260 k*=0            OK
+n=17  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n=17  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n=17  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n=17  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n=17  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n=17  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=357                          OK
+n=17  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n=17  T   G1 has exactly one closed class                                m=429                              OK
+n=17  T   closed class K = L                                             |K|=423                            OK
+n=17  T   cycles outside K = W-cycles with c >= a0+3                     outside=6                          OK
+n=17  T   #cycles outside K = necklace count                             formula=6                          OK
+n=17  T   codes on K                                                     codes=01234567                     OK
+n=17  T   every missing code is contained in a flip of a state of K      missing=[]                         OK
+n=17  CSV mechanisms.csv: cycles, n_selected, cover, kstar, gamma_min    csv: m=429 sel=423 k*=0            OK
+n=18  L8  every cycle with kappa>=1 reaches kappa-1 in G1                                                   OK
+n=18  L8' every cycle reaches C0 = {0,1}                                                                    OK
+n=18  L9  3 kappa < n: G1-edge to a cycle with kappa+1                                                      OK
+n=18  L10 S-cycles with equal kappa: strongly connected level                                               OK
+n=18  L12 W-cycles with equal kappa (3 kappa > n): strongly conn. level                                     OK
+n=18  L11 hop: flip of last 0 of a block 100 moves the next 10 back      cases=486                          OK
+n=18  T   no G1-edge leaves L = {kappa <= ceil(n/3)}                                                        OK
+n=18  T   G1 has exactly one closed class                                m=710                              OK
+n=18  T   closed class K = L                                             |K|=700                            OK
+n=18  T   cycles outside K = W-cycles with c >= a0+3                     outside=10                         OK
+n=18  T   #cycles outside K = necklace count                             formula=10                         OK
+n=18  T   codes on K                                                     codes=0123467                      OK
+n=18  T   every missing code is contained in a flip of a state of K      missing=[5]                        OK
+n=18  CSV mechanisms.csv: cycles, n_selected, cover, kstar, gamma_min    csv: m=710 sel=700 k*=1            OK
+n=19  CSV only (not enumerated here): #unselected = necklace count, kstar, cover csv unsel=8 formula=8              OK
+n=20  CSV only (not enumerated here): #unselected = necklace count, kstar, cover csv unsel=15 formula=15            OK
+n=21  CSV only (not enumerated here): #unselected = necklace count, kstar, cover csv unsel=18 formula=18            OK
+n=22  CSV only (not enumerated here): #unselected = necklace count, kstar, cover csv unsel=20 formula=20            OK
+ALL OK

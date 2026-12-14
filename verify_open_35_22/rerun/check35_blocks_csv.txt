@@ -1,0 +1,16 @@
+n= 8  rows=   9  unselected rows= 1  every row as in Theorem 35  OK
+n= 9  rows=  12  unselected rows= 1  every row as in Theorem 35  OK
+n=10  rows=  19  unselected rows= 1  every row as in Theorem 35  OK
+n=11  rows=  26  unselected rows= 1  every row as in Theorem 35  OK
+n=12  rows=  42  unselected rows= 3  every row as in Theorem 35  OK
+n=13  rows=  63  unselected rows= 1  every row as in Theorem 35  OK
+n=14  rows= 102  unselected rows= 4  every row as in Theorem 35  OK
+n=15  rows= 164  unselected rows= 5  every row as in Theorem 35  OK
+n=16  rows= 264  unselected rows= 4  every row as in Theorem 35  OK
+n=17  rows= 429  unselected rows= 6  every row as in Theorem 35  OK
+n=18  rows= 710  unselected rows=10  every row as in Theorem 35  OK
+n=19  rows=1168  unselected rows= 8  every row as in Theorem 35  OK
+n=20  rows=1944  unselected rows=15  every row as in Theorem 35  OK
+n=21  rows=3237  unselected rows=18  every row as in Theorem 35  OK
+n=22  rows=5407  unselected rows=20  every row as in Theorem 35  OK
+ALL OK

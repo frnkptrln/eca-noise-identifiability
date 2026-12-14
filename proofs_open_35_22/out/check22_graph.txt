@@ -1,0 +1,25 @@
+n  m  periodic_states  seed_returns  closed_classes  |K|  all_reach_0  max_dist_to_0  codes_on_K  kstar_ge1  csv
+ 3     1        1  1  1      1  1  0  0         1    [0.0s]  OK
+ 4     5        7  1  1      1  1  1  0         1    [0.0s]  OK
+ 5     1        1  1  1      1  1  0  0         1    [0.0s]  OK
+ 6     3        3  1  1      1  1  1  0         1    [0.0s]  OK
+ 7     3       15  1  1      1  1  1  0         1    [0.0s]  OK
+ 8    13       47  1  1      1  1  1  0         1  csv agrees  [0.0s]  OK
+ 9    10       37  0  1     10  1  1  01234567  0  csv agrees  [0.0s]  OK
+10    28      123  0  1     26  1  1  01234567  0  csv agrees  [0.0s]  OK
+11    25      122  0  1     25  1  2  01234567  0  csv agrees  [0.0s]  OK
+12    23       91  0  1     19  1  1  01234567  0  csv agrees  [0.0s]  OK
+13    14       66  0  1     14  1  1  01234567  0  csv agrees  [0.0s]  OK
+14    19      185  1  1      1  1  1  0         1  csv agrees  [0.0s]  OK
+15     7      121  1  1      1  1  1  0         1  csv agrees  [0.0s]  OK
+16    45      447  1  1      1  1  2  0         1  csv agrees  [0.0s]  OK
+17    52      715  0  1     35  1  1  01234567  0  csv agrees  [0.0s]  OK
+18    84      669  0  1     82  1  2  01234567  0  csv agrees  [0.0s]  OK
+19   115     1065  0  1    115  1  2  01234567  0  csv agrees  [0.0s]  OK
+20   170     1247  0  1    136  1  2  01234567  0  csv agrees  [0.1s]  OK
+21   114      981  0  1    112  1  2  01234567  0  csv agrees  [0.1s]  OK
+22   108      652  0  1    104  1  2  01234567  0  csv agrees  [0.2s]  OK
+23    95      898  0  1     49  1  2  01234567  0    [0.6s]  OK
+24   163     6155  0  1    155  1  2  01234567  0    [1.8s]  OK
+25   132     3651  0  1    107  1  1  01234567  0    [3.6s]  OK
+ALL OK

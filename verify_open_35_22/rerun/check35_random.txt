@@ -1,0 +1,25 @@
+n= 19  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 11)  OK
+n= 19  85 random hops (Lemma 11)  OK
+n= 20  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 11)  OK
+n= 20  95 random hops (Lemma 11)  OK
+n= 21  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 13)  OK
+n= 21  85 random hops (Lemma 11)  OK
+n= 24  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 15)  OK
+n= 24  79 random hops (Lemma 11)  OK
+n= 25  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 15)  OK
+n= 25  93 random hops (Lemma 11)  OK
+n= 27  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 17)  OK
+n= 27  78 random hops (Lemma 11)  OK
+n= 30  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 19)  OK
+n= 30  77 random hops (Lemma 11)  OK
+n= 33  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 21)  OK
+n= 33  95 random hops (Lemma 11)  OK
+n= 40  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 23)  OK
+n= 40  90 random hops (Lemma 11)  OK
+n= 64  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 41)  OK
+n= 64  108 random hops (Lemma 11)  OK
+n= 99  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 32)  OK
+n= 99  89 random hops (Lemma 11)  OK
+n=128  300 random states: kappa invariant, c non-increasing, end state as in Lemma 6 (longest transient 58)  OK
+n=128  100 random hops (Lemma 11)  OK
+ALL OK
