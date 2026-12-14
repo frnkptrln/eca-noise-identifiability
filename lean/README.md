@@ -625,3 +625,285 @@ Two existing files were changed: `RingSize/TheoremA/Paths.lean` (one lemma added
 1307 lines of Lean in four new files, of which 138 are statements.
 
 Claude
+
+## Rules 43 and 142: Section 3.2 (8 December 2026)
+
+Written by a Claude session (a Claude Code agent working on the branch `lean-43-142`), which also wrote this part
+of the Lean code.
+
+**The proofs are checked by Lean. The statement files have not been read against the paper by an independent
+reader.** Until that is done, "formalized" below means: the author of the Lean code says that the statement is
+the paper's, with the differences listed.
+
+Paper labels are used instead of numbers (`43:lem:R`, …), because the numbering was not available in this
+session. With this part, part (b) of the main theorem of the paper (Theorem 3.1(b), which is `43:thm:main`) is
+proved in Lean from the definitions of Section 2: for rules 43 and 142 and every `n ≥ 4`, `k* = 1` if `4 ∣ n` and
+`k* = 0` otherwise. As for rule 154, this is a statement about the integers `k_v`, `k*` of Section 2.2;
+Proposition 2.1 is not formalized.
+
+Every numbered statement of the subsection has a Lean counterpart. Two of them are **not in the paper's words**:
+Lemma `43:lem:slides`(a), (b) and Lemma `43:lem:Z` speak of the lengths of runs and of an explicit state `z`; the
+Lean statements speak of interior and isolated cells and of every state of the lower level (items 18 and 19
+below). And `Theorem_main` is proved by a **shorter route than the paper's** for `4 ∤ n` (see "The case `4 ∤ n`").
+
+### What is proved
+
+Statements only (667 lines): `RingSize/Rule43_142/Statement.lean` (291 lines), `StatementCrystal.lean` (111),
+`StatementHeal.lean` (37), `StatementLevels.lean` (110), `StatementSlides.lean` (118). Each statement is a
+`Prop`-valued definition; the theorem of that type has the same name with a lower-case initial.
+
+| Statement | Paper | Statement in | Proved in |
+|---|---|---|---|
+| `Rule_table` | the table of rules 142 and 43 at the head of the subsection | `Statement` | `Bits.lean` |
+| `Lemma_R` | Lemma `43:lem:R` (common form) | `Statement` | `Bits.lean` |
+| `WallCount_even` | "Walls": the wall count is even | `Statement` | `Walls.lean` |
+| `Delta_cpl_flip` | "Walls": `δ(x̄) = δ(x)` and equation `43:eq:flip` | `Statement` | `Walls.lean` |
+| `Isolated_interior_iff` | "Walls": isolated iff `j - 1 ∈ P(δ(x))`, interior iff `j - 1 ∈ Q(δ(x))` | `Statement` | `Walls.lean` |
+| `Rule184_226_local` | "Walls": the local rules `g_184`, `g_226` (as rule numbers 184, 226), and `g_226(a,b,c) = g_184(c,b,a)` | `Statement` | `Bits.lean` |
+| `G226_refl` | "Walls": `G_226 = ρ G_184 ρ` | `Statement` | `Walls.lean` |
+| `Lemma_wall` | Lemma `43:lem:wall` (wall map) | `Statement` | `Walls.lean` |
+| `Lemma_cons` | Lemma `43:lem:cons` (conservation), (a) and (b) | `Statement` | `Walls.lean` |
+| `Lemma_flip` | Lemma `43:lem:flip` | `Statement` | `Walls.lean` |
+| `Lemma_pairs` | Lemma `43:lem:pairs`, (a), (b), (c) | `Statement` | `Pairs.lean` |
+| `Lemma_pww` | Lemma `43:lem:pww` (periodic wall words) | `Statement` | `Periodic.lean` |
+| `Lemma_per_ab` | Lemma `43:lem:per` (periodic states), (a) and (b) | `Statement` | `Periodic.lean` |
+| `RotZ_spec`, `Lemma_per_c` | the power `σ^s` for an integer `s`; Lemma `43:lem:per`(c) | `Statement` | `PerC.lean` |
+| `Lemma_half` | Lemma `43:lem:half` (the level `n/2`) | `StatementCrystal` | `Crystal.lean` |
+| `Theorem_crystal` | Theorem `43:thm:crystal`, parts (1), (2), (3) | `StatementCrystal` | `Crystal.lean` |
+| `Corollary_div` | Corollary `43:cor:div` | `StatementCrystal` | `CorDiv.lean` |
+| `Proposition_heal` | Proposition `43:prop:heal` (healing time) | `StatementHeal` | `Heal.lean` |
+| `W_levels` | "Rings with `4 ∤ n`": `w_-`, `w_+`, `w_+ - w_- = 2` and `2 ≤ w_- < n/2 < w_+ ≤ n - 1` | `StatementLevels` | `Levels.lean` |
+| `Lemma_levels` | Lemma `43:lem:levels` (the two levels), (a) to (d) | `StatementLevels` | `Levels.lean` |
+| `Lemma_slides` | Lemma `43:lem:slides`: first sentence as in the paper; (a), (b) **in terms of interior and isolated cells** | `StatementSlides` | `Hops.lean`, `Packing.lean`, `LevelsFull.lean` |
+| `Lemma_Z` | Lemma `43:lem:Z`, **for every state of the lower level** in place of the state `z` | `StatementSlides` | `Connected.lean`, `LevelsFull.lean` |
+| `Theorem_levels` | Theorem `43:thm:levels` | `StatementSlides` | `Connected.lean`, `LevelsFull.lean` |
+| `Corollary_ndiv` | Corollary `43:cor:ndiv` | `StatementSlides` | `LevelsFull.lean` |
+| `Corollary_ndiv_k` | not a statement of the paper: `S ⊆ K`, each level contains a selected cycle, every code occurs in a state of a selected cycle, `k_v = 0` for all `v`, `k* = 0`; proved without the slides | `StatementLevels` | `Levels.lean` |
+| `Theorem_main` | Theorem `43:thm:main` | `StatementLevels` | `Levels.lean` |
+
+`AxiomCheckRule43_142.lean` checks the type of each of the 27 theorems against its statement and prints their
+axioms. (The task named this file `AxiomCheckRule4314.lean` and the folder `Rule4314`; `Rule43_142` was chosen
+to match `proofs_43_142/` and `VERIFICATION_43_142.md`.)
+
+### Not formalized
+
+* The run lengths of Lemma `43:lem:slides`(a), (b) and the remarks on runs in the paragraph "Walls": there is no
+  definition of a run in Lean. That the normal forms of `Lemma_slides` are those of the paper is argued in the doc
+  comment of `Lemma_slides`, not proved.
+* The explicit state `z` of Lemma `43:lem:Z` and the clause "`z` has no isolated cell and `w` walls".
+  `wip/Rule43_142_Levels.lean` defines `z` and states this clause **without proof**. That file is not imported by
+  the library and not built by `lake build`; it compiles with `lake env lean -j2 wip/Rule43_142_Levels.lean`; its
+  definition and statement were not read against the paper.
+* Proposition 2.1, as before.
+
+### The case `4 ∤ n`: two proofs
+
+The paper proves `k* = 0` for `n ≥ 5`, `4 ∤ n` through Theorem `43:thm:levels`: the two levels form the unique
+closed class `K`, so `S = K` by Theorem 2.8, and the states of `K` contain all eight codes. This route is
+formalized (`Theorem_levels`, `Corollary_ndiv`).
+
+`Theorem_main` does not use it. Its proof (`ndivFor` in `Levels.lean`) needs neither the slides nor
+Lemma `43:lem:Z` nor Lemma `43:lem:per`(c):
+
+1. some cycle is noise-selected, and by the first sentence of Theorem 2.8 it lies in a closed class of `G_1` that
+   consists of noise-selected cycles;
+2. by Lemma `43:lem:levels`(d) this class contains a cycle of `K`, and by (c) a cycle of each level, because no
+   edge leaves a closed class;
+3. the complement commutes with `F` (Lemma `43:lem:cons`) and preserves the resistance, so by `Lemma_2_4_general`
+   the complement of a noise-selected cycle is noise-selected;
+4. a state of the lower level has no isolated cell, an interior cell and at least one wall (`w_- ≥ 2`): it
+   contains 000 or 111, and 001 and 011, or 110 and 100. A state of the upper level has an isolated cell: it
+   contains 010 or 101. The complements contain the other codes.
+
+So all eight codes occur in states of noise-selected cycles, and `k* = 0` by Lemma 2.2. For the paper it means:
+Lemmas `43:lem:slides` and `43:lem:Z`, part (c) of Lemma `43:lem:per` and Theorem `43:thm:levels` are needed for
+`S = K` and `γ_min = m - 1`, not for the value of `k*`.
+
+### Differences from the paper
+
+1. **Ring sizes.** The paper fixes `n ≥ 3` in this subsection. The statements from `Rule_table` to `Lemma_per_c`
+   are made for every `n ≥ 1`, except `Lemma_flip`, which assumes `n ≥ 2` (the paper's proof uses `n ≥ 2`; for
+   `n = 1` the statement is false). `Lemma_half` is for every even `n ≥ 2`. All later statements have the ring
+   sizes of the paper.
+2. **`|d|`** is Mathlib's `hammingNorm d`, the number of cells with `d i ≠ 0`; `w(x) = hammingNorm (δ x)`.
+3. **`P(d)`, `Q(d)`, `N(d)`, `N'(d)`** are finite sets of cells (`Finset (ZMod n)`). "`P(d') = P(d) - 1`" is
+   written "`i ∈ P(d')` iff `i + 1 ∈ P(d)`, for every `i`", likewise for the other translates.
+   "`|P(d')| = |P(d)| - |N(d)|`" is written `|P(d')| + |N(d)| = |P(d)|`. Part (c) of `Lemma_pairs` is an equation
+   between integers.
+4. **`Lemma_flip`** uses natural numbers: "`-2`" is `w(x + e_j) + 2 = w(x)`.
+5. **`Lemma_cons`.** "It is an even number `w(C)` attached to each cycle `C`" is: any two states of a cycle have
+   the same wall count (in `Lemma_cons`), and every wall count is even (`WallCount_even`).
+6. **Rules 184 and 226.** `G184`, `G226` are the global maps of the rule numbers 184 and 226;
+   `Rule184_226_local` says that these are the paper's `g_184`, `g_226`.
+7. **Periodic** is membership in Mathlib's `Function.periodicPts`, as in `IsCycle`.
+8. **`Lemma_per_ab`.** Preservation by `σ` and by the complement is stated as an equivalence (which covers
+   `σ⁻¹`), preservation by `F` as an implication.
+9. **`Lemma_per_c`.** `σ^s` is `rotZ n s`, `(σ^s x)_i = x_{i-s}` (`RotZ_spec`). "The cycle of `u`" and "the cycle
+   of `ū`" are any cycles `C ∋ u` and `Cbar ∋ ū`; a clause says that `ū` is periodic, so that `Cbar` exists.
+10. **`x̂` and `X`.** `x̂_i = 0` iff `i.val mod 4 < 2`; `X` is the set `{x̂, σx̂, σ²x̂, σ³x̂}`; "four states" is
+    `(X n).ncard = 4`.
+11. **The cycle `X`.** As for `{0}` under rule 154: `Theorem_crystal` and `Corollary_div` are stated for every
+    cycle `CX` whose set of states is `X`; the first clause of `CrystalFor` says that `X` is a cycle.
+12. **`Theorem_crystal`(2).** For a cycle `C` all of whose states have `w` walls: there are `k`, cycles
+    `c 0 = C, …, c k = X` and numbers `u 0 = w, …, u k` such that the states of `c i` have `u i` walls, each
+    `c i → c (i+1)` is an edge of `G_1`, and either `2w + 4k = n` and `u (i+1) = u i + 2`, or `2w = n + 4k` and
+    `u (i+1) + 2 = u i`. This is "exactly `|w(C) - n/2|/2` edges, the wall count moves by 2 per edge towards
+    `n/2`", without division. It includes `C = X` (`k = 0`); the paper says `C ≠ X`.
+13. **`Proposition_heal`.** "`τ` is the least `t ≥ 1` with `F^t(x + e_j) ∈ X`" is `IsLeast {t | 1 ≤ t ∧ …} τ`;
+    `n/2 - 1` is computed with natural numbers (exact, as `4 ∣ n`). "Every cell is one or the other" is a clause
+    of the statement.
+14. **`w_-`, `w_+`** are `2⌊(n-1)/4⌋` and `2⌊(n-1)/4⌋ + 2`; `W_levels` says that for `n ≥ 5`, `4 ∤ n` these are
+    the largest even number below `n/2` and the smallest even number above it. `η` is not used.
+15. **Levels.** `level n f w` is the set of cycles all of whose states have `w` walls; `K` is
+    `KLevels n f = level n f w_- ∪ level n f w_+`. In `Lemma_levels`(b), "a single flip of a state of a cycle of
+    `K` leads to a cycle of `K`" is: if the orbit of `x + e_j` ends on `C'`, then `C' ∈ K`.
+16. **`Theorem_main`** has the two cases and the equivalence "`k* = 1` iff `4 ∣ n`", for each of the two rules.
+17. **"For both rules"** is a conjunction of the statement for rule 43 and for rule 142 throughout.
+18. **`Lemma_slides`(a), (b).** "A sequence of slides" is the inductive relation `Slides`. (a) reads: if `x` has
+    no isolated cell and `q` is an interior cell of `x`, a sequence of slides leads from `x` to a state `x*`
+    without isolated cell, with the same wall count, in which `q` is interior and every interior cell other than
+    `q` has an interior cell as right neighbour. In a state without isolated cell the interior cells are the
+    inner cells of the runs, so in `x*` one run contains all of them and the other runs have length 2: the
+    paper's `(n - 2w + 2, 2, …, 2)`. (b) is the same with "isolated" and "interior" exchanged: the runs of
+    length 1 are consecutive, the paper's `(2, …, 2, 1, …, 1)`. The hypotheses "`w ≥ 2`" and "`n/2 < w < n`" are
+    replaced by the existence of an interior (isolated) cell `q`; a state without isolated and without interior
+    cell, which the paper's (a) covers, is not covered and needs no slide.
+19. **`Lemma_Z`.** For every state `y` without isolated cell and with `w_-` walls: cycles `C ∋ y` and `Cbar ∋ ȳ`
+    are joined by directed paths of `G_1` in both directions (a path may have length 0). The paper states this
+    for the one state `z`, which is not defined in the library.
+
+Differences in the proofs:
+
+* Rule 226 is treated directly, next to rule 184, in `Lemma_cons`(a), `Lemma_pairs`(b) and `Lemma_pww`; the paper
+  reflects. `G226_refl` is proved but not used.
+* `Lemma_pairs`(c) is the sum over the cells of `[d_i = d_{i+1} = 1] + 1 = [d_i = d_{i+1} = 0] + d_i + d_{i+1}`.
+* "Periodic if `P = ∅` or `Q = ∅`" (`Lemma_pww`) and "periodic if no isolated or no interior cell"
+  (`Lemma_per_ab`(a)): the map is injective on a set that it maps into itself, so the points of the set are
+  periodic (`periodic_of_injOn` of the rule-154 files). The paper computes `G^n d = d` and `F^{2n} x = x`.
+* "Only if" in `Lemma_pww` is the paper's argument, written once for `(G_184, P, Q)` and `(G_226, Q, P)`
+  (`periodic_imp_empty`). The case `p = q` is treated separately (a cell cannot carry 0 and 1); the paper covers
+  it by `g = n`.
+* `Lemma_per_ab`(b) is read off the local rule (`r43_noIso`, …), not off `Lemma_wall`.
+* `Lemma_per_c`: where `F` rotates and complements, any `t ≥ 0` with `t = s` mod `n` is used; the paper takes
+  `t = s` mod `2n`, which also says on which of the two cycles `σ^s u` lies.
+* `Lemma_half`, `Theorem_crystal`: a state is called alternating if `x_{i+2} = x_i + 1` for all `i`; this is
+  "no isolated and no interior cell", and for `4 ∣ n` the alternating states are the states of `X`, because an
+  alternating state is determined by its values at the cells 0 and 1.
+* `Corollary_div`: the codes 110, 100 are read off `σ⁻² x̂` and the codes 000, 010, 101, 111 off the flips of `x̂`
+  at the cells 2, 3, 0, 1 (the paper: `x̂` at the cells 3, 4, and the flips at the cells 2 and 1). So only the
+  cells 0 to 3 occur.
+* `Proposition_heal` follows the paper. The two cases "the pair meets at once" and "the pair moves apart and
+  meets after `n/2 - 2` steps" are written once for `(G_184, P, Q)` and `(G_226, Q, P)` (`heal_fast`,
+  `heal_slow`); `P(h)` and `Q(h)` are computed from the values of the wall word at the cells `j - 2, …, j + 1`.
+* Slides (`Hops.lean`, `Packing.lean`). A slide is a hop: in a state without isolated cell, if `p` is interior
+  and `p + 1` is not, the flip of `p + 1` makes `p` non-interior and `p + 2` interior (`hop_lower`); the same
+  with isolated cells in a state without interior cell (`hop_upper`). `packing` is one induction for both
+  levels, on the sum over the particles of the number of steps forward to a fixed particle `q`. The paper
+  processes the runs in a fixed order (a), or counts inversions (b).
+* Lemma `43:lem:Z` (`lower_packed_cpl`, `lower_cpl`): for a packed state `z` the last interior cell hops once and
+  the state is packed again; the result has the interior cells of `σ² z` and differs from `σ² z` at one cell, so
+  it is the complement of `σ² z` (a state without isolated cell is determined by its interior cells up to the
+  complement, `lower_det`), and `σ² z` lies on the cycle of `z`. The paper moves the cells of the long run one
+  at a time and identifies the result as `σ²` of the complement by writing out the word.
+* Theorem `43:thm:levels` (`Connected.lean`). Step 1 is the paper's: two states of the lower level are packed,
+  one is rotated onto the interior cells of the other, and Lemma `43:lem:per`(c) and Lemma `43:lem:Z` are used.
+  **Step 2 is replaced**: a packed state of the upper level has at most three isolated cells, all neighbours of
+  one of them; the flip of that cell is a periodic state of the lower level. So every cycle of the upper level
+  is joined in both directions to a cycle of the lower level, and the state `z^+`, the complement symmetry of
+  `G_1` and Lemma `43:lem:per`(c) for the upper level are not needed.
+
+No false statement and no gap was found in the paper for the statements listed in the table. Two observations on
+the paper's economy: the section "The case `4 ∤ n`" above, and the replacement of Step 2.
+
+### Check outside Lean
+
+The conclusions of `Corollary_div`, `Corollary_ndiv` and `Theorem_main` (`k*`, the eight `k_v`, `γ_min = m - 1`;
+for `4 ∣ n` also one selected cycle) agree with the 34 records of rules 43 and 142 in `data/fw_sweep.csv`,
+`n = 4, …, 20`, as far as compared: `k*`, `k_v` and `γ_min = m - 1` for all 34 records, and the number of
+selected cycles (one) for the records with `4 ∣ n` (compared in this session with a few lines of Python that are
+not in the repository). `S = K` for `4 ∤ n` was not compared with the data.
+
+### Build and axioms
+
+Linux x86_64 container, 2 cores, `LEAN_NUM_THREADS=2`; Lean 4.36.0, Mathlib at the pinned tag, no Mathlib cache
+(the imported part of Mathlib was compiled from source). `lake build` completed 3110 jobs without error or
+warning. The output of `lake env lean -j2 AxiomCheckRule43_142.lean`:
+
+```
+rule_table : Rule_table
+lemma_R : Lemma_R
+wallCount_even : WallCount_even
+delta_cpl_flip : Delta_cpl_flip
+isolated_interior_iff : Isolated_interior_iff
+rule184_226_local : Rule184_226_local
+g226_refl : G226_refl
+lemma_wall : Lemma_wall
+lemma_cons : Lemma_cons
+lemma_flip : Lemma_flip
+lemma_pairs : Lemma_pairs
+lemma_pww : Lemma_pww
+lemma_per_ab : Lemma_per_ab
+rotZ_spec : RotZ_spec
+lemma_per_c : Lemma_per_c
+lemma_half : Lemma_half
+theorem_crystal : Theorem_crystal
+corollary_div : Corollary_div
+proposition_heal : Proposition_heal
+w_levels : W_levels
+lemma_levels : Lemma_levels
+corollary_ndiv_k : Corollary_ndiv_k
+theorem_main : Theorem_main
+lemma_slides : Lemma_slides
+lemma_Z : Lemma_Z
+theorem_levels : Theorem_levels
+corollary_ndiv : Corollary_ndiv
+'RingSize.Rule43_142.rule_table' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.lemma_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.wallCount_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.delta_cpl_flip' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.isolated_interior_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.rule184_226_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.g226_refl' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.lemma_wall' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.lemma_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_pww' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_per_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.rotZ_spec' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.lemma_per_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.theorem_crystal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.corollary_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.proposition_heal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.w_levels' depends on axioms: [propext, Quot.sound]
+'RingSize.Rule43_142.lemma_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.corollary_ndiv_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.theorem_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_slides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.lemma_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.theorem_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingSize.Rule43_142.corollary_ndiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The eighteen new files in `RingSize/Rule43_142/` contain no `sorry`, `admit`, `axiom`, `native_decide`, `decide`,
+`unsafe`, `implemented_by` or `extern` (grep). Statements about all bits are proved by splitting each bit into
+0 and 1 (`bit_cases`, proved from `ZMod.val`) and simplifying; the tables of the four rules are proved by `rfl`.
+`Packing.lean` uses classical decidability (`open Classical`) for the sum that measures the progress of the
+packing. The files of the earlier sections, which the new files import (`TheoremA/*`, `Rule154/Periodic.lean`),
+use `decide` for facts about bits, as said above.
+
+No existing Lean file was changed except the library root `RingSize.lean` (eighteen imports added).
+4981 lines of Lean in eighteen new files, of which 667 are statements.
+
+**Independent reading (8 December 2026).** The five statement files were compared with the paper by a separate
+reader; the report is `VERIFICATION_lean_43_142.md` in the repository root. No statement was found weaker than,
+or different from, the paper. Three points about the list of deviations above came out of that reading:
+
+* `RotZ_spec` has no `NeZero` hypothesis and therefore also covers n = 0, where it is true; item 1 says n >= 1.
+* `Corollary_div` holds for every cycle whose states are X and does not itself say that X is a cycle; it is
+  non-vacuous through `Theorem_crystal`(1) (item 11).
+* `Lemma_slides` lets the reader choose the cell q at which the long run, or the block of runs of length 1,
+  ends; the paper says "read from some cell on". Item 18 does not mention this.
+
+Claude

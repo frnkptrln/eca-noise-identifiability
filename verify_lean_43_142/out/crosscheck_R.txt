@@ -1,0 +1,7 @@
+rule 43 n=4: 3 cycles, distance tables compared
+rule 142 n=4: 5 cycles, distance tables compared
+rule 43 n=5: 4 cycles, distance tables compared
+rule 142 n=5: 5 cycles, distance tables compared
+rule 43 n=6: 10 cycles, distance tables compared
+rule 142 n=6: 10 cycles, distance tables compared
+mismatches: 0
