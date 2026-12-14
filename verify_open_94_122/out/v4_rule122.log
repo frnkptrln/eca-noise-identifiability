@@ -1,0 +1,26 @@
+TC True
+C4 True [(3, 3)]
+K122 {'n': 3, 'm': 1, 'gmin': 0, 'selected': 1, 'zero_selected': True, 'cb_selected': None, 'k': [0, 1, 1, 1, 1, 1, 1, 1], 'kstar': 1, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': True, 'gmin_eq_m_minus_1': True}
+K122 {'n': 4, 'm': 4, 'gmin': 3, 'selected': 4, 'zero_selected': True, 'cb_selected': True, 'k': [0, 1, 0, 0, 1, 0, 0, 0], 'kstar': 1, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': False, 'gmin_eq_m_minus_1': True}
+K122 {'n': 5, 'm': 6, 'gmin': 5, 'selected': 6, 'zero_selected': True, 'cb_selected': None, 'k': [0, 0, 1, 0, 0, 0, 0, 0], 'kstar': 1, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': False, 'gmin_eq_m_minus_1': True}
+K122 {'n': 6, 'm': 5, 'gmin': 4, 'selected': 2, 'zero_selected': True, 'cb_selected': True, 'k': [0, 1, 0, 1, 1, 0, 1, 1], 'kstar': 1, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': False, 'gmin_eq_m_minus_1': True}
+K122 {'n': 7, 'm': 1, 'gmin': 0, 'selected': 1, 'zero_selected': True, 'cb_selected': None, 'k': [0, 1, 1, 1, 1, 1, 1, 1], 'kstar': 1, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': True, 'gmin_eq_m_minus_1': True}
+K122 {'n': 8, 'm': 8, 'gmin': 7, 'selected': 8, 'zero_selected': True, 'cb_selected': True, 'k': [0, 0, 0, 0, 0, 0, 0, 0], 'kstar': 0, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': False, 'gmin_eq_m_minus_1': True}
+K122 {'n': 9, 'm': 19, 'gmin': 18, 'selected': 19, 'zero_selected': True, 'cb_selected': None, 'k': [0, 0, 1, 0, 0, 0, 0, 0], 'kstar': 1, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': False, 'gmin_eq_m_minus_1': True}
+K122 {'n': 10, 'm': 27, 'gmin': 26, 'selected': 25, 'zero_selected': False, 'cb_selected': False, 'k': [0, 0, 1, 0, 0, 0, 0, 0], 'kstar': 1, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': False, 'gmin_eq_m_minus_1': True}
+K122 {'n': 11, 'm': 25, 'gmin': 24, 'selected': 24, 'zero_selected': False, 'cb_selected': None, 'k': [0, 0, 1, 0, 0, 0, 0, 0], 'kstar': 1, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': False, 'gmin_eq_m_minus_1': True}
+K122 {'n': 12, 'm': 21, 'gmin': 20, 'selected': 19, 'zero_selected': True, 'cb_selected': True, 'k': [0, 0, 0, 0, 0, 0, 0, 0], 'kstar': 0, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': False, 'gmin_eq_m_minus_1': True}
+K122 {'n': 13, 'm': 29, 'gmin': 28, 'selected': 16, 'zero_selected': True, 'cb_selected': None, 'k': [0, 0, 1, 0, 0, 0, 0, 0], 'kstar': 1, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': False, 'gmin_eq_m_minus_1': True}
+K122 {'n': 14, 'm': 46, 'gmin': 45, 'selected': 2, 'zero_selected': True, 'cb_selected': True, 'k': [0, 1, 0, 1, 1, 0, 1, 1], 'kstar': 1, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': False, 'gmin_eq_m_minus_1': True}
+K122 {'n': 15, 'm': 51, 'gmin': 50, 'selected': 1, 'zero_selected': True, 'cb_selected': None, 'k': [0, 1, 1, 1, 1, 1, 1, 1], 'kstar': 1, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': True, 'gmin_eq_m_minus_1': True}
+K122 {'n': 16, 'm': 80, 'gmin': 79, 'selected': 38, 'zero_selected': True, 'cb_selected': True, 'k': [0, 0, 0, 0, 0, 0, 0, 0], 'kstar': 0, 'C5_ok': True, 'closed': 1, 'zero_alone_closed': False, 'gmin_eq_m_minus_1': True}
+K94 {'n': 5, 'm': 11, 'selected': 11, 'zero_selected': True, 'k': [0, 0, 0, 0, 0, 0, 0, 0], 'closed': 1, 'zero_in_closed': True}
+K94 {'n': 6, 'm': 9, 'selected': 3, 'zero_selected': False, 'k': [1, 1, 1, 0, 1, 0, 0, 1], 'closed': 3, 'zero_in_closed': False}
+K94 {'n': 7, 'm': 22, 'selected': 22, 'zero_selected': True, 'k': [0, 0, 0, 0, 0, 0, 0, 0], 'closed': 1, 'zero_in_closed': True}
+K94 {'n': 8, 'm': 27, 'selected': 27, 'zero_selected': True, 'k': [0, 0, 0, 0, 0, 0, 0, 0], 'closed': 1, 'zero_in_closed': True}
+K94 {'n': 9, 'm': 31, 'selected': 3, 'zero_selected': False, 'k': [1, 1, 1, 0, 1, 0, 0, 1], 'closed': 3, 'zero_in_closed': False}
+K94 {'n': 10, 'm': 73, 'selected': 67, 'zero_selected': False, 'k': [0, 0, 0, 0, 0, 0, 0, 0], 'closed': 1, 'zero_in_closed': False}
+K94 {'n': 11, 'm': 78, 'selected': 77, 'zero_selected': False, 'k': [0, 0, 0, 0, 0, 0, 0, 0], 'closed': 1, 'zero_in_closed': False}
+S_pow True
+S_odd {'range': 'odd n = 3..301', 'ones_iff_2k_minus_1_violations': [], 'form_violations': 0}
+done

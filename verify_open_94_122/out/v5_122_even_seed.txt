@@ -1,0 +1,1 @@
+rule 122, even n = 4..200: orbit of e_0 ends on the checkerboard 2-cycle; exceptions: []

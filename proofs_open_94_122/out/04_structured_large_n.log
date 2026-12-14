@@ -1,0 +1,30 @@
+Part A: n = 8..300 and [512, 1024, 2048]: 296 ring sizes; mismatches: []
+  ring sizes with a pair (y, j) whose flip ends in 0: [8, 32, 128, 512, 2048]
+  ring sizes with pairs ending on doubled words (not 0): [14, 20, 26, 38, 44, 50, 56, 62, 68, 74, 80, 86] ... 46 sizes
+  Part B {'n': 8, 'half_words': 0, 'cases': 0, 'violations': 0, 'mode': 'none (n is a power of two)'}
+  Part B {'n': 10, 'half_words': 15, 'cases': 60, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 12, 'half_words': 15, 'cases': 60, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 14, 'half_words': 63, 'cases': 252, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 16, 'half_words': 0, 'cases': 0, 'violations': 0, 'mode': 'none (n is a power of two)'}
+  Part B {'n': 18, 'half_words': 255, 'cases': 1020, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 20, 'half_words': 255, 'cases': 1020, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 22, 'half_words': 1023, 'cases': 4092, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 24, 'half_words': 255, 'cases': 1020, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 26, 'half_words': 4095, 'cases': 16380, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 28, 'half_words': 4095, 'cases': 16380, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 30, 'half_words': 16383, 'cases': 65532, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 32, 'half_words': 0, 'cases': 0, 'violations': 0, 'mode': 'none (n is a power of two)'}
+  Part B {'n': 34, 'half_words': 65535, 'cases': 262140, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 36, 'half_words': 65535, 'cases': 262140, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 38, 'half_words': 20000, 'cases': 80000, 'violations': 0, 'mode': 'sample of 20000'}
+  Part B {'n': 40, 'half_words': 65535, 'cases': 262140, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 42, 'half_words': 20000, 'cases': 80000, 'violations': 0, 'mode': 'sample of 20000'}
+  Part B {'n': 44, 'half_words': 20000, 'cases': 80000, 'violations': 0, 'mode': 'sample of 20000'}
+  Part B {'n': 46, 'half_words': 20000, 'cases': 80000, 'violations': 0, 'mode': 'sample of 20000'}
+  Part B {'n': 48, 'half_words': 65535, 'cases': 262140, 'violations': 0, 'mode': 'all'}
+  Part B {'n': 56, 'half_words': 20000, 'cases': 80000, 'violations': 0, 'mode': 'sample of 20000'}
+  Part B {'n': 80, 'half_words': 20000, 'cases': 80000, 'violations': 0, 'mode': 'sample of 20000'}
+  Part B {'n': 96, 'half_words': 20000, 'cases': 80000, 'violations': 0, 'mode': 'sample of 20000'}
+  Part B {'n': 120, 'half_words': 20000, 'cases': 80000, 'violations': 0, 'mode': 'sample of 20000'}
+  Part B {'n': 200, 'half_words': 20000, 'cases': 80000, 'violations': 0, 'mode': 'sample of 20000'}
+ALL OK 20.8 s
