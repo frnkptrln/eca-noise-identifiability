@@ -21,6 +21,10 @@ in the file named, its idea is given here, and who checked it is stated in Secti
 
 ## Summary
 
+Note of 14 December 2026, added by Claude. This report is the record of the study of November 2026 and is not
+changed. Some statements that it tags [computed] or [observed], or lists as not proved, have been proved since;
+the notes of the same date at the top of Sections 5.1 to 5.5 and 7 name the files.
+
 The ring size enters through one object, the one-flip graph G1 between the cycles of the map. Two general
 statements organise the analysis: the noise-selected cycles are a union of closed classes of G1
 (Theorem A), and a cycle that cannot be left with one flip is selected alone as soon as every other cycle
@@ -299,6 +303,12 @@ Summary of mechanisms (details in 5.1-5.5; proofs and attempts of the verificati
 
 ### 5.1 Crystal capture: classes 94, 43, 142 [computed n = 8..22]
 
+Note of 14 December 2026, added by Claude. For class 94 at 3 ∤ n, "which cycles form the closed class ... was not
+determined" (below) is superseded: for n >= 5 the closed class contains every cycle with a 101
+(`paper/ring_size_paper.tex`, Theorem `94:thm:main`(ii)), and for n >= 8 the cycles without 101 in it are
+determined in `proofs_open_94_122/PROOF_94_zero_8.md` (Theorems Z and D; verified in
+`VERIFICATION_open_94_122.md`).
+
 At every n with p | n in the computed range, the noise selects exactly the rotation orbit of one
 crystal, its codes miss some neighbourhood, Lemma B holds, and the potential is the one Lemma B
 gives (column gamma_min = m + q - 2). Class 94: the three phases of the fixed point (011)^{n/3}, codes
@@ -349,6 +359,10 @@ direct entry cost grows with n:
 
 ### 5.2 Class 35: a defect family on a period-3 crystal [computed n = 8..22]
 
+Note of 14 December 2026, added by Claude. The block law of this section, and k* = 1 iff 3 | n, are proved for
+every n >= 3 in `proofs_open_35_22/PROOF_35.md` (Theorem 35; verified in `VERIFICATION_open_35_22.md`). "Not
+proved for any n beyond the computed range" (below) is the state of November 2026.
+
 Class 35 is not crystal capture: the noise selects almost all cycles. What changes with n is which
 cycles carry code 5 (101). In the computed range [computed, `rule35_blocks.csv`]:
 every cycle containing 101 is a travelling word over the blocks 10 and 100 (2a + 3b = n, a the number
@@ -381,6 +395,13 @@ Not proved for any n beyond the computed range.
 ![class 35 block counts](figures/ring_size/fig_rule35_blocks.png)
 
 ### 5.3 The zero state: classes 154, 26, 22, 60, 90, and 122 at n = 2^k - 1
+
+Note of 14 December 2026, added by Claude. Two statements of this section are superseded in part. Rule 22, "There
+is no proof": that the seed orbit returns at n = 2^k - 2 and n = 2^k - 1 is proved in
+`proofs_open_35_22/PROOF_22.md` (Proposition 22.4; verified in `VERIFICATION_open_35_22.md`); the set of all n
+at which it returns is still open. Class 122: that the seed orbit returns at every n = 2^k - 1 is proved in
+`proofs_open_94_122/PROOF_122.md` (Proposition S; verified in `VERIFICATION_open_94_122.md`); whether it
+returns at another odd n is still open.
 
 For rules with F(0) = 0, Lemma Z reduces "0 cannot be left by one flip" to the single-seed orbit.
 In n = 8..22 the zero state is selected alone in 13 (rule, n) cases; in the
@@ -462,6 +483,11 @@ this study coincide with the undetermined n of rules 26 and 154 shifted by one [
 
 ### 5.4 Class 122 at other n: the checkerboard [computed n = 8..22]
 
+Note of 14 December 2026, added by Claude. The first sentence below is proved for rule 122 and every n >= 3: a
+periodic state that contains 010 is a checkerboard state, so k* >= 1 at every odd n
+(`proofs_open_94_122/PROOF_122.md`, Theorem C and Corollary C5; verified in `VERIFICATION_open_94_122.md`). At
+which even n the checkerboard is selected is still open.
+
 The only cycle carrying code 2 (010) is the checkerboard 2-cycle (10)^{n/2}, so code 2 is missing at
 every odd n except where the zero mechanism already decides. The checkerboard is selected at
 n = 8, 12, 14, 16, 20, 22 and not selected at n = 10, 18 (`code_carriers.csv`). The sealed "k* = 0 iff 4 | n"
@@ -469,6 +495,11 @@ fails at n = 22 (and n = 14 has the checkerboard and the zero state selected wit
 Why the checkerboard is selected at n = 14 and 22 but not at 10 and 18 is not explained: **resists**.
 
 ### 5.5 Classes 22, 26, 37, 45, 73 (what changes at each switch)
+
+Note of 14 December 2026, added by Claude. Class 22: see the note at the top of Section 5.3. In addition
+`proofs_open_35_22/PROOF_22.md` proves that k* = 1 whenever the zero state is selected alone and n >= 7
+(Proposition 22.8) and computes the switches for n = 3..25 (statement 22.10); beyond n = 25 they depend on a
+statement about the one-flip graph that is not proved. The other classes of this section are unchanged.
 
 * **22.** Every switch in n = 4..22 is the zero mechanism: k* = 1 exactly where the single-flip orbit
   of 0 returns to 0 (n = 4..8, 14..16), and then 0 is selected alone [computed]. The seed set is
@@ -714,6 +745,12 @@ Notes. The parts that fail are expectations of proofs that this study did not ob
 it (Section 5.7). G1 and G2 are restatements of known results (Section 4).
 
 ## 7. Verdict
+
+Note of 14 December 2026, added by Claude. This verdict and Section 8 are the state of November 2026. Proved
+since: class 35, both directions, for every n >= 3 (`proofs_open_35_22/PROOF_35.md`); for class 22, class 122
+and the cycles without 101 of class 94, the partial results named in the notes at the top of Sections 5.1 and
+5.3 to 5.5 (`proofs_open_35_22/PROOF_22.md`, `proofs_open_94_122/`). For classes 43 and 142, class 94 at 3 ∤ n
+and rule 26 see `paper/ring_size_paper.pdf`. What is still not proved is stated in those files.
 
 **(a) Proved for all n.**
 * Rule 154: k* = 1 iff n is a power of two, for every n >= 3; the selected set is {0} at n = 2^k and the

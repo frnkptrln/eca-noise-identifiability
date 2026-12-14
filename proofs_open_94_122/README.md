@@ -1,7 +1,8 @@
 # proofs_open_94_122: two open cases of the ring-size paper
 
 Written 8 December 2026 in the worktree `wt-open-b` (branch `open-cases-b`). All files in this folder are new; no
-existing file of the repository was changed. Nothing is committed.
+existing file of the repository was changed. Nothing was committed at the time of writing; the folder has since been
+merged into the repository.
 
 Independent verification: `VERIFICATION_open_94_122.md` in the repository root (8 December 2026): all theorems confirmed,
 no error; its points V1 to V6 (wording, labels, one missing sentence in Lemma 4) are applied in the two proof files and

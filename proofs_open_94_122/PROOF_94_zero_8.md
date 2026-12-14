@@ -357,7 +357,8 @@ V4), not by the script.
 A smaller point: "the orbit of Z never reaches 0 when n is not a power of two" (Lemma 5(b), an algebraic argument) is
 tested directly only where the orbit can be followed to its cycle (L5: all doubled words, even n <= 24; Table 6: eight
 n up to 68); for larger n the test is "not 0 within 4n steps" (L6, n <= 4100).
-What is not done: no reader other than the author has checked the proofs; nothing is formalised; Theorem
+What is not done: no reader other than the author has checked the proofs (the state before the independent
+verification of 8 December 2026, `VERIFICATION_open_94_122.md`; see the header); nothing is formalised; Theorem
 `94:thm:main`(ii) of the paper is used as given.
 
 ## 7. Scripts and how the tests relate to the lemmas
