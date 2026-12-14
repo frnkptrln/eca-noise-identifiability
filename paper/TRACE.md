@@ -482,3 +482,74 @@ Build: `build.sh` with pdflatex and BibTeX, 32 pages; `test_paper.py`: 12 passed
 in `test_paper.py` has new entries for the pages of Young (1993) and for the version number 0.5.
 
 Claude
+
+## Part H. Section 6.3, added on 14 December 2026
+
+Written by Claude, in the session that made this change. Sources: the four proof documents merged on 14 December
+2026 (`proofs_open_35_22/PROOF_35.md`, `proofs_open_35_22/PROOF_22.md`, `proofs_open_94_122/PROOF_94_zero_8.md`,
+`proofs_open_94_122/PROOF_122.md`, all written on 8 December 2026) and the reports of their verification
+(`VERIFICATION_open_35_22.md`, `VERIFICATION_open_94_122.md`). The instruction was to state only what these
+documents state, with the same hypotheses, to give outlines and no proofs, and to add no mathematical step. This
+pass was not verified by a separate session. The version line of the first page ("Version 2, 24 November 2026"),
+`CITATION.cff` and `.zenodo.json` were not changed; a new version is the author's decision.
+
+No statement, proof, label or number of Sections 2 to 5 and of the appendices was changed. The new statements are
+numbered 6.1 to 6.9 in a new Subsection 6.3 (`sec:later`); Section 6 had no numbered statement before, so no
+existing number moved (the labels and numbers of the `.aux` file were compared before and after: 89 labels
+unchanged, 10 added).
+
+New statements. Columns as in Part A; "tag" is the status word of the source.
+
+| no. | label | source | tag | verification | changes |
+|---|---|---|---|---|---|
+| Theorem 6.1 | `35:thm:main` | `PROOF_35.md`, Section 1, Theorem 35, parts 1 to 4 and the sentence after part 4; the sets S and W of its Section 0; "kappa is constant on every cycle" is the sentence after Lemma 1 | PROVED, all n >= 3 | `VERIFICATION_open_35_22.md`, Sections 0 and 2: "Theorem 35: PROVED"; every lemma re-derived by hand; Sel, gamma_min, all k_v from the definitions for n = 3..18 | Parts 1 to 4 -> (a) to (d). S and W are not named ("S" is the selected set in the paper): "the non-constant states that do not contain 101", "the states that have neither two adjacent ones nor three consecutive zeros" for "contain neither 11 nor 000". C_0 -> {0, 1}. "a0 in {0,1,2}" omitted. |
+| Corollary 6.2 | `35:cor:class` | `PROOF_35.md`, Section 1, Corollary 35 | PROVED, all n >= 3 | same report: "Corollary 35 (rules 49, 59, 115): PROVED"; from the definitions n = 3..15 | none |
+| Proposition 6.3 | `22:prop:seed` | `PROOF_22.md`, Section 2: (a) Lemma 22.1; (b) Proposition 22.4 and Corollary 22.7(c); (c) Proposition 22.5 (which is Proposition R22 of `report_ring_size.md`), Lemma 22.6, Corollary 22.7(b); (d) Corollary 22.7(a), Proposition 22.8 | PROVED (rows 22.1 to 22.8 of the table of Section 1) | `VERIFICATION_open_35_22.md`, Section 5: 22.1 to 22.8 CONFIRMED | "{0} is a closed class" -> "{{0}} is a closed class" (a closed class is a set of cycles, as in Theorem 3.9(d)); "the zero state is not selected alone" -> S != {{0}}. Lemmas 22.2 and 22.3 are not stated; the outline describes them. The explicit state e_p + e_(p+D) of Lemma 22.6 is in the outline only. Rule 151 (the last paragraph of Section 2 of the source, "not checked by a script") is not mentioned. |
+| Proposition 6.4 | `22:prop:cond` | `PROOF_22.md`, Section 2, Theorem 22.9 (i) to (iv); R(n) as defined in its Section 0 | PROVED conditional on R(n) | same report: "CONFIRMED as a conditional statement" | none; the hypothesis R(n) is in the head of the proposition |
+| Theorem 6.5 | `94:thm:zero` | `PROOF_94_zero_8.md`, Section 3, Theorem Z (a), (b), (c) | PROVED; (b) "given `94:thm:main`(ii)" | `VERIFICATION_open_94_122.md`, Section 0: Z(a), Z(b), Z(c) PROVED; n = 64 not recomputed (its Section 4.5) | "n = 2^m with m odd" -> "n = 2^k with k odd" (m is the number of cycles in the paper). The precise form (the 4n pairs) is not stated. |
+| Theorem 6.6 | `94:thm:emptyK` | `PROOF_94_zero_8.md`, Section 3, Theorem D (a), (b); Z as in its Section 1 | PROVED, "given `94:thm:main`(ii)" | same report: Theorem D PROVED | The set E is not named (E is a parity class in the paper): "cycles with empty frozen set". "n = 6k + 2" -> "n = 2 (mod 6)", and the exponent k - 1 of Z -> (n - 8)/6. |
+| Theorem 6.7 | `122:thm:checker` | `PROOF_122.md`, Section 3, Theorem C | PROVED, n >= 3 | `VERIFICATION_open_94_122.md`, Sections 0 and 2.5: PROVED; brute force n = 3..22 | "in particular n is even" is from the table of Section 0 of the source |
+| Corollary 6.8 | `122:cor:k` | `PROOF_122.md`, Section 4, Corollary C5 (i), (ii) | PROVED, given `lem:kzero` | same report: PROVED; from the definitions n = 3..16 | none |
+| Proposition 6.9 | `122:prop:seed` | `PROOF_122.md`, Section 4a, Proposition S | PROVED, n = 2^k - 1, k >= 2 | same report: PROVED; simulation k = 2..13 | "{0} is a closed class" -> "{{0}} is a closed class" |
+
+Sentences that are not numbered statements:
+
+* Section 6.3, rule 22, "Computed, and open": rows "R(n)", "22.10", "the set of all n at which the seed returns"
+  and "k* for n >= 26" of the table of Section 1 of `PROOF_22.md`, and the paragraph "Computation of R(n) and
+  Corollary 22.10" of its Section 2. "The verification recomputed a part of this range": n = 3..23
+  (`VERIFICATION_open_35_22.md`, Section 5, rows R(n) and 22.10).
+* Section 6.3, rule 94, "Computed only ... the number of distinct cycles": `PROOF_94_zero_8.md`, Section 0, row
+  "number of rotations of C_Z", and Table 6. "At n = 64 ... rests on the proof": the header of that file and
+  `VERIFICATION_open_94_122.md`, Section 4.5.
+* Section 6.3, rule 122, "Open": `PROOF_122.md`, table of Section 0 and "What remains open for class 122" in
+  Section 4a.
+* Section 6.3, opening: "The proof documents record no search of the literature": none of the four files and
+  neither report names a search.
+* Section 6.2, class 35, class 122, class 22: one or two sentences each that name the new statements; the computed
+  values and their macros are unchanged. "It is computed for 3 <= n <= 25": row 22.10 of `PROOF_22.md`.
+* Section 6.2, "Rule 94": rewritten. "{0} lies in K iff n = 2^k with k odd" is Theorem 6.5(b); "a cycle of
+  doubled words lies in K iff n = 2 (mod 6), n is not a power of two, and the cycle is a rotation of C_Z" is the
+  second line of the summary in Section 0 of `PROOF_94_zero_8.md`, in the form corrected after finding V1 of the
+  verification; "for n = 5 and n = 7" is Proposition 3(i) of `proofs_94_26/PROOF_94_converse.md`, as before. The
+  sentence "(the last of these values was not recomputed by the independent verification)" is replaced: the four
+  values of the macro `\NinetyFourDoubledInK` (n = 10, 14, 20, 22) are in
+  `verify_open_94_122/out/v1_rule94_bruteforce.jsonl` (fields `cycles_without_101` minus 1 and `E_in_K`), computed
+  by the verification's own code. "Computed: not in K at n = 16" is now an instance of Theorem 6.5(b).
+* Introduction, "Results": the clause on the cycles without 101 of rule 94, and four sentences that name
+  Section 6.3. "Status of the proofs": two sentences on Section 6.3; "every computed value ... by a script" now
+  excepts the values of Section 6.3. Statement on the use of AI: the sessions of 8 and 14 December 2026. "Code
+  and data": the new proof documents; "the present version of this paper is in version 0.5" -> "version 2 of this
+  paper is in version 0.5", with a sentence that Section 6.3 is in no archived version.
+* The abstract, Theorem 3.1, Table 1 and Table 2 are unchanged.
+
+Not taken into the paper: the Lean formalization of Section 3.2 (`lean/RingSize/Rule43_142/`,
+`VERIFICATION_lean_43_142.md`). The paper has no sentence on the Lean files of Section 2 and of Section 3.1
+either, so there was no place to add it; whether the paper should name them is left to the author. The two
+observations of `lean/README.md` on Section 3.2 (the value of k* for 4 not dividing n needs neither
+Lemma 3.25 nor the slides; Lemma 3.25 holds for every state of the lower level) are not corrections of a
+statement and were not applied.
+
+Build: `build.sh` with pdflatex and BibTeX, 36 pages (32 before); `test_paper.py`: 12 passed. The allowlist of
+numerals in `test_paper.py` has new entries for the rule numbers 49, 59, 115 and the ring sizes 15 and 25.
+
+Claude

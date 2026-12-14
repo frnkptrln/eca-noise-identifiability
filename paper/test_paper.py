@@ -342,6 +342,11 @@ ALLOWED = {
     # verification reports and literature_addendum.md); 14, 17, 18 and 20 also: ring sizes quoted from
     # reader_checks/README.md in the statement on the use of AI (test_ranges_of_the_reader_checks)
     "13", "14", "17", "20", "2026",
+    # Section 6.3 (added on 14 December 2026): the other rules of class 35 (Corollary 6.2), and the ring sizes of
+    # the computed statement on rule 22 (R(n) for n <= 25; the zero state selected alone at n = 14, 15, 16) and on
+    # rule 122 (n = 15), which are quoted from proofs_open_35_22/PROOF_22.md and proofs_open_94_122/PROOF_122.md
+    # and are not macros; 14 and 2026 also: the date of that section
+    "49", "59", "115", "15", "25",
 }
 
 
