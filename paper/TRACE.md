@@ -489,8 +489,8 @@ Written by Claude, in the session that made this change. Sources: the four proof
 2026 (`proofs_open_35_22/PROOF_35.md`, `proofs_open_35_22/PROOF_22.md`, `proofs_open_94_122/PROOF_94_zero_8.md`,
 `proofs_open_94_122/PROOF_122.md`, all written on 8 December 2026) and the reports of their verification
 (`VERIFICATION_open_35_22.md`, `VERIFICATION_open_94_122.md`). The instruction was to state only what these
-documents state, with the same hypotheses, to give outlines and no proofs, and to add no mathematical step. This
-pass was not verified by a separate session. The version line of the first page ("Version 2, 24 November 2026"),
+documents state, with the same hypotheses, to give outlines and no proofs, and to add no mathematical step. A
+separate session then read this pass (`VERIFICATION_paper_update.md`; see the end of this part). The version line of the first page ("Version 2, 24 November 2026"),
 `CITATION.cff` and `.zenodo.json` were not changed; a new version is the author's decision.
 
 No statement, proof, label or number of Sections 2 to 5 and of the appendices was changed. The new statements are
@@ -524,7 +524,10 @@ Sentences that are not numbered statements:
 * Section 6.3, rule 122, "Open": `PROOF_122.md`, table of Section 0 and "What remains open for class 122" in
   Section 4a.
 * Section 6.3, opening: "The proof documents record no search of the literature": none of the four files and
-  neither report names a search.
+  neither report names a search. The list of the results of the paper that the proof documents use: Section 0 of
+  `PROOF_35.md` and of `PROOF_22.md`, Section 1 of `PROOF_94_zero_8.md` and of `PROOF_122.md`, and the column
+  "depends on" of their status tables. `lem:closure` is used in `PROOF_22.md` only for a remark after
+  Theorem 22.9 that the paper does not state.
 * Section 6.2, class 35, class 122, class 22: one or two sentences each that name the new statements; the computed
   values and their macros are unchanged. "It is computed for 3 <= n <= 25": row 22.10 of `PROOF_22.md`.
 * Section 6.2, "Rule 94": rewritten. "{0} lies in K iff n = 2^k with k odd" is Theorem 6.5(b); "a cycle of
@@ -549,7 +552,27 @@ observations of `lean/README.md` on Section 3.2 (the value of k* for 4 not divid
 Lemma 3.25 nor the slides; Lemma 3.25 holds for every state of the lower level) are not corrections of a
 statement and were not applied.
 
-Build: `build.sh` with pdflatex and BibTeX, 36 pages (32 before); `test_paper.py`: 12 passed. The allowlist of
-numerals in `test_paper.py` has new entries for the rule numbers 49, 59, 115 and the ring sizes 15 and 25.
+After the independent reading. A separate session compared the new text with the proof documents and recomputed
+its numerical statements with code of its own (`VERIFICATION_paper_update.md`, 14 December 2026): no mathematical
+error, one gap (G1) and six points of wording (W1 to W6). W1 to W3 concern `README.md` and two files of
+`proofs_open_94_122/` and were corrected by that session. Worked in afterwards, by the session that wrote this
+part, and not checked again:
+
+* G1; `test_paper.py`: 15 and 25 are no longer in the allowlist of numerals. They may occur only inside four
+  phrases of Sections 6.2 and 6.3 that are listed in the test file, and the new test
+  `test_values_quoted_from_the_proof_documents` compares every value of these phrases with `PROOF_22.md` and
+  `proofs_open_35_22/out/check22_graph.txt`, and with `PROOF_122.md` and `proofs_open_94_122/out/06_check_122.json`;
+  it also recomputes the rule numbers 49, 59, 115 of Corollary 6.2 from rule 35. No existing check was changed
+  otherwise.
+* W4; Introduction: "For rule 35 (class 35 of Section 6.2, one of the other classes for which k* changes with n)"
+  for "the smallest rule of one of the other classes".
+* W5; Section 6.3, opening: the results of the paper that the proof documents use are listed for each rule, in
+  place of "Lemmas 2.2 and 2.3 and Theorem 2.8 are used".
+* W6; Theorem 6.1(b): the two kinds of states are named again in place of "the first of these two kinds".
+* "Status of the proofs" and the statement on the use of AI no longer say that the new text was not verified; they
+  name that reading and say that the changes made after it were not checked.
+
+Build: `build.sh` with pdflatex and BibTeX, 36 pages (32 before); `test_paper.py`: 13 passed (12 before the new
+test). The allowlist of numerals in `test_paper.py` has new entries for the rule numbers 49, 59 and 115 only.
 
 Claude

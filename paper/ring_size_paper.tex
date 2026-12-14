@@ -132,8 +132,8 @@ union of closed classes of the one-flip graph, whose edges are the transitions b
 The proofs have a common structure, which Section~\ref{sec:mechanism} states once. Table~\ref{tab:kstar} compares
 the theorems with exact computations for $n\le\TableNmax$.
 Section~\ref{sec:later}, added on 14 December 2026, states further results with outlines of their proofs only; the
-full proofs are in proof documents of the repository. For rule 35, the smallest rule of one of the other classes
-for which $\kst$ changes with $n$, $\kst=1$ if $3\mid n$ and $\kst=0$ otherwise, for every $n\ge3$
+full proofs are in proof documents of the repository. For rule 35 (class 35 of Section~\ref{sec:open}, one of the
+other classes for which $\kst$ changes with $n$), $\kst=1$ if $3\mid n$ and $\kst=0$ otherwise, for every $n\ge3$
 (Theorem~\ref{35:thm:main}). For rule 94 with $3\ndiv n$ and $n\ge8$ it is determined which cycles without
 $\code{101}$ lie in the closed class (Theorems~\ref{94:thm:zero} and~\ref{94:thm:emptyK}). For rules 22 and 122 the
 results are partial
@@ -182,8 +182,9 @@ the paper itself, which are corrected in this version as it proposed.
 The statements of Section~\ref{sec:later} are not proved in this paper. They were proved on 8 December 2026 in
 proof documents of the repository, which were verified on the same day by two separate sessions
 (\texttt{VERIFICATION\_open\_35\_22.md}, \texttt{VERIFICATION\_open\_94\_122.md}); Section~\ref{sec:later} gives
-the statements and outlines of the proofs, written from those documents on 14 December 2026, and that text was not
-verified by a separate session.
+the statements and outlines of the proofs, written from those documents on 14 December 2026. A separate session
+then compared that text with the proof documents (\texttt{VERIFICATION\_paper\_update.md}) and found no
+mathematical error; the changes made after its findings were not checked again.
 Every computed value in the text and in
 Table~\ref{tab:kstar} is taken from a data file of the repository by a script, except the computed ranges and
 values of Section~\ref{sec:later}, which are quoted from the proof documents named there.
@@ -1734,7 +1735,13 @@ This subsection was added on 14 December 2026, after version~2 of this paper. It
 separate sessions. The statements are given here with the hypotheses of those documents, each group with an outline
 of the proof. The outlines are not proofs: the full proofs are in the files named after each outline, together
 with the report of the verification. Where a statement is conditional, partial or computed only, this is said.
-Lemmas~\ref{lem:kzero} and~\ref{lem:edge} and Theorem~\ref{thm:A} are used as stated in Section~\ref{sec:setting}.
+The proof documents use the definitions of Section~\ref{sec:setting} and name the following results of this paper
+as used, each as stated here. Rule 35: Lemmas~\ref{lem:kzero} and~\ref{lem:edge} and Theorem~\ref{thm:A}. Rule 22:
+the same, Lemma~\ref{lem:sym} and Lemma~\ref{lem:closure}, and Proposition R22 of the report
+\texttt{report\_ring\_size.md}. Rule 94: Lemma~\ref{lem:edge} and, from Section~\ref{sec:94} and
+Appendix~\ref{app:94}, Lemmas~\ref{94:lem:freeze}, \ref{94:lem:growth}, \ref{94:lem:windows}, \ref{94:lem:live}
+and~\ref{94:lem:empty}, Proposition~\ref{94:prop:periodic} and Theorem~\ref{94:thm:main}(ii); Theorem~\ref{thm:A}
+is not used for rule 94. Rule 122: Lemmas~\ref{lem:kzero} and~\ref{lem:edge}.
 The proof documents record no search of the literature for these statements; nothing is claimed about their
 novelty. Nothing in this subsection has been through peer review.
 
@@ -1749,8 +1756,9 @@ Let $F$ be the global map of rule 35 on a ring of $n\ge3$ cells.
 $F\one=\zero$. Hence $\kappa$ is constant on every cycle $C$; we write $\kappa(C)$.
 \item The periodic states are exactly $\zero$, $\one$, the non-constant states that do not contain
 $\code{101}$, and the states that have neither two adjacent ones nor three consecutive zeros, that is, the cyclic
-words over the blocks $\code{10}$ and $\code{100}$. $F^2=\sigma$ on the states of the first of these two kinds,
-and $F=\sigma^{-1}$ on those of the second. A periodic state $x$ contains $\code{101}$ iff $3\kappa(x)>n$.
+words over the blocks $\code{10}$ and $\code{100}$. $F^2=\sigma$ on the non-constant states that do not contain
+$\code{101}$, and $F=\sigma^{-1}$ on the words over $\code{10}$ and $\code{100}$. A periodic state
+$x$ contains $\code{101}$ iff $3\kappa(x)>n$.
 \item $\Gone$ has a unique closed class, namely $K=\{C:\kappa(C)\le\lceil n/3\rceil\}$. Hence $\Sel=K$ and
 $\gmin=m-1$. The cycles that are not noise-selected are exactly the cycles of words over the blocks $\code{10}$
 and $\code{100}$ with at least $a_0+3$ blocks $\code{10}$, where $a_0=3\lceil n/3\rceil-n$.
@@ -2034,8 +2042,12 @@ and tested the statements on small rings with code of its own (\texttt{VERIFICAT
 \texttt{VERIFICATION\_open\_94\_122.md}); both reports say what was read before the tests were written and what was
 not recomputed. On 14 December 2026 a further session wrote Section~\ref{sec:later} and the sentences of
 Sections~1 and~\ref{sec:open} that refer to it from those documents and reports, under the instruction to state
-only what they state and to add no mathematical step (\texttt{paper/TRACE.md}, Part~H); this last pass was not
-verified by a separate session. The file
+only what they state and to add no mathematical step (\texttt{paper/TRACE.md}, Part~H). On the same day a separate
+session that had written none of it compared the new statements and outlines with the proof documents and
+recomputed their numerical statements on small rings with code of its own
+(\texttt{VERIFICATION\_paper\_update.md}); it found no mathematical error, one gap in a test and six points of
+wording. The session that had written the text worked these into it; that last change was not checked again. The
+file
 \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the changes of wording and
 notation. Nothing in this paper has been through peer review. The author selected the question, set the scope, and
 is responsible for the content.

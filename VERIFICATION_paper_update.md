@@ -10,6 +10,15 @@ the rebuilt PDF, `paper/TRACE.md` (Part H), `paper/test_paper.py`, `README.md`, 
 reports `VERIFICATION_open_35_22.md`, `VERIFICATION_open_94_122.md`. Definitions: Section 2 of the paper (read
 first) and the definitions paragraph of Subsection 3.3 (rule 94).
 
+Handling of the findings (added on 14 December 2026 by Claude, in the session that wrote Section 6.3; the report
+below is unchanged). G1: applied; the numerals 15 and 25 are admitted only inside four listed phrases, and a new
+test compares the quoted values with the proof documents and their output files (`paper/test_paper.py`,
+`test_values_quoted_from_the_proof_documents`). W1 to W3: corrected by the verifying session, as it says. W4, W5:
+applied (W5 with the full list, per rule, in place of the suggested clause). W6: applied. In addition the two
+sentences of the paper that said the new text had not been verified now name this report. The line numbers below
+are those of the branch before these changes. The version line and the release metadata are unchanged; they are the
+author's decision. These changes were not checked again; `paper/TRACE.md`, Part H, lists them.
+
 ## Verdict
 
 **No mathematical error.** Every new statement restates its source with the same hypotheses, quantifiers, ranges of

@@ -12,6 +12,9 @@ What "every number" means here.  The text of ring_size_paper.tex contains three 
       every numeral of the source that is not of kind (a) and compares the list with the allowlist below, so that a
       number typed by hand into the text is noticed.
   (c) statements without a number that the text takes from a data file ("claims" of numbers.json): test 4.
+  (d) values that Subsection 6.3 and one sentence of Section 6.2 quote from the proof documents of 8 December 2026
+      (they are not macros): test_values_quoted_from_the_proof_documents compares them with those documents and
+      their output files, and test 6 admits the numerals 15 and 25 inside the quoted phrases only.
 """
 import csv
 import json
@@ -342,16 +345,30 @@ ALLOWED = {
     # verification reports and literature_addendum.md); 14, 17, 18 and 20 also: ring sizes quoted from
     # reader_checks/README.md in the statement on the use of AI (test_ranges_of_the_reader_checks)
     "13", "14", "17", "20", "2026",
-    # Section 6.3 (added on 14 December 2026): the other rules of class 35 (Corollary 6.2), and the ring sizes of
-    # the computed statement on rule 22 (R(n) for n <= 25; the zero state selected alone at n = 14, 15, 16) and on
-    # rule 122 (n = 15), which are quoted from proofs_open_35_22/PROOF_22.md and proofs_open_94_122/PROOF_122.md
-    # and are not macros; 14 and 2026 also: the date of that section
-    "49", "59", "115", "15", "25",
+    # Section 6.3 (added on 14 December 2026): the other rules of class 35 (Corollary 6.2;
+    # test_values_quoted_from_the_proof_documents recomputes them from rule 35); 14 and 2026 also: the date of that
+    # section
+    "49", "59", "115",
+}
+
+# Numerals that are data but not macros: Section 6.3 and one sentence of Section 6.2 quote them from the proof
+# documents of 8 December 2026.  They are NOT in the allowlist above.  They may occur only inside the phrases of
+# QUOTED_FROM_PROOFS (exact text of the paper, white space normalised, each exactly once);
+# test_values_quoted_from_the_proof_documents compares every value of these phrases with the proof document and
+# with the output file that the document cites, and test_no_number_typed_by_hand fails if 15 or 25 occurs anywhere
+# else in the paper.
+SCOPED = {"15", "25"}
+QUOTED_FROM_PROOFS = {
+    "22_range_open": r"computed for $3\le n\le25$",
+    "22_range_R": r"it is known by computation for $3\le n\le25$ only",
+    "22_alone": r"as a computed statement for $3\le n\le25$ only: the zero state is selected alone exactly at "
+                r"$n=3,\dots,8$ and $n=14,15,16$",
+    "122_closed": r"at $n=3$ the zero state is the only cycle, at $n=7$ and $n=15$ this is computed",
 }
 
 
-def _numerals():
-    body = _body()
+def _numerals(body=None):
+    body = _body() if body is None else body
     body = re.sub(r"\\(label|ref|eqref|cite|input|includegraphics|bibliography|bibliographystyle)(\[[^\]]*\])?\{[^}]*\}",
                   " ", body)
     body = re.sub(r"\\code\{[01]+\}", " ", body)                      # codes and words of cells
@@ -363,12 +380,102 @@ def _numerals():
     return set(re.findall(r"(?<![\w.])\d+(?:\.\d+)*(?!\w)", body))
 
 
+def _without_quoted_phrases():
+    """The body, white space normalised, without the phrases of QUOTED_FROM_PROOFS (each must occur exactly once)."""
+    rest = " ".join(_body().split())
+    for key, phrase in QUOTED_FROM_PROOFS.items():
+        assert rest.count(phrase) == 1, f"phrase {key!r} of QUOTED_FROM_PROOFS occurs {rest.count(phrase)} times"
+        rest = rest.replace(phrase, " ")
+    return rest
+
+
 def test_no_number_typed_by_hand():
     found = _numerals()
-    stray = sorted(x for x in found if not (x.isdigit() and int(x) <= 9) and x not in ALLOWED)
+    stray = sorted(x for x in found if not (x.isdigit() and int(x) <= 9) and x not in ALLOWED and x not in SCOPED)
     assert not stray, f"numerals in the text that are neither macros nor allowlisted: {stray}"
-    unused = sorted(ALLOWED - found)
+    unused = sorted((ALLOWED | SCOPED) - found)
     assert not unused, f"allowlist entries that no longer occur in the text: {unused}"
+    # the scoped numerals occur in the checked phrases only
+    assert not ALLOWED & SCOPED
+    leaked = sorted(SCOPED & _numerals(_without_quoted_phrases()))
+    assert not leaked, f"numerals outside the phrases of QUOTED_FROM_PROOFS that are not allowlisted: {leaked}"
+
+
+def test_values_quoted_from_the_proof_documents():
+    """Subsection 6.3 (and one sentence of 6.2) quotes computed values from the proof documents of 8 December 2026.
+    Every value of the phrases of QUOTED_FROM_PROOFS is compared here with the proof document and with the output
+    file that the document cites; the rule numbers of Corollary 6.2 are recomputed."""
+    body = " ".join(_body().split())
+    sec63 = body[body.index(r"\subsection{Further statements, with proofs in the repository}"):
+                 body.index(r"\section*{Statement on the use of AI}")]
+    q = QUOTED_FROM_PROOFS
+    for key in ("22_range_R", "22_alone", "122_closed"):
+        assert q[key] in sec63, key
+    par = body[body.index(r"\emph{Other classes that change with $n$.}"):body.index(r"\emph{Rule 26.}")]
+    assert q["22_range_open"] in par and par.index("Class 22:") < par.index(q["22_range_open"]) < par.index("Class 60:")
+
+    # --- rule 22: proofs_open_35_22/out/check22_graph.txt, one row per ring size
+    rows = {}
+    with open(os.path.join(ROOT, "proofs_open_35_22/out/check22_graph.txt")) as fh:
+        head = fh.readline().split()
+        assert head[:10] == ["n", "m", "periodic_states", "seed_returns", "closed_classes", "|K|", "all_reach_0",
+                             "max_dist_to_0", "codes_on_K", "kstar_ge1"]
+        for line in fh:
+            c = line.split()
+            if c and c[0].isdigit():
+                assert c[-1] == "OK", line
+                rows[int(c[0])] = dict(zip(head[:10], c[:10]))
+    lo, hi = (int(x) for x in re.search(r"\$(\d+)\\le n\\le(\d+)\$", q["22_range_R"]).groups())
+    for key in ("22_range_open", "22_range_R", "22_alone"):                 # the same range in the three phrases
+        assert re.search(r"\$(\d+)\\le n\\le(\d+)\$", q[key]).groups() == (str(lo), str(hi)), key
+    assert sorted(rows) == list(range(lo, hi + 1)) and (lo, hi) == (3, 25)
+    assert all(r["all_reach_0"] == "1" and r["closed_classes"] == "1" for r in rows.values())     # R(n), one class
+    a, b, rest = re.search(r"\$n=(\d+),\\dots,(\d+)\$ and \$n=([\d,]+)\$", q["22_alone"]).groups()
+    quoted = set(range(int(a), int(b) + 1)) | {int(x) for x in rest.split(",")}
+    assert quoted == {3, 4, 5, 6, 7, 8, 14, 15, 16}
+    alone = {n for n, r in rows.items() if r["|K|"] == "1" and r["codes_on_K"] == "0"}   # the closed class is {0}
+    assert alone == quoted
+    assert {n for n, r in rows.items() if r["seed_returns"] == "1"} == quoted            # "at which the seed returns"
+    assert {n for n, r in rows.items() if r["kstar_ge1"] == "1"} == quoted                # "k* >= 1 exactly at these n"
+    assert all(r["codes_on_K"] == "01234567" for n, r in rows.items() if n not in quoted)
+    m = _macros()                                                         # the same values in Section 6.2 (8..22)
+    assert m["KposTwentyTwo"] == ", ".join(str(n) for n in sorted(quoted) if 8 <= n <= 22)
+    with open(os.path.join(ROOT, "proofs_open_35_22/PROOF_22.md"), encoding="utf-8") as fh:
+        p22 = fh.read()
+    assert "COMPUTED for n = 3..25" in p22 and "**OPEN** for n >= 26" in p22
+    assert "n in {3, 4, 5, 6, 7, 8, 14, 15, 16}" in p22
+
+    # --- rule 122: proofs_open_94_122/out/06_check_122.json (tests TC and TD of the proof document)
+    with open(os.path.join(ROOT, "proofs_open_94_122/out/06_check_122.json")) as fh:
+        c122 = json.load(fh)
+    assert c122["_all_pass"] is True
+    g1 = {int(r["n"]): r for r in c122["TD"]["g1"]}
+    only, n1, n2 = (int(x) for x in re.search(
+        r"at \$n=(\d+)\$ the zero state is the only cycle, at \$n=(\d+)\$ and \$n=(\d+)\$", q["122_closed"]).groups())
+    assert (only, n1, n2) == (3, 7, 15)
+    assert c122["TC"]["per_n"][str(only)]["periodic_states"] == 1                       # one periodic state: 0
+    for n in (n1, n2):                       # one closed class, and its states contain the code 000 only: it is {0}
+        assert g1[n]["closed_classes"] == 1 and g1[n]["zero_in_closed"] is True
+        assert g1[n]["codes_missing_on_closed"] == [1, 2, 3, 4, 5, 6, 7]
+    # at no other ring size of that output is {0} the whole closed class
+    assert {n for n, r in g1.items() if r["codes_missing_on_closed"] == [1, 2, 3, 4, 5, 6, 7]} == {n1, n2}
+    with open(os.path.join(ROOT, "proofs_open_94_122/PROOF_122.md"), encoding="utf-8") as fh:
+        p122 = fh.read()
+    assert "trivial at n = 3 ({0} is the only cycle); COMPUTED ONLY (n = 7, 15); OPEN beyond" in p122
+    # "it is computed for the odd n of the range": k* = 1 at every odd n of mechanisms.csv
+    k = _kstar()
+    assert r"it is computed for the odd $n$ of the range $n=\OpenNmin,\dots,\OpenNmax$" in sec63
+    assert all(k[(122, n)] == 1 for n in range(int(m["OpenNmin"]), int(m["OpenNmax"]) + 1) if n % 2)
+    assert "COMPUTED ONLY (odd n = 9..21)" in p122
+
+    # --- Corollary 6.2: the rules conjugate to rule 35 by reflection, complement and both
+    def number(g):
+        return sum(g(a, b, c) << (4 * a + 2 * b + c) for a in (0, 1) for b in (0, 1) for c in (0, 1))
+    f = lambda a, b, c: (35 >> (4 * a + 2 * b + c)) & 1
+    conj = [number(lambda a, b, c: f(c, b, a)), number(lambda a, b, c: 1 - f(1 - a, 1 - b, 1 - c)),
+            number(lambda a, b, c: 1 - f(1 - c, 1 - b, 1 - a))]
+    assert conj == [49, 59, 115]
+    assert r"\begin{corollary}[rules 49, 59 and 115]" in sec63 and "for rules 59 and 115 the code" in sec63
 
 
 # ---------------------------------------------------------------- 7. figures
