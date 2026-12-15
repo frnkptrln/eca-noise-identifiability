@@ -1,0 +1,1 @@
+SUMMARY mode=seed2 n=16 transient=8 period=1 orbits=144 undetermined=0 ends_on_111=0 distinct_111_cycles=0

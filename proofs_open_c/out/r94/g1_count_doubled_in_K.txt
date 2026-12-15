@@ -1,0 +1,18 @@
+rule 94: cycles without 101 (empty frozen set) in the closed class K, from the whole one-flip graph (g1ring)
+n  n_mod_6  cycles_without_101  in_K  zero_in_K  predicted_in_K(Thm D + Thm R)  agree
+8 2 1 1 1 1 True
+10 4 6 0 0 0 True
+11 5 1 0 0 0 True
+13 1 1 0 0 0 True
+14 2 10 7 0 7 True
+16 4 1 0 0 0 True
+17 5 1 0 0 0 True
+19 1 1 0 0 0 True
+20 2 46 10 0 10 True
+22 4 34 0 0 0 True
+23 5 1 0 0 0 True
+25 1 1 0 0 0 True
+26 2 66 13 0 13 True
+28 4 298 0 0 0 True
+29 5 1 0 0 0 True
+ALL OK

@@ -1,0 +1,12 @@
+n=22 cycles=3695 types={'zero': 1, 'EO': 33, 'domain': 3648, '111': 13} in_closed_class={'zero': 1, 'EO': 33, 'domain': 3648, '111': 2}
+cycles without 111 outside the closed class: 0
+chi on the cycles with 111: [(6, 3), (10, 10)]
+chi on the cycles with 111 in the closed class: [(6, 2)]
+edges from cycles without 111 into cycles with 111: 4 (by source type {'domain': 4}); target cycles: 2
+  witness: source domain y=0001010100100011010110 cell=4 -> 111-cycle canon=1101011000010100110000 period=33 chi=6 in_closed=1
+  witness: source domain y=0000101010010001101011 cell=5 -> 111-cycle canon=1101011000010100110000 period=33 chi=6 in_closed=1
+  witness: source domain y=1101011000001101001000 cell=11 -> 111-cycle canon=1101011000010100110000 period=33 chi=6 in_closed=1
+  witness: source domain y=0100011010110000011010 cell=16 -> 111-cycle canon=1101011000010100110000 period=33 chi=6 in_closed=1
+witnesses replayed: 4, failed: 0
+RESULT n=22 power_of_two=False cycle_with_111_in_closed_class=True edge_from_no111_into_111=True
+ALL OK

@@ -1,0 +1,12 @@
+rule=122
+n=6
+cycles=5
+periodic_states=9
+edges=5
+sccs=4
+closed_classes=1
+closed_class_0: scc=0 size=2 codes=025
+special_zero: periodic=1 cycle=0 len=1 closed=1
+special_ones: periodic=0 cycle=0 len=1 closed=1
+special_cb_odd: periodic=1 cycle=1 len=2 closed=1
+special_cb_even: periodic=1 cycle=1 len=2 closed=1

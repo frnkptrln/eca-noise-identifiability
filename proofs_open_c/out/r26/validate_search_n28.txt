@@ -1,0 +1,3 @@
+SUMMARY mode=seed2 n=28 transient=2 period=28 orbits=840 undetermined=0 ends_on_111=0 distinct_111_cycles=0
+SUMMARY mode=dom2 n=28 fmax=4 domain_states=13116 not_domain=0 orbits=367248 undetermined=0 ends_on_111=0 distinct_111_cycles=0
+SUMMARY mode=domrand n=28 samples=20000 orbits=560000 undetermined=0 ends_on_111=0 distinct_111_cycles=0

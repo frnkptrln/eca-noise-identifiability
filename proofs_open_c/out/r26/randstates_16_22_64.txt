@@ -1,0 +1,47 @@
+SUMMARY mode=randstates n=16 samples=200000 dens=3/16 undetermined=0
+chi: with111 / without111
+  chi=0 0 79879
+  chi=2 0 103587
+  chi=4 0 16532
+  chi=8 2 0
+SUMMARY mode=randstates n=16 samples=200000 dens=8/16 undetermined=0
+chi: with111 / without111
+  chi=0 0 4032
+  chi=2 0 95056
+  chi=4 0 100627
+  chi=8 285 0
+SUMMARY mode=randstates n=22 samples=200000 dens=3/16 undetermined=0
+chi: with111 / without111
+  chi=0 0 38782
+  chi=2 0 118456
+  chi=4 0 40135
+  chi=6 0 2627
+SUMMARY mode=randstates n=22 samples=200000 dens=8/16 undetermined=0
+chi: with111 / without111
+  chi=0 0 366
+  chi=2 0 37611
+  chi=4 0 115675
+  chi=6 34 46195
+  chi=10 119 0
+SUMMARY mode=randstates n=64 samples=200000 dens=3/16 undetermined=0
+chi: with111 / without111
+  chi=0 0 527
+  chi=2 0 13198
+  chi=4 0 51001
+  chi=6 0 70856
+  chi=8 0 46275
+  chi=10 0 15156
+  chi=12 0 2711
+  chi=14 0 261
+  chi=16 0 15
+SUMMARY mode=randstates n=64 samples=200000 dens=8/16 undetermined=0
+chi: with111 / without111
+  chi=4 0 109
+  chi=6 0 2100
+  chi=8 0 16365
+  chi=10 0 50681
+  chi=12 0 70820
+  chi=14 0 45161
+  chi=16 0 13178
+  chi=18 0 1523
+  chi=20 0 63
