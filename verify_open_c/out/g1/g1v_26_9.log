@@ -1,0 +1,4 @@
+rule 26 n 9: labels done, 5 cycles, 169 periodic states, 0.0 s
+flags done 0.0 s
+edges done: 12 edges, 0.0 s
+done 0.0 s total

@@ -1,0 +1,4 @@
+rule 37 n 12: labels done, 58 cycles, 185 periodic states, 0.0 s
+flags done 0.0 s
+edges done: 732 edges, 0.0 s
+done 0.0 s total

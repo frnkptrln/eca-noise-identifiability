@@ -1,0 +1,256 @@
+=== rule 94: Corollary R (cycles without 101 in K), n = 8..30, 3 not dividing n
+PASS 94 n=8: cycles without 101 in K = 1, Corollary R predicts 1
+PASS 94 n=10: cycles without 101 in K = 0, Corollary R predicts 0
+PASS 94 n=11: cycles without 101 in K = 0, Corollary R predicts 0
+PASS 94 n=13: cycles without 101 in K = 0, Corollary R predicts 0
+PASS 94 n=14: cycles without 101 in K = 7, Corollary R predicts 7; all are cycles of non-zero doubled words
+PASS 94 n=16: cycles without 101 in K = 0, Corollary R predicts 0
+PASS 94 n=17: cycles without 101 in K = 0, Corollary R predicts 0
+PASS 94 n=19: cycles without 101 in K = 0, Corollary R predicts 0
+PASS 94 n=20: cycles without 101 in K = 10, Corollary R predicts 10; all are cycles of non-zero doubled words
+PASS 94 n=22: cycles without 101 in K = 0, Corollary R predicts 0
+PASS 94 n=23: cycles without 101 in K = 0, Corollary R predicts 0
+PASS 94 n=25: cycles without 101 in K = 0, Corollary R predicts 0
+PASS 94 n=26: cycles without 101 in K = 13, Corollary R predicts 13; all are cycles of non-zero doubled words
+PASS 94 n=28: cycles without 101 in K = 0, Corollary R predicts 0
+PASS 94 n=29: cycles without 101 in K = 0, Corollary R predicts 0
+PASS 94: k* = 0 (one closed class carrying all codes) at every n = 5..30 with 3 not dividing n: 17 of 17
+PASS 94 n=4: one closed class of size 2 with codes 010, 101 (Proposition S4)
+PASS 94 n=3: one closed class, the cycle {000} (Proposition S3)
+PASS 94 n=6 (3|n): exactly three closed classes, singletons with codes 011, 101, 110 (thm 3.43(i))
+PASS 94 n=9 (3|n): exactly three closed classes, singletons with codes 011, 101, 110 (thm 3.43(i))
+PASS 94 n=12 (3|n): exactly three closed classes, singletons with codes 011, 101, 110 (thm 3.43(i))
+PASS 94 n=15 (3|n): exactly three closed classes, singletons with codes 011, 101, 110 (thm 3.43(i))
+PASS 94 n=18 (3|n): exactly three closed classes, singletons with codes 011, 101, 110 (thm 3.43(i))
+PASS 94 n=21 (3|n): exactly three closed classes, singletons with codes 011, 101, 110 (thm 3.43(i))
+PASS 94 n=24 (3|n): exactly three closed classes, singletons with codes 011, 101, 110 (thm 3.43(i))
+PASS 94 n=27 (3|n): exactly three closed classes, singletons with codes 011, 101, 110 (thm 3.43(i))
+PASS 94 n=30 (3|n): exactly three closed classes, singletons with codes 011, 101, 110 (thm 3.43(i))
+
+=== rule 26, even n = 6..30 (Table A, C26.5, C26.6)
+PASS 26 n=6: cycles/EO/domain/with111 = 7/4/3/0 (Table A 7/4/3/0)
+PASS 26 n=6: chi spectrum of the cycles with 111 {} (Table A {})
+PASS 26 n=6: cycles with 111 in K = 0 (Table A 0)
+PASS 26 n=6: edges from cycles without 111 into cycles with 111 = 0 (Table A 0), all from domain cycles
+PASS 26 n=6: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=6: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=6: one closed class, every cycle without 111 in K (Prop 5.9)
+PASS 26 n=8: cycles/EO/domain/with111 = 10/1/8/1 (Table A 10/1/8/1)
+PASS 26 n=8: chi spectrum of the cycles with 111 {4: 1} (Table A {4: 1})
+PASS 26 n=8: K = {0} (power of two)
+PASS 26 n=8: edges from cycles without 111 into cycles with 111 = 8 (Table A 8), all from domain cycles
+PASS 26 n=8: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=8: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=10: cycles/EO/domain/with111 = 19/6/12/1 (Table A 19/6/12/1)
+PASS 26 n=10: chi spectrum of the cycles with 111 {6: 1} (Table A {6: 1})
+PASS 26 n=10: cycles with 111 in K = 0 (Table A 0)
+PASS 26 n=10: edges from cycles without 111 into cycles with 111 = 0 (Table A 0), all from domain cycles
+PASS 26 n=10: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=10: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=10: one closed class, every cycle without 111 in K (Prop 5.9)
+PASS 26 n=12: cycles/EO/domain/with111 = 64/10/54/0 (Table A 64/10/54/0)
+PASS 26 n=12: chi spectrum of the cycles with 111 {} (Table A {})
+PASS 26 n=12: cycles with 111 in K = 0 (Table A 0)
+PASS 26 n=12: edges from cycles without 111 into cycles with 111 = 0 (Table A 0), all from domain cycles
+PASS 26 n=12: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=12: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=12: one closed class, every cycle without 111 in K (Prop 5.9)
+PASS 26 n=14: cycles/EO/domain/with111 = 76/10/64/2 (Table A 76/10/64/2)
+PASS 26 n=14: chi spectrum of the cycles with 111 {6: 2} (Table A {6: 2})
+PASS 26 n=14: cycles with 111 in K = 2 (Table A 2)
+PASS 26 n=14: edges from cycles without 111 into cycles with 111 = 4 (Table A 4), all from domain cycles
+PASS 26 n=14: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=14: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=14: one closed class, every cycle without 111 in K (Prop 5.9)
+PASS 26 n=16: cycles/EO/domain/with111 = 552/1/548/3 (Table A 552/1/548/3)
+PASS 26 n=16: chi spectrum of the cycles with 111 {8: 3} (Table A {8: 3})
+PASS 26 n=16: K = {0} (power of two)
+PASS 26 n=16: edges from cycles without 111 into cycles with 111 = 0 (Table A 0), all from domain cycles
+PASS 26 n=16: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=16: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=18: cycles/EO/domain/with111 = 567/40/526/1 (Table A 567/40/526/1)
+PASS 26 n=18: chi spectrum of the cycles with 111 {10: 1} (Table A {10: 1})
+PASS 26 n=18: cycles with 111 in K = 0 (Table A 0)
+PASS 26 n=18: edges from cycles without 111 into cycles with 111 = 0 (Table A 0), all from domain cycles
+PASS 26 n=18: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=18: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=18: one closed class, every cycle without 111 in K (Prop 5.9)
+PASS 26 n=20: cycles/EO/domain/with111 = 2816/46/2766/4 (Table A 2816/46/2766/4)
+PASS 26 n=20: chi spectrum of the cycles with 111 {8: 3, 12: 1} (Table A {8: 3, 12: 1})
+PASS 26 n=20: cycles with 111 in K = 3 (Table A 3)
+PASS 26 n=20: edges from cycles without 111 into cycles with 111 = 8 (Table A 8), all from domain cycles
+PASS 26 n=20: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=20: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=20: one closed class, every cycle without 111 in K (Prop 5.9)
+PASS 26 n=22: cycles/EO/domain/with111 = 3695/34/3648/13 (Table A 3695/34/3648/13)
+PASS 26 n=22: chi spectrum of the cycles with 111 {6: 3, 10: 10} (Table A {6: 3, 10: 10})
+PASS 26 n=22: cycles with 111 in K = 2 (Table A 2)
+PASS 26 n=22: edges from cycles without 111 into cycles with 111 = 4 (Table A 4), all from domain cycles
+PASS 26 n=22: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=22: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=22: one closed class, every cycle without 111 in K (Prop 5.9)
+PASS 26 n=24: cycles/EO/domain/with111 = 33606/70/33524/12 (Table A 33606/70/33524/12)
+PASS 26 n=24: chi spectrum of the cycles with 111 {8: 2, 12: 10} (Table A {8: 2, 12: 10})
+PASS 26 n=24: cycles with 111 in K = 0 (Table A 0)
+PASS 26 n=24: edges from cycles without 111 into cycles with 111 = 0 (Table A 0), all from domain cycles
+PASS 26 n=24: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=24: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=24: one closed class, every cycle without 111 in K (Prop 5.9)
+PASS 26 n=26: cycles/EO/domain/with111 = 28748/66/28672/10 (Table A 28748/66/28672/10)
+PASS 26 n=26: chi spectrum of the cycles with 111 {10: 5, 14: 5} (Table A {10: 5, 14: 5})
+PASS 26 n=26: cycles with 111 in K = 4 (Table A 4)
+PASS 26 n=26: edges from cycles without 111 into cycles with 111 = 4 (Table A 4), all from domain cycles
+PASS 26 n=26: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=26: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=26: one closed class, every cycle without 111 in K (Prop 5.9)
+PASS 26 n=28: cycles/EO/domain/with111 = 164709/298/164388/23 (Table A 164709/298/164388/23)
+PASS 26 n=28: chi spectrum of the cycles with 111 {12: 22, 16: 1} (Table A {12: 22, 16: 1})
+PASS 26 n=28: cycles with 111 in K = 0 (Table A 0)
+PASS 26 n=28: edges from cycles without 111 into cycles with 111 = 0 (Table A 0), all from domain cycles
+PASS 26 n=28: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=28: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=28: one closed class, every cycle without 111 in K (Prop 5.9)
+PASS 26 n=30: cycles/EO/domain/with111 = 235767/1112/234612/43 (Table A 235767/1112/234612/43)
+PASS 26 n=30: chi spectrum of the cycles with 111 {14: 42, 18: 1} (Table A {14: 42, 18: 1})
+PASS 26 n=30: cycles with 111 in K = 0 (Table A 0)
+PASS 26 n=30: edges from cycles without 111 into cycles with 111 = 0 (Table A 0), all from domain cycles
+PASS 26 n=30: every cycle is EO, domain or contains 111, exactly one of them; no mixed domain/non-domain cycle; chi constant on cycles
+PASS 26 n=30: chi rises by at most 2 along every G1 edge (Lemma 26.4, first sentence) -- max rise 2
+PASS 26 n=30: one closed class, every cycle without 111 in K (Prop 5.9)
+PASS 26 C26.5: even n <= 30 not powers of two with a cycle with 111 in K (k* = 0): [14, 20, 22, 26] (claimed [14, 20, 22, 26])
+PASS 26 C26.6: chi criterion (all cycles with 111 have chi > 2 floor(n/6) + 2) holds exactly at [6, 10, 12, 16, 18, 28, 30] (claimed 6, 10, 12, 16, 18, 28, 30)
+PASS 26 n=16: chi criterion holds (so k* = 2 by Lemma 26.4)
+
+=== rule 26, odd n (PROOF_26 Section 4, 'Odd n')
+PASS 26 odd n=23: one closed class, 111 on it: True (claimed True)
+PASS 26 odd n=25: one closed class, 111 on it: False (claimed False)
+PASS 26 odd n=27: one closed class, 111 on it: False (claimed False)
+PASS 26 odd n=29: one closed class, 111 on it: True (claimed True)
+PASS 26 odd n <= 29: k* = 0 exactly at n = 2 (mod 3): [5, 11, 17, 23, 29]
+
+=== rule 122
+PASS 122 Lemma 122.1, n = 3..30: every cycle other than {0}, CB, W-cycles has a state with 011 and 100; W-cycles carry exactly 011, 111, 110, 101 -- []
+PASS 122 Theorem 122.3(a) cycle by cycle, n = 3..30: codes on states and single flips: all 8 except {0} (000,001,010,100) and W-cycles (all but 000) -- []
+PASS 122: exactly two W-cycles when 4 | n, none otherwise (n = 3..30)
+PASS 122 n=23: cycles 509, closed 1, |K| 230, 0 in K False, CB in K None, missing 010 (C122.4 table)
+PASS 122 n=24: cycles 641, closed 1, |K| 132, 0 in K True, CB in K True, missing none (C122.4 table)
+PASS 122 n=25: cycles 899, closed 1, |K| 244, 0 in K True, CB in K None, missing 010 (C122.4 table)
+PASS 122 n=26: cycles 1506, closed 1, |K| 1363, 0 in K True, CB in K True, missing none (C122.4 table)
+PASS 122 n=27: cycles 2332, closed 1, |K| 1837, 0 in K True, CB in K None, missing 010 (C122.4 table)
+PASS 122 n=28: cycles 3682, closed 1, |K| 2371, 0 in K True, CB in K True, missing none (C122.4 table)
+PASS 122 n=29: cycles 4564, closed 1, |K| 2418, 0 in K True, CB in K None, missing 010 (C122.4 table)
+PASS 122 n=30: cycles 5198, closed 1, |K| 2, 0 in K True, CB in K True, missing 001, 011, 100, 110, 111 (C122.4 table)
+PASS 122 C122.5: even n = 4..30 all have one closed class: True; CB not in K at [10, 18] (claimed [10, 18]); k* = 0 at [8, 12, 16, 20, 22, 24, 26, 28] (claimed [8, 12, 16, 20, 22, 24, 26, 28])
+PASS 122 odd n = 3..29: one closed class at every odd n (True); 010 missing on K at every odd n (True)
+
+=== rule 22
+PASS 22: R(n) holds for every n = 3..30
+PASS 22: every cycle at G1 distance <= 2 from {0}, n = 3..30 -- []
+PASS 22: zero selected alone exactly at [3, 4, 5, 6, 7, 8, 14, 15, 16, 30] (claimed [3, 4, 5, 6, 7, 8, 14, 15, 16, 30])
+PASS 22: at the other n of 3..30 the closed class carries all eight codes (exceptions: [])
+PASS 22 n=23: cycles 95, |K| 49, max distance 2, missing none
+PASS 22 n=24: cycles 163, |K| 155, max distance 2, missing none
+PASS 22 n=25: cycles 132, |K| 107, max distance 1, missing none
+PASS 22 n=26: cycles 208, |K| 115, max distance 1, missing none
+PASS 22 n=27: cycles 317, |K| 92, max distance 1, missing none
+PASS 22 n=28: cycles 543, |K| 523, max distance 2, missing none
+PASS 22 n=29: cycles 672, |K| 61, max distance 1, missing none
+PASS 22 n=30: cycles 945, |K| 1, max distance 1, missing 001, 010, 011, 100, 101, 110, 111
+
+=== rule 37
+PASS 37 n=8: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=9: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=10: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=11: k* = 0, missing none (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=12: k* = 0, missing none (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=13: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=14: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=15: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=16: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=17: k* = 0, missing none (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=18: k* = 0, missing none (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=19: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=20: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=21: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=22: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=23: k* = 0, missing none (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=24: k* = 0, missing none (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=25: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=26: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=27: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=28: k* = >=1, missing 010, 101 (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=29: k* = 0, missing none (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37 n=30: k* = 0, missing none (claim: k* = 0 iff n = 0, 5 mod 6, else exactly 010, 101 missing)
+PASS 37: uniform 2-cycle outside K at every n = 23..30
+PASS 37 n=23: cycles 3293, |K| 3085 (table (3293, 3085))
+PASS 37 n=24: cycles 4870, |K| 4638 (table (4870, 4638))
+PASS 37 n=25: cycles 7076, |K| 3325 (table (7076, 3325))
+PASS 37 n=26: cycles 10388, |K| 5694 (table (10388, 5694))
+PASS 37 n=27: cycles 15249, |K| 9414 (table (15249, 9414))
+PASS 37 n=28: cycles 22329, |K| 1155 (table (22329, 1155))
+PASS 37 n=29: cycles 32679, |K| 24065 (table (32679, 24065))
+PASS 37 n=30: cycles 47861, |K| 37507 (table (47861, 37507))
+
+=== rule 45
+PASS 45 n=8: k* >= 1 (claim) -- closed 1, missing 001, 010, 011, 100, 101, 110
+PASS 45 n=9: one closed class, k* = 0 (claim 0)
+PASS 45 n=10: one closed class, k* = 0 (claim 0)
+PASS 45 n=11: one closed class, k* = 0 (claim 0)
+PASS 45 n=12: one closed class, k* = 0 (claim 0)
+PASS 45 n=13: one closed class, k* = 0 (claim 0)
+PASS 45 n=14: one closed class, k* = 0 (claim 0)
+PASS 45 n=15: one closed class, k* = 0 (claim 0)
+PASS 45 n=16: one closed class, k* = 0 (claim 0)
+PASS 45 n=17: one closed class, k* = 0 (claim 0)
+PASS 45 n=18: one closed class, k* = 0 (claim 0)
+PASS 45 n=19: one closed class, k* = 0 (claim 0)
+PASS 45 n=20: one closed class, k* = 0 (claim 0)
+PASS 45 n=21: one closed class, k* = 0 (claim 0)
+PASS 45 n=22: one closed class, k* = 0 (claim 0)
+PASS 45 n=23: one closed class, k* = 0 (claim 0)
+PASS 45 n=24: one closed class, k* = 0 (claim 0)
+PASS 45 n=26: one closed class, k* = 0 (claim 0)
+PASS 45 n=28: one closed class, k* = 0 (claim 0)
+PASS 45 n=30: one closed class, k* = 0 (claim 0)
+PASS 45: uniform 2-cycle in K at 24 (True), not at 26, 28, 30 (False, False, False), not at 18 (False), at 22 (True)
+PASS 45 n=24: cycles 4411, |K| 4409, periodic states 1868458 (table (4411, 4409))
+PASS 45 n=26: cycles 1353, |K| 1348, periodic states 887616 (table (1353, 1348))
+PASS 45 n=28: cycles 6127, |K| 6124, periodic states 4250500 (table (6127, 6124))
+PASS 45 n=30: cycles 23528, |K| 23525, periodic states 42915036 (table (23528, 23525))
+
+=== rule 73
+PASS 73 n=8: k* = 0 (claim: k* = 0, since k* >= 1 only at 4, 6, 9)
+PASS 73 n=9: missing code on K = 111 (claim 111)
+PASS 73 n=10: one closed class, k* = 0 (claim 0)
+PASS 73 n=11: one closed class, k* = 0 (claim 0)
+PASS 73 n=12: one closed class, k* = 0 (claim 0)
+PASS 73 n=13: one closed class, k* = 0 (claim 0)
+PASS 73 n=14: one closed class, k* = 0 (claim 0)
+PASS 73 n=15: one closed class, k* = 0 (claim 0)
+PASS 73 n=16: one closed class, k* = 0 (claim 0)
+PASS 73 n=17: one closed class, k* = 0 (claim 0)
+PASS 73 n=18: one closed class, k* = 0 (claim 0)
+PASS 73 n=19: one closed class, k* = 0 (claim 0)
+PASS 73 n=20: one closed class, k* = 0 (claim 0)
+PASS 73 n=21: one closed class, k* = 0 (claim 0)
+PASS 73 n=22: one closed class, k* = 0 (claim 0)
+PASS 73 n=23: one closed class, k* = 0 (claim 0)
+PASS 73 n=24: one closed class, k* = 0 (claim 0)
+PASS 73 n=25: one closed class, k* = 0 (claim 0)
+PASS 73 n=26: one closed class, k* = 0 (claim 0)
+PASS 73 n=27: one closed class, k* = 0 (claim 0)
+PASS 73 n=28: one closed class, k* = 0 (claim 0)
+PASS 73 n=29: one closed class, k* = 0 (claim 0)
+PASS 73 n=30: one closed class, k* = 0 (claim 0)
+PASS 73: uniform 2-cycle outside K exactly at [9, 22, 23, 30] among n = 9..30 (claimed [9, 22, 23, 30])
+PASS 73 n=23: cycles 22035, |K| 22034 (table (22035, 22034))
+PASS 73 n=24: cycles 34354, |K| 34110 (table (34354, 34110))
+PASS 73 n=25: cycles 52908, |K| 52858 (table (52908, 52858))
+PASS 73 n=26: cycles 87075, |K| 87075 (table (87075, 87075))
+PASS 73 n=27: cycles 139216, |K| 139216 (table (139216, 139216))
+PASS 73 n=28: cycles 221105, |K| 221101 (table (221105, 221101))
+PASS 73 n=29: cycles 353018, |K| 352380 (table (353018, 352380))
+PASS 73 n=30: cycles 570829, |K| 570718 (table (570829, 570718))
+PASS COMPUTED file: exactly one closed class at every computed (rule, n) (22: n=3..30; 37, 45, 73: n=8..30); exceptions []
+
+239 checks, 0 FAIL

@@ -1,0 +1,36 @@
+selftest: step against cell-by-cell rule 26, n = 3..64, 124000 states, 0 mismatches
+seed2 n 8: states F^t(e_0)+e_j (0<=t<=n/2): 40, ending on a cycle with 111: 0, largest period met 8; F^(n/2) e_0 == 0: 1
+   F^(n/2)(e_0) = 0
+seed2 n 16: states F^t(e_0)+e_j (0<=t<=n/2): 144, ending on a cycle with 111: 0, largest period met 16; F^(n/2) e_0 == 0: 1
+   F^(n/2)(e_0) = 0
+seed2 n 32: states F^t(e_0)+e_j (0<=t<=n/2): 544, ending on a cycle with 111: 0, largest period met 32; F^(n/2) e_0 == 0: 1
+   F^(n/2)(e_0) = 0
+seed2 n 64: states F^t(e_0)+e_j (0<=t<=n/2): 2112, ending on a cycle with 111: 0, largest period met 64; F^(n/2) e_0 == 0: 1
+   F^(n/2)(e_0) = 0
+carrier n 8 r 1 pow2 1: x domain 1, x periodic 1 (period 8, all states domain 1, cycle has 111 0, chi 2); y periodic 1 (period 16, cycle has 111 1, chi 4); cycles differ 1  OK
+carrier n 14 r 3 pow2 0: x domain 1, x periodic 1 (period 28, all states domain 1, cycle has 111 0, chi 4); y periodic 1 (period 28, cycle has 111 1, chi 6); cycles differ 1  OK
+carrier n 20 r 5 pow2 0: x domain 1, x periodic 1 (period 20, all states domain 1, cycle has 111 0, chi 6); y periodic 1 (period 40, cycle has 111 1, chi 8); cycles differ 1  OK
+carrier n 26 r 7 pow2 0: x domain 1, x periodic 1 (period 52, all states domain 1, cycle has 111 0, chi 8); y periodic 1 (period 52, cycle has 111 1, chi 10); cycles differ 1  OK
+carrier n 32 r 9 pow2 1: x domain 1, x periodic 1 (period 32, all states domain 1, cycle has 111 0, chi 10); y periodic 1 (period 64, cycle has 111 1, chi 12); cycles differ 1  OK
+carrier n 38 r 11 pow2 0: x domain 1, x periodic 1 (period 76, all states domain 1, cycle has 111 0, chi 12); y periodic 1 (period 76, cycle has 111 1, chi 14); cycles differ 1  OK
+carrier n 44 r 13 pow2 0: x domain 1, x periodic 1 (period 44, all states domain 1, cycle has 111 0, chi 14); y periodic 1 (period 88, cycle has 111 1, chi 16); cycles differ 1  OK
+carrier n 50 r 15 pow2 0: x domain 1, x periodic 1 (period 100, all states domain 1, cycle has 111 0, chi 16); y periodic 1 (period 100, cycle has 111 1, chi 18); cycles differ 1  OK
+carrier n 56 r 17 pow2 0: x domain 1, x periodic 1 (period 56, all states domain 1, cycle has 111 0, chi 18); y periodic 1 (period 112, cycle has 111 1, chi 20); cycles differ 1  OK
+carrier n 62 r 19 pow2 0: x domain 1, x periodic 1 (period 124, all states domain 1, cycle has 111 0, chi 20); y periodic 1 (period 124, cycle has 111 1, chi 22); cycles differ 1  OK
+fam2 n 64 maxfree 3: domain states 149760, flips 9584640, ending on a cycle with 111: 0, largest period met 64
+rand n 14: 20000 random domain states, 280000 flips, ending on a cycle with 111: 951, largest period met 56
+   hit cycle (least state over the cycle and its rotations, cell 0 first): 11100100100100
+rand n 22: 20000 random domain states, 440000 flips, ending on a cycle with 111: 6, largest period met 176
+   hit cycle (least state over the cycle and its rotations, cell 0 first): 1101011000010100110000
+rand n 28: 20000 random domain states, 560000 flips, ending on a cycle with 111: 0, largest period met 112
+rand n 32: 200000 random domain states, 6400000 flips, ending on a cycle with 111: 61, largest period met 64
+   hit cycle (least state over the cycle and its rotations, cell 0 first): 11100100100100100100100100100100
+rand n 34: 200000 random domain states, 6800000 flips, ending on a cycle with 111: 0, largest period met 272
+rand n 36: 200000 random domain states, 7200000 flips, ending on a cycle with 111: 0, largest period met 288
+rand n 38: 200000 random domain states, 7600000 flips, ending on a cycle with 111: 11, largest period met 1022
+   hit cycle (least state over the cycle and its rotations, cell 0 first): 11100100100100100100100100100100100100
+rand n 40: 200000 random domain states, 8000000 flips, ending on a cycle with 111: 0, largest period met 160
+rand n 42: 200000 random domain states, 8400000 flips, ending on a cycle with 111: 0, largest period met 672
+rand n 46: 200000 random domain states, 9200000 flips, ending on a cycle with 111: 0, largest period met 4094
+rand n 64: 4000000 random domain states, 256000000 flips, ending on a cycle with 111: 0, largest period met 64
+rand 64: 82 s

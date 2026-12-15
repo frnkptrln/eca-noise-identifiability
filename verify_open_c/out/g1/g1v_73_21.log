@@ -1,0 +1,4 @@
+rule 73 n 21: labels done, 8208 cycles, 44378 periodic states, 0.0 s
+flags done 0.0 s
+edges done: 244608 edges, 0.0 s
+done 0.0 s total

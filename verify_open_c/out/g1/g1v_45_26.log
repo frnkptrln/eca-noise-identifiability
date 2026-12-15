@@ -1,0 +1,4 @@
+rule 45 n 26: labels done, 1353 cycles, 887616 periodic states, 5.5 s
+flags done 0.0 s
+edges done: 45280 edges, 0.5 s
+done 5.9 s total

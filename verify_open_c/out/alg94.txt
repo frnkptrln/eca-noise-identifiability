@@ -1,0 +1,38 @@
+n 14 e 0 q 7 bits(N) 3 A1 True A2 True A3 True A4 True
+n 20 e 1 q 5 bits(N) 4 A1 True A2 True A3 True A4 True
+n 26 e 0 q 13 bits(N) 12 A1 True A2 True A3 True A4 True
+n 38 e 0 q 19 bits(N) 18 A1 True A2 True A3 True A4 True
+n 44 e 1 q 11 bits(N) 10 A1 True A2 True A3 True A4 True
+n 50 e 0 q 25 bits(N) 20 A1 True A2 True A3 True A4 True
+n 56 e 2 q 7 bits(N) 3 A1 True A2 True A3 True A4 True
+n 62 e 0 q 31 bits(N) 5 A1 True A2 True A3 True A4 True
+n 68 e 1 q 17 bits(N) 8 A1 True A2 True A3 True A4 True
+n 74 e 0 q 37 bits(N) 36 A1 True A2 True A3 True A4 True
+n 80 e 3 q 5 bits(N) 4 A1 True A2 True A3 True A4 True
+n 86 e 0 q 43 bits(N) 14 A1 True A2 True A3 True A4 True
+n 92 e 1 q 23 bits(N) 11 A1 True A2 True A3 True A4 True
+n 98 e 0 q 49 bits(N) 21 A1 True A2 True A3 True A4 True
+n 104 e 2 q 13 bits(N) 12 A1 True A2 True A3 True A4 True
+n 110 e 0 q 55 bits(N) 20 A1 True A2 True A3 True A4 True
+n 116 e 1 q 29 bits(N) 28 A1 True A2 True A3 True A4 True
+n 122 e 0 q 61 bits(N) 60 A1 True A2 True A3 True A4 True
+n 134 e 0 q 67 bits(N) 66 A1 True A2 True A3 True A4 True
+n 140 e 1 q 35 bits(N) 12 A1 True A2 True A3 True A4 True
+n 146 e 0 q 73 bits(N) 9 A1 True A2 True A3 True A4 True
+n 152 e 2 q 19 bits(N) 18 A1 True A2 True A3 True A4 True
+n 158 e 0 q 79 bits(N) 39 A1 True A2 True A3 True A4 True
+n 164 e 1 q 41 bits(N) 20 A1 True A2 True A3 True A4 True
+n 170 e 0 q 85 bits(N) 8 A1 True A2 True A3 True A4 True
+n 176 e 3 q 11 bits(N) 10 A1 True A2 True A3 True A4 True
+n 182 e 0 q 91 bits(N) 12 A1 True A2 True A3 True A4 True
+n 188 e 1 q 47 bits(N) 23 A1 True A2 True A3 True A4 True
+n 194 e 0 q 97 bits(N) 48 A1 True A2 True A3 True A4 True
+n 200 e 2 q 25 bits(N) 20 A1 True A2 True A3 True A4 True
+A1-A4: 162 ring sizes n = 6k+2 <= 1000 (not powers of two), 0 failures
+A5 n 14: set (3.2) by brute force = [0, 7]
+A5 n 20: set (3.2) by brute force = [0, 10]
+A5 n 26: set (3.2) by brute force = [0, 13]
+A5 n 38: set (3.2) by brute force = [0, 19]
+A5 n 44: set (3.2) by brute force = [0, 22]
+A5 n 50: set (3.2) by brute force = [0, 25]
+A5 n 56: set (3.2) by brute force = [0, 28]

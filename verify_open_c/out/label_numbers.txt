@@ -1,0 +1,28 @@
+lem:kzero: 2.2  (documents: 2.2, agree)
+lem:edge: 2.3  (documents: 2.3, agree)
+lem:closure: 2.6  (documents: 2.6, agree)
+thm:A: 2.8  (documents: 2.8, agree)
+94:thm:main: 3.43  (documents: 3.43, agree)
+94:rem:small: 3.44  (documents: 3.44, agree)
+94:lem:live: 3.35  (documents: 3.35, agree)
+26:def: 5.1  (documents: 5.1, agree)
+26:lem:chi: 5.3  (documents: 5.3, agree)
+26:lem:domain: 5.4  (documents: 5.4, agree)
+26:lem:parity: 5.6  (documents: 5.6, agree)
+26:thm:main: 5.7  (documents: 5.7, agree)
+26:prop:indices: 5.8  (documents: 5.8, agree)
+26:prop:even: 5.9  (documents: 5.9, agree)
+26:lem:kinds: B.2  (documents: B.2, agree)
+26:lem:carrier: B.3  (documents: B.3, agree)
+26:lem:domaingamma: B.5  (documents: B.5, agree)
+22:prop:seed: 6.3  (documents: 6.3, agree)
+22:prop:cond: 6.4  (documents: 6.4, agree)
+122:thm:checker: 6.7  (documents: 6.7, agree)
+122:cor:k: 6.8  (documents: 6.8, agree)
+94:thm:zero: 6.5
+94:thm:emptyK: 6.6
+94:lem:empty: 3.36
+26:lem:topar: B.6
+26:lem:oneparity: B.7
+26:lem:ancestors: B.1
+26:lem:codes: B.4

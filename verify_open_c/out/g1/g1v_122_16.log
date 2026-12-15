@@ -1,0 +1,4 @@
+rule 122 n 16: labels done, 80 cycles, 559 periodic states, 0.0 s
+flags done 0.0 s
+edges done: 1189 edges, 0.0 s
+done 0.0 s total

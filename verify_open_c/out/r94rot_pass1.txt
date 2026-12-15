@@ -1,0 +1,42 @@
+n 8 k 1 pow2 1 transient 4 period 1 |Stab| 8 Stab=0,1,2,... rotations_of_CZ 1 states_with_101 0 not_doubled 0 zero_states 1 distinct_rotations_of_y0 1 OK
+n 14 k 2 pow2 0 transient 1 period 14 |Stab| 2 Stab=0,7 rotations_of_CZ 7 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 14 OK
+n 20 k 3 pow2 0 transient 2 period 12 |Stab| 2 Stab=0,10 rotations_of_CZ 10 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 20 OK
+n 26 k 4 pow2 0 transient 1 period 126 |Stab| 2 Stab=0,13 rotations_of_CZ 13 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 26 OK
+n 32 k 5 pow2 1 transient 16 period 1 |Stab| 32 Stab=0,1,2,... rotations_of_CZ 1 states_with_101 0 not_doubled 0 zero_states 1 distinct_rotations_of_y0 1 OK
+n 38 k 6 pow2 0 transient 1 period 1022 |Stab| 2 Stab=0,19 rotations_of_CZ 19 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 38 OK
+n 44 k 7 pow2 0 transient 2 period 124 |Stab| 2 Stab=0,22 rotations_of_CZ 22 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 44 OK
+n 50 k 8 pow2 0 transient 1 period 2046 |Stab| 2 Stab=0,25 rotations_of_CZ 25 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 50 OK
+n 56 k 9 pow2 0 transient 4 period 56 |Stab| 2 Stab=0,28 rotations_of_CZ 28 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 56 OK
+n 62 k 10 pow2 0 transient 1 period 62 |Stab| 2 Stab=0,31 rotations_of_CZ 31 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 62 OK
+n 68 k 11 pow2 0 transient 2 period 60 |Stab| 2 Stab=0,34 rotations_of_CZ 34 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 68 OK
+n 74 k 12 pow2 0 transient 1 period 174762 |Stab| 2 Stab=0,37 rotations_of_CZ 37 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 74 OK
+n 80 k 13 pow2 0 transient 8 period 48 |Stab| 2 Stab=0,40 rotations_of_CZ 40 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 80 OK
+n 86 k 14 pow2 0 transient 1 period 254 |Stab| 2 Stab=0,43 rotations_of_CZ 43 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 86 OK
+n 92 k 15 pow2 0 transient 2 period 8188 |Stab| 2 Stab=0,46 rotations_of_CZ 46 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 92 OK
+n 98 k 16 pow2 0 transient 1 period 4194302 |Stab| 2 Stab=0,49 rotations_of_CZ 49 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 98 OK
+n 104 k 17 pow2 0 transient 4 period 504 |Stab| 2 Stab=0,52 rotations_of_CZ 52 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 104 OK
+n 110 k 18 pow2 0 transient 1 period 2097150 |Stab| 2 Stab=0,55 rotations_of_CZ 55 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 110 OK
+n 116 k 19 pow2 0 transient 2 period 65532 |Stab| 2 Stab=0,58 rotations_of_CZ 58 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 116 OK
+n 122 k 20: period not found within 200000000 steps (not followed)
+n 128 k 21 pow2 1 transient 64 period 1 |Stab| 128 Stab=0,1,2,... rotations_of_CZ 1 states_with_101 0 not_doubled 0 zero_states 1 distinct_rotations_of_y0 1 OK
+n 134 k 22: period not found within 200000000 steps (not followed)
+n 140 k 23 pow2 0 transient 2 period 16380 |Stab| 2 Stab=0,70 rotations_of_CZ 70 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 140 OK
+n 146 k 24 pow2 0 transient 1 period 1022 |Stab| 2 Stab=0,73 rotations_of_CZ 73 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 146 OK
+n 152 k 25 pow2 0 transient 4 period 4088 |Stab| 2 Stab=0,76 rotations_of_CZ 76 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 152 OK
+n 158 k 26: period not found within 200000000 steps (not followed)
+n 164 k 27 pow2 0 transient 2 period 4092 |Stab| 2 Stab=0,82 rotations_of_CZ 82 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 164 OK
+n 170 k 28 pow2 0 transient 1 period 510 |Stab| 2 Stab=0,85 rotations_of_CZ 85 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 170 OK
+n 176 k 29 pow2 0 transient 8 period 496 |Stab| 2 Stab=0,88 rotations_of_CZ 88 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 176 OK
+n 182 k 30 pow2 0 transient 1 period 8190 |Stab| 2 Stab=0,91 rotations_of_CZ 91 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 182 OK
+n 188 k 31 pow2 0 transient 2 period 33554428 |Stab| 2 Stab=0,94 rotations_of_CZ 94 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 188 OK
+n 194 k 32 pow2 0 transient 1 period 33554430 |Stab| 2 Stab=0,97 rotations_of_CZ 97 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 194 OK
+n 200 k 33 pow2 0 transient 4 period 8184 |Stab| 2 Stab=0,100 rotations_of_CZ 100 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 200 OK
+n 206 k 34: period not found within 200000000 steps (not followed)
+n 212 k 35: period not found within 200000000 steps (not followed)
+n 218 k 36 pow2 0 transient 1 period 524286 |Stab| 2 Stab=0,109 rotations_of_CZ 109 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 218 OK
+n 224 k 37 pow2 0 transient 16 period 224 |Stab| 2 Stab=0,112 rotations_of_CZ 112 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 224 OK
+n 230 k 38: period not found within 200000000 steps (not followed)
+n 236 k 39: period not found within 200000000 steps (not followed)
+n 242 k 40: period not found within 200000000 steps (not followed)
+n 248 k 41 pow2 0 transient 4 period 248 |Stab| 2 Stab=0,124 rotations_of_CZ 124 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 248 OK
+n 254 k 42 pow2 0 transient 1 period 254 |Stab| 2 Stab=0,127 rotations_of_CZ 127 states_with_101 0 not_doubled 0 zero_states 0 distinct_rotations_of_y0 254 OK
