@@ -1,0 +1,1 @@
+SUMMARY mode=domrand n=42 samples=200000 orbits=8400000 undetermined=0 ends_on_111=0 distinct_111_cycles=0

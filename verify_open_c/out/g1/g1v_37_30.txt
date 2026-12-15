@@ -1,0 +1,17 @@
+rule 37
+n 30
+states 1073741824
+periodic 99139
+cycles 47861
+edges 1555578
+sccs 7
+closed 1
+closedclass 0 size 37507 codes 255 zero 0 one 0 cb 0 w 0 some111 1
+zero_cycle 0
+maxdist0 0
+unreach0 47860
+mixed101 111
+time_labels 12.4
+time_flags 0.0
+time_edges 0.1
+time_rest 0.0

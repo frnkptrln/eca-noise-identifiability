@@ -1,0 +1,4 @@
+SUMMARY mode=seed2 n=22 transient=1 period=62 orbits=1386 undetermined=0 ends_on_111=0 distinct_111_cycles=0
+SUMMARY mode=dom2 n=22 fmax=4 domain_states=3474 not_domain=0 orbits=76428 undetermined=0 ends_on_111=0 distinct_111_cycles=0
+HIT canon=000000000003286b period=33 chi=6 start=0000000000258358 cell=14
+SUMMARY mode=domrand n=22 samples=20000 orbits=440000 undetermined=0 ends_on_111=8 distinct_111_cycles=1

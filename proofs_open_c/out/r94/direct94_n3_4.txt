@@ -1,0 +1,13 @@
+rule=94 n=3 cycles=4 gamma_min=3
+  cycle 0: states ['000'] gamma=3  SELECTED
+  cycle 1: states ['110'] gamma=4
+  cycle 2: states ['101'] gamma=4
+  cycle 3: states ['011'] gamma=4
+  V matrix: [[0, 2, 2, 2], [1, 0, 2, 2], [1, 2, 0, 2], [1, 2, 2, 0]]
+  k_v (codes 000..111): [0, 1, 1, 1, 1, 1, 1, 1]  k*=1
+rule=94 n=4 cycles=3 gamma_min=2
+  cycle 0: states ['0000'] gamma=3
+  cycle 1: states ['0101'] gamma=2  SELECTED
+  cycle 2: states ['1010'] gamma=2  SELECTED
+  V matrix: [[0, 1, 1], [2, 0, 1], [2, 1, 0]]
+  k_v (codes 000..111): [1, 1, 0, 1, 1, 0, 1, 1]  k*=1

@@ -1,0 +1,28 @@
+rule 26
+n 28
+states 268435456
+periodic 8654031
+cycles 164709
+edges 17398325
+sccs 3
+closed 1
+closedclass 0 size 164686 codes 127 zero 1 one 0 cb 0 w 0 some111 0
+zero_cycle 0
+maxdist0 6
+unreach0 0
+mixed101 12315
+mixedDom 0
+chi_nonconst 0
+chi_viol 0
+maxchirise 2
+flips_no111_to_111 0
+flips_no111_to_111_create111_at_once 0
+edges_no111_to_111 0
+edges_no111_to_111_from_domain 0
+edges_no111_to_111_from_EO 0
+edges_no111_to_111_from_other 0
+example26 
+time_labels 3.0
+time_flags 1.7
+time_edges 6.5
+time_rest 0.4

@@ -1,0 +1,8 @@
+n=24 cycles=33606 types={'zero': 1, 'EO': 69, 'domain': 33524, '111': 12} in_closed_class={'zero': 1, 'EO': 69, 'domain': 33524}
+cycles without 111 outside the closed class: 0
+chi on the cycles with 111: [(8, 2), (12, 10)]
+chi on the cycles with 111 in the closed class: []
+edges from cycles without 111 into cycles with 111: 0 (by source type {}); target cycles: 0
+witnesses replayed: 0, failed: 0
+RESULT n=24 power_of_two=False cycle_with_111_in_closed_class=False edge_from_no111_into_111=False
+ALL OK

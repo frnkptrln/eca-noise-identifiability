@@ -1,0 +1,10 @@
+S94a n=3: cycles [['000'], ['011'], ['101'], ['110']]; G1 edges [('011', '000'), ('101', '000'), ('110', '000')]
+S94a n=4: cycles [['0000'], ['0101'], ['1010']]; G1 edges [('0000', '0101'), ('0000', '1010'), ('0101', '1010'), ('1010', '0101')]
+S94b: Step 1 identities (F and sigma on doubled words), even n = 4..60, 2900 images: 0 mismatches
+S26 n=14: C_y in K True, C_x in K True, C_y has 111 True, C_x has 111 False, periods 28, 28: OK
+S26 n=20: C_y in K True, C_x in K True, C_y has 111 True, C_x has 111 False, periods 40, 20: OK
+S26 n=26: C_y in K True, C_x in K True, C_y has 111 True, C_x has 111 False, periods 52, 52: OK
+S122a: odd n = 3..401, the orbit of e_0 (with the state 0) contains all eight codes; failures: []
+S122a: bit-parallel rule 122 equals the rule table on all states of n = 5, 8, 13: True
+S122b: even n = 4..200, F^(n/2-1)(e_0) is a checkerboard state; failures: []
+S122c: 4 | n, n = 4..200, F W = sigma^2 W and F^2 W = W; failures: []

@@ -1,0 +1,4 @@
+rule 94 n 7: labels done, 22 cycles, 43 periodic states, 0.0 s
+flags done 0.0 s
+edges done: 147 edges, 0.0 s
+done 0.0 s total

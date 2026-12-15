@@ -1,0 +1,19 @@
+rule 94
+n 30
+states 1073741824
+periodic 1345967
+cycles 393722
+edges 11941866
+sccs 1116
+closed 3
+closedclass 0 size 1 codes 104 zero 0 one 0 cb 0 w 0 some111 0
+closedclass 1 size 1 codes 104 zero 0 one 0 cb 0 w 0 some111 0
+closedclass 2 size 1 codes 104 zero 0 one 0 cb 0 w 0 some111 0
+zero_cycle 0
+maxdist0 0
+unreach0 393721
+mixed101 0
+time_labels 15.9
+time_flags 0.1
+time_edges 0.9
+time_rest 0.3

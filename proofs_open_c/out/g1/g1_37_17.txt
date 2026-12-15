@@ -1,0 +1,10 @@
+rule=37
+n=17
+cycles=349
+periodic_states=1090
+edges=7002
+sccs=2
+closed_classes=1
+closed_class_0: scc=0 size=348 codes=01234567
+special_zero: periodic=1 cycle=0 len=2 closed=0
+special_ones: periodic=1 cycle=0 len=2 closed=0
