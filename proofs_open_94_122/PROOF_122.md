@@ -253,7 +253,8 @@ the child sets) on all states for n <= 14. The successor sequence around a whole
 Theorem C there is no cycle on which it could be observed). Theorem C as a whole is tested by brute force for n = 3..24 (Table 2: the only
 periodic states with 010 are the two checkerboards, at every even n; none at odd n). The reduction "we may assume
 r = 1" uses the reflection symmetry of rule 122; for a rule without that symmetry the argument would need the mirror
-lemmas written out. No reader other than the author has checked the proof; nothing is formalised.
+lemmas written out. No reader other than the author has checked the proof (the state before the independent verification
+of 8 December 2026, `VERIFICATION_open_94_122.md`; see the header); nothing is formalised.
 
 For Lemma S the delicate point is the bookkeeping at the two ends of the exterior and its last cell; the explicit form
 is tested at every step for all odd n = 3..601 and n = 1023, 2047, 4095, 8191 (`scripts/09_seed_122_odd.py`, Table 5).
