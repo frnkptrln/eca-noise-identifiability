@@ -1,0 +1,12 @@
+rule=73
+n=14
+cycles=327
+periodic_states=1374
+edges=5527
+sccs=3
+closed_classes=1
+closed_class_0: scc=0 size=299 codes=01234567
+special_zero: periodic=1 cycle=0 len=2 closed=1
+special_ones: periodic=1 cycle=0 len=2 closed=1
+special_cb_odd: periodic=0 cycle=0 len=2 closed=1
+special_cb_even: periodic=0 cycle=0 len=2 closed=1

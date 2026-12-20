@@ -1,0 +1,2 @@
+HIT canon=0000000024924927 period=64 chi=12 start=00000000b6db1b6d cell=13
+SUMMARY mode=domrand n=32 samples=200000 orbits=6400000 undetermined=0 ends_on_111=60 distinct_111_cycles=1

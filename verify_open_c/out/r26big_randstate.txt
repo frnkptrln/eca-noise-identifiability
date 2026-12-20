@@ -1,0 +1,4 @@
+randstate n 64 density 3/16: 200000 random states, ending on a cycle with 111: 0, largest period met 64
+randstate n 64 density 8/16: 200000 random states, ending on a cycle with 111: 0, largest period met 64
+randstate n 22 density 8/16: 200000 random states, ending on a cycle with 111: 147, largest period met 176
+randstate n 16 density 8/16: 200000 random states, ending on a cycle with 111: 303, largest period met 32

@@ -1,0 +1,4 @@
+rule 22 n 9: labels done, 10 cycles, 37 periodic states, 0.0 s
+flags done 0.0 s
+edges done: 90 edges, 0.0 s
+done 0.0 s total

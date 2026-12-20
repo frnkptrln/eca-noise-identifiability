@@ -1,0 +1,46 @@
+n 8: cycles 10; flips from cycles without 111 into cycles with 111: 24; creating 111 at once: 24 (kind A 8, B 8, C 8); not at once: 0
+n 8: edges into cycles with 111: 8; edges having a witness that creates 111 at once: 8
+  edge 0: source rep 10010001 (period 8) -> target rep 11100100 (period 16, chi 4) witness creating 111 at once: 1
+  edge 1: source rep 10010000 (period 8) -> target rep 11100100 (period 16, chi 4) witness creating 111 at once: 1
+  edge 2: source rep 10110000 (period 8) -> target rep 11100100 (period 16, chi 4) witness creating 111 at once: 1
+  edge 3: source rep 11001000 (period 8) -> target rep 11100100 (period 16, chi 4) witness creating 111 at once: 1
+  edge 4: source rep 01001000 (period 8) -> target rep 11100100 (period 16, chi 4) witness creating 111 at once: 1
+  edge 5: source rep 10000101 (period 8) -> target rep 11100100 (period 16, chi 4) witness creating 111 at once: 1
+  edge 6: source rep 11011000 (period 8) -> target rep 11100100 (period 16, chi 4) witness creating 111 at once: 1
+  edge 7: source rep 10100100 (period 8) -> target rep 11100100 (period 16, chi 4) witness creating 111 at once: 1
+n 14: cycles 76; flips from cycles without 111 into cycles with 111: 42; creating 111 at once: 42 (kind A 14, B 14, C 14); not at once: 0
+n 14: edges into cycles with 111: 4; edges having a witness that creates 111 at once: 4
+  edge 0: source rep 00101001001001 (period 28) -> target rep 00100111001001 (period 28, chi 6) witness creating 111 at once: 1
+  edge 1: source rep 00100101011001 (period 28) -> target rep 00100111001001 (period 28, chi 6) witness creating 111 at once: 1
+  edge 2: source rep 01001000010010 (period 28) -> target rep 00100111001001 (period 28, chi 6) witness creating 111 at once: 1
+  edge 3: source rep 00100100011001 (period 28) -> target rep 00100111001001 (period 28, chi 6) witness creating 111 at once: 1
+n 20: cycles 2816; flips from cycles without 111 into cycles with 111: 60; creating 111 at once: 60 (kind A 20, B 20, C 20); not at once: 0
+n 20: edges into cycles with 111: 8; edges having a witness that creates 111 at once: 8
+  edge 0: source rep 10010101100100100100 (period 20) -> target rep 10010011100100100100 (period 40, chi 8) witness creating 111 at once: 1
+  edge 1: source rep 01001000010010010010 (period 20) -> target rep 10010011100100100100 (period 40, chi 8) witness creating 111 at once: 1
+  edge 2: source rep 10101100100100100100 (period 20) -> target rep 10010011100100100100 (period 40, chi 8) witness creating 111 at once: 1
+  edge 3: source rep 10010010010000100100 (period 20) -> target rep 10010011100100100100 (period 40, chi 8) witness creating 111 at once: 1
+  edge 4: source rep 01010110010010010010 (period 20) -> target rep 10010011100100100100 (period 40, chi 8) witness creating 111 at once: 1
+  edge 5: source rep 01001001001010110010 (period 20) -> target rep 10010011100100100100 (period 40, chi 8) witness creating 111 at once: 1
+  edge 6: source rep 10010010000100100100 (period 20) -> target rep 10010011100100100100 (period 40, chi 8) witness creating 111 at once: 1
+  edge 7: source rep 10010010010001100100 (period 20) -> target rep 10010011100100100100 (period 40, chi 8) witness creating 111 at once: 1
+  flip without 111 at once: y=0010000011010110000101 cell=3 y+e_j=0011000011010110000101 chi(y)=4 -> target rep 1101011000010100110000 period 33
+  flip without 111 at once: y=0000110101100001010010 cell=21 y+e_j=0000110101100001010011 chi(y)=4 -> target rep 1101011000010100110000 period 33
+  flip without 111 at once: y=1101011000010100100000 cell=17 y+e_j=1101011000010100110000 chi(y)=4 -> target rep 1101011000010100110000 period 33
+  flip without 111 at once: y=0110000101001000001101 cell=13 y+e_j=0110000101001100001101 chi(y)=4 -> target rep 1101011000010100110000 period 33
+  flip without 111 at once: y=0001010010000011010110 cell=9 y+e_j=0001010011000011010110 chi(y)=4 -> target rep 1101011000010100110000 period 33
+  flip without 111 at once: y=0100100000110101100001 cell=5 y+e_j=0100110000110101100001 chi(y)=4 -> target rep 1101011000010100110000 period 33
+n 22: cycles 3695; flips from cycles without 111 into cycles with 111: 66; creating 111 at once: 44 (kind A 22, B 22, C 0); not at once: 22
+n 22: edges into cycles with 111: 4; edges having a witness that creates 111 at once: 4
+  edge 0: source rep 0001010100100011010110 (period 44) -> target rep 1101011000010100110000 (period 33, chi 6) witness creating 111 at once: 1
+  edge 1: source rep 0000101010010001101011 (period 44) -> target rep 0100011101001100001010 (period 33, chi 6) witness creating 111 at once: 1
+  edge 2: source rep 0101100001010001100011 (period 44) -> target rep 1101011000010100110000 (period 33, chi 6) witness creating 111 at once: 1
+  edge 3: source rep 1011000010100100010110 (period 44) -> target rep 0100011101001100001010 (period 33, chi 6) witness creating 111 at once: 1
+witness 22: y periodic 1 (cycle has 111: 0), y+e_4 has 111 at cells 3,4,5: 1; target period 33, chi 6, has111 1; least state over the cycle and its rotations (cell 0 first): 1101011000010100110000  (claimed 1101011000010100110000)
+witness 22: y returns to itself after 44 steps
+n 26: cycles 28748; flips from cycles without 111 into cycles with 111: 78; creating 111 at once: 78 (kind A 26, B 26, C 26); not at once: 0
+n 26: edges into cycles with 111: 4; edges having a witness that creates 111 at once: 4
+  edge 0: source rep 00010010010010010010010010 (period 52) -> target rep 01001001110010010010010010 (period 52, chi 10) witness creating 111 at once: 1
+  edge 1: source rep 00001001001001001001001001 (period 52) -> target rep 01001001110010010010010010 (period 52, chi 10) witness creating 111 at once: 1
+  edge 2: source rep 10010010010101100100100100 (period 52) -> target rep 01001001110010010010010010 (period 52, chi 10) witness creating 111 at once: 1
+  edge 3: source rep 01001010110010010010010010 (period 52) -> target rep 01001001110010010010010010 (period 52, chi 10) witness creating 111 at once: 1

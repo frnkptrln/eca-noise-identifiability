@@ -1,0 +1,13 @@
+n=8 cycles=10 types={'zero': 1, 'domain': 8, '111': 1} in_closed_class={'zero': 1}
+chi on the cycles with 111: [(4, 1)]
+chi on the cycles with 111 in the closed class: []
+edges from cycles without 111 into cycles with 111: 8 (by source type {'domain': 8}); target cycles: 1
+  witness: source domain y=10010001 cell=6 -> 111-cycle canon=11100100 period=16 chi=4 in_closed=0
+  witness: source domain y=01000110 cell=4 -> 111-cycle canon=11100100 period=16 chi=4 in_closed=0
+  witness: source domain y=00101001 cell=3 -> 111-cycle canon=11100100 period=16 chi=4 in_closed=0
+  witness: source domain y=11001000 cell=7 -> 111-cycle canon=11100100 period=16 chi=4 in_closed=0
+  witness: source domain y=00100011 cell=5 -> 111-cycle canon=11100100 period=16 chi=4 in_closed=0
+  witness: source domain y=01001001 cell=0 -> 111-cycle canon=11100100 period=16 chi=4 in_closed=0
+witnesses replayed: 8, failed: 0
+RESULT n=8 power_of_two=True cycle_with_111_in_closed_class=False edge_from_no111_into_111=True
+ALL OK

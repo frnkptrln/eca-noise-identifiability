@@ -1,0 +1,2 @@
+(a) mechanisms.csv: 105 rows compared (rules [22, 26, 37, 45, 73, 94, 122]), disagreements: 0; rows without g1_closed (only cycles, n_selected, k* compared): [(45, 9), (45, 11), (45, 13), (45, 15), (45, 17), (45, 19), (45, 21)]
+(b) author's out/g1 files: 163 (rule, n) compared on cycles, periodic states, edges, SCCs, closed classes (sizes, codes); disagreements: 0

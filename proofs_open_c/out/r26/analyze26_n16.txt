@@ -1,0 +1,7 @@
+n=16 cycles=552 types={'zero': 1, 'domain': 548, '111': 3} in_closed_class={'zero': 1}
+chi on the cycles with 111: [(8, 3)]
+chi on the cycles with 111 in the closed class: []
+edges from cycles without 111 into cycles with 111: 0 (by source type {}); target cycles: 0
+witnesses replayed: 0, failed: 0
+RESULT n=16 power_of_two=True cycle_with_111_in_closed_class=False edge_from_no111_into_111=False
+ALL OK

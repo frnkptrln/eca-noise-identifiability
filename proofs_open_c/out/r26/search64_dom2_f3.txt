@@ -1,0 +1,1 @@
+SUMMARY mode=dom2 n=64 fmax=3 domain_states=149760 not_domain=0 orbits=9584640 undetermined=0 ends_on_111=0 distinct_111_cycles=0

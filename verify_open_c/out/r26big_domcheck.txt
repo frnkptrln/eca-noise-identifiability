@@ -1,0 +1,4 @@
+domcheck n 14: 20000 generated states, 0 not (domain, periodic, without 111)
+domcheck n 22: 20000 generated states, 0 not (domain, periodic, without 111)
+domcheck n 32: 20000 generated states, 0 not (domain, periodic, without 111)
+domcheck n 64: 20000 generated states, 0 not (domain, periodic, without 111)
