@@ -316,6 +316,8 @@ install Lean in its sandbox.
 weaker, one difference that had to be stated (values at n ≤ 2, item 4 below) and seven points of wording and
 missing checks. They are worked in here; what was changed is listed at the top of that file. The changes made
 afterwards (four new statements, one renamed, comments) were checked by Lean and were not read by a second reader.
+(State of 26 November 2026. The four new statements and the renamed one were read on 27 November: see the line "Checked"
+of `VERIFICATION_lean_rule154.md`. This note was added on 21 December 2026.)
 
 ### What is proved
 
@@ -634,6 +636,8 @@ of the Lean code.
 **The proofs are checked by Lean. The statement files have not been read against the paper by an independent
 reader.** Until that is done, "formalized" below means: the author of the Lean code says that the statement is
 the paper's, with the differences listed.
+(State of the writing. The reading was done afterwards, on 8 December 2026: see "Independent reading" at the end of
+this file. This note was added on 21 December 2026.)
 
 Paper labels are used instead of numbers (`43:lem:R`, …), because the numbering was not available in this
 session. With this part, part (b) of the main theorem of the paper (Theorem 3.1(b), which is `43:thm:main`) is

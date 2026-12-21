@@ -752,6 +752,11 @@ and the cycles without 101 of class 94, the partial results named in the notes a
 5.3 to 5.5 (`proofs_open_35_22/PROOF_22.md`, `proofs_open_94_122/`). For classes 43 and 142, class 94 at 3 ∤ n
 and rule 26 see `paper/ring_size_paper.pdf`. What is still not proved is stated in those files.
 
+Note of 21 December 2026, added by Claude. Proved on 15 December 2026 (`proofs_open_c/`, verified in
+`VERIFICATION_open_c.md`): for class 94, k* = 1 at n = 3 and n = 4; for rule 122, k* <= 1 for every n >= 3 and k* = 1
+for every odd n; for rule 26, k* = 0 for n = 2 (mod 6) that is not a power of two. Section 6.2 of the paper lists what is
+open.
+
 **(a) Proved for all n.**
 * Rule 154: k* = 1 iff n is a power of two, for every n >= 3; the selected set is {0} at n = 2^k and the
   set of all cycles otherwise [proved, verification; Theorem V154].

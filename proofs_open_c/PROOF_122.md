@@ -161,7 +161,7 @@ and 244). n = 27..30 are new. For n <= 22 the same code reproduces `data/ring_si
 | Theorem 122.3(b): k* = 1 for odd n | PROVED (odd n >= 3) | (a), Corollary `122:cor:k` [6.8](i) |
 | C122.4, C122.5 | COMPUTED (n <= 30) | g1ring; Theorem `thm:A` [2.8] for "Sel = K" |
 | even n: is CB selected; k* = 0 or 1 | OPEN; computed for even n <= 30 | - |
-| n = 2^k - 1, k >= 6: is {{0}} the only closed class | OPEN (n = 7, 15 computed in `PROOF_122.md`; k* = 1 there holds either way by Theorem 122.3(b)) | - |
+| n = 2^k - 1, k >= 5: is {{0}} the only closed class (corrected on 21 December 2026: the text had k >= 6, but n = 31 was not computed either) | OPEN (n = 7, 15 computed in `PROOF_122.md`; k* = 1 there holds either way by Theorem 122.3(b)) | - |
 
 ## 6. Weakest steps (named by the author)
 

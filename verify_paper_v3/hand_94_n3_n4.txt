@@ -1,0 +1,46 @@
+Rule 94 at n = 3 and n = 4: my own derivation from the rule table, written before I opened the proofs of
+Propositions "rule 94, three cells" / "rule 94, four cells" in the paper or in proofs_open_c/.
+Written: Mon Dec 21 22:11:15 CET 2026
+
+94 = 64+16+8+4+2, so f(110)=f(100)=f(011)=f(010)=f(001)=1 and f(111)=f(101)=f(000)=0.
+f is symmetric under reflection.
+
+n = 3 (cells 0,1,2; every neighbourhood is the whole ring)
+  000 -> 000.
+  one 1 (100): the one has code 010 -> 1, the cell after it 100 -> 1, the cell before it 001 -> 1.   100 -> 111.
+  two 1s (110): cell 0 has (x2,x0,x1)=(0,1,1) -> 1, cell 1 has (1,1,0) -> 1, cell 2 has (1,0,1) -> 0.  110 -> 110 fixed.
+  111 -> 000.
+  Cycles: Z={000}, A={110}, B={101}, C={011}: m = 4, all fixed points.
+  One flip from Z: 100 (and rotations) -> 111 -> 000: ends on Z.  So no edge of G_1 leaves Z.
+  One flip from 110: 010 -> 111 -> 000; 100 -> 111 -> 000; 111 -> 000.  So A -> Z is the only edge out of A; same for B, C.
+  Unique closed class {Z}; Sel = {Z}; gmin = m-1 = 3 (tree: A->Z, B->Z, C->Z, weight 1 each).
+  V(Z,A) = 2 (at least 2 because no one-flip edge; two flips 000 -> 110 do it).
+  gamma(A) = V(Z,A)+1+1 = 4 (Z needs an out-edge of weight >= 2, the other two weigh >= 1; the tree Z->A, B->Z, C->Z has weight 4).
+  Codes: Z has 000 only                                   k_000 = 0, all others >= 1.
+         100 (one flip from Z) has 010, 100, 001          k_010 = k_100 = k_001 = 1.
+         100 -> 111 has 111                               k_111 = 1 (R(Z -> D_111) = 1).
+         A has 011, 110, 101: gamma(A)-gmin + 0 = 1       k_011 = k_110 = k_101 = 1.
+         (Directly from Z they need R = 2, so the minimum is reached at the non-selected cycles A, B, C.
+          Lemma "k_v <= 1 if a flip of a state of a selected cycle contains v" does NOT give these three.)
+  k* = 1.
+
+n = 4 (cells 0,1,2,3)
+  0000 -> 0000.
+  one 1 at j: j has 010 -> 1; j+1 has 100 -> 1; j-1 has 001 -> 1; j+2 has 000 -> 0.   three 1s, the zero at j+2.
+  three 1s, zero at k: k has 101 -> 0; k+1 has 011 -> 1; k-1 has 110 -> 1; k+2 has 111 -> 0.  -> ones exactly at k-1, k+1.
+  two adjacent 1s (1100): 0 has 011 -> 1; 1 has 110 -> 1; 2 has 100 -> 1; 3 has 001 -> 1.    -> 1111 -> 0000.
+  two opposite 1s (1010): 0 and 2 have 010 -> 1; 1 and 3 have 101 -> 0.  fixed.
+  1111 -> 0000.
+  Cycles: Z={0000}, P={1010}, Q={0101}: m = 3, all fixed points.
+  One flip from Z at j: -> zero at j+2 -> ones at j+1, j+3.  Z -> P (j odd), Z -> Q (j even).
+  One flip from P=1010: delete the one at 0: 0010, one 1 at 2 -> ones at 1,3: Q.  Delete the one at 2: also Q.
+                        add at 1: 1110, zero at 3 -> ones at 2,0: P.  Add at 3: P.
+  So P <-> Q, and no edge into Z.  Unique closed class {P,Q}; Sel = {P,Q}; gmin = 2.
+  V(P,Z) = 2 (two deletions; at least 2 since no edge): gamma(Z) = 2+1 = 3.
+  Codes: P, Q have 010 and 101 only                        k_010 = k_101 = 0, all others >= 1.
+         0010 (one flip of P) has 000, 001, 010, 100       k_000 = k_001 = k_100 = 1.
+         1110 (one flip of P) has 111, 110, 011, 101       k_111 = k_110 = k_011 = 1.
+  k* = 1.
+
+What does not extend from n >= 5: at n = 3 the state 011 repeated once is a fixed point but a single flip leaves it for Z,
+and Z is left by no single flip; at n = 4 the closed class does not contain code 000/111/... although 3 does not divide 4.

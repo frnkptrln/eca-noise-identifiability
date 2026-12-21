@@ -1,0 +1,9 @@
+definitions against closed classes: 151 cases, different: []
+files of proofs_open_c: 162 files of verify_open_c: 190 different: []
+Table 1, computed cells: 95 different: []
+macros compared: 18 different: []
+rule 94, cycles without 101 in K, n = 8..29, 3 not dividing n: [(8, 1), (10, 0), (11, 0), (13, 0), (14, 7), (16, 0), (17, 0), (19, 0), (20, 10), (22, 0), (23, 0), (25, 0), (26, 13), (28, 0), (29, 0)]
+   as Theorem 6.6(d) says: True ; the set is that of the rotations of C_Z: True
+rule 122, n = 3..30: k_v <= 1 for every v: True ; k_010 = 1 and k* = 1 at odd n: True ; periodic states with 010 are checkerboards: True ; exceptions of the first fact are the named cycles: True
+rule 22, n = 3..30: one closed class and it contains {0} (that is R(n)): True ; {0} alone iff k* >= 1: True
+rule 26, even n not a power of two with k* >= 1: value of k*: {6: '1', 10: '1', 12: '1', 18: '1', 24: '1', 28: '1', 30: '1'}

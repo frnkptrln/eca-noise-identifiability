@@ -1,0 +1,33 @@
+./r122seed 63 200000000
+n=3 reaches 0 [n=2^k-1] steps=3
+n=5 does not reach 0 steps=5 period=2
+n=7 reaches 0 [n=2^k-1] steps=7
+n=9 does not reach 0 steps=13 period=6
+n=11 does not reach 0 steps=19 period=4
+n=13 does not reach 0 steps=29 period=14
+n=15 reaches 0 [n=2^k-1] steps=15
+n=17 does not reach 0 steps=29 period=14
+n=19 does not reach 0 steps=43 period=12
+n=21 does not reach 0 steps=125 period=62
+n=23 does not reach 0 steps=39 period=8
+n=25 does not reach 0 steps=253 period=126
+n=27 does not reach 0 steps=59 period=28
+n=29 does not reach 0 steps=61 period=30
+n=31 reaches 0 [n=2^k-1] steps=31
+n=33 does not reach 0 steps=61 period=30
+n=35 does not reach 0 steps=91 period=28
+n=37 does not reach 0 steps=2045 period=1022
+n=39 does not reach 0 steps=87 period=24
+n=41 does not reach 0 steps=253 period=126
+n=43 does not reach 0 steps=251 period=124
+n=45 does not reach 0 steps=8189 period=4094
+n=47 does not reach 0 steps=79 period=16
+n=49 does not reach 0 steps=4093 period=2046
+n=51 does not reach 0 steps=507 period=252
+n=53 does not reach 0 steps=2045 period=1022
+n=55 does not reach 0 steps=119 period=56
+n=57 does not reach 0 steps=65533 period=32766
+n=59 does not reach 0 steps=123 period=60
+n=61 does not reach 0 steps=125 period=62
+n=63 reaches 0 [n=2^k-1] steps=63
+odd n = 3..63: reaches 0 at 5, does not at 26, not followed 0

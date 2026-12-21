@@ -1,0 +1,36 @@
+Mon Dec 21 22:42:08 CET 2026
+== mutate1.py
+NOTICED    macro KzeroThirtySeven: 30 -> 28 | test_generated_files_are_fresh
+NOTICED    macro SixtyFourSeedStates 2112 -> 2048 | test_generated_files_are_fresh
+NOTICED    macro CheckerboardNotSelected 10, 18 -> 10, 14 | test_generated_files_are_fresh
+NOTICED    macro KposTwentyTwo without 30 | test_generated_files_are_fresh
+NOTICED    macro LeanVersion 4.36.0 -> 4.35.0 | test_generated_files_are_fresh
+NOTICED    table: rule 94 at n=4 theorem 1 -> 0 | test_generated_files_are_fresh
+NOT NOTICED text 6.2: k*>=1 at n=10 -> n=12 | 
+NOTICED    text 6.2: n=64 -> n=62 (condition (i)) | test_no_number_typed_by_hand
+NOT NOTICED text 6.2: "at n=3 the zero state is the only cycle" -> n=5 | 
+NOTICED    Cor 3.47: n=4 -> n=5 | test_rule_94_every_ring_size
+NOTICED    Prop 3.45: gmin=m-1=3 -> 2 | test_rule_94_on_three_and_four_cells
+NOT NOTICED abstract: "or $n=4$" -> "or $n=5$" | 
+NOT NOTICED Thm 6.10(a): k_v<=1 -> k_v<=2 | 
+NOT NOTICED Thm 6.11: n=2 mod 6 -> 4 mod 6 | 
+NOT NOTICED Prop 6.12(c): +2 -> +4 | 
+NOT NOTICED Thm 6.6(c): n/2 divides i -> n/4 | 
+NOT NOTICED conjecture class 73: n>=10 -> n>=9 | 
+NOT NOTICED conjecture class 37: n>=8 -> n>=5 | 
+NOTICED    Lean paragraph: "for the cell j=0 only" dropped | test_lean_paragraph
+restored, rc 0 []
+== mutate3.py
+NOT NOTICED Thm 6.6(d): 1 if n=2^k with k odd -> k even | []
+NOT NOTICED Thm 6.10(b): odd -> even | []
+NOT NOTICED introduction: rule 122, every odd n -> every even n | []
+NOTICED     Lean paragraph: Theorem 3.9(c) "without the bound" -> "with the bound" | ['test_lean_paragraph']
+NOTICED     6.2: "Three of them are settled" -> "Four" | ['test_other_classes_are_those_of_the_data_file']
+NOT NOTICED 6.2: 22 = 4 (mod 6) -> 2 (mod 6) | []
+NOT NOTICED 6.2, class 37: residue 5 -> 4 | []
+restored []
+== mutate2.py
+52 macros, last digit changed, freshness test switched off; not noticed: []
+table cell ['test_table_against_data_files']
+restored []
+Mon Dec 21 22:44:22 CET 2026
