@@ -2,6 +2,10 @@
 
 Date: 2026-12-15. Branch `open-cases-c`. Nothing outside `proofs_open_c/` was changed.
 
+Note of 22 December 2026, added by Claude: `proofs_26_all/PROOF_26_all.md` answers what this document leaves open. Conjecture 26.10 holds, and k* is
+determined for every n >= 3, even and odd; at n = 42, where the search of Table B found nothing, there is an edge into a cycle with 111. The text
+below is unchanged.
+
 Starting point: `paper/ring_size_paper.tex`, Subsection `sec:open` [6.2], paragraph "Rule 26": the value of k* for
 n = 2^k with even k >= 6, and, for even n that is not a power of two, whether a cycle that contains 111 lies in the
 closed class (Proposition `26:prop:even` [5.9]: k* = 0 iff it does). Odd n is not treated, as in the paper.

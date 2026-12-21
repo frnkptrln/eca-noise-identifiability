@@ -19,8 +19,7 @@ Reads (never writes) these files, paths relative to the repository root:
                                                  N = 23..30, compared with mechanisms.csv for N = 8..22; rule 122 from N = 3)
   data/ring_size/seed_orbits.csv                 the orbit of a single one (used for rule 122, odd n)
   proofs_open_c/out/r22/dist22.txt               rule 22, n = 3..30: R(n), is the zero state the whole closed class, codes
-  proofs_open_c/out/r26/analyze26_nN.txt         rule 26, even n = 6..30: does a cycle with 111 lie in the closed class
-  proofs_open_c/out/r26/search64_*.txt           rule 26 on 64 cells: the complete check of one condition and two searches
+  proofs_26_all/out/*.txt                        rule 26, every n: the tests of the statements on the cycles that contain 111
   lean/lean-toolchain, lean/lakefile.lean        the versions of Lean and of Mathlib
 
 Writes, into the folder of this script (or --outdir):
@@ -56,10 +55,10 @@ OPEN = [35, 37, 45, 73, 122, 22, 60, 90]       # the classes of the section on o
 SEEDS = "data/ring_size/seed_orbits.csv"
 G1C = "proofs_open_c/out/g1"                   # computations of 15 December 2026 (proofs_open_c/), up to 30 cells
 DIST22 = "proofs_open_c/out/r22/dist22.txt"
-R26C = "proofs_open_c/out/r26"
+R26V = "verify_26_all/out"
 NS = list(range(4, 23))                        # ring sizes of the table
 THM_LABEL = {154: r"Thm.~\ref{154:thm:main}", 43: r"Thm.~\ref{43:thm:main}", 142: r"Thm.~\ref{43:thm:main}",
-             94: r"Cor.~\ref{94:cor:all}", 26: r"Sect.~\ref{sec:26}, Thm.~\ref{26:thm:six}"}
+             94: r"Cor.~\ref{94:cor:all}", 26: r"Thm.~\ref{26:thm:all}"}
 WORDS = {4: "Four", 8: "Eight", 16: "Sixteen", 22: "TwentyTwo", 26: "TwentySix", 35: "ThirtyFive", 37: "ThirtySeven",
          45: "FortyFive", 73: "SeventyThree", 122: "OneTwentyTwo", 154: "OneFiftyFour", 94: "NinetyFour",
          43: "FortyThree", 142: "OneFortyTwo", 60: "Sixty", 90: "Ninety"}
@@ -79,15 +78,19 @@ def is_pow2(n):
     return n >= 1 and n & (n - 1) == 0
 
 
+def in_w(n):
+    """The set W of Theorem 26:thm:all: (W1), (W2), (W3) as they stand there."""
+    moduli = [2 ** b * (2 ** b + 1) for b in range(2, n.bit_length() + 2)]
+    return (n % 3 == 2 and n >= 5) or any(n % m == 2 and n > 2 or n % m == 1 + m // 2 for m in moduli)
+
+
 def theorem_value(rule, n):
     """What the statements of the paper give for k* (a set of possible values), or None if they give nothing.
 
     154: Theorem 154:thm:main, every n >= 3.
     43, 142: Theorem 43:thm:main, every n >= 4.
     94: Corollary 94:cor:all, every n >= 3: 1 if 3 | n or n = 4, otherwise 0.
-    26: Theorem 26:thm:main and Proposition 26:prop:indices.  n = 2^k >= 8: k* is 1 or 2, and 1 if k is odd.
-        n = 4: only S = {{0}}, hence k* >= 1 (Lemma lem:kzero).  n = 2 (mod 6), not a power of two: 0
-        (Theorem 26:thm:six).  Other n: no value.
+    26: Theorem 26:thm:all, every n >= 3: 2 for a power of 4; 0 for n in W that is not a power of two; otherwise 1.
     """
     if rule == 154 and n >= 3:
         return {1} if is_pow2(n) else {0}
@@ -95,13 +98,10 @@ def theorem_value(rule, n):
         return {1} if n % 4 == 0 else {0}
     if rule == 94 and n >= 3:
         return {1} if n % 3 == 0 or n == 4 else {0}
-    if rule == 26 and is_pow2(n):
-        if n >= 8:
-            return {1} if (n.bit_length() - 1) % 2 == 1 else {1, 2}
-        if n == 4:
-            return "ge1"
-    if rule == 26 and n % 6 == 2 and not is_pow2(n):
-        return {0}
+    if rule == 26 and n >= 3:
+        if is_pow2(n) and n.bit_length() % 2 == 1:
+            return {2}
+        return {0} if in_w(n) and not is_pow2(n) else {1}
     return None
 
 
@@ -214,9 +214,8 @@ def build():
     num("TableSweepNmax", 7, SWEEP, "ring sizes 4..7 of Table 1 are taken from this file")
     num("TableMechNmin", 8, MECH, "smallest n of the file")
     assert max(int(r["n"]) for r in read_csv(SWEEP)) >= 7 and min(int(r["n"]) for r in read_csv(SWEEP)) <= 4
-    num("TableCells", len(RULES) * len(NS), "-", "cells of Table 1")
-    num("TableCompared", compared, "table", "cells for which the theorems give a value")
-    num("TableAgree", agree, "table", "of these, cells whose computed value is admitted by the theorems")
+    assert compared == agree == len(cells) and not uncovered
+    num("TableAgree", agree, "table", "cells, all of them: the computed value is the one that the theorem gives")
 
     # ---- rule 26: the computed values quoted in the section on rule 26 (from the outputs of proofs_94_26)
     claims = []           # statements without a number that the text takes from a data file
@@ -226,7 +225,7 @@ def build():
         claims.append({"key": key, "holds": bool(ok), "file": src, "where": where, "statement": text})
 
     g26 = read_jsonl(G26)
-    r4, r16, r22 = g26[4], g26[16], g26[22]
+    r4, r16 = g26[4], g26[16]
     num("TwentySixFourCycles", r4["cycles"], G26, "n=4, field cycles")
     num("TwentySixFourKv", ", ".join(str(a) for a in r4["k_c_from_the_definition"]), G26,
         "n=4, field k_c_from_the_definition (codes 000, 001, ..., 111)")
@@ -239,16 +238,6 @@ def build():
     assert int(of) == r16["cycles_by_kind"]["with_111"]
     num("TwentySixSixteenWith", int(of), G26, "n=16, field cycles_by_kind, entry with_111")
     num("TwentySixSixteenReach", int(reach), G26, "n=16, field cycles_with_111_reachable_from_T2")
-    num("TwentySixSixteenCarrier", r16["cycles_with_111_through_a_carrier_word"], G26,
-        "n=16, field cycles_with_111_through_a_carrier_word")
-    claim("26_n16_not_only_carriers",
-          r16["cycles_with_111_through_a_carrier_word"] < r16["cycles_by_kind"]["with_111"], G26,
-          "n=16, fields cycles_by_kind and cycles_with_111_through_a_carrier_word",
-          "at n = 16 some cycle that contains 111 does not pass through a carrier word")
-    chi22 = sorted(r22["c_of_cycles_with_111"])
-    num("TwentySixTwentyTwoChi", " and ".join(str(a) for a in chi22), G26, "n=22, field c_of_cycles_with_111")
-    claim("26_n22_chi_below_n_over_3", 3 * min(chi22) < 22, G26, "n=22, field c_of_cycles_with_111",
-          "at n = 22 some cycle that contains 111 has chi < n/3")
     for n in (4, 16):                                  # the same values in the files of the study
         assert kstar[(26, n)][0] == max(g26[n]["k_c_from_the_definition"])
         assert [int(a) for a in kc[(26, n)][0].split("-")] == g26[n]["k_c_from_the_definition"]
@@ -260,46 +249,30 @@ def build():
         for n in range(8, 23):
             assert g1_kstar_zero(r, n) == (kstar[(r, n)][0] == 0), (r, n)
 
-    # rule 26, even n that is not a power of two: k* = 0 iff a cycle with 111 lies in the closed class
-    # (Proposition 26:prop:even); n = 6..30 from analyze26_nN.txt, compared with the closed class of g1_26_N.txt
-    in_k = {}
-    for n in range(6, ext + 1, 2):
-        if is_pow2(n):
-            continue
-        rel = f"{R26C}/analyze26_n{n}.txt"
-        with open(os.path.join(ROOT, rel)) as fh:
-            res = [ln.split() for ln in fh if ln.startswith("RESULT")]
-        assert len(res) == 1 and res[0][1:3] == [f"n={n}", "power_of_two=False"], rel
-        in_k[n] = dict(kv.split("=") for kv in res[0][1:])["cycle_with_111_in_closed_class"] == "True"
-        if n >= 8:
-            assert in_k[n] == g1_kstar_zero(26, n), n
-    num("TwentySixEvenZero", nlist([n for n in in_k if in_k[n]]), f"{R26C}/analyze26_nN.txt",
-        "even N in 6..30 not a power of two, line RESULT, cycle_with_111_in_closed_class=True")
-    num("TwentySixEvenPos", nlist([n for n in in_k if not in_k[n]]), f"{R26C}/analyze26_nN.txt",
-        "even N in 6..30 not a power of two, line RESULT, cycle_with_111_in_closed_class=False")
-    claim("26_n22_and_n10_same_residue", in_k[22] and not in_k[10] and 22 % 6 == 10 % 6 == 4, f"{R26C}/analyze26_nN.txt",
-          "N=10 and N=22, line RESULT", "at n = 22 a cycle with 111 lies in the closed class, at n = 10 none does; both "
-          "are 4 modulo 6")
-
-    # rule 26 on 64 cells
-    def summary(name):
-        with open(os.path.join(ROOT, R26C, name)) as fh:
-            lines = [ln.split()[1:] for ln in fh if ln.startswith("SUMMARY")]
-        assert len(lines) == 1, name
-        return dict(kv.split("=") for kv in lines[0])
-    seed, rand, dom2 = (summary(f"search64_{x}.txt") for x in ("seed2", "domrand_s23", "dom2_f3"))
-    num("SixtyFourSeedStates", seed["orbits"], f"{R26C}/search64_seed2.txt", "line SUMMARY, field orbits")
-    num("SixtyFourRandomFlips", f"{int(rand['orbits']):,}".replace(",", r"\,"), f"{R26C}/search64_domrand_s23.txt",
-        "line SUMMARY, field orbits")
-    num("SixtyFourTwoDomainFlips", f"{int(dom2['orbits']):,}".replace(",", r"\,"), f"{R26C}/search64_dom2_f3.txt",
-        "line SUMMARY, field orbits")
-    claim("26_n64_nothing_found", all(d["n"] == "64" and d["ends_on_111"] == "0" and d["undetermined"] == "0"
-                                      for d in (seed, rand, dom2)) and dom2["fmax"] == "3" and dom2["not_domain"] == "0"
-          and int(seed["orbits"]) == (64 // 2 + 1) * 64 and int(rand["orbits"]) == int(rand["samples"]) * 64
-          and int(dom2["orbits"]) == int(dom2["domain_states"]) * 64, f"{R26C}/search64_*.txt", "lines SUMMARY",
-          "at n = 64 none of the followed orbits ends on a cycle with 111; the first file has all states F^t(e_0) + e_j "
-          "with t = 0..32, the second all 64 flips of each random domain state, the third all 64 flips of each domain "
-          "state with two domains and at most 3 ones on free cells")
+    # ---- rule 26, every n >= 3 (Theorem 26:thm:all): the ranges of the tests, from the output files of the verification
+    def verified(name, pattern):                       # the match of each line that begins with n=, one for each n from 3 on
+        with open(os.path.join(ROOT, R26V, name)) as fh:
+            hits = [re.fullmatch(pattern, ln) for ln in fh.read().splitlines() if ln.startswith("n=")]
+        assert [int(h[1]) for h in hits] == list(range(3, 3 + len(hits))), name
+        return hits
+    num("WLemmaTop", verified("lemmas_all.txt", r"n=(\d+) all: .*; failures 0")[-1][1], f"{R26V}/lemmas_all.txt",
+        "last n; no failure at any n")
+    num("WCycleTop", verified("cycles.txt", r"n=(\d+): cycles .*, failures 0")[-1][1], f"{R26V}/cycles.txt",
+        "last n; no failure at any n")
+    with open(os.path.join(ROOT, R26V, "cycles.txt")) as fh:   # flips of the states with p = 0: 111 is reached iff n lies in W
+        flips = re.findall(r"^ +states with p=0: .*; flips that end on a cycle with 111: (\d+) .*; n in W: ([01])$", fh.read(), flags=re.M)
+    assert [(int(f) > 0, w == "1") for f, w in flips] == [(in_w(n),) * 2 for n in range(3, int(numbers[-1]["value"]) + 1)]
+    num("WDefTop", verified("kv.txt", r"n=(\d+): .*; k\* = \d+, Theorem 6: \d+ ok; k\* = k_111: yes; k_v = 0 for v != 111: (?:yes|no)")[-1][1],
+        f"{R26V}/kv.txt", "last n; every line agrees with the theorem")
+    with open(os.path.join(ROOT, R26V, "waves_own.txt")) as fh:   # the script stops at the first failure
+        hit = re.match(r"Proposition 5 \(a\), \(b\), 111 on the cycle, F\^\(r\+1\) = sigma\^r: all (\d+) admissible \(n, a, p\) with n <= (\d+);", fh.read())
+    num("WWaveTop", rf"{int(hit[2]):,}".replace(",", r"\,"), f"{R26V}/waves_own.txt", "first line: the largest n")
+    num("WListTop", 130, "-", "end of the list of the elements of W that are not 2 mod 3")
+    num("WNotTwoModThree", nlist([n for n in range(3, 131) if in_w(n) and n % 3 != 2]), "-",
+        "evaluated from (W2) and (W3) of Theorem 26:thm:all, function in_w")
+    claim("26_theorem_and_one_flip_graph", all(g1_kstar_zero(26, n) == (theorem_value(26, n) == {0}) for n in range(8, ext + 1)),
+          f"{G1C}/g1_26_N.txt", "N = 8..30, codes of the closed class",
+          "for n = 8..30 the one-flip graph computed on 15 December 2026 has k* = 0 exactly where Theorem 26:thm:all says so")
 
     # ---- rule 94: n = 3, 4 and the cycles without 101
     g94 = read_jsonl(G94)
