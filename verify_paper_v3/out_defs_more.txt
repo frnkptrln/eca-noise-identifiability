@@ -1,0 +1,24 @@
+rule  26 n 13 m   27 gmin   26 (gmin-(m-1)=0) selected   25 zero_selected 1 codes_of_Sel 7f k_v[000..111] 00000001 kstar 1
+rule  26 n 14 m   76 gmin   75 (gmin-(m-1)=0) selected   76 zero_selected 1 codes_of_Sel ff k_v[000..111] 00000000 kstar 0
+rule 122 n 13 m   29 gmin   28 (gmin-(m-1)=0) selected   16 zero_selected 1 codes_of_Sel fb k_v[000..111] 00100000 kstar 1
+rule 122 n 14 m   46 gmin   45 (gmin-(m-1)=0) selected    2 zero_selected 1 codes_of_Sel 25 k_v[000..111] 01011011 kstar 1
+rule 122 n 15 m   51 gmin   50 (gmin-(m-1)=0) selected    1 zero_selected 1 codes_of_Sel 01 k_v[000..111] 01111111 kstar 1
+rule 122 n 16 m   80 gmin   79 (gmin-(m-1)=0) selected   38 zero_selected 1 codes_of_Sel ff k_v[000..111] 00000000 kstar 0
+rule  94 n  3 m    4 gmin    3 (gmin-(m-1)=0) selected    1 zero_selected 1 codes_of_Sel 01 k_v[000..111] 01111111 kstar 1
+   cycle 0 rep 000 gamma-gmin 0  V: 1:2 2:2 3:2
+   cycle 1 rep 110 gamma-gmin 1  V: 0:1 2:2 3:2
+   cycle 2 rep 101 gamma-gmin 1  V: 0:1 1:2 3:2
+   cycle 3 rep 011 gamma-gmin 1  V: 0:1 1:2 2:2
+rule  94 n  4 m    3 gmin    2 (gmin-(m-1)=0) selected    2 zero_selected 0 codes_of_Sel 24 k_v[000..111] 11011011 kstar 1
+   cycle 0 rep 0000 gamma-gmin 1  V: 1:1 2:1
+   cycle 1 rep 1010 gamma-gmin 0  V: 0:2 2:1
+   cycle 2 rep 0101 gamma-gmin 0  V: 0:2 1:1
+rule  26 n 16 m  552 gmin  551 (gmin-(m-1)=0) selected    1 zero_selected 1 codes_of_Sel 01 k_v[000..111] 01111112 kstar 2   (1 minute)
+
+# defs.c, added 22:44: rules 60, 90 at powers of two (finding on class 60, 90)
+rule  60 n  4 m    1 gmin    0 (gmin-(m-1)=0) selected    1 zero_selected 1 codes_of_Sel 01 k_v[000..111] 01111111 kstar 1
+rule  60 n  8 m    1 gmin    0 (gmin-(m-1)=0) selected    1 zero_selected 1 codes_of_Sel 01 k_v[000..111] 01111111 kstar 1
+rule  60 n 16 m    1 gmin    0 (gmin-(m-1)=0) selected    1 zero_selected 1 codes_of_Sel 01 k_v[000..111] 01111111 kstar 1
+rule  90 n  4 m    1 gmin    0 (gmin-(m-1)=0) selected    1 zero_selected 1 codes_of_Sel 01 k_v[000..111] 01121122 kstar 2
+rule  90 n  8 m    1 gmin    0 (gmin-(m-1)=0) selected    1 zero_selected 1 codes_of_Sel 01 k_v[000..111] 01121122 kstar 2
+rule  90 n 16 m    1 gmin    0 (gmin-(m-1)=0) selected    1 zero_selected 1 codes_of_Sel 01 k_v[000..111] 01121122 kstar 2

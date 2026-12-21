@@ -170,11 +170,12 @@ three and four cells and the documents of Section~\ref{sec:later} (\texttt{VERIF
 \texttt{VERIFICATION\_open\_35\_22.md}, \texttt{VERIFICATION\_open\_94\_122.md}). The session that verified the paper
 also compared every numbered statement that the paper then had with its source and tested it,
 Proposition~\ref{prop:order} excepted, on small rings with code of its own. None of these reports records a false statement in a theorem,
-proposition, lemma or corollary as it stands here. What they did find is corrected: one false sentence without
-consequence in the source of Lemma~\ref{26:lem:domain}(c), three proofs in which one step was not written, and
-sentences of the paper and of its sources that said too much or were inexact.
-% TODO (after the check of version 3): confirm the file name of the report; the sentence says nothing about its result.
-The text of the present version was checked against its sources by a further separate session
+proposition, lemma or corollary as it stands here. What they found about statements and proofs is corrected: one false
+sentence without consequence in the source of Lemma~\ref{26:lem:domain}(c), one missing citation, proofs in which one step
+was not written, and sentences of the paper and of its sources that said too much or were inexact. Five remarks on
+notation and on the place of a lemma were not applied, or only in part, and one inexact sentence still stands in
+\texttt{report\_ring\_size.md}; the headers of the reports name them.
+What is new or changed in the present version was checked against its sources by a further separate session
 (\texttt{VERIFICATION\_paper\_v3.md}). The file \texttt{paper/TRACE.md} names
 for every statement its source, its verification and the changes of wording. Every computed value in the text and in
 Table~\ref{tab:kstar} is taken by a script from a data file or an output file of the repository, or checked by it
@@ -403,7 +404,7 @@ repository~\cite{PeterleinStudy} ($n\ge\TableMechNmin$: \texttt{data/ring\_size/
 \texttt{data/fw\_sweep.csv}; $^\dagger$: \texttt{verify\_ring\_size/phase2/out/v154\_n22.json}, the first file has no
 record for rule 154 at $n=22$). Second rows: the value given by the theorem or section named; ``1/2'' means that $\kst$ is $1$
 or $2$, ``$\ge$1'' that only $\kst\ge1$ follows (from $\Sel=\{\{\zero\}\}$ and Lemma~\ref{lem:kzero}), ``--'' that
-the paper has no statement that gives a value or a bound. The second rows have an entry in \TableCompared{} of the \TableCells{} cells; in \TableAgree{} of these the computed
+the paper states no proved value and no proved bound. The second rows have an entry in \TableCompared{} of the \TableCells{} cells; in \TableAgree{} of these the computed
 value is one of the values that the entry admits.}
 \label{tab:kstar}
 \end{table}
@@ -1769,7 +1770,7 @@ In the range $n=\OpenNmin,\dots,\OpenNmax$ of the study~\cite{PeterleinStudy} (d
 \texttt{data/\allowbreak ring\_size/\allowbreak mechanisms.csv}) the index $\kst$ changes with $n$ for \NumOtherSwitching{} classes of rules
 besides those of Sections~\ref{sec:main} and~\ref{sec:26}; they are named here by their smallest rule number.
 
-Three of them are settled.
+For three of them it is settled at which $n$ the index is $0$.
 Class 35: $\kst=1$ if $3\mid n$ and $\kst=0$ otherwise, for every $n\ge3$ (Theorem~\ref{35:thm:main} and
 Corollary~\ref{35:cor:class}); in the range of the study, $\kst\ge1$ at $n=\KposThirtyFive$.
 Class 60: $\kst\ge1$ iff $n$ is a power of two, for every $n\ge4$, by Proposition~1 of~\cite{PeterleinNote}, whose proof
@@ -1781,13 +1782,15 @@ only text that the repository records as read is a note in~\cite[p.~963]{Wolfram
 states on cycles of rules 60 and 90 as a function of the largest power of two that divides $n$; that only the zero
 state is left for $n=2^j$ is an inference recorded in the study, not a statement read in that note.
 
-The others are open, wholly or in part. The computed values below are those of the study for $n\le\OpenNmax$; up to
-$n=\ExtNmax$ the one-flip graph was computed from all $2^n$ states (output files in \texttt{proofs\_open\_c/out/}). It
-has exactly one closed class at every ring size named here, so Theorem~\ref{thm:A} and Lemma~\ref{lem:kzero} decide
-whether $\kst=0$. Nothing below is proved for all $n$ unless a proof is named.
+The others are open, wholly or in part. For $\OpenNmin\le n\le\OpenNmax$ the computed values below are also those of the
+study; all of them, up to $n=\ExtNmax$, were computed from the one-flip graph on all $2^n$ states (output files in
+\texttt{proofs\_open\_c/out/}). Where it was computed, this graph has exactly one closed class, so Theorem~\ref{thm:A} and
+Lemma~\ref{lem:kzero} decide whether $\kst=0$. Nothing below is proved for all $n$ unless a proof is named.
 \begin{itemize}[leftmargin=1.4em,nosep]
 \item Class 22: $\kst\ge1$ at $n={}$\KposTwentyTwo{} and $\kst=0$ at the other $n$ with $3\le n\le\ExtNmax$; at the ring sizes
-with $\kst\ge1$, and only there, the zero state is selected alone. For larger $n$ both are open. They are reduced in part
+with $\kst\ge1$, and only there, the zero state is selected alone. For larger $n$ both are open, except that the zero state is not selected alone where
+the orbit of a single one does not reach $\zero$, in particular if $4\mid n$ and $n$ is not a power of two
+(Proposition~\ref{22:prop:seed}(c), (d)). The open questions are reduced in part
 to the statement $R(n)$, that every cycle of rule 22 has a directed path of $\Gone$ to $\{\zero\}$: if it holds, the zero
 state is selected alone iff the orbit of a single one reaches $\zero$, and $\kst$ is known for $4\mid n$, $n\ge8$
 (Proposition~\ref{22:prop:cond}). $R(n)$ is computed for $3\le n\le\ExtNmax$ and not proved. The set of the $n$ at which
@@ -1810,8 +1813,10 @@ $n={}$\KzeroOneTwentyTwo, and $\kst=1$ at $n={}$\KoneOneTwentyTwo; so the condit
 $\{\zero\}$ and $\mathit{CB}$ at even
 $n$ are proved in \texttt{verify\_ring\_size/part2\_154/PROOF\_154.md}, Section~7. For $n=2^k-1$, where
 $\{\{\zero\}\}$ is a closed class (Proposition~\ref{122:prop:seed}), it is not proved that it is the only one: at $n=3$
-the zero state is the only cycle, at $n={}$\ZeroOnlyOneTwentyTwo{} this is computed, and for larger $k$ it is open. For
-odd $n$ that is not of the form $2^k-1$ it is not decided whether the orbit of $e_0$ reaches $\zero$.
+the zero state is the only cycle; at $n={}$\ZeroOnlyOneTwentyTwo{} it is computed that there is no other closed class; for
+larger $k$ it is open. For odd $n$ that is not of the form $2^k-1$ it is not proved whether the orbit of $e_0$ reaches
+$\zero$; at every such $n\le\SeedOneTwentyTwoTop$ the orbit was computed, and it does not
+(\texttt{data/\allowbreak ring\_size/\allowbreak seed\_orbits.csv}).
 \end{itemize}
 
 \emph{Rule 26.}
@@ -2000,7 +2005,8 @@ Parts (a), (b) and (d) rest on Theorem~\ref{94:thm:main}(ii); part (c) does not.
 \end{theorem}
 
 \noindent For $n=5$ and $n=7$ the only cycle with empty frozen set is $\{\zero\}$ (Lemma~\ref{94:lem:empty}), and it lies
-in $K$ (\texttt{proofs\_94\_26/PROOF\_94\_converse.md}, Proposition~3; not reproduced here). The computed numbers of
+in $K$ (for $n=5$ by the proof of Lemma~\ref{94:lem:000}; for $n=7$ by
+\texttt{proofs\_94\_26/\allowbreak PROOF\_94\_converse.md}, Proposition~3, not reproduced here). The computed numbers of
 cycles of doubled words in $K$ (file \texttt{proofs\_94\_26/out/g1\_classes\_94.jsonl}) agree with (d):
 \NinetyFourDoubledInK.
 
@@ -2187,7 +2193,7 @@ and repeated the computations for $n=64$ that Section~\ref{sec:open} reports.
 This statement follows the form of the statement in \cite{PeterleinNote}. The proofs, the computations, the
 figures and the text of this paper were produced by Claude (Anthropic) in sessions directed by the author. The
 study that computed the dependence of $\kst$ on $n$~\cite{PeterleinStudy} was produced on 13 and 14 November 2026.
-The proofs for rule 154 and for rule 94 with $3\mid n$ were found on 14 November 2026 by a separate session whose
+The proofs for rule 154 and for rule 94 with $3\mid n$, $n\ge6$, were found on 14 November 2026 by a separate session whose
 task was to verify that study; they were checked inside that session, with separate code, and had no verification
 by a separate session until the verification of this paper described below. The proofs for rules 43 and 142
 (17 November 2026) and for rule 94 with $3\ndiv n$, $n\ge5$, and
@@ -2247,19 +2253,19 @@ then checked every proof line by line and recomputed the stated values with code
 (\texttt{VERIFICATION\_open\_c.md}), and it found no error and no gap. The three reports on these documents say what was
 read before the tests were written and what was not recomputed.
 
-On 22 December 2026 a session revised the text into the present version. It transferred the proofs of
+On 21 December 2026 a session revised the text into the present version. It transferred the proofs of
 Propositions~\ref{94:prop:three} and~\ref{94:prop:four} from the proof document of 15 December, extended
 Section~\ref{sec:later} by the other results of that day, rewrote Section~\ref{sec:open}, the abstract and parts of the
 introduction and of this statement, and added the paragraph on Lean, under the instruction to state only what the
 documents and the Lean files state and to add no step, no statement and no generalization
 (\texttt{paper/TRACE.md}, Part~I).
-% TODO (after the check of version 3): the next sentence is written so that it holds for any outcome of the check,
-% provided that the report has this file name and that its header says how the findings were handled.  To do then:
-% confirm the file name; if wanted, add what the report found, in the style of the sentences above; say whether changes
-% made after the check were checked again.  The same file name stands in "Status of the proofs".
-A separate session that had written none of this then checked the text against the proof documents, the Lean files and
-the output files, with code of its own (\texttt{VERIFICATION\_paper\_v3.md}); the header of that report says how its
-findings were handled. The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
+A separate session that had written none of this then checked what is new or changed against the proof documents, the Lean
+statement files and the output files, with code of its own (\texttt{VERIFICATION\_paper\_v3.md}); it did not read the older
+proofs again and did not run Lean. It found no false statement in a theorem, proposition, lemma or corollary and no gap in
+the new proofs; its eleven findings concern a date, sentences about what is open, about sources and about the record of
+the work, and the tests. The reader named above worked them into the text. The session that had made them then read the
+changed places, and its five further points on wording were applied as it proposed. The header of that report says how
+each finding was handled. The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
 changes of wording and notation. Nothing in this paper has been through peer review. The author selected the question,
 set the scope, and is responsible for the content.
 

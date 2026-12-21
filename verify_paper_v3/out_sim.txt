@@ -1,0 +1,18 @@
+--- rule 26, n = 64 and smaller powers of two; random domain states (own generator)
+n=8 states F^t(e_0)+e_j, 0<=t<=n/2: 40, ending on a cycle with 111: 0; F^(n/2+1)(e_0)=0: 1
+n=16 states F^t(e_0)+e_j, 0<=t<=n/2: 144, ending on a cycle with 111: 0; F^(n/2+1)(e_0)=0: 1
+n=32 states F^t(e_0)+e_j, 0<=t<=n/2: 544, ending on a cycle with 111: 0; F^(n/2+1)(e_0)=0: 1
+n=64 states F^t(e_0)+e_j, 0<=t<=n/2: 2112, ending on a cycle with 111: 0; F^(n/2+1)(e_0)=0: 1
+n=64 two domains, first source at 0, <=3 ones on free cells: states 149760 flips 9584640 hits 0 (states with 111: 0)
+n=64 random domain states 1500000 flips 96000000 hits 0
+n=14 random domain states 200000 flips 2800000 hits 13325
+n=22 random domain states 200000 flips 4400000 hits 39
+n=28 random domain states 200000 flips 5600000 hits 0
+--- rule 122
+rule 122, n<=128: odd n: all eight codes in the orbit of e_0 up to time n: 1; even n: a checkerboard is reached by time n/2: 1; odd n: F^(n-1)(e_0)=1 iff n=2^k-1, then F^n(e_0)=0: 1
+rule 122, 4|n<=128: F W = sigma^2 W, codes of W = 011,101,110,111; single flips add all codes but 000; 000 occurs on the orbit of a flip: 1
+--- carrier words
+rule 26, n=6s+2<=128 (21 ring sizes): x=10100(100)^r and y=x+e_1 periodic, no 111 on the cycle of x, 111 on the cycle of y, F^2y=sigma y: 1
+--- rule 22
+rule 22: seed returns at n = 3(t=2) 4(t=2) 5(t=5) 6(t=4) 7(t=4) 8(t=4) 14(t=8) 15(t=8) 16(t=8) 30(t=16) 31(t=16) 32(t=16) 61(t=78) 62(t=32) 63(t=32) 64(t=32) 121(t=4437) 125(t=142) 126(t=64) 127(t=64) 128(t=64)
+4|n, n<=128: returns iff power of two, C_seed has all eight codes and a state with exactly two ones at distance = 2-part of n: yes; not followed:

@@ -1,0 +1,1 @@
+n = 2 (mod 6), not a power of two, n <= 620 : 99 ring sizes, every identity of the outline holds

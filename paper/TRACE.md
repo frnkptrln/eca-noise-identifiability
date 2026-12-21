@@ -619,7 +619,8 @@ New and changed statements. Columns as in Part A; "tag" is the status word of th
 Sentences that are not numbered statements:
 
 * Abstract. Rule 94 for every n >= 3 (3.47); rule 26: the clause on the computed values at k = 2 and k = 4 is dropped,
-  "for even k >= 6 the value is open" is as in Section 5; rule 35 (6.1); one sentence on Lean. 258 words before and after.
+  "for even k >= 6 the value is open" is as in Section 5; dropped: that k* of rule 26 is not determined by a proof at the
+  other ring sizes; rule 35 (6.1); one sentence on Lean. 258 words before, 257 now.
 * Introduction, "The question" and "Results": brought into line with 3.1(c), 3.45 to 3.47, 6.6, 6.10, 6.11; the history of
   the text is taken out. "Computed for n <= 30": C26.5 of P26.
 * Introduction, "Status of the proofs", first paragraph: rewritten. It says which proofs are printed in full, which report
@@ -643,7 +644,8 @@ Sentences that are not numbered statements:
   statement on the use of AI and "Code and data".
 * Section 4, first sentence: Propositions 3.45 and 3.46 are excepted; they are finite case checks and do not have the
   three ingredients.
-* Section 5, "Computed values and the open case": two pointers to Proposition 6.12. Dropped: "the independent verification
+* Section 5, "Computed values and the open case": the first sentence is reworded (before: "nothing beyond (a) and (b) is
+  proved"); two pointers to Proposition 6.12. Dropped: "the independent verification
   of that document recomputed only that a cycle with the smaller value exists" (on chi at n = 22). The reservation is
   obsolete: V, Section 4.1, recomputed chi on every cycle that contains 111 for even n <= 30, and n = 22 has 6 and 10.
   After Proposition 5.9: one sentence with the pointers to 6.11 and to Section 6.2.
@@ -714,7 +716,7 @@ classes 45 and 73 at n = 4..7 and the codes missing on the closed classes (C4); 
 the additional values of V, Section 4.2 (k* = 2 for rule 22 at n = 3, k* = 1 for rule 26 at n = 6, 10, 12); from LR, that
 the value of k* for rules 43 and 142 with 4 not dividing n needs neither Lemma 3.24 nor Lemma 3.25.
 
-Noticed in the sources, not used, not corrected (these files are not part of this change):
+Noticed in the sources and not used (the first and the third are corrected since, see "After the check" below):
 
 * P122, Section 5, last row: "n = 2^k - 1, k >= 6: is {{0}} the only closed class: OPEN (n = 7, 15 computed ...)". The
   computations end at n = 30, so n = 31 (k = 5) is open too. The paper says "for larger k it is open".
@@ -725,13 +727,49 @@ Noticed in the sources, not used, not corrected (these files are not part of thi
   report "were not read by a second reader"; the second report read them.
 * `proofs_open_c/README.md`: "nothing is committed" describes the state before the merge.
 
-Open after this session. Two comments marked `TODO` in `ring_size_paper.tex` (in "Status of the proofs" and in the statement
-on the use of AI) mark the places that depend on the check of this version by a separate session; both sentences name its
-report as `VERIFICATION_paper_v3.md`.
-
 Build: `build.sh` with pdflatex and BibTeX, 39 pages (36 before; 32 in version 2); no overfull line, no undefined
 reference. The two figures are not changed: the PDF was built with the files of the repository (`build.sh` called with
 an output folder); a call without one writes them again with the local Matplotlib, with the same pictures but other bytes.
 `test_paper.py`: 23 passed.
+
+Claude
+
+### After the check of version 3 (21 December 2026)
+
+Written by Claude, the reader outside the sessions. `VERIFICATION_paper_v3.md` compared the text above with its sources: no
+false statement in a theorem, proposition, lemma or corollary, no gap in a proof, eleven findings W1 to W11. No numbered
+statement and no proof was changed after it. Changed sentences, with the finding:
+
+| finding | place | before | now |
+|---|---|---|---|
+| W1 | Section 6.2, class 22 | "For larger n both are open." | the exception that 6.3(c), (d) prove: {**0**} is not selected alone where the orbit of a single one does not reach **0**, in particular if 4 divides n and n is not a power of two |
+| W2 | Section 6.2, class 122, last sentence | "it is not decided whether the orbit of e_0 reaches **0**" | "it is not proved ..."; at every such n <= 91 the orbit was computed, and it does not (`data/ring_size/seed_orbits.csv`; new macro `SeedOneTwentyTwoTop`; the test compares it with `verify_ring_size/phase2/out/seed_orbits_own.csv` at all 40 ring sizes and recomputes n <= 41) |
+| W3 | the sentence before it | "at n = 3 the zero state is the only cycle, at n = 7, 15 this is computed" | at n = 7, 15 it is computed that there is no other closed class |
+| W4 | statement on the use of AI | "On 22 December 2026 a session revised the text" | 21 December 2026. The date of the version stays 22 December 2026 |
+| W5 | "Status of the proofs" | "What they did find is corrected: ..." | what they found about statements and proofs is corrected; five remarks not applied or in part (`VERIFICATION_paper.md`: D18, D22, D34, D36, D38), one inexact sentence that still stands in `report_ring_size.md` (`VERIFICATION_43_142.md`, B4) |
+| W6 | after Theorem 6.6 | n = 5 and n = 7 "not reproduced here" | n = 5 is in the proof of Lemma 3.42; only n = 7 is not reproduced |
+| W7 | Section 6.2, second paragraph | values "of the study for n <= 22" | the study has n = 8 to 22; all values come from the one-flip graphs of `proofs_open_c/` |
+| W8 | statement on the use of AI | "rule 94 with 3 dividing n" | with n >= 6 |
+| W9 | Section 6.2 | "Three of them are settled." | "For three of them it is settled at which n the index is 0." The values of k* for classes 60 and 90 at every power of two, which the report derives, are not added: that would be a new statement |
+| W10, W12 | caption of Table 1 | "the paper has no statement that gives a value or a bound" | "the paper states no proved value and no proved bound" (after a first change that the check of the changes found inexact). The bound k* <= 1 for rule 26 at even n that is not a power of two, which the report derives from 5.9 and 2.2, is not added, for the same reason |
+| W11 | `test_paper.py` | the tests of 6.6, 6.10, 6.11, 6.12 did not read the text of the statements | they do now; new tests for the results in the abstract and the introduction and for the ring sizes, residues and conjectures of Section 6.2. The 14 changes of the text that the report found unnoticed were repeated in a copy, with three more: all 17 are noticed. 25 tests |
+
+The session that wrote the report then read the changed places (Section 12 of the report) and found five further points of
+wording, W12 to W16, applied as it proposed: W12 above; W13, "Status of the proofs" and the statement on the use of AI say
+that what is new or changed was checked, that the older proofs were not read again and that Lean was not run; W14, Section
+6.2: "This graph has exactly one closed class at every ring size named here" -> "Where it was computed, ..."; W15, W16, this
+file and the header of the report. "They are reduced in part" (class 22) became "The open questions are reduced in part"
+with W1. These last changes were not read again by a separate session.
+
+The two comments marked `TODO` are gone. The statement on the use of AI now says what the check found and how its findings were
+handled. Of the remarks in Section 8 of the report: the word count and the two missing entries of the list above are
+corrected. The abstract still says that the proofs "share one structure", although Section 4 excepts the two finite cases
+3.45 and 3.46.
+
+Corrected in other files on the same day, each with a dated note: `proofs_open_c/PROOF_122.md`, Section 5, last row (k >= 5, not
+k >= 6); `lean/README.md`, sections on Section 2 and on rules 43 and 142 (both readings have been done); `report_ring_size.md` and its template
+`code/ring_size/report_template.md`, Section 7 (a note on the results of 15 December).
+
+Build: 39 pages, no overfull line, no undefined reference. `test_paper.py`: 25 passed.
 
 Claude

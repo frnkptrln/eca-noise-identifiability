@@ -17,6 +17,7 @@ Reads (never writes) these files, paths relative to the repository root:
   proofs_open_c/out/g1/g1_R_N.txt                one-flip graph of rule R on N cells from all 2^N states: closed classes
                                                  with their sizes and codes (rules 22, 26, 37, 45, 73, 122; used for
                                                  N = 23..30, compared with mechanisms.csv for N = 8..22; rule 122 from N = 3)
+  data/ring_size/seed_orbits.csv                 the orbit of a single one (used for rule 122, odd n)
   proofs_open_c/out/r22/dist22.txt               rule 22, n = 3..30: R(n), is the zero state the whole closed class, codes
   proofs_open_c/out/r26/analyze26_nN.txt         rule 26, even n = 6..30: does a cycle with 111 lie in the closed class
   proofs_open_c/out/r26/search64_*.txt           rule 26 on 64 cells: the complete check of one condition and two searches
@@ -32,6 +33,7 @@ Usage: python make_numbers.py [--outdir DIR]
 """
 import argparse
 import csv
+import itertools
 import json
 import os
 import re
@@ -51,6 +53,7 @@ CODES = ["000", "001", "010", "011", "100", "101", "110", "111"]      # code num
 RULES = [154, 43, 142, 94, 26]                 # the rules of the theorems, in the order of the paper
 OPEN = [35, 37, 45, 73, 122, 22, 60, 90]       # the classes of the section on open cases: all classes of MECH
                                                # that are not in RULES (asserted in build)
+SEEDS = "data/ring_size/seed_orbits.csv"
 G1C = "proofs_open_c/out/g1"                   # computations of 15 December 2026 (proofs_open_c/), up to 30 cells
 DIST22 = "proofs_open_c/out/r22/dist22.txt"
 R26C = "proofs_open_c/out/r26"
@@ -404,6 +407,14 @@ def build():
     assert g122[3]["cycles"] == "1" and only_zero[0] == 3 and all(is_pow2(n + 1) for n in only_zero)
     num("ZeroOnlyOneTwentyTwo", nlist(only_zero[1:]), f"{G1C}/g1_122_N.txt",
         "odd N in 5..30 whose closed class has one cycle with the code 000 only")
+    with open(os.path.join(ROOT, SEEDS), newline="") as fh:              # the orbit of a single one, rule 122, odd n
+        seeds = {int(r["n"]): r for r in csv.DictReader(fh) if r["rule"] == "122" and int(r["n"]) % 2}
+    other = [n for n in sorted(seeds) if not is_pow2(n + 1)]
+    followed = list(itertools.takewhile(lambda n: seeds[n]["capped"] == "0" and seeds[n]["returns_to_zero"] == "0", other))
+    assert other[0] == 5 and followed == [n for n in range(5, followed[-1] + 1, 2) if not is_pow2(n + 1)]
+    num("SeedOneTwentyTwoTop", followed[-1], SEEDS, "rule=122: the largest odd n such that at every odd n >= 5 up to it that "
+        "is not 2^k - 1 the orbit of a single one was followed to its cycle (capped=0) and does not reach the zero state "
+        "(returns_to_zero=0)")
     claim("122_n3_zero_is_the_only_cycle", g122[3]["cycles"] == "1" and g122[3]["zero"]["periodic"] == "1",
           f"{G1C}/g1_122_3.txt", "fields cycles, special_zero", "at n = 3 the zero state is the only cycle of rule 122")
     claim("one_closed_class_everywhere", all(len(g1_file(r, n)["closed"]) == 1 for r, lo in

@@ -1,0 +1,21 @@
+n=8 period 1 C_Z={0} stabiliser {0 1 2 3 4 5 } size 8, contains 101: 0, distinct rotations 1  zero
+n=14 period 14 C_Z=nonzero stabiliser {0 7 } size 2, contains 101: 0, distinct rotations 7  = n/2 OK
+n=20 period 12 C_Z=nonzero stabiliser {0 10 } size 2, contains 101: 0, distinct rotations 10  = n/2 OK
+n=26 period 126 C_Z=nonzero stabiliser {0 13 } size 2, contains 101: 0, distinct rotations 13  = n/2 OK
+n=32 period 1 C_Z={0} stabiliser {0 1 2 3 4 5 } size 32, contains 101: 0, distinct rotations 1  zero
+n=38 period 1022 C_Z=nonzero stabiliser {0 19 } size 2, contains 101: 0, distinct rotations 19  = n/2 OK
+n=44 period 124 C_Z=nonzero stabiliser {0 22 } size 2, contains 101: 0, distinct rotations 22  = n/2 OK
+n=50 period 2046 C_Z=nonzero stabiliser {0 25 } size 2, contains 101: 0, distinct rotations 25  = n/2 OK
+n=56 period 56 C_Z=nonzero stabiliser {0 28 } size 2, contains 101: 0, distinct rotations 28  = n/2 OK
+n=62 period 62 C_Z=nonzero stabiliser {0 31 } size 2, contains 101: 0, distinct rotations 31  = n/2 OK
+n=68 period 60 C_Z=nonzero stabiliser {0 34 } size 2, contains 101: 0, distinct rotations 34  = n/2 OK
+n=74 period 174762 C_Z=nonzero stabiliser {0 37 } size 2, contains 101: 0, distinct rotations 37  = n/2 OK
+n=80 period 48 C_Z=nonzero stabiliser {0 40 } size 2, contains 101: 0, distinct rotations 40  = n/2 OK
+n=86 period 254 C_Z=nonzero stabiliser {0 43 } size 2, contains 101: 0, distinct rotations 43  = n/2 OK
+n=92 period 8188 C_Z=nonzero stabiliser {0 46 } size 2, contains 101: 0, distinct rotations 46  = n/2 OK
+n=98 period 4194302 C_Z=nonzero stabiliser {0 49 } size 2, contains 101: 0, distinct rotations 49  = n/2 OK
+n=104 period 504 C_Z=nonzero stabiliser {0 52 } size 2, contains 101: 0, distinct rotations 52  = n/2 OK
+n=110 period 2097150 C_Z=nonzero stabiliser {0 55 } size 2, contains 101: 0, distinct rotations 55  = n/2 OK
+n=116 period 65532 C_Z=nonzero stabiliser {0 58 } size 2, contains 101: 0, distinct rotations 58  = n/2 OK
+n=122 not followed (period above 5000000)
+n=128 period 1 C_Z={0} stabiliser {0 1 2 3 4 5 } size 128, contains 101: 0, distinct rotations 1  zero

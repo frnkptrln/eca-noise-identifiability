@@ -253,6 +253,12 @@
    "where": "odd N in 5..30 whose closed class has one cycle with the code 000 only"
   },
   {
+   "macro": "SeedOneTwentyTwoTop",
+   "value": "91",
+   "file": "data/ring_size/seed_orbits.csv",
+   "where": "rule=122: the largest odd n such that at every odd n >= 5 up to it that is not 2^k - 1 the orbit of a single one was followed to its cycle (capped=0) and does not reach the zero state (returns_to_zero=0)"
+  },
+  {
    "macro": "NumSwitching",
    "value": "13",
    "file": "data/ring_size/mechanisms.csv",

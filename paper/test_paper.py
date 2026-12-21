@@ -184,6 +184,25 @@ def _bijection_on_odd_rings_45(n):
     return len(set(F)) == len(F)
 
 
+def _seed_122():
+    """The largest N such that the study followed the orbit of a single one under rule 122 to its cycle at every odd
+    n <= N that is not 2^k - 1, and found that it does not reach 0.  The table of the study's verification must say the
+    same at each of these n; up to n = 41 the code of section 7 of this file must, too."""
+    study = {int(r["n"]): (r["capped"], r["returns_to_zero"]) for r in _csv("data/ring_size/seed_orbits.csv")
+             if r["rule"] == "122"}
+    own = {int(r["n"]): (r["determined"], r["returns_to_zero"])
+           for r in _csv("verify_ring_size/phase2/out/seed_orbits_own.csv") if r["rule"] == "122"}
+    top = 3
+    for n in range(5, 256, 2):
+        if n & (n + 1) == 0:                                                                  # 2^k - 1: Proposition 6.9
+            continue
+        if study[n] != ("0", "0"):
+            break
+        assert own[n] == ("1", "0") and (n > 41 or not _orbit_reaches_zero(122, n)), n
+        top = n
+    return str(top)
+
+
 def test_every_number_against_data_files():
     m = _macros()
     k = _kstar()
@@ -256,6 +275,7 @@ def test_every_number_against_data_files():
         "CheckerboardNotSelected": _join(n for n in range(4, top + 1, 2) if not _verified(122, n)["closed"][0]["cb"]),
         "ZeroOnlyOneTwentyTwo": _join(n for n in range(5, top + 1, 2) if _verified(122, n)["closed"][0]["size"] == 1
                                       and _verified(122, n)["closed"][0]["zero"]),
+        "SeedOneTwentyTwoTop": _seed_122(),
         "LeanVersion": lean_version, "MathlibRelease": mathlib["inputRev"],
     }
     derived = {"TableCompared", "TableAgree",                           # checked in test_table_against_data_files
@@ -401,7 +421,8 @@ def test_other_classes_are_those_of_the_data_file():
     assert r"\NumOtherSwitching{}" in par and not re.search(r"\b(five|six|seven|eight|nine)\b", par)
     # the settled classes and the open ones, as the section says
     settled, still_open = par.split("The others are open, wholly or in part.")
-    assert re.findall(r"Class (\d+):", settled) == ["35", "60", "90"] and "Three of them are settled." in settled
+    assert re.findall(r"Class (\d+):", settled) == ["35", "60", "90"]
+    assert "For three of them it is settled at which $n$ the index is $0$." in settled
     assert re.findall(r"Class (\d+):", still_open) == ["22", "37", "45", "73", "122"]
     # every class of the paragraph has its computed values through a macro of its own
     for word in ("ThirtyFive", "ThirtySeven", "FortyFive", "SeventyThree", "OneTwentyTwo", "TwentyTwo", "Sixty",
@@ -470,7 +491,7 @@ QUOTED_PHRASES = {
 # The dates up to 24 November 2026 are those of version 2 (git log, headers of the reports, literature_addendum.md).
 # For the later ones: a document that carries the date, and the words with which it does.
 DATES = {
-    "22 December 2026": (2, "paper/TRACE.md", "Part I. Version 3 (22 December 2026)"),            # this version
+    "22 December 2026": (1, "paper/TRACE.md", "Part I. Version 3 (22 December 2026)"),            # this version
     "24 November 2026": (3, "literature_addendum.md", "## Update of 24 November 2026"),
     "20 November 2026": (3, "literature_addendum.md", "## Update of 20 November 2026"),
     "13 and 14 November 2026": (1, "VERIFICATION_ring_size.md", "8d68e54 (2026-11-13 23:19:23)"),
@@ -481,6 +502,7 @@ DATES = {
     "8 December 2026": (2, "lean/README.md", "## Rules 43 and 142: Section 3.2 (8 December 2026)"),
     "14 December 2026": (1, "VERIFICATION_paper_update.md", "the paper update of 14 December 2026"),
     "15 December 2026": (1, "VERIFICATION_open_c.md", "Branch `open-cases-c`, 15 December 2026"),
+    "21 December 2026": (1, "VERIFICATION_paper_v3.md", "in the state of 21 December 2026, 22:08 CET"),
     "15 December": (1, "proofs_open_c/PROOF_94.md", "Date: 2026-12-15."),
 }
 _DATE = r"(?<!\d)\d{1,2}(?: and \d{1,2})? (?:November|December)(?: 2026)?(?!\d)"
@@ -735,6 +757,14 @@ def _statement(label):
     raise AssertionError(label)
 
 
+def _says(label, *phrases):
+    """The statement with this label contains each of the phrases.  A test that computes a claim calls this with the words
+    of the claim, so that the text cannot be changed without the test."""
+    text = _statement(label)
+    for w in phrases:
+        assert w in text, (label, w)
+
+
 def test_rule_94_on_three_and_four_cells():
     """Propositions 3.45 and 3.46: every value from the definitions, the edges by Lemma 2.3."""
     for n, label, fixed, edges, sel, g, k, words in (
@@ -780,6 +810,12 @@ def test_rule_94_every_ring_size():
 def test_rule_94_cycles_with_empty_frozen_set():
     """Theorem 6.6(c): the rotations of C_Z, by simulation.  Theorem 6.6(d): the numbers, on the whole one-flip graph
     for n <= 14 with the code of this file, for n <= 29 from the output of the verification."""
+    _says("94:thm:emptyK", r"If $n\equiv2\pmod 6$, a cycle with empty frozen set lies in $K$ iff it is $\sigma^iC_Z$ for some $i$",
+          r"Moreover $C_Z=\{\zero\}$ iff $n$ is a power of two",
+          r"If $n\equiv2\pmod 6$ and $n$ is not a power of two, then $\sigma^iC_Z=C_Z$ iff $n/2$ divides $i$; so $C_Z$ has "
+          r"exactly $n/2$ distinct rotations, the cycles $\sigma^iC_Z$ with $0\le i<n/2$",
+          r"in $K$ is $n/2$ if $n\equiv2\pmod 6$ and $n$ is not a power of two",
+          r"it is $1$ if $n=2^k$ with $k$ odd, and this is the cycle $\{\zero\}$; it is $0$ otherwise")
     for n in range(8, 69, 6):
         x = int(("111111" + "00" + "111100" * ((n - 8) // 6))[::-1], 2)                       # Z, cell 0 first
         assert x.bit_length() <= n
@@ -813,6 +849,10 @@ def test_rule_94_cycles_with_empty_frozen_set():
 def test_rule_122_values():
     """Theorem 6.10: k_v from the definitions, for n <= 7 with the code of this file, for n <= 16 from the output of the
     verification; the parity of n against the verified one-flip graphs, n <= 30."""
+    _says("122:thm:kst", r"$k_v\le1$ for every $n\ge3$ and every code $v$; hence $\kst\le1$",
+          r"If $n\ge3$ is odd, then $k_{\code{010}}=1$ and $\kst=1$",
+          r"If $n\ge4$ is even, then $\kst$ is $0$ or $1$, and $\kst=0$ iff the states of the noise-selected cycles jointly "
+          r"contain all eight codes")
     kv = {n: _from_the_definitions(122, n)[2] for n in range(3, 8)}
     for name in ("direct_small", "direct_more"):
         with open(os.path.join(ROOT, f"verify_open_c/out/{name}.jsonl")) as fh:
@@ -856,6 +896,14 @@ def _is_domain_state(x, n):
 
 def test_rule_26_on_even_rings():
     """Theorem 6.11: the two states of the outline.  Proposition 6.12 on the whole one-flip graph, n <= 16."""
+    _says("26:thm:six", r"Let $n\equiv2\pmod 6$ and not a power of two",
+          r"the carrier word $\code{11100}\,(\code{100})^{(n-5)/3}$ lies in $K$",
+          r"Hence $k_v=0$ for every code $v$, and $\kst=0$")
+    _says("26:prop:red", r"Let $n\ge6$ be even and not a power of two. Some cycle that contains $\code{111}$ lies in $K$ iff",
+          r"Let $n=2^k\ge8$. Then $k_{\code{111}}=1$ iff", r"$F^t(e_0)+e_j$, $0\le t\le n/2$, $j$ a cell",
+          r"Otherwise $k_{\code{111}}=2$",
+          r"Let $n\ge6$ be even, and suppose that $\chi>2\lfloor n/6\rfloor+2$ on every cycle that contains $\code{111}$",
+          r"no cycle that contains $\code{111}$ lies in $K$, and $\kst\ge1$. If $n=2^k\ge8$, then $\kst=k_{\code{111}}=2$")
     def cycle_of(x, n):                                                      # None if x is not periodic
         C, y = [x], _image(26, x, n)
         while y != x and len(C) < 10 * n:
@@ -896,6 +944,88 @@ def test_rule_26_on_even_rings():
             assert bool(K & with111) == bool(entering) and (not high or not K & with111), n       # (a) and (c)
             assert set(range(len(cycles))) - K <= with111 and domain <= K
             assert bool(K & with111) == _covers(26, n)
+
+
+def _between(start, end):
+    """The text from one string to the next occurrence of the other, white space normalised."""
+    body = _body()
+    i = body.index(start)
+    return " ".join(body[i:body.index(end, i + len(start))].split())
+
+
+def test_results_in_the_abstract_and_the_introduction():
+    """The sentences of the abstract and of the paragraph "Results" that give k*, in the words of the paper, each next to the
+    same claim on the computed values (n <= 22 from the data files, n <= 30 from the verified graphs)."""
+    k = _kstar()
+    pow2 = lambda n: n & (n - 1) == 0
+    claims = [
+        (154, 3, lambda n: int(pow2(n)), r"For rule 154, $\kst=1$ if $n$ is a power of two and $\kst=0$ otherwise ($n\ge3$)",
+         r"For rule 154, $\kst=1$ if $n$ is a power of two and $\kst=0$ otherwise, for every $n\ge3$"),
+        (43, 4, lambda n: int(n % 4 == 0),
+         r"For rules 43 and 142, $\kst=1$ if $4$ divides $n$ and $\kst=0$ otherwise ($n\ge4$)",
+         r"For rules 43 and 142, $\kst=1$ if $4\mid n$ and $\kst=0$ otherwise, for every $n\ge4$"),
+        (142, 4, lambda n: int(n % 4 == 0), "", ""),
+        (94, 3, lambda n: int(n % 3 == 0 or n == 4),
+         r"For rule 94, $\kst=1$ if $3$ divides $n$ or $n=4$, and $\kst=0$ otherwise ($n\ge3$)",
+         r"For rule 94, $\kst=1$ if $3\mid n$ or $n=4$, and $\kst=0$ otherwise, for every $n\ge3$"),
+        (35, 3, lambda n: int(n % 3 == 0), r"For rule 35, $\kst=1$ if $3$ divides $n$ and $\kst=0$ otherwise ($n\ge3$)",
+         r"For rule 35, $\kst=1$ if $3\mid n$ and $\kst=0$ otherwise, for every $n\ge3$"),
+        (122, 3, lambda n: 1 if n % 2 else None, "",
+         r"For rule 122, $\kst\le1$ for every $n\ge3$, and $\kst=1$ for every odd $n$"),
+        (26, 4, lambda n: (1 if n == 8 else None) if pow2(n) else 0 if n % 6 == 2 else None,
+         r"For rule 26 on $2^k$ cells the zero state is the only selected cycle ($k\ge2$), $\kst$ is $1$ or $2$ for $k\ge3$, and "
+         r"$\kst=1$ for odd $k\ge3$; for even $k\ge6$ the value is open",
+         r"for $k\ge3$, $\kst$ is $1$ or $2$, and $\kst=1$ if $k$ is odd"),
+    ]
+    abstract = _between(r"\begin{abstract}", r"\end{abstract}")
+    results = _between(r"\paragraph{Results.}", r"\paragraph{What was known.}")
+    for rule, start, value, in_abstract, in_results in claims:
+        assert in_abstract in abstract and in_results in results, rule
+        for n in range(max(start, 4), 23):
+            if (rule, n) in k and value(n) is not None:
+                assert k[(rule, n)] == value(n), (rule, n)
+    assert all(k[(122, n)] <= 1 for n in range(4, 23)) and {k[(26, 4)], k[(26, 16)]} == {2}
+    assert r"it does if $n\equiv2\pmod 6$ (Theorem~\ref{26:thm:six}, proof in outline)" in results
+
+
+def test_section_on_open_cases():
+    """The statements of Section 6.2 that have a ring size, a residue or a bound typed by hand: words and values."""
+    text = _between(r"\subsection{Open cases}", r"\subsection{Further statements, with proofs in the repository}")
+    top = int(_macros()["ExtNmax"])
+    covers = lambda rule: {n for n in range(8, top + 1) if not (rule == 45 and n % 2 and not _verified(45, n))
+                           and _covers(rule, n)}
+    for words, holds in (
+            (r"so in this range $\kst=0$ iff $n\equiv0$ or $n\equiv5\pmod 6$. Conjecture: this holds for every $n\ge8$.",
+             covers(37) == {n for n in range(8, top + 1) if n % 6 in (0, 5)} and _covers(37, 7)),         # false at n = 7
+            (r"Conjecture: $\kst=0$ for every even $n\ge10$.",
+             set(range(10, top + 1, 2)) <= covers(45) and 8 not in covers(45)),
+            (r"Conjecture: $\kst=0$ for every $n\ge10$.",
+             set(range(10, top + 1)) <= covers(73) and 9 not in covers(73)),
+            (r"for rule 122 itself, $\kst=1$ for every odd $n\ge3$, and $\kst$ is $0$ or $1$ for every even $n\ge4$",
+             all(not _covers(122, n) for n in range(3, top + 1, 2))),
+            (r"at $n=3$ the zero state is the only cycle; at $n={}$\ZeroOnlyOneTwentyTwo{} it is computed that there is no other "
+             r"closed class; for larger $k$ it is open", len(_cycles(_step(122, 3))[0]) == 1),
+            (r"As $22\equiv4\pmod 6$, and $\kst\ge1$ at $n=10$, the residue of $n$ modulo $6$ does not decide the question",
+             22 % 6 == 4 == 10 % 6 and _covers(26, 22) and not _covers(26, 10)),
+            (r"for the even $n\not\equiv2\pmod 6$ that are not powers of two", True),
+            (r"it is not proved whether the orbit of $e_0$ reaches $\zero$; at every such $n\le\SeedOneTwentyTwoTop$ the orbit was "
+             r"computed, and it does not", _seed_122() == _macros()["SeedOneTwentyTwoTop"]),
+            (r"For larger $n$ both are open, except that the zero state is not selected alone where the orbit of a single one "
+             r"does not reach $\zero$, in particular if $4\mid n$ and $n$ is not a power of two "
+             r"(Proposition~\ref{22:prop:seed}(c), (d))",
+             all(_orbit_reaches_zero(22, n) == (n & (n - 1) == 0) for n in range(4, 41, 4))),
+            (r"Where it was computed, this graph has exactly one closed class",
+             all(len(_verified(r, n)["closed"]) == 1 for r in (22, 37, 45, 73, 122) for n in range(8, top + 1)
+                 if _verified(r, n))),
+            (r"Class 35: $\kst=1$ if $3\mid n$ and $\kst=0$ otherwise, for every $n\ge3$", True),
+            (r"Class 60: $\kst\ge1$ iff $n$ is a power of two, for every $n\ge4$", True)):       # values: _kstar, above
+        assert words in text and holds, words
+    k = _kstar()
+    assert all((k[(35, n)] == 1) == (n % 3 == 0) and k[(35, n)] <= 1 for n in range(4, 23))
+    assert all((k[(r, n)] >= 1) == (n & (n - 1) == 0) for r in (60, 90) for n in range(4, 23))
+    # "what is open": the numbered statements that Section 6.2 names must say what it takes from them
+    _says("22:prop:seed", r"If $n$ is not a power of two, the states of $C_{\mathrm{seed}}$ jointly contain all eight codes, and "
+          r"$\Sel\ne\{\{\zero\}\}$", r"If $\Sel=\{\{\zero\}\}$, the seed returns")
 
 
 # The numbered statements of Sections 2, 3.1 and 3.2 and the Lean theorems on them.  Not in the list: Proposition 2.1,
