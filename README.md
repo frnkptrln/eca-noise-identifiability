@@ -6,8 +6,9 @@ Exact computation (no sampling, no seeds) of how well the rule of an elementary 
 automaton on a ring of 12 cells can be identified from a trajectory when the dynamics is
 corrupted by independent bit flips with probability ε per cell and step.
 
-* `paper/ring_size_paper.pdf` — the ring-size paper (version 2; its own record: https://doi.org/10.5281/zenodo.24482169): for which ring sizes small noise selects cycles that leave part of the rule table unused, proved for rules 154, 43, 142 and 94, in part for rule 26
-* `proofs_open_35_22/`, `proofs_open_94_122/` — proofs of 8 December 2026 for cases that version 2 of the paper lists as open (not in a released version). Proved: for rule 35 and the other rules of its class (49, 59, 115), k* = 1 if 3 divides n and k* = 0 otherwise, for every n ≥ 3; for rule 94 and n ≥ 8 not divisible by 3, which cycles without 101 lie in the closed class. Partial: rule 22 (k* is computed for n ≤ 25 and open beyond) and rule 122 (k* ≥ 1 for every odd n; even n open). Verified in `VERIFICATION_open_35_22.md` and `VERIFICATION_open_94_122.md`. Since 14 December 2026 the paper states these results in a new Section 6.3, with outlines of the proofs only; the PDF in this repository differs from the archived version 2 by that section and the sentences that refer to it, and its version line is unchanged
+* `paper/ring_size_paper.pdf` — the ring-size paper (version 3, 22 December 2026; its own record: https://doi.org/10.5281/zenodo.24482169): for which ring sizes small noise selects cycles that leave part of the rule table unused, proved for rules 154, 43, 142 and 94, in part for rule 26, with further results for rules 35, 22, 94, 122 and 26 whose full proofs are in the next folders
+* `proofs_open_35_22/`, `proofs_open_94_122/`, `proofs_open_c/` — the proof documents of 8 and 15 December 2026 for Section 6.3 of the paper and for rule 94 on three and four cells, and the computations up to 30 cells, with scripts and outputs; verified in `VERIFICATION_open_35_22.md`, `VERIFICATION_open_94_122.md` and `VERIFICATION_open_c.md`
+* `lean/` — Lean 4 proofs of the general theorem of the paper (Theorem 2.8) and of its results for rules 154, 43 and 142; `lean/README.md` lists the statements, the differences from the paper and what is not formalized
 * `report_boundaries.md` — the same question on a row with walls instead of a ring (version 0.6): computed for rows up to 20 cells, proved for the additive rules 60, 90 and 150
 * `note/note_v0.2.pdf` — the note, version 0.2 (English, with all 88 rule classes tabulated in the appendix); `note/note.pdf` is version 0.1
 * `code/` — the computation (Python 3, NumPy, SciPy for one sparse matrix, pandas and matplotlib for tables and figures)
@@ -17,9 +18,9 @@ corrupted by independent bit flips with probability ε per cell and step.
 
 Repository: https://github.com/frnkptrln/eca-noise-identifiability · DOI: https://doi.org/10.5281/zenodo.23399100 (all versions; the single versions are listed there) · License: CC BY 4.0 (`LICENSE`), covering the note, the data and the code.
 
-Cite as: Peterlein, F. (2026). *Rule identifiability in elementary cellular automata under dynamical noise* (v0.6). Zenodo. https://doi.org/10.5281/zenodo.23399100
+Cite as: Peterlein, F. (2026). *Rule identifiability in elementary cellular automata under dynamical noise* (v0.7). Zenodo. https://doi.org/10.5281/zenodo.23399100
 
-Cite the ring-size paper as: Peterlein, F. (2026). *Noise-selected cycles of elementary cellular automata and the arithmetic of the ring size*. Zenodo. https://doi.org/10.5281/zenodo.24482169
+Cite the ring-size paper as: Peterlein, F. (2026). *Noise-selected cycles of elementary cellular automata and the arithmetic of the ring size* (version 3). Zenodo. https://doi.org/10.5281/zenodo.24482169
 
 ## In plain words
 
@@ -110,7 +111,7 @@ adds the proofs for rules 43 and 142, the other direction for rule 94, a partial
 that contains all of them. The paper is also archived as a record of its own, https://doi.org/10.5281/zenodo.24482169,
 where it can be read without the repository. The note itself is unchanged: `note/note_v0.2.pdf` is the current text.
 
-* `paper/ring_size_paper.pdf` — *Noise-selected cycles of elementary cellular automata and the arithmetic of the ring size* (36 pages). k* = 1 iff n is a power of two for rule 154 (n ≥ 3); iff 4 divides n for rules 43 and 142 (n ≥ 4); for rule 94, k* = 1 if 3 divides n (n ≥ 6) and k* = 0 if not (n ≥ 5); for rule 26 on 2^k cells the zero state is the only selected cycle, k* is 1 or 2 for k ≥ 3 and 1 for odd k. Not peer reviewed
+* `paper/ring_size_paper.pdf` — *Noise-selected cycles of elementary cellular automata and the arithmetic of the ring size* (32 pages in this version; the file is now version 3, see Version 0.7). k* = 1 iff n is a power of two for rule 154 (n ≥ 3); iff 4 divides n for rules 43 and 142 (n ≥ 4); for rule 94, k* = 1 if 3 divides n (n ≥ 6) and k* = 0 if not (n ≥ 5); for rule 26 on 2^k cells the zero state is the only selected cycle, k* is 1 or 2 for k ≥ 3 and 1 for odd k. Not peer reviewed
 * `paper/` — source, bibliography, the scripts that write every number and both figures (`build.sh`), `test_paper.py`, `TRACE.md` (every statement mapped to its source), `REFEREE_NOTES.md`
 * `proofs_43_142/`, `proofs_94_26/` — the proof documents with their scripts and outputs; `literature_addendum.md` — literature for rules 43, 142 and 154
 * `VERIFICATION_43_142.md`, `VERIFICATION_94_26.md`, `VERIFICATION_paper.md` with `verify_43_142/`, `verify_94_26/`, `verify_paper/` — independent verification of each proof document and of the paper; the header of each report says how every finding was handled
@@ -156,6 +157,16 @@ rule, in its inputs and in its output.
 
 The changes made to the report after the verification were not verified in turn.
 
+## Version 0.7: version 3 of the ring-size paper, and Lean
+
+Version 0.7 contains version 3 of the ring-size paper, the proof documents and computations for its new parts, and
+Lean proofs of a part of it. The note is unchanged.
+
+* `paper/ring_size_paper.pdf` (39 pages) — new since version 2 of the paper: k* for rule 94 at every n ≥ 3 (k* = 1 if 3 divides n or n = 4, and k* = 0 otherwise), with full proofs for three and four cells; Section 6.3 with statements and outlines of proofs: rule 35 and the rules of its class (k* = 1 if 3 divides n, and k* = 0 otherwise, for every n ≥ 3), rule 122 (k* ≤ 1 for every n ≥ 3, and k* = 1 for every odd n), rule 26 on even rings with n ≡ 2 mod 6 that are not powers of two (k* = 0), partial results for rule 22, and for rule 94 the number of cycles without 101 in the closed class; computed values up to 30 cells for the classes that are still open, listed in Section 6.2 with the conjectures named as such. `paper/TRACE.md`, Parts H and I, lists every change. Not peer reviewed
+* `proofs_open_35_22/`, `proofs_open_94_122/`, `proofs_open_c/` — the full proofs for Section 6.3 and for rule 94 on three and four cells, with scripts and outputs; `VERIFICATION_open_35_22.md`, `VERIFICATION_open_94_122.md`, `VERIFICATION_open_c.md` with `verify_open_35_22/`, `verify_open_94_122/`, `verify_open_c/` — their verification by separate sessions with own code
+* `lean/` — Lean 4 with Mathlib: the lemmas of Section 2 and Theorem 2.8, all results for rule 154 (Section 3.1) and all numbered statements for rules 43 and 142 (Section 3.2) of the paper, some of them in a weaker or a different form (`lean/README.md` lists every difference). Not formalized: the link from k* to the noisy chain (Proposition 2.1), rules 94 and 26, Section 6.3, and every computed value. `VERIFICATION_lean_theorem_a.md`, `VERIFICATION_lean_rule154.md`, `VERIFICATION_lean_rule154_full.md`, `VERIFICATION_lean_43_142.md` — the Lean statements compared with the paper by separate sessions
+* `VERIFICATION_paper_update.md` — reading of the first form of Section 6.3 (14 December 2026); `VERIFICATION_paper_v3.md` — check of version 3 of the paper
+
 ## Conventions
 
 States are integers 0..4095, bit i is cell i (indices mod 12). A rule is its Wolfram number:
@@ -191,3 +202,8 @@ Version 0.6 (24 and 25 November 2026) was produced in the same way: the study of
 its verification in a separate session that had not seen the work. Claude, in the conversation named above, had
 written the task, recomputed the tables with separate code (`reader_checks/walls/`), applied the patches of the
 session as commits and worked the findings of the verification into the report; that last pass was not verified.
+
+Version 0.7 (25 November to 22 December 2026) was produced in the same way: the proof documents of 8 and 15 December
+in three sessions and the text of version 3 of the paper in two further ones, each checked by a separate session that
+had not written it. The Lean files were written by two sessions and by Claude in the conversation named above;
+separate sessions compared their statements with the paper (four reports). The paper has its own statement with the detail.

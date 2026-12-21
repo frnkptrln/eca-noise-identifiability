@@ -12,11 +12,20 @@ What "every number" means here.  The text of ring_size_paper.tex contains three 
       every numeral of the source that is not of kind (a) and compares the list with the allowlist below, so that a
       number typed by hand into the text is noticed.
   (c) statements without a number that the text takes from a data file ("claims" of numbers.json): test 4.
-  (d) values that Subsection 6.3 and one sentence of Section 6.2 quote from the proof documents of 8 December 2026
-      (they are not macros): test_values_quoted_from_the_proof_documents compares them with those documents and
-      their output files, and test 6 admits the numerals 15 and 25 inside the quoted phrases only.
+  (d) dates, the numbers that the statements have in the proof documents (Theorem 26.1, ...) and the version number of
+      the repository.  They are not macros and not in the allowlist: test_dates_of_the_text compares every date with
+      an exact list, and QUOTED_PHRASES admits the other ones inside given phrases only, each of which
+      test_quoted_phrases_against_their_sources compares with the file it speaks of.
+
+The values up to 30 cells (Section 6.2) enter through make_numbers.py from the output files of proofs_open_c/.  Here they
+are recomputed from other files, those of the verification (verify_open_c/out/), whose code is separate.
+The numbered statements that are new in version 3 (3.45 to 3.47, 6.6(c), (d), 6.10 to 6.12) are tested on small rings
+with the code of section 7 of this file, written from the definitions of Section 2 of the paper, and against the same
+files.  These are tests, not proofs.
 """
+import collections
 import csv
+import itertools
 import json
 import os
 import re
@@ -79,16 +88,14 @@ def _theorem(rule, n):
         return "1" if pow2 else "0"
     if rule in (43, 142):
         return "1" if n % 4 == 0 else "0"
-    if rule == 94:
-        if n % 3 == 0:
-            return "1" if n >= 6 else "--"
-        return "0" if n >= 5 else "--"
+    if rule == 94:                                               # Corollary 3.47: every n >= 3
+        return "1" if n % 3 == 0 or n == 4 else "0"
     if rule == 26:
         if pow2 and n >= 8:
             return "1" if n in (8, 32, 128) else "1/2"          # 2^k with k odd / k even
         if n == 4:
             return r"$\ge$1"
-        return "--"
+        return "0" if n in (14, 20) else "--"                    # Theorem 6.11: n = 2 (mod 6), not a power of two
     raise ValueError(rule)
 
 
@@ -137,6 +144,46 @@ def _ns(pred, rule, lo=8, hi=22):
     return ", ".join(str(n) for n in range(lo, hi + 1) if pred(k[(rule, n)], n)) or "none"
 
 
+def _verified(rule, n):
+    """The closed classes of the one-flip graph as the verification of 15 December 2026 computed them with code of its
+    own (verify_open_c/out/g1/): list of dictionaries with size, codes (set of code numbers) and flags; None if the
+    file does not exist.  make_numbers.py reads the files of proofs_open_c/ and not these."""
+    path = os.path.join(ROOT, f"verify_open_c/out/g1/g1v_{rule}_{n}.txt")
+    if not os.path.exists(path):
+        return None
+    with open(path) as fh:
+        lines = [l.split() for l in fh]
+    head = {l[0]: l[1] for l in lines if len(l) == 2}
+    assert (head["rule"], head["n"]) == (str(rule), str(n)), path
+    classes = []
+    for l in lines:
+        if l[0] == "closedclass":
+            d = dict(zip(l[2::2], map(int, l[3::2])))
+            d["codes"] = {c for c in range(8) if d["codes"] >> c & 1}
+            classes.append(d)
+    assert len(classes) == int(head["closed"]), path
+    return {"cycles": int(head["cycles"]), "closed": classes, "not_reaching_zero": int(head["unreach0"])}
+
+
+ALL_CODES = set(range(8))
+
+
+def _covers(rule, n):
+    """k* = 0, read off the verified one-flip graph (one closed class; Theorem 2.8 and Lemma 2.2)."""
+    v = _verified(rule, n)
+    assert len(v["closed"]) == 1, (rule, n)
+    return v["closed"][0]["codes"] == ALL_CODES
+
+
+def _join(ns):
+    return ", ".join(map(str, ns)) or "none"
+
+
+def _bijection_on_odd_rings_45(n):
+    F = _step(45, n)
+    return len(set(F)) == len(F)
+
+
 def test_every_number_against_data_files():
     m = _macros()
     k = _kstar()
@@ -150,6 +197,25 @@ def test_every_number_against_data_files():
         q = g94[n]
         doubled.append(f"{q['cycles_without_101_in_K'] - int(q['zero_state_in_K'])} of "
                        f"{q['cycles_without_101'] - 1} at $n={n}$")
+    # the range up to which every one of the seven rules has a file of the verification; rule 45 is a bijection for odd n
+    # and was not run by the verification at n = 25, 27, 29
+    top = max(n for n in range(8, 64) if all(_verified(r, n) for r in (22, 26, 37, 45, 73, 94, 122)))
+    assert all(_verified(r, n) for r in (22, 26, 37, 73, 94, 122) for n in range(3, top + 1))
+    assert [n for n in range(8, top + 1) if not _verified(45, n)] == [25, 27, 29]
+    assert all(_bijection_on_odd_rings_45(n) for n in (9, 11, 13)) and not _bijection_on_odd_rings_45(8)
+    # rule 26 on 64 cells: the numbers of the verification, from its output file
+    with open(os.path.join(ROOT, "verify_open_c/out/r26big.txt")) as fh:
+        big = fh.read()
+    seed = re.search(r"^seed2 n 64: .*: (\d+), ending on a cycle with 111: 0,", big, flags=re.M).group(1)
+    fam2, rand = (f"{int(re.search(p, big, flags=re.M).group(1)):,}".replace(",", r"\,") for p in (
+        r"^fam2 n 64 maxfree 3: .* flips (\d+), ending on a cycle with 111: 0,",
+        r"^rand n 64: \d+ random domain states, (\d+) flips, ending on a cycle with 111: 0,"))
+    # the versions of Lean and Mathlib: from the README of lean/ and from the resolved manifest (make_numbers.py reads
+    # lean-toolchain and lakefile.lean)
+    with open(os.path.join(ROOT, "lean/README.md"), encoding="utf-8") as fh:
+        lean_version = re.search(r"^\| Lean \| ([0-9.]+), commit", fh.read(), flags=re.M).group(1)
+    with open(os.path.join(ROOT, "lean/lake-manifest.json")) as fh:
+        mathlib = {p["name"]: p for p in json.load(fh)["packages"]}["mathlib"]
     expected = {
         "TableNmin": "4", "TableNmax": "22", "TableSweepNmax": "7",
         "TableMechNmin": str(min(int(r["n"]) for r in mech)),
@@ -165,21 +231,32 @@ def test_every_number_against_data_files():
         "TwentySixSixteenReach": g26[16]["cycles_with_111_reachable_from_T2"].split(" of ")[0],
         "TwentySixSixteenCarrier": str(g26[16]["cycles_with_111_through_a_carrier_word"]),
         "TwentySixTwentyTwoChi": " and ".join(map(str, sorted(g26[22]["c_of_cycles_with_111"]))),
-        "TwentySixEvenZero": _ns(lambda v, n: v == 0 and n % 2 == 0 and not pow2(n), 26),
-        "TwentySixEvenPos": _ns(lambda v, n: v >= 1 and n % 2 == 0 and not pow2(n), 26),
+        "ExtNmax": str(top),
+        "TwentySixEvenZero": _join(n for n in range(6, top + 1, 2) if not pow2(n) and _covers(26, n)),
+        "TwentySixEvenPos": _join(n for n in range(6, top + 1, 2) if not pow2(n) and not _covers(26, n)),
+        "SixtyFourSeedStates": seed, "SixtyFourRandomFlips": rand, "SixtyFourTwoDomainFlips": fam2,
         "NinetyFourFourClosed": str(len(g94[4]["closed_classes"])),
         "NinetyFourFourClassSize": str(g94[4]["closed_classes"][0]),
         "NinetyFourFourCodes": " and ".join(r"$\code{%s}$" % codes[c] for c in g94[4]["codes_on_K"]),
         "KstarNinetyFourAtFour": str(k[(94, 4)]),
         "NinetyFourDoubledInK": ", ".join(doubled[:-1]) + " and " + doubled[-1],
         "KposThirtyFive": _ns(lambda v, n: v >= 1, 35),
-        "KposFortyFive": _ns(lambda v, n: v >= 1, 45), "KposSeventyThree": _ns(lambda v, n: v >= 1, 73),
-        "KposTwentyTwo": _ns(lambda v, n: v >= 1, 22),
+        "KposFortyFive": _join(n for n in range(8, top + 1) if _verified(45, n) and not _covers(45, n)),
+        "FortyFiveNotComputed": _join(n for n in range(8, top + 1) if not os.path.exists(
+            os.path.join(ROOT, f"proofs_open_c/out/g1/g1_45_{n}.txt"))),
+        "KposSeventyThree": _join(n for n in range(8, top + 1) if not _covers(73, n)),
+        "KposTwentyTwo": _join(n for n in range(3, top + 1) if not _covers(22, n)),
         "KposSixty": _ns(lambda v, n: v >= 1, 60), "KposNinety": _ns(lambda v, n: v >= 1, 90),
         "KstarSixtyPos": str(k[(60, 8)]), "KstarNinetyPos": str(k[(90, 8)]),
         "CyclesSixtyNinetyPos": "1",
         "NumOtherSwitching": str(len({r["rule"] for r in mech} - {"154", "43", "142", "94", "26"})),
-        "KzeroThirtySeven": _ns(lambda v, n: v == 0, 37), "KzeroOneTwentyTwo": _ns(lambda v, n: v == 0, 122),
+        "KzeroThirtySeven": _join(n for n in range(8, top + 1) if _covers(37, n)),
+        "KzeroOneTwentyTwo": _join(n for n in range(4, top + 1, 2) if _covers(122, n)),
+        "KoneOneTwentyTwo": _join(n for n in range(4, top + 1, 2) if not _covers(122, n)),      # k* <= 1: Theorem 6.10
+        "CheckerboardNotSelected": _join(n for n in range(4, top + 1, 2) if not _verified(122, n)["closed"][0]["cb"]),
+        "ZeroOnlyOneTwentyTwo": _join(n for n in range(5, top + 1, 2) if _verified(122, n)["closed"][0]["size"] == 1
+                                      and _verified(122, n)["closed"][0]["zero"]),
+        "LeanVersion": lean_version, "MathlibRelease": mathlib["inputRev"],
     }
     derived = {"TableCompared", "TableAgree",                           # checked in test_table_against_data_files
                "ZRValues", "ZRBound", "ZRNmin", "ZRNmax"}               # checked in test_numbers_of_the_cited_text
@@ -191,7 +268,14 @@ def test_every_number_against_data_files():
     assert max(g26[16]["k_c_from_the_definition"]) == k[(26, 16)]
     # what the text says in words about these numbers
     assert m["KposThirtyFive"] == ", ".join(str(n) for n in range(8, 23) if n % 3 == 0)    # "the multiples of 3"
-    assert m["KposFortyFive"] == "8" and m["KposSeventyThree"] == "9"                       # "only"
+    # the study's file (n <= 22) and the verification agree on "k* = 0 or not"; k* of rule 122 is 0 or 1
+    for r in (22, 26, 37, 45, 73, 122):
+        assert all((k[(r, n)] == 0) == _covers(r, n) for n in range(8, 23)), r
+    assert {k[(122, n)] for n in range(4, 23)} == {0, 1}
+    # rule 22: "at the ring sizes with k* >= 1, and only there, the zero state is selected alone"
+    for n in range(3, top + 1):
+        K = _verified(22, n)["closed"][0]
+        assert (K["size"] == 1 and K["zero"] == 1) == (not _covers(22, n)), n
     assert int(m["TwentySixSixteenReach"]) == 0 and int(m["KstarTwentySixAtSixteen"]) == 2
     # classes 60 and 90: "the powers of two of the range", one value of k* and one cycle at each of them
     for rule in (60, 90):
@@ -235,6 +319,8 @@ def test_claims_against_data_files():
     zr = json.load(open(os.path.join(ROOT, "proofs_43_142/out/zhu_richard_154.json")))
     with open(os.path.join(ROOT, "literature_addendum.md"), encoding="utf-8") as fh:
         addendum = " ".join(fh.read().split())
+    with open(os.path.join(ROOT, "verify_open_c/out/r26big.txt")) as fh:
+        big = fh.read()
 
     def only_zero(rule):
         rows = [r for r in mech if r["rule"] == str(rule) and k[(rule, int(r["n"]))] >= 1]
@@ -258,7 +344,24 @@ def test_claims_against_data_files():
         "94_n4_class_is_block_words":
             g94[4]["block_words"] == g94[4]["closed_classes"][0] == 2 and g94[4]["block_words_all_in_K"],
         "94_n3_flip_leaves_crystal": len(crystal) == 1 and crystal[0]["radius_ge2"] == "0",
-        "94_n16_zero_outside_K": not g94[16]["zero_state_in_K"] and g94[16]["zero_state_in_degree"] == 0,
+        "94_doubled_in_K_as_the_theorem_says":
+            {n: g94[n]["cycles_without_101_in_K"] - int(g94[n]["zero_state_in_K"]) for n in (10, 14, 20, 22)}
+            == {10: 0, 14: 7, 20: 10, 22: 0},
+        # the next ones from the files of the verification of 15 December 2026
+        "26_n22_and_n10_same_residue": _covers(26, 22) and not _covers(26, 10) and (22 - 10) % 6 == 0,
+        "26_n64_nothing_found": (32 + 1) * 64 == 2112 and 30 * (1 + 31 + 465 + 4495) * 64 == 9584640
+            and all(re.search(rf"^{w} n 64\b.*ending on a cycle with 111: 0,", big, flags=re.M)
+                    for w in ("seed2", "fam2", "rand")),
+        "22_R_holds": all(_verified(22, n)["not_reaching_zero"] == 0 for n in range(3, 31)),
+        "22_returns_outside_the_families": _orbit_reaches_zero(22, 5),
+        "37_residues": {n for n in range(8, 31) if _covers(37, n)} == {n for n in range(8, 31) if n % 6 in (0, 5)},
+        "122_checkerboard_not_sufficient":
+            any(_verified(122, n)["closed"][0]["cb"] and not _covers(122, n) for n in range(4, 31, 2))
+            and all(_verified(122, n)["closed"][0]["cb"] for n in range(4, 31, 2) if _covers(122, n)),
+        "122_n3_zero_is_the_only_cycle": _verified(122, 3)["cycles"] == 1 == _verified(122, 3)["closed"][0]["zero"],
+        "one_closed_class_everywhere": all(
+            len(_verified(r, n)["closed"]) == 1 for r in (22, 26, 37, 45, 73, 122)
+            for n in range(3 if r in (22, 122) else 6 if r == 26 else 8, 31) if _verified(r, n)),
     }
     assert set(claims) == set(checks)
     for key, ok in checks.items():
@@ -296,6 +399,10 @@ def test_other_classes_are_those_of_the_data_file():
     m = _macros()
     assert int(m["NumOtherSwitching"]) == len(named) == int(m["NumSwitching"]) - len(treated)
     assert r"\NumOtherSwitching{}" in par and not re.search(r"\b(five|six|seven|eight|nine)\b", par)
+    # the settled classes and the open ones, as the section says
+    settled, still_open = par.split("The others are open, wholly or in part.")
+    assert re.findall(r"Class (\d+):", settled) == ["35", "60", "90"] and "Three of them are settled." in settled
+    assert re.findall(r"Class (\d+):", still_open) == ["22", "37", "45", "73", "122"]
     # every class of the paragraph has its computed values through a macro of its own
     for word in ("ThirtyFive", "ThirtySeven", "FortyFive", "SeventyThree", "OneTwentyTwo", "TwentyTwo", "Sixty",
                  "Ninety"):
@@ -328,10 +435,14 @@ def test_ranges_of_the_reader_checks():
 ALLOWED = {
     # rule numbers
     "18", "22", "26", "35", "37", "43", "45", "60", "73", "90", "94", "122", "142", "154", "184", "226",
+    # the other rules of class 35 (Corollary 6.2; test_rules_conjugate_to_rule_35 recomputes them from rule 35)
+    "49", "59", "115",
     # ring sizes and constants in statements, proofs and captions (16, 12, 24: the simulated rings of the figures;
-    # 12, 16, 20 also: ring sizes quoted from reader_checks/README.md in the statement on the use of AI, which
-    # test_ranges_of_the_reader_checks compares with that file)
-    "10", "12", "16", "24", "64", "256",
+    # 12, 14, 16, 17, 18, 20 also: ring sizes quoted from reader_checks/README.md in the statement on the use of AI,
+    # which test_ranges_of_the_reader_checks compares with that file; 10, 16 and 64 in Section 6.2: ring sizes whose
+    # computed values are the claims 26_n22_and_n10_same_residue and 26_n64_nothing_found of numbers.json and the
+    # macro KstarTwentySixAtSixteen)
+    "10", "12", "14", "16", "17", "20", "24", "64", "256",
     # bibliographic: pages, sections, statement and equation numbers of references, volumes (24: also the volume of
     # Complex Systems named in Section 6.1)
     "28", "29", "38", "3.3", "3.4", "3.5", "3.7", "6.2",
@@ -341,34 +452,43 @@ ALLOWED = {
     # contains the other proof documents and the folder paper/ (tag v0.4), both in "Code and data"; 0.5: the version
     # that contains version 2 of the paper, named there too
     "0.3", "0.4", "0.5",
-    # dates of the sessions and of the readings (statement on the use of AI and Section 6.1; from the git log, the
-    # verification reports and literature_addendum.md); 14, 17, 18 and 20 also: ring sizes quoted from
-    # reader_checks/README.md in the statement on the use of AI (test_ranges_of_the_reader_checks)
-    "13", "14", "17", "20", "2026",
-    # Section 6.3 (added on 14 December 2026): the other rules of class 35 (Corollary 6.2;
-    # test_values_quoted_from_the_proof_documents recomputes them from rule 35); 14 and 2026 also: the date of that
-    # section
-    "49", "59", "115",
 }
 
-# Numerals that are data but not macros: Section 6.3 and one sentence of Section 6.2 quote them from the proof
-# documents of 8 December 2026.  They are NOT in the allowlist above.  They may occur only inside the phrases of
-# QUOTED_FROM_PROOFS (exact text of the paper, white space normalised, each exactly once);
-# test_values_quoted_from_the_proof_documents compares every value of these phrases with the proof document and
-# with the output file that the document cites, and test_no_number_typed_by_hand fails if 15 or 25 occurs anywhere
-# else in the paper.
-SCOPED = {"15", "25"}
-QUOTED_FROM_PROOFS = {
-    "22_range_open": r"computed for $3\le n\le25$",
-    "22_range_R": r"it is known by computation for $3\le n\le25$ only",
-    "22_alone": r"as a computed statement for $3\le n\le25$ only: the zero state is selected alone exactly at "
-                r"$n=3,\dots,8$ and $n=14,15,16$",
-    "122_closed": r"at $n=3$ the zero state is the only cycle, at $n=7$ and $n=15$ this is computed",
+# Numerals that are not in the allowlist above and may occur only inside these phrases (exact text of the paper, white
+# space normalised, each exactly once): the numbers that statements have in the proof documents of 15 December 2026,
+# and the version of the repository that this version of the paper belongs to.
+# test_quoted_phrases_against_their_sources compares each phrase with the file it speaks of, and
+# test_no_number_typed_by_hand fails if one of the numerals occurs anywhere else in the paper.
+SCOPED = {"26.1", "26.2", "26.4", "122.1", "122.2", "122.3", "0.7"}
+QUOTED_PHRASES = {
+    "26_document": r"\texttt{proofs\_open\_c/PROOF\_26.md} (there Theorem 26.1 and Lemmas 26.2 to 26.4)",
+    "122_document": r"\texttt{proofs\_open\_c/\allowbreak PROOF\_122.md} (there Theorem 122.3, with Lemmas 122.1 and 122.2)",
+    "version": r"and the Lean files are in version 0.7.",
 }
+
+# Every date of the text (title line included), in the order of its first occurrence, with the number of occurrences.
+# The dates up to 24 November 2026 are those of version 2 (git log, headers of the reports, literature_addendum.md).
+# For the later ones: a document that carries the date, and the words with which it does.
+DATES = {
+    "22 December 2026": (2, "paper/TRACE.md", "Part I. Version 3 (22 December 2026)"),            # this version
+    "24 November 2026": (3, "literature_addendum.md", "## Update of 24 November 2026"),
+    "20 November 2026": (3, "literature_addendum.md", "## Update of 20 November 2026"),
+    "13 and 14 November 2026": (1, "VERIFICATION_ring_size.md", "8d68e54 (2026-11-13 23:19:23)"),
+    "14 November 2026": (1, "VERIFICATION_ring_size.md", "Date: 2026-11-14."),
+    "17 November 2026": (1, None, None),                                                         # git log, c5dd793
+    "18 November 2026": (1, None, None),                                                         # git log, 67287d7
+    "25 November": (1, "lean/README.md", "## Independent build (25 November 2026)"),
+    "8 December 2026": (2, "lean/README.md", "## Rules 43 and 142: Section 3.2 (8 December 2026)"),
+    "14 December 2026": (1, "VERIFICATION_paper_update.md", "the paper update of 14 December 2026"),
+    "15 December 2026": (1, "VERIFICATION_open_c.md", "Branch `open-cases-c`, 15 December 2026"),
+    "15 December": (1, "proofs_open_c/PROOF_94.md", "Date: 2026-12-15."),
+}
+_DATE = r"(?<!\d)\d{1,2}(?: and \d{1,2})? (?:November|December)(?: 2026)?(?!\d)"
 
 
 def _numerals(body=None):
     body = _body() if body is None else body
+    body = re.sub(_DATE, " ", body)                                   # dates: test_dates_of_the_text
     body = re.sub(r"\\(label|ref|eqref|cite|input|includegraphics|bibliography|bibliographystyle)(\[[^\]]*\])?\{[^}]*\}",
                   " ", body)
     body = re.sub(r"\\code\{[01]+\}", " ", body)                      # codes and words of cells
@@ -381,10 +501,10 @@ def _numerals(body=None):
 
 
 def _without_quoted_phrases():
-    """The body, white space normalised, without the phrases of QUOTED_FROM_PROOFS (each must occur exactly once)."""
+    """The body, white space normalised, without the phrases of QUOTED_PHRASES (each must occur exactly once)."""
     rest = " ".join(_body().split())
-    for key, phrase in QUOTED_FROM_PROOFS.items():
-        assert rest.count(phrase) == 1, f"phrase {key!r} of QUOTED_FROM_PROOFS occurs {rest.count(phrase)} times"
+    for key, phrase in QUOTED_PHRASES.items():
+        assert rest.count(phrase) == 1, f"phrase {key!r} of QUOTED_PHRASES occurs {rest.count(phrase)} times"
         rest = rest.replace(phrase, " ")
     return rest
 
@@ -398,23 +518,47 @@ def test_no_number_typed_by_hand():
     # the scoped numerals occur in the checked phrases only
     assert not ALLOWED & SCOPED
     leaked = sorted(SCOPED & _numerals(_without_quoted_phrases()))
-    assert not leaked, f"numerals outside the phrases of QUOTED_FROM_PROOFS that are not allowlisted: {leaked}"
+    assert not leaked, f"numerals outside the phrases of QUOTED_PHRASES that are not allowlisted: {leaked}"
 
 
-def test_values_quoted_from_the_proof_documents():
-    """Subsection 6.3 (and one sentence of 6.2) quotes computed values from the proof documents of 8 December 2026.
-    Every value of the phrases of QUOTED_FROM_PROOFS is compared here with the proof document and with the output
-    file that the document cites; the rule numbers of Corollary 6.2 are recomputed."""
-    body = " ".join(_body().split())
-    sec63 = body[body.index(r"\subsection{Further statements, with proofs in the repository}"):
-                 body.index(r"\section*{Statement on the use of AI}")]
-    q = QUOTED_FROM_PROOFS
-    for key in ("22_range_R", "22_alone", "122_closed"):
-        assert q[key] in sec63, key
-    par = body[body.index(r"\emph{Other classes that change with $n$.}"):body.index(r"\emph{Rule 26.}")]
-    assert q["22_range_open"] in par and par.index("Class 22:") < par.index(q["22_range_open"]) < par.index("Class 60:")
+def _source(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
+        return " ".join(fh.read().split())
 
-    # --- rule 22: proofs_open_35_22/out/check22_graph.txt, one row per ring size
+
+def test_dates_of_the_text():
+    text = " ".join(re.sub(r"(?<!\\)%.*", "", _read("ring_size_paper.tex")).split())
+    found = re.findall(_DATE, text)
+    assert list(dict.fromkeys(found)) == list(DATES), list(dict.fromkeys(found))
+    for date, n in collections.Counter(found).items():
+        assert n == DATES[date][0], (date, n)
+        if DATES[date][1]:
+            assert DATES[date][2] in _source(DATES[date][1]), date
+    assert r"\date{Version 3, 22 December 2026\\" in text
+    # the two sets of proof documents of 8 December and their verification on the same day
+    for rel, words in (("proofs_open_35_22/PROOF_35.md", "Date: 2026-12-08."),
+                       ("proofs_open_35_22/PROOF_22.md", "Date: 2026-12-08."),
+                       ("proofs_open_94_122/PROOF_94_zero_8.md", "Written 8 December 2026."),
+                       ("proofs_open_94_122/PROOF_122.md", "Written 8 December 2026"),
+                       ("VERIFICATION_open_35_22.md", "branch `open-cases-a`, 8 December 2026"),
+                       ("VERIFICATION_open_94_122.md", "8 December 2026, 14:10-14:45")):
+        assert words in _source(rel), rel
+
+
+def test_quoted_phrases_against_their_sources():
+    p26, p122 = _source("proofs_open_c/PROOF_26.md"), _source("proofs_open_c/PROOF_122.md")
+    for words in ("**Theorem 26.1. PROVED.**", "**Lemma 26.2. PROVED.**", "**Lemma 26.3. PROVED.**",
+                  "**Lemma 26.4 (chi criterion). PROVED.**"):
+        assert words in p26, words
+    for words in ("**Lemma 122.1. PROVED, n >= 3.**", "**Lemma 122.2. PROVED, n >= 3.**", "**Theorem 122.3. PROVED.**"):
+        assert words in p122, words
+    assert "## Version 0.7" in _source("README.md")
+
+
+def test_values_of_the_proof_documents_of_8_december():
+    """Rules 22 and 122: the values that Section 6.2 quotes for small rings are also those of the output files of the
+    proof documents of 8 December 2026, whose ranges (n <= 25 and n <= 21) end below the range of the paper."""
+    m = _macros()
     rows = {}
     with open(os.path.join(ROOT, "proofs_open_35_22/out/check22_graph.txt")) as fh:
         head = fh.readline().split()
@@ -425,60 +569,418 @@ def test_values_quoted_from_the_proof_documents():
             if c and c[0].isdigit():
                 assert c[-1] == "OK", line
                 rows[int(c[0])] = dict(zip(head[:10], c[:10]))
-    lo, hi = (int(x) for x in re.search(r"\$(\d+)\\le n\\le(\d+)\$", q["22_range_R"]).groups())
-    for key in ("22_range_open", "22_range_R", "22_alone"):                 # the same range in the three phrases
-        assert re.search(r"\$(\d+)\\le n\\le(\d+)\$", q[key]).groups() == (str(lo), str(hi)), key
-    assert sorted(rows) == list(range(lo, hi + 1)) and (lo, hi) == (3, 25)
+    assert sorted(rows) == list(range(3, 26))
+    alone = {n for n in map(int, m["KposTwentyTwo"].split(", ")) if n <= 25}
     assert all(r["all_reach_0"] == "1" and r["closed_classes"] == "1" for r in rows.values())     # R(n), one class
-    a, b, rest = re.search(r"\$n=(\d+),\\dots,(\d+)\$ and \$n=([\d,]+)\$", q["22_alone"]).groups()
-    quoted = set(range(int(a), int(b) + 1)) | {int(x) for x in rest.split(",")}
-    assert quoted == {3, 4, 5, 6, 7, 8, 14, 15, 16}
-    alone = {n for n, r in rows.items() if r["|K|"] == "1" and r["codes_on_K"] == "0"}   # the closed class is {0}
-    assert alone == quoted
-    assert {n for n, r in rows.items() if r["seed_returns"] == "1"} == quoted            # "at which the seed returns"
-    assert {n for n, r in rows.items() if r["kstar_ge1"] == "1"} == quoted                # "k* >= 1 exactly at these n"
-    assert all(r["codes_on_K"] == "01234567" for n, r in rows.items() if n not in quoted)
-    m = _macros()                                                         # the same values in Section 6.2 (8..22)
-    assert m["KposTwentyTwo"] == ", ".join(str(n) for n in sorted(quoted) if 8 <= n <= 22)
-    with open(os.path.join(ROOT, "proofs_open_35_22/PROOF_22.md"), encoding="utf-8") as fh:
-        p22 = fh.read()
-    assert "COMPUTED for n = 3..25" in p22 and "**OPEN** for n >= 26" in p22
-    assert "n in {3, 4, 5, 6, 7, 8, 14, 15, 16}" in p22
+    assert {n for n, r in rows.items() if r["|K|"] == "1" and r["codes_on_K"] == "0"} == alone    # the class is {0}
+    assert {n for n, r in rows.items() if r["seed_returns"] == "1"} == alone
+    assert {n for n, r in rows.items() if r["kstar_ge1"] == "1"} == alone
+    assert all(r["codes_on_K"] == "01234567" for n, r in rows.items() if n not in alone)
 
-    # --- rule 122: proofs_open_94_122/out/06_check_122.json (tests TC and TD of the proof document)
     with open(os.path.join(ROOT, "proofs_open_94_122/out/06_check_122.json")) as fh:
         c122 = json.load(fh)
     assert c122["_all_pass"] is True
     g1 = {int(r["n"]): r for r in c122["TD"]["g1"]}
-    only, n1, n2 = (int(x) for x in re.search(
-        r"at \$n=(\d+)\$ the zero state is the only cycle, at \$n=(\d+)\$ and \$n=(\d+)\$", q["122_closed"]).groups())
-    assert (only, n1, n2) == (3, 7, 15)
-    assert c122["TC"]["per_n"][str(only)]["periodic_states"] == 1                       # one periodic state: 0
-    for n in (n1, n2):                       # one closed class, and its states contain the code 000 only: it is {0}
-        assert g1[n]["closed_classes"] == 1 and g1[n]["zero_in_closed"] is True
-        assert g1[n]["codes_missing_on_closed"] == [1, 2, 3, 4, 5, 6, 7]
-    # at no other ring size of that output is {0} the whole closed class
-    assert {n for n, r in g1.items() if r["codes_missing_on_closed"] == [1, 2, 3, 4, 5, 6, 7]} == {n1, n2}
-    with open(os.path.join(ROOT, "proofs_open_94_122/PROOF_122.md"), encoding="utf-8") as fh:
-        p122 = fh.read()
-    assert "trivial at n = 3 ({0} is the only cycle); COMPUTED ONLY (n = 7, 15); OPEN beyond" in p122
-    # "it is computed for the odd n of the range": k* = 1 at every odd n of mechanisms.csv
-    k = _kstar()
-    assert r"it is computed for the odd $n$ of the range $n=\OpenNmin,\dots,\OpenNmax$" in sec63
-    assert all(k[(122, n)] == 1 for n in range(int(m["OpenNmin"]), int(m["OpenNmax"]) + 1) if n % 2)
-    assert "COMPUTED ONLY (odd n = 9..21)" in p122
+    assert c122["TC"]["per_n"]["3"]["periodic_states"] == 1                               # n = 3: 0 is the only one
+    only_zero = {n for n, r in g1.items() if r["codes_missing_on_closed"] == [1, 2, 3, 4, 5, 6, 7]}
+    assert only_zero == set(map(int, m["ZeroOnlyOneTwentyTwo"].split(", ")))
+    assert all(g1[n]["closed_classes"] == 1 and g1[n]["zero_in_closed"] is True for n in only_zero)
+    k = _kstar()                                                      # Theorem 6.10(b) at the odd n of the study
+    assert all(k[(122, n)] == 1 for n in range(9, 23, 2))
 
-    # --- Corollary 6.2: the rules conjugate to rule 35 by reflection, complement and both
+
+def test_every_statement_is_in_the_trace():
+    """Every numbered statement of the paper has a row in one of the tables of TRACE.md (by its label)."""
+    env = r"\\begin\{(theorem|lemma|proposition|corollary|remark|definition)\}(?:\[[^\]]*\])?\s*\\label\{([^}]*)\}"
+    found = re.findall(env, _body())
+    assert len(found) == len(re.findall(r"\\begin\{(?:theorem|lemma|proposition|corollary|remark|definition)\}", _body()))
+    rows = [l for l in _read("TRACE.md").splitlines() if l.startswith("|")]
+    for kind, label in found:
+        assert any(f"| `{label}` |" in l for l in rows), label
+
+
+def test_rules_conjugate_to_rule_35():
+    """Corollary 6.2: the rules conjugate to rule 35 by reflection, complement and both."""
     def number(g):
         return sum(g(a, b, c) << (4 * a + 2 * b + c) for a in (0, 1) for b in (0, 1) for c in (0, 1))
     f = lambda a, b, c: (35 >> (4 * a + 2 * b + c)) & 1
     conj = [number(lambda a, b, c: f(c, b, a)), number(lambda a, b, c: 1 - f(1 - a, 1 - b, 1 - c)),
             number(lambda a, b, c: 1 - f(1 - c, 1 - b, 1 - a))]
     assert conj == [49, 59, 115]
-    assert r"\begin{corollary}[rules 49, 59 and 115]" in sec63 and "for rules 59 and 115 the code" in sec63
+    body = " ".join(_body().split())
+    assert r"\begin{corollary}[rules 49, 59 and 115]" in body and "for rules 59 and 115 the code" in body
 
 
-# ---------------------------------------------------------------- 7. figures
+# ---------------------------------------------------------------- 7. the statements that are new in version 3
+
+# Own code from the definitions of Section 2.  A state is an integer, cell i = bit i; the code abc is 4a + 2b + c.
+
+def _code(x, i, n):
+    return 4 * (x >> (i - 1) % n & 1) + 2 * (x >> i % n & 1) + (x >> (i + 1) % n & 1)
+
+
+def _codes(x, n):
+    return {_code(x, i, n) for i in range(n)}
+
+
+def _word(x, n):
+    return "".join(str(x >> i & 1) for i in range(n))
+
+
+def _image(rule, x, n):
+    return sum((rule >> _code(x, i, n) & 1) << i for i in range(n))
+
+
+def _step(rule, n):
+    return [_image(rule, x, n) for x in range(1 << n)]
+
+
+def _orbit_reaches_zero(rule, n):
+    x, seen = 1, set()
+    while x not in seen:
+        seen.add(x)
+        x = _image(rule, x, n)
+    return 0 in seen
+
+
+def _cycles(F):
+    """The cycles, and for every state the number of the cycle on which its orbit ends."""
+    ends, cycles = [None] * len(F), []
+    for s in range(len(F)):
+        path, on_path, x = [], set(), s
+        while ends[x] is None and x not in on_path:
+            path.append(x)
+            on_path.add(x)
+            x = F[x]
+        if ends[x] is None:
+            cycles.append(path[path.index(x):])
+            c = len(cycles) - 1
+        else:
+            c = ends[x]
+        for y in path:
+            ends[y] = c
+    return cycles, ends
+
+
+def _one_flip_graph(cycles, ends, n):
+    """The edges of G_1 by Lemma 2.3."""
+    return [{ends[x ^ 1 << j] for x in C for j in range(n)} - {c} for c, C in enumerate(cycles)]
+
+
+def _closed_classes(E):
+    def reach(c):
+        seen, todo = {c}, [c]
+        while todo:
+            for d in E[todo.pop()] - seen:
+                seen.add(d)
+                todo.append(d)
+        return frozenset(seen)
+    R = [reach(c) for c in range(len(E))]
+    return {R[c] for c in range(len(E)) if all(c in R[d] for d in R[c])}
+
+
+def _from_the_definitions(rule, n):
+    """Cycles, gamma and the k_v by equation (1), without Theorem 2.8 and without G_1: least resistances by a 0-1 search
+    over all paths (a step from x to y costs H(Fx, y): first F at no cost, then flips at cost 1 each), in-trees by
+    enumeration of all parent maps (at most 6 cycles)."""
+    F = _step(rule, n)
+    cycles, _ = _cycles(F)
+    m = len(cycles)
+    assert m <= 6
+
+    def resistances(C):
+        whole, half = dict.fromkeys(C, 0), {}          # after a complete step; after F and some of the flips of a step
+        queue = collections.deque((0, True, x) for x in C)
+        while queue:
+            cost, complete, x = queue.popleft()
+            if complete:
+                if half.get(F[x], cost + 1) > cost:
+                    half[F[x]] = cost
+                    queue.appendleft((cost, False, F[x]))
+            else:
+                if whole.get(x, cost + 1) > cost:
+                    whole[x] = cost
+                    queue.appendleft((cost, True, x))
+                for y in (x ^ 1 << j for j in range(n)):
+                    if half.get(y, cost + 2) > cost + 1:
+                        half[y] = cost + 1
+                        queue.append((cost + 1, False, y))
+        return whole
+    R = [resistances(C) for C in cycles]
+    V = [[min(R[c][x] for x in D) for D in cycles] for c in range(m)]
+
+    def gamma(root):
+        others, weights = [c for c in range(m) if c != root], []
+        for parents in itertools.product(range(m), repeat=m - 1):
+            p = dict(zip(others, parents))
+            for c in others:
+                for _ in range(m):
+                    c = p.get(c, root)
+                if c != root:
+                    break
+            else:
+                weights.append(sum(V[c][p[c]] for c in others))
+        return min(weights) if others else 0
+    g = [gamma(c) for c in range(m)]
+    k = [min(g[c] + min(r for x, r in R[c].items() if v in _codes(x, n)) for c in range(m)) - min(g) for v in range(8)]
+    return cycles, g, k
+
+
+def _statement(label):
+    """The text of the numbered statement with this label, white space normalised."""
+    for m in re.finditer(r"\\begin\{(theorem|lemma|proposition|corollary|remark|definition)\}.*?\\end\{\1\}", _body(),
+                         flags=re.S):
+        if r"\label{%s}" % label in m.group(0):
+            return " ".join(m.group(0).split())
+    raise AssertionError(label)
+
+
+def test_rule_94_on_three_and_four_cells():
+    """Propositions 3.45 and 3.46: every value from the definitions, the edges by Lemma 2.3."""
+    for n, label, fixed, edges, sel, g, k, words in (
+            (3, "94:prop:three", {"000", "110", "011", "101"}, {("110", "000"), ("011", "000"), ("101", "000")},
+             {"000"}, {"000": 3, "110": 4, "011": 4, "101": 4}, [0, 1, 1, 1, 1, 1, 1, 1],
+             (r"so $m=4$", r"$\gmin=m-1=3$", r"$k_{\code{000}}=0$, $k_v=1$ for the seven other codes $v$, and $\kst=1$")),
+            (4, "94:prop:four", {"0000", "0101", "1010"},
+             {("0000", "0101"), ("0000", "1010"), ("0101", "1010"), ("1010", "0101")}, {"0101", "1010"},
+             {"0000": 3, "0101": 2, "1010": 2}, [1, 1, 0, 1, 1, 0, 1, 1],
+             (r"so $m=3$", r"$\gmin=m-1=2$",
+              r"$k_{\code{010}}=k_{\code{101}}=0$, $k_v=1$ for the six other codes $v$, and $\kst=1$"))):
+        cycles, gam, kv = _from_the_definitions(94, n)
+        names = [_word(C[0], n) for C in cycles]
+        assert all(len(C) == 1 for C in cycles) and set(names) == fixed
+        assert dict(zip(names, gam)) == g and min(g.values()) == len(cycles) - 1
+        assert {w for w in names if g[w] == min(g.values())} == sel and kv == k
+        F = _step(94, n)
+        cyc, ends = _cycles(F)
+        E = _one_flip_graph(cyc, ends, n)
+        nm = [_word(C[0], n) for C in cyc]
+        assert {(nm[a], nm[b]) for a in range(len(cyc)) for b in E[a]} == edges
+        assert [{nm[c] for c in K} for K in _closed_classes(E)] == [sel]
+        for w in words:
+            assert w in _statement(label), (label, w)
+
+
+def test_rule_94_every_ring_size():
+    """Corollary 3.47 (and Theorem 3.1(c)) against the data files (n = 4..22) and the verified one-flip graphs
+    (n = 3..30)."""
+    assert r"every $n\ge3$: $\kst=1$ if $3\mid n$ or $n=4$, and $\kst=0$ otherwise" in _statement("94:cor:all")
+    assert r"For every $n\ge3$: $\kst=1$ if $3\mid n$ or $n=4$, and $\kst=0$ otherwise" in _statement("thm:main")
+    k = _kstar()
+    for n in range(3, 31):
+        one = n % 3 == 0 or n == 4
+        assert n not in range(4, 23) or k[(94, n)] == int(one), n
+        closed = _verified(94, n)["closed"]
+        if n % 3 == 0 and n >= 6:                                             # the three rotations of the crystal
+            assert [(c["size"], c["codes"]) for c in closed] == [(1, {3, 5, 6})] * 3, n
+        else:
+            assert len(closed) == 1 and (closed[0]["codes"] == ALL_CODES) == (not one), n
+
+
+def test_rule_94_cycles_with_empty_frozen_set():
+    """Theorem 6.6(c): the rotations of C_Z, by simulation.  Theorem 6.6(d): the numbers, on the whole one-flip graph
+    for n <= 14 with the code of this file, for n <= 29 from the output of the verification."""
+    for n in range(8, 69, 6):
+        x = int(("111111" + "00" + "111100" * ((n - 8) // 6))[::-1], 2)                       # Z, cell 0 first
+        assert x.bit_length() <= n
+        seen = {}
+        while x not in seen:
+            seen[x] = len(seen)
+            x = _image(94, x, n)
+        cycle = {y for y, t in seen.items() if t >= seen[x]}
+        rot = lambda y, i: (y << i | y >> n - i) & (1 << n) - 1
+        fixing = {i for i in range(n) if rot(x, i) in cycle}
+        if n & (n - 1) == 0:
+            assert cycle == {0}, n
+        else:
+            assert fixing == {0, n // 2} and all(5 not in _codes(y, n) for y in cycle), n
+    for n in (5, 7):                                      # the sentence after the theorem: {0} is the only one, in K
+        cycles, ends = _cycles(_step(94, n))
+        (K,) = _closed_classes(_one_flip_graph(cycles, ends, n))
+        assert [C for C in cycles if not any(5 in _codes(x, n) for x in C)] == [[0]] and ends[0] in K, n
+    number = lambda n: (0 if n % 6 != 2 else 1 if n & (n - 1) == 0 else n // 2)
+    for n in (8, 10, 11, 13, 14):
+        cycles, ends = _cycles(_step(94, n))
+        (K,) = _closed_classes(_one_flip_graph(cycles, ends, n))
+        empty = [c for c in K if not any(5 in _codes(x, n) for x in cycles[c])]
+        assert len(empty) == number(n) and (n != 8 or cycles[empty[0]] == [0]), n
+        assert n != 14 or all(0 not in cycles[c] for c in empty)
+    checks = _source("verify_open_c/out/g1_checks.txt")
+    counted = {int(n): int(c) for n, c in re.findall(r"PASS 94 n=(\d+): cycles without 101 in K = (\d+),", checks)}
+    assert counted == {n: number(n) for n in range(8, 30) if n % 3}
+
+
+def test_rule_122_values():
+    """Theorem 6.10: k_v from the definitions, for n <= 7 with the code of this file, for n <= 16 from the output of the
+    verification; the parity of n against the verified one-flip graphs, n <= 30."""
+    kv = {n: _from_the_definitions(122, n)[2] for n in range(3, 8)}
+    for name in ("direct_small", "direct_more"):
+        with open(os.path.join(ROOT, f"verify_open_c/out/{name}.jsonl")) as fh:
+            for r in map(json.loads, fh):
+                if r.get("rule") == 122:
+                    assert r["n"] not in kv or r["n"] > 7 or kv[r["n"]] == r["kv"], r["n"]
+                    kv[r["n"]] = r["kv"]
+    assert sorted(kv) == list(range(3, 17)) and all(max(k) <= 1 for k in kv.values())
+    for n, k in kv.items():
+        assert (k[2], max(k)) == (1, 1) if n % 2 else (max(k) == 0) == _covers(122, n), n
+    assert all(2 not in _verified(122, n)["closed"][0]["codes"] for n in range(3, 31, 2))
+    # the first fact of the outline: which cycles have no state that contains both 011 and 100
+    for n in range(3, 13):
+        cycles, _ = _cycles(_step(122, n))
+        left = {_word(min(C), n) for C in cycles if not any({3, 4} <= _codes(x, n) for x in C)}
+        W = int("0111" * (n // 4), 2) if n % 4 == 0 else None                                  # (1110)^(n/4)
+        named = [{0}] + ([{int("01" * (n // 2), 2), int("10" * (n // 2), 2)}] if n % 2 == 0 else [])
+        if W:
+            s = lambda i: (W << i | W >> n - i) & (1 << n) - 1
+            named += [{W, s(2)}, {s(1), s(3)}]
+        assert left == {_word(min(C), n) for C in named} and all(set(C) in named or _word(min(C), n) not in left
+                                                                 for C in cycles), n
+
+
+def _ones(x, n):
+    return [i for i in range(n) if x >> i & 1]
+
+
+def _chi(x, n):
+    """The number of cyclically consecutive pairs of ones on cells of different parity (n even)."""
+    p = _ones(x, n)
+    return sum((a - b) % 2 for a, b in zip(p, p[1:] + p[:1])) if p else 0
+
+
+def _is_domain_state(x, n):
+    """Definition 5.1: ones on both parity classes, consecutive sources at distance at least 3."""
+    p = _ones(x, n)
+    sources = [b for a, b in zip(p[-1:] + p, p) if (a - b) % 2]
+    return len(sources) > 0 and all((b - a) % n >= 3 for a, b in zip(sources, sources[1:] + sources[:1]))
+
+
+def test_rule_26_on_even_rings():
+    """Theorem 6.11: the two states of the outline.  Proposition 6.12 on the whole one-flip graph, n <= 16."""
+    def cycle_of(x, n):                                                      # None if x is not periodic
+        C, y = [x], _image(26, x, n)
+        while y != x and len(C) < 10 * n:
+            C.append(y)
+            y = _image(26, y, n)
+        return C if y == x else None
+    for n in (n for n in range(14, 63, 6) if n & (n - 1)):
+        y = int(("11100" + "100" * ((n - 5) // 3))[::-1], 2)
+        x = y ^ 2                                                            # y + e_1
+        assert _word(x, n).startswith("10100100") and _ones(x, n) == [0, 2] + list(range(5, n - 2, 3))
+        assert _is_domain_state(x, n) and 7 in _codes(y, n) and not _is_domain_state(y, n)
+        Cx, Cy = cycle_of(x, n), cycle_of(y, n)
+        assert Cx and Cy and all(_is_domain_state(z, n) and 7 not in _codes(z, n) for z in Cx), n
+    assert all(_covers(26, n) for n in (14, 20, 26))                          # k* = 0
+    k111 = {n: r["k_c_from_the_definition"][7] for n, r in _jsonl("proofs_94_26/out/g1_26.jsonl").items()
+            if n in (8, 16)}
+    assert k111 == {8: 1, 16: 2}
+    for n in (6, 8, 10, 12, 14, 16):
+        cycles, ends = _cycles(_step(26, n))
+        E = _one_flip_graph(cycles, ends, n)
+        (K,) = _closed_classes(E)
+        with111 = {c for c, C in enumerate(cycles) if any(7 in _codes(x, n) for x in C)}
+        entering = {(a, b) for a in range(len(E)) if a not in with111 for b in E[a] & with111}
+        chi = [_chi(C[0], n) for C in cycles]
+        assert all(chi[b] <= chi[a] + 2 for a in range(len(E)) for b in E[a]), n
+        domain = {c for c, C in enumerate(cycles) if all(_is_domain_state(x, n) for x in C)}
+        assert max(chi[c] for c in domain) <= 2 * (n // 6) and not domain & with111, n
+        high = all(chi[c] > 2 * (n // 6) + 2 for c in with111)
+        if n in (8, 16):
+            first, x = set(), 1                                               # (b), the states of condition (i)
+            for _ in range(n // 2 + 1):
+                first |= {ends[x ^ 1 << j] for j in range(n)}
+                x = _image(26, x, n)
+            holds = bool(first & with111) or any(a in domain for a, _ in entering)
+            assert (k111[n] == 1) == holds and not first & with111 and (not high or k111[n] == 2), n
+            assert cycles[min(K)] == [0] and len(K) == 1
+        else:
+            assert bool(K & with111) == bool(entering) and (not high or not K & with111), n       # (a) and (c)
+            assert set(range(len(cycles))) - K <= with111 and domain <= K
+            assert bool(K & with111) == _covers(26, n)
+
+
+# The numbered statements of Sections 2, 3.1 and 3.2 and the Lean theorems on them.  Not in the list: Proposition 2.1,
+# which has no Lean proof, and Theorem 3.1, whose parts (a) and (b) are Theorem 3.11 and Theorem 43:thm:main.
+LEAN = {
+    "lem:kzero": ["lemma_2_2"], "lem:edge": ["lemma_2_3"], "lem:sym": ["lemma_2_4"], "lem:reroot": ["lemma_2_5"],
+    "lem:closure": ["lemma_2_6"], "lem:inclosed": ["lemma_2_7"], "thm:A": ["theorem_2_8"],
+    "154:lem:local": ["rule154_local"], "154:lem:rule90": ["lemma_3_3"],
+    "154:lem:nilpotent": ["lemma_3_4_a", "lemma_3_4_b_zero"], "154:lem:invariant": ["lemma_3_5"],
+    "154:lem:collisions": ["lemma_3_6_in_particular"], "154:lem:periodic": ["lemma_3_7"],
+    "154:lem:moves": ["lemma_3_8_a", "lemma_3_8_b"], "154:thm:pow2": ["theorem_3_9"], "154:thm:other": ["theorem_3_10"],
+    "154:thm:main": ["theorem_3_11"],
+    "43:lem:R": ["lemma_R"], "43:lem:wall": ["lemma_wall"], "43:lem:cons": ["lemma_cons"], "43:lem:flip": ["lemma_flip"],
+    "43:lem:pairs": ["lemma_pairs"], "43:lem:pww": ["lemma_pww"], "43:lem:per": ["lemma_per_ab", "lemma_per_c"],
+    "43:lem:half": ["lemma_half"], "43:thm:crystal": ["theorem_crystal"], "43:cor:div": ["corollary_div"],
+    "43:prop:heal": ["proposition_heal"], "43:lem:levels": ["lemma_levels"], "43:lem:slides": ["lemma_slides"],
+    "43:lem:Z": ["lemma_Z"], "43:thm:levels": ["theorem_levels"], "43:cor:ndiv": ["corollary_ndiv"],
+    "43:thm:main": ["theorem_main"],
+}
+
+
+def test_lean_paragraph():
+    """The paragraph on Lean in "Status of the proofs" against the files of lean/.  Lean itself is not run here."""
+    body = _body()
+    par = " ".join(body[body.index(r"Part of the paper is also checked by the proof assistant"):
+                        body.index(r"\paragraph{Changes since version 2.}")].split())
+    # "Lemmas 2.2 to 2.7 and Theorem 2.8", ..., "all numbered statements on rules 43 and 142": the statements with a Lean
+    # proof are all numbered statements between the beginning of Section 2 and Section 3.3, two excepted
+    part = body[body.index(r"\section{Setting}"):body.index(r"\subsection{Rule 94}")]
+    env = r"\\begin\{(?:theorem|lemma|proposition|corollary|remark|definition)\}(?:\[[^\]]*\])?\\label\{([^}]*)\}"
+    labels = re.findall(env, part)
+    assert len(labels) == len(re.findall(r"\\begin\{(?:theorem|lemma|proposition|corollary|remark|definition)\}", part))
+    assert [l for l in labels if l not in ("prop:order", "thm:main")] == list(LEAN)
+    for words in (r"Lemmas~\ref{lem:kzero} to~\ref{lem:inclosed} and Theorem~\ref{thm:A}",
+                  r"Lemmas~\ref{154:lem:local} to~\ref{154:lem:moves} and Theorems~\ref{154:thm:pow2} to~\ref{154:thm:main}",
+                  r"all numbered statements on rules 43 and 142, Lemma~\ref{43:lem:R} to Theorem~\ref{43:thm:main}",
+                  r"parts (a) and (b) of Theorem~\ref{thm:main}", r"There is no Lean proof of Proposition~\ref{prop:order}"):
+        assert words in par, words
+    # the numbers in the Lean names are the numbers of the paper (one counter in each section)
+    for section, (start, end) in {2: (r"\section{Setting}", r"\section{The main theorem}"),
+                                  3: (r"\section{The main theorem}", r"\subsection{Rules 43 and 142}")}.items():
+        for i, l in enumerate(re.findall(env, body[body.index(start):body.index(end)]), 1):
+            assert l in ("prop:order", "thm:main", "154:lem:local") or all(f"_{section}_{i}" in t for t in LEAN[l]), l
+    # every theorem has its type and its axioms checked by one of the three files
+    check = "\n".join(_read(f"../lean/AxiomCheck{x}.lean") for x in ("TheoremA", "Rule154", "Rule43_142"))
+    for t in (t for ts in LEAN.values() for t in ts):
+        assert f"#check ({t} : {t[0].upper()}{t[1:]})" in check and f"#print axioms {t}\n" in check, t
+    log = _read("../verify_lean_43_142/axiom_check.log")
+    printed = re.findall(r"depends on axioms: \[([^\]]*)\]", log)
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    assert len(printed) == 27 and all(set(a.split(", ")) <= allowed for a in printed)
+    readme = _source("lean/README.md")
+    assert "checks 14 theorems on rule 154, all depending on `propext`, `Classical.choice`, `Quot.sound`" in readme
+    assert "now checks 25 theorems (23 depend on `propext`, `Classical.choice`, `Quot.sound`;" in readme
+    for a in allowed:
+        assert r"\texttt{%s}" % a in par, a
+    for folder, _, files in os.walk(os.path.join(ROOT, "lean")):
+        for f in files:
+            if f.endswith(".lean") and ".lake" not in folder:
+                with open(os.path.join(folder, f), encoding="utf-8") as fh:
+                    assert not re.search(r"\b(sorry|admit|native_decide)\b|^\s*(axiom|unsafe)\b", fh.read(), flags=re.M), f
+    # the differences that the paragraph names, in the words of the README
+    for in_paper, in_readme in (
+            (r"is stated for the cell $j=0$ only", "**Lemma 3.4(b).** Stated for the cell 0 only."),
+            ("without the list of the three kinds of pairs", "The list of the three forms of a pair"),
+            ("without its second sentence and without the list of the periodic states",
+             'its other clause, "the periodic states are exactly the states of `M ∪ {0}`", is not stated'),
+            (r"without the clause that the paths run through cycles contained in $M$",
+             'The clause "through cycles contained in `M`" is not stated'),
+            ("without the bound on the length of the path", "the bound is not stated"),
+            ("speak of interior and isolated cells instead of the lengths of runs",
+             "the Lean statements speak of interior and isolated cells and of every state of the lower level"),
+            ("leave out the states that have neither, which need no slide",
+             "a state without isolated and without interior cell, which the paper's (a) covers, is not covered and "
+             "needs no slide"),
+            (r"that $z$ has no isolated cell and $w$ walls is not proved in Lean",
+             'the clause "`z` has no isolated cell and `w` walls"'),
+            ("one clause that was added afterwards to the Lean form of",
+             "One clause was added to `Lemma_2_4_general` and `Lemma_2_4` afterwards")):
+        assert in_paper in par and in_readme in readme, in_paper
+    for r in ("theorem_a", "rule154", "rule154_full", "43_142"):
+        assert os.path.exists(os.path.join(ROOT, f"VERIFICATION_lean_{r}.md")), r
+
+
+# ---------------------------------------------------------------- 8. figures
 
 def test_figures_are_reproduced(tmp_path):
     """make_figures.py asserts the statements of its panel titles; here it runs into a temporary folder."""
@@ -492,7 +994,7 @@ def test_figures_are_reproduced(tmp_path):
         assert os.path.exists(os.path.join(HERE, "figures", name)), f"figures/{name} is missing: run make_figures.py"
 
 
-# ---------------------------------------------------------------- 8. the PDF builds
+# ---------------------------------------------------------------- 9. the PDF builds
 
 def test_pdf_builds(tmp_path):
     tex = os.environ.get("PDFLATEX", "pdflatex")
