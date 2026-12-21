@@ -759,7 +759,8 @@ wording, W12 to W16, applied as it proposed: W12 above; W13, "Status of the proo
 that what is new or changed was checked, that the older proofs were not read again and that Lean was not run; W14, Section
 6.2: "This graph has exactly one closed class at every ring size named here" -> "Where it was computed, ..."; W15, W16, this
 file and the header of the report. "They are reduced in part" (class 22) became "The open questions are reduced in part"
-with W1. These last changes were not read again by a separate session.
+with W1. The same session then read these last changes too and found them as proposed (hand-back of 21 December 2026, 23:08; it is
+not part of the report).
 
 The two comments marked `TODO` are gone. The statement on the use of AI now says what the check found and how its findings were
 handled. Of the remarks in Section 8 of the report: the word count and the two missing entries of the list above are

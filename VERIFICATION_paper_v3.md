@@ -16,7 +16,8 @@
 >   the sentence of the abstract on the common structure, the README on four cells, the outline of 6.12(c).
 > * The verifying session read the changed places afterwards: Section 12. Its points W12 to W16 are applied as proposed; for
 >   W15 the second half of the item is corrected too, by a note in `lean/README.md`. The two sentences of its last remark (W1,
->   W2) are now read by a test. These last changes were not read again by a separate session.
+>   W2) are now read by a test. The verifying session read these last changes as well and found them as proposed (text
+>   dcb60539db82a13d, `TRACE.md` 9005e0d7da4afa3c); it said so when it handed its work back, not in Section 12.
 
 Object: the working tree `/home/claude/eca-noise-identifiability`, branch `paper-v3`, uncommitted changes against commit
 a9d319b, in the state of 21 December 2026, 22:08 CET (file times); `git diff` was read against `git show HEAD:<file>` and
