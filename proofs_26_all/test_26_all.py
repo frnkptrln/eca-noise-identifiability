@@ -1,4 +1,4 @@
-"""Tests for PROOF_26_all.md.  Run: python3 -m pytest proofs_26_all/test_26_all.py -q   (about 20 s, needs gcc)
+"""Tests for PROOF_26_all.md.  Run: python3 -m pytest proofs_26_all/test_26_all.py -q   (a few seconds, needs gcc)
 
 The large runs are in out/ (made by run_all.sh); here the same programs run on small rings, and the files in out/ are read.
 """
@@ -25,6 +25,33 @@ def out(name):
 def test_lemmas_1_to_3(states26):
     for n in range(3, 15):
         assert re.search(r'violations: rule 0, Lemma 1 0, Lemma 2 0, Lemma 3 0 ', states26('lemmas', n)), n
+
+
+def test_lemma_2_case_of_equality():
+    """Formula (3) for every x other than 0; if chi(U u) = chi(u) >= 1, every domain of u contains exactly one source of U u, the first
+    one of U u in it; if also p(U u) = p(u), statement (4).  U is computed from the number of the rule."""
+    seen = [0, 0]
+    for n in range(3, 14):
+        for bits in range(1, 2 ** n):
+            u = [bits >> i & 1 for i in range(n)]
+            D = wave26.domains(u)
+            assert (len(D) - n) % 2 == 0, (n, bits)
+            w = wave26.rotate(wave26.F(u), 1)
+            E = wave26.domains(w)
+            if not D or len(E) != len(D):
+                continue
+            sources = {s for s, _ in E}
+            ones = [[(s + k) % n for k in range(l) if w[(s + k) % n]] for s, l in D]
+            assert all(o and [c for c in o if c in sources] == o[:1] for o in ones), (n, bits)
+            seen[0] += 1
+            if sum(l == 1 for _, l in E) != sum(l == 1 for _, l in D):
+                continue
+            for i in range(len(D)):
+                s, l = D[(i + 1) % len(D)]
+                if D[i][1] == 1 and not w[s]:                    # D_i short, the source after it killed
+                    assert l > 1 and ones[(i + 1) % len(D)] == [(s + l - 1) % n], (n, bits)
+                    seen[1] += 1
+    assert min(seen) > 1000
 
 
 def test_theorem_4(states26):

@@ -1,0 +1,17 @@
+n=3: cycles 2, gamma_min 1 (m-1 = 1), selected cycles 2 (with 111: 0), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 1; k* = 1, Theorem 6: 1 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=4: cycles 1, gamma_min 0 (m-1 = 0), selected cycles 1 (with 111: 0), zero state selected 1; k_v (000..111) = 0 1 1 2 1 1 2 2; k* = 2, Theorem 6: 2 ok; k* = k_111: yes; k_v = 0 for v != 111: no
+n=5: cycles 3, gamma_min 2 (m-1 = 2), selected cycles 3 (with 111: 1), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0, Theorem 6: 0 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=6: cycles 7, gamma_min 6 (m-1 = 6), selected cycles 7 (with 111: 0), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 1; k* = 1, Theorem 6: 1 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=7: cycles 3, gamma_min 2 (m-1 = 2), selected cycles 3 (with 111: 0), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 1; k* = 1, Theorem 6: 1 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=8: cycles 10, gamma_min 9 (m-1 = 9), selected cycles 1 (with 111: 0), zero state selected 1; k_v (000..111) = 0 1 1 1 1 1 1 1; k* = 1, Theorem 6: 1 ok; k* = k_111: yes; k_v = 0 for v != 111: no
+n=9: cycles 5, gamma_min 4 (m-1 = 4), selected cycles 5 (with 111: 0), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 1; k* = 1, Theorem 6: 1 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=10: cycles 19, gamma_min 18 (m-1 = 18), selected cycles 18 (with 111: 0), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 1; k* = 1, Theorem 6: 1 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=11: cycles 12, gamma_min 11 (m-1 = 11), selected cycles 12 (with 111: 3), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0, Theorem 6: 0 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=12: cycles 64, gamma_min 63 (m-1 = 63), selected cycles 64 (with 111: 0), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 1; k* = 1, Theorem 6: 1 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=13: cycles 27, gamma_min 26 (m-1 = 26), selected cycles 25 (with 111: 0), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 1; k* = 1, Theorem 6: 1 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=14: cycles 76, gamma_min 75 (m-1 = 75), selected cycles 76 (with 111: 2), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0, Theorem 6: 0 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=15: cycles 68, gamma_min 67 (m-1 = 67), selected cycles 67 (with 111: 0), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 1; k* = 1, Theorem 6: 1 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=16: cycles 552, gamma_min 551 (m-1 = 551), selected cycles 1 (with 111: 0), zero state selected 1; k_v (000..111) = 0 1 1 1 1 1 1 2; k* = 2, Theorem 6: 2 ok; k* = k_111: yes; k_v = 0 for v != 111: no
+n=17: cycles 148, gamma_min 147 (m-1 = 147), selected cycles 148 (with 111: 3), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0, Theorem 6: 0 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=18: cycles 567, gamma_min 566 (m-1 = 566), selected cycles 566 (with 111: 0), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 1; k* = 1, Theorem 6: 1 ok; k* = k_111: yes; k_v = 0 for v != 111: yes
+n=19: cycles 390, gamma_min 389 (m-1 = 389), selected cycles 385 (with 111: 0), zero state selected 1; k_v (000..111) = 0 0 0 0 0 0 0 1; k* = 1, Theorem 6: 1 ok; k* = k_111: yes; k_v = 0 for v != 111: yes

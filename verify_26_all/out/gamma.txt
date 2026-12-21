@@ -1,0 +1,2 @@
+n=8: m = 10 cycles; gamma({0}) = m-1; all 8 domain cycles have gamma = m; 8 cycles C_1 with V({0}, C_1) = 2, none with 111: True; gamma = m iff reachable from a C_1: true for all; the 1 cycles with 111 have gamma - m = [0]
+n=16: m = 552 cycles; gamma({0}) = m-1; all 548 domain cycles have gamma = m; 88 cycles C_1 with V({0}, C_1) = 2, none with 111: True; gamma = m iff reachable from a C_1: true for all; the 3 cycles with 111 have gamma - m = [1, 1, 1]

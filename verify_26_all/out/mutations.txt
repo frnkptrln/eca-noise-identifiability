@@ -1,0 +1,13 @@
+unchanged: 9 passed
+Lemma 1: a source after a short domain is always killed: noticed by test_lemmas_1_to_3
+Lemma 2: p must drop: noticed by test_lemmas_1_to_3
+Lemma 3: p <= 1 one step after the flip: noticed by test_lemmas_1_to_3
+Theorem 4(b): the other parity: noticed by test_theorem_4
+Theorem 4(c): rotation by one cell: noticed by test_theorem_4
+Lemma 8: W without (W1): noticed by test_lemma_8
+Lemma 7: W without (W3): noticed by test_document_quotes_the_witnesses, test_lemma_7
+Theorem 6: k* = 1 at the powers of 4: noticed by test_theorem_6_against_the_study, test_theorem_6_from_the_definitions
+Proposition 5: other binomial numbers: noticed by test_document_quotes_the_witnesses, test_proposition_5
+definitions: a flip costs nothing: noticed by test_theorem_6_from_the_definitions
+Lemma 2, case of equality (4): not computed anywhere, so there is nothing to change
+unchanged again: 9 passed

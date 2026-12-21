@@ -1,0 +1,13 @@
+(1) n=3: V, R from the full matrix agree with kv26 (2 cycles), gamma by exhaustive search over the in-trees
+(1) n=4: V, R from the full matrix agree with kv26 (1 cycles), gamma by exhaustive search over the in-trees
+(1) n=5: V, R from the full matrix agree with kv26 (3 cycles), gamma by exhaustive search over the in-trees
+(1) n=6: V, R from the full matrix agree with kv26 (7 cycles), gamma by exhaustive search over the in-trees
+(1) n=7: V, R from the full matrix agree with kv26 (3 cycles), gamma by exhaustive search over the in-trees
+(2) n=3: exponents of nu_v from the stationary law: -0.0000 0.0000 0.0000 -0.0000 0.0000 -0.0000 -0.0000 1.0000  = k_v
+(2) n=4: exponents of nu_v from the stationary law: -0.0000 1.0000 1.0000 2.0000 1.0000 1.0000 2.0000 2.0000  = k_v
+(2) n=5: exponents of nu_v from the stationary law: 0.0000 -0.0000 -0.0000 -0.0000 -0.0000 -0.0000 -0.0000 0.0000  = k_v
+(2) n=6: exponents of nu_v from the stationary law: 0.0000 -0.0000 -0.0000 0.0000 -0.0000 -0.0000 0.0000 1.0000  = k_v
+(2) n=7: exponents of nu_v from the stationary law: -0.0000 0.0000 -0.0000 0.0000 0.0000 -0.0000 0.0000 1.0000  = k_v
+(2) n=8: exponents of nu_v from the stationary law: -0.0002 0.9999 0.9999 1.0000 0.9999 0.9999 1.0000 1.0006  = k_v
+(2) n=9: exponents of nu_v from the stationary law: 0.0000 -0.0000 -0.0000 -0.0000 -0.0000 -0.0000 -0.0000 1.0000  = k_v
+(2) n=10: exponents of nu_v from the stationary law: 0.0000 -0.0000 -0.0000 0.0000 -0.0000 -0.0000 0.0000 1.0000  = k_v
