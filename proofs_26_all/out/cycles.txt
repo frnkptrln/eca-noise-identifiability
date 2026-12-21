@@ -1,0 +1,28 @@
+cycles n=3 cycles=2 with 111: 0 violations of Theorem 4: 0; (p,chi):number
+cycles n=4 cycles=1 with 111: 0 violations of Theorem 4: 0; (p,chi):number
+cycles n=5 cycles=3 with 111: 1 violations of Theorem 4: 0; (p,chi):number (2,3):1
+cycles n=6 cycles=7 with 111: 0 violations of Theorem 4: 0; (p,chi):number
+cycles n=7 cycles=3 with 111: 0 violations of Theorem 4: 0; (p,chi):number
+cycles n=8 cycles=10 with 111: 1 violations of Theorem 4: 0; (p,chi):number (2,4):1
+cycles n=9 cycles=5 with 111: 0 violations of Theorem 4: 0; (p,chi):number
+cycles n=10 cycles=19 with 111: 1 violations of Theorem 4: 0; (p,chi):number (4,6):1
+cycles n=11 cycles=12 with 111: 3 violations of Theorem 4: 0; (p,chi):number (1,3):1 (2,5):2
+cycles n=12 cycles=64 with 111: 0 violations of Theorem 4: 0; (p,chi):number
+cycles n=13 cycles=27 with 111: 2 violations of Theorem 4: 0; (p,chi):number (3,5):1 (4,7):1
+cycles n=14 cycles=76 with 111: 2 violations of Theorem 4: 0; (p,chi):number (2,6):2
+cycles n=15 cycles=68 with 111: 1 violations of Theorem 4: 0; (p,chi):number (6,9):1
+cycles n=16 cycles=552 with 111: 3 violations of Theorem 4: 0; (p,chi):number (4,8):3
+cycles n=17 cycles=148 with 111: 3 violations of Theorem 4: 0; (p,chi):number (2,7):3
+cycles n=18 cycles=567 with 111: 1 violations of Theorem 4: 0; (p,chi):number (6,10):1
+cycles n=19 cycles=390 with 111: 5 violations of Theorem 4: 0; (p,chi):number (4,9):5
+cycles n=20 cycles=2816 with 111: 4 violations of Theorem 4: 0; (p,chi):number (2,8):3 (8,12):1
+cycles n=21 cycles=1115 with 111: 4 violations of Theorem 4: 0; (p,chi):number (6,11):4
+cycles n=22 cycles=3695 with 111: 13 violations of Theorem 4: 0; (p,chi):number (2,6):3 (4,10):10
+cycles n=23 cycles=3142 with 111: 5 violations of Theorem 4: 0; (p,chi):number (2,9):4 (8,13):1
+cycles n=24 cycles=33606 with 111: 12 violations of Theorem 4: 0; (p,chi):number (4,8):2 (6,12):10
+cycles n=25 cycles=8772 with 111: 15 violations of Theorem 4: 0; (p,chi):number (4,11):14 (10,15):1
+cycles n=26 cycles=28748 with 111: 10 violations of Theorem 4: 0; (p,chi):number (2,10):4 (6,10):1 (8,14):5
+cycles n=27 cycles=24417 with 111: 22 violations of Theorem 4: 0; (p,chi):number (6,13):22
+cycles n=28 cycles=164709 with 111: 23 violations of Theorem 4: 0; (p,chi):number (4,12):22 (10,16):1
+cycles n=29 cycles=68885 with 111: 20 violations of Theorem 4: 0; (p,chi):number (2,11):5 (8,15):15
+cycles n=30 cycles=235767 with 111: 43 violations of Theorem 4: 0; (p,chi):number (6,14):42 (12,18):1
