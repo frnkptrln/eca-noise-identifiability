@@ -1,0 +1,23 @@
+n=6: 0 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=7: 0 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=8: 4 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 4 (e.g. 10001000); F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=9: 9 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=10: 10 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=11: 11 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=12: 16 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 4 (e.g. 100010001000); F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=13: 39 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=14: 84 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=15: 150 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=16: 244 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 4 (e.g. 1000100010001000); F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=17: 391 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 0 of 0 states
+n=18: 639 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 18 of 18 states
+n=19: 1064 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 76 of 76 states
+n=20: 1774 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 4 (e.g. 10001000100010001000); F F z = 0: 0; without the second assumption the claim fails for 200 of 200 states
+n=21: 2940 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 420 of 420 states
+n=22: 4851 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 770 of 792 states
+n=23: 8004 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 1357 of 1449 states
+n=24: 13216 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 4 (e.g. 100010001000100010001000); F F z = 0: 0; without the second assumption the claim fails for 2424 of 2664 states
+n=25: 21800 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 4425 of 4925 states
+n=26: 35867 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 8112 of 9048 states
+n=27: 58842 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 0; F F z = 0: 0; without the second assumption the claim fails for 14715 of 16416 states
+n=28: 96324 states satisfy the assumptions; F F z has as many or more runs of ones: 0; F F z = 1: 4 (e.g. 1000100010001000100010001000); F F z = 0: 0; without the second assumption the claim fails for 26348 of 29456 states

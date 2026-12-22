@@ -61,7 +61,7 @@ def step(P, T, n):
             assert not zero or d[k - 1] >= 2 and d[(k + 1) % N] >= 2
             left[k] = int(d[k - 1] >= 2 and (zero or T[k] in 'BL'))
             right[k] = int(d[(k + 1) % N] >= 2 and (zero or T[k] in 'BR'))
-            assert not (left[k] or right[k]) or d[k] <= 2                            # (M)
+            assert not (left[k] or right[k]) or d[k] <= 2                            # (3)
     Q = [P[k] - left[k] + right[k - 1] for k in range(N)]
     new, full = ['O'] * N, []
     for k in range(N):

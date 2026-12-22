@@ -1,0 +1,23 @@
+m = 2, 3, 4; r = 1..4; every quiet state with m runs of ones up to rotation, every flip inside a run: all words, all entries of the last column right
+  O11 Lemma 6      688 flips  pairs (a, a'): 4,4 4,5 4,6 4,7 5,4 5,5 5,6 6,4 6,5 7,4
+  O12 Lemma 6      454 flips  pairs (a, a'): 4,4 4,5 4,6 5,4 5,5 6,4
+  O13 S7            98 flips  pairs (a, a'): 4,4 4,5 5,4
+  O13 S8            18 flips  pairs (a, a'): 4,4 4,5 5,4
+  O14 S7            18 flips  pairs (a, a'): 4,4
+  O22 S7            58 flips  pairs (a, a'): 4,4 4,5 5,4
+  O23 S8            18 flips  pairs (a, a'): 4,4
+  Z12 m runs      3518 flips  pairs (a, a'): 2,2 2,3 2,4 2,5 2,6 3,2 3,3 3,4 3,5 4,2 4,3 4,4 5,2 5,3 6,2
+  Z13 Lemma 6      454 flips  pairs (a, a'): 3,2 3,3 3,4 4,2 4,3 5,2
+  Z13 a=2          922 flips 
+  Z14 Lemma 6      338 flips  pairs (a, a'): 2,2 2,3 2,4 3,2 3,3 4,2
+  Z14 S7           116 flips  pairs (a, a'): 2,2 2,3 2,4 3,2 3,3 4,2
+  Z15 Lemma 6       98 flips  pairs (a, a'): 2,2 2,3 3,2
+  Z15 S8            18 flips  pairs (a, a'): 2,2 2,3 3,2
+  Z16 Lemma 6       18 flips  pairs (a, a'): 2,2
+  Z22 m runs       688 flips  pairs (a, a'): 2,2 2,3 2,4 2,5 3,2 3,3 3,4 4,2 4,3 5,2
+  Z23 Lemma 6      454 flips  pairs (a, a'): 2,2 2,3 2,4 3,2 3,3 4,2
+  Z24 Lemma 6      116 flips  pairs (a, a'): 2,2 2,3 3,2
+  Z25 S8            18 flips  pairs (a, a'): 2,2
+  Z33 S7            58 flips  pairs (a, a'): 2,2 2,3 3,2
+  Z34 S8            18 flips  pairs (a, a'): 2,2
+kinds that occur: 17 of 17 lines; flips: 8186 ; Z13 with a = 2 by m: {2: 40, 3: 210, 4: 672}

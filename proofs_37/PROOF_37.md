@@ -1,6 +1,6 @@
 # Rule 37: k* on every ring of at least eight cells
 
-Written on 22 December 2026 by Claude. Branch `rule-37`.
+Written on 22 December 2026 by Claude. Branch `rule-37`. Checked line by line by a separate session that had not written it: `VERIFICATION_37.md`; how its findings were handled is in Section 11.
 
 Starting point: Section 6.2 of `paper/ring_size_paper.tex`, "Class 37": for 8 <= n <= 30 the computed value is k* = 0 iff n = 0 or 5 (mod 6), and the conjecture is that this holds for every n >= 8.
 This document proves the conjecture for n >= 11 and determines k* where it is not 0. The rings of 8, 9 and 10 cells are computed.
@@ -12,18 +12,19 @@ Status words: **PROVED** (by hand, no computation is used), **COMPUTED** (range 
 **Theorem 1.** Rule 37, n >= 8.
 (a) If n = 1, 2, 3 or 4 (mod 6), then k_010 = k_101 = 1, k_v = 0 for the six other codes v, and k* = 1. Every noise-selected cycle consists of quiet states (Section 2).
 (b) If n = 0 or 5 (mod 6), then k_v = 0 for every code v, and k* = 0.
-**PROVED** for n >= 11, given Lemmas 2.2, 2.3 and Theorem 2.8 of the paper; **COMPUTED** for n = 8, 9, 10.
+(c) If n >= 11, the one-flip graph G1 has exactly one closed class K, and the noise-selected cycles are the cycles of K. K contains every quiet cycle with floor(n/6) runs of ones. If n = 1, 2, 3 or 4 (mod 6), all cycles of K are quiet.
+**PROVED** for n >= 11, given Lemmas 2.2, 2.3 and Theorem 2.8 of the paper; (a) and (b) **COMPUTED** for n = 8, 9, 10.
 
 The same values hold for rule 91, the complement of rule 37 (the complement exchanges 010 and 101); rule 37 is its own mirror image.
 
-Why the remainder mod 6 decides: apart from **0** and **1**, the states that rule 37 leaves in peace consist of runs of at least four zeros and at least two ones, which exchange their roles at every step. In a frame in which the borders between the runs stand still,
-the borders are 2m points on the ring at distances of at least 3. So there is room for floor(n/6) pairs. A disturbance is a distance of 2; it is repaired by moving both points outwards, which may shorten the next distance to 2, and so on. If the distances
-have at least one cell to spare in total, every disturbance comes to rest (Lemma 3). If a flip adds a pair for which there is no room, two points meet and vanish, except when exactly one cell is missing (n = 5) or none (n = 0): then the disturbance can run
-around the ring for ever.
+Why the remainder mod 6 decides: apart from **0** and **1**, the states in which a disturbance has come to rest consist of runs of at least four zeros and at least two ones, which exchange their roles at every step. (For 3 | n the rotations of (001)^(n/3) are fixed points of another kind; the noise leads away from them, Lemma 4.)
+In a frame in which the borders between the runs stand still, the borders are 2m points on the ring at distances of at least 3. So there is room for floor(n/6) pairs. A disturbance is a distance of 2; it is repaired by moving both points outwards, which may shorten the next distance to 2, and so on. If the distances
+have at least one cell to spare in total, every disturbance comes to rest (Lemma 3). If a flip adds a pair for which there is no room, two points meet and vanish, except when only one cell is missing (n = 5 (mod 6)): then the disturbance can run around the ring for ever. It can do so too if the pairs fill the
+ring exactly (n = 0 (mod 6)).
 
 | # | statement | status |
 |---|---|---|
-| Lemma 2 | every state is described by points ("balls") on the ring that are pushed apart; their number never grows | **PROVED** |
+| Lemma 2 | every state that is not constant is described by points ("balls") on the ring that are pushed apart; their number never grows | **PROVED** |
 | Lemma 3 | a state with fewer than n/6 runs of ones ends on a quiet cycle | **PROVED** |
 | Lemma 4 | every cycle has a path to a quiet cycle | **PROVED** |
 | Proposition 5 | n = 1, 2, 3, 4 (mod 6), n >= 13: one flip of a quiet state always ends on a quiet cycle | **PROVED** |
@@ -38,8 +39,8 @@ Ring Z/nZ, n >= 3, states x in {0,1}^n, written from left to right in the order 
 e_j is the state with a single one at the cell j, sums mod 2, **0** and **1** are the constant states; F **0** = **1** and F **1** = **0**. A *path* is a directed path in the one-flip graph G1. In a state that is not constant a *run* is a maximal set of consecutive cells with the same symbol.
 A *single* one or zero is a run of length 1.
 
-Used from the paper: Lemma `lem:kzero` [2.2] (k_v = 0 iff a selected cycle contains v; k_v <= 1 if some flip of a state of a selected cycle contains v), Lemma `lem:edge` [2.3] (for two different cycles, G1 has an edge C -> C' iff there are a state x of C and a cell j such that the orbit of x + e_j ends on C'), Theorem `thm:A` [2.8], first
-sentence (the set of selected cycles is a union of closed classes of G1).
+Used from the paper: Lemma `lem:kzero` [2.2] (k_v = 0 iff a selected cycle contains v; k_v <= 1 if some flip of a state of a selected cycle contains v), Lemma `lem:edge` [2.3] (for two different cycles, G1 has an edge C -> C' iff there are a state x of C and a cell j such that the orbit of x + e_j ends on C'), Theorem `thm:A` [2.8]
+(the set of selected cycles is a union of closed classes of G1; if G1 has exactly one closed class K, they are the cycles of K).
 
 ## 2. One step, and the quiet states
 
@@ -143,12 +144,12 @@ In each case y = x + e_j with a state x of C, and the orbit of y ends on a cycle
 By Lemma 3 it suffices that some state of this orbit is constant or has at most m runs of ones. We write y = x + e_j. If x is constant, y has one run of ones. Let x have k runs of ones; k <= m. A flip adds at most one run of ones, so we are done if k < m. Let k = m; so m >= 2, and the excesses of the runs of x add up to r <= 4. If the flipped cell is the first or the last cell of its run, y has m runs of ones. There remain the flips
 inside a run, which turn 0^b into 0^p 1 0^q with p + q = b - 1, or 1^b into 1^p 0 1^q, p, q >= 1; by reflection we take p <= q.
 
-**Lemma 6. PROVED.** Let z be a state in which every run of zeros has length at least 3, no run 000 lies between two runs of ones of length at least 2, and somewhere two single ones have exactly three zeros between them. Then F(F z) has fewer runs of ones than z.
+**Lemma 6. PROVED.** Let z be a state in which every run of zeros has length at least 3, no run 000 lies between two runs of ones of length at least 2, and somewhere two single ones have exactly three zeros between them. Then F(F z) is constant or has fewer runs of ones than z.
 
 *Proof.* By (1), F z consists of a run 1^(b-2) for each run 0^b of z, of the single ones of z, and of zeros; the zeros on both sides of a single one of z are single zeros, and a run 1^a of z with a >= 2 has become a run of a + 2 zeros. So the ones of F(F z) are: the cells of each run 1^a with a >= 2 of z; each single one of z with the two cells beside it; and the middle cell of each run 000 of z. The middle cell of a run
 000 is next to the three cells that belong to a single one beside this run. So each such middle cell is joined to one of the other pieces, and where 000 lies between two single ones it joins two of them. []
 
-**The table.** It gives a state F^s y at a time s <= 3, namely the part of it between the two nearest runs that the flip has not reached. a and a' are the lengths of the runs to the left and to the right of the flipped run in x. Each line follows from (1), applied s times.
+**The table.** It gives a state F^s y at a time s <= 3, namely the part of it between the two nearest runs that the flip has not reached. a and a' are the lengths of the runs to the left and to the right of the flipped run in x. (For m = 2 the two nearest runs that the flip has not reached are one run, seen from both sides.) Each line follows from (1), applied s times.
 
 | | flipped run | s | F^s y there | |
 |---|---|---|---|---|
@@ -174,7 +175,7 @@ As the excesses add up to r <= 4, the runs of zeros of x have at most 8 cells an
 
 *"m runs":* outside the part shown, F y agrees with F x, and in F x there is one run of ones for each run of zeros of x.
 
-*"Lemma 6":* the state z = F^s y has m + 1 runs of ones, two of them single ones with 000 between them. All other runs of z are runs of the quiet state F^s x or are shown, and one sees that the assumptions of Lemma 6 hold (the exponents a - 1, a' - 1 in O11, O12 are at least 3). So F^(s+2) y has at most m runs of ones.
+*"Lemma 6":* the state z = F^s y has m + 1 runs of ones, two of them single ones with 000 between them. All other runs of z are runs of the quiet state F^s x or are shown, and one sees that the assumptions of Lemma 6 hold (the exponents a - 1, a' - 1 in O11, O12 are at least 3). So F^(s+2) y is constant or has at most m runs of ones.
 
 *Z13 with a = 2.* By (1), F^4 y arises from x as follows: the run of zeros to the left of 11 loses its last cell, and in place of 11 00000 1^(a') there is, beginning with this cell, 1111 01010 1^(a'-1); nothing else changes. One step later each run of at least three zeros has given one run of ones: these are the m - 1 other runs of zeros of x, one of them shorter by a cell. The part 1111 has become zeros, and 01010 has become 11111 (with one
 more 1 at its right end if a' = 2). So F^5 y has m runs of ones.
@@ -192,7 +193,7 @@ and the last run and replacing each remaining 0^b by 1^(b-2) and 1^a by 0^(a+2).
     (a) if E begins and ends with exactly two ones, F^3 (E I_i) = E^- I_(i+1),  F^3 (E J_i) = E^- J_(i+1)  and  F^3 (E J_i*) = E^- J_(i+1)*;
     (b) if E begins with exactly two ones and ends with exactly three, F^3 (E I_i) = E^- J_(i+1)*;  if it begins with three and ends with two, F^3 (E I_i) = E^- J_(i+1).
 
-*Proof.* The symbol of a cell after three steps depends on the seven cells around it only. So it suffices to follow, by (1), the left end of the words I, J, J* with the end of E before it, and the inside; the right end is the mirror image. In the first two displays the word begins with the last run of zeros of E, shown with four cells; more cells in this run only prolong its image, and the cell to its left carries 1, 0, 1 at the first three times (also if it belongs to the first run of E).
+*Proof.* The symbol of a cell after three steps depends on the seven cells around it only. So it suffices to follow, by (1), the left end of the words I, J, J* with the end of E before it, and the inside; the right end is the mirror image. All displays begin with the last run of zeros of E, shown with four cells (those for I_0 also end with the first one); more cells in such a run only prolong its image, and the cell beyond it carries 1, 0, 1 at the first three times (also if it belongs to the first or the last run of E).
 
     left end 0 1111, E ends with 11            left end 0 1111, E ends with 111           left end 000 (of J*), E ends with 11
     0000 11 0 1111 000 111 000                 0000 111 0 1111 000 111 000                0000 11 000 111 000 111 000
@@ -263,37 +264,75 @@ of zeros after a run of ones gives 1 0 1 0 0, which contains 101 and 010. So k_0
 
 (b) Let n >= 11, n = 0, 5 (mod 6). S contains a closed class; by Lemma 4 and Proposition 9 this class contains the cycle of a rotation of w, whose states contain all eight codes. So k_v = 0 for all v.
 
-For n = 8, 9, 10 the values are computed (Section 8). For rule 91 the complement conjugates; it preserves the resistances. []
+(c) Let n >= 11 and m = floor(n/6).
+
+*Two quiet cycles with the same number k >= 1 of runs of ones, where n - 6k >= 1, are joined by paths in both directions.* Let T = n - 6k. In the proof of Proposition 9 one cell of excess moves from a run to a neighbouring one by one flip; the same flip undoes this. So the cycle of a quiet state with k runs of ones is joined in both directions with the
+cycle of a state in which one run of zeros has the excess T and all other runs have excess 0. Up to rotation there is only one such state. We move one cell of its excess to the next run on the right, from there to the next one, and so on, once around the ring. In each of these 2k moves the last cell of a run is flipped, and the border between this run
+and the next one moves by one cell to the left. After the last move all 2k borders have moved by one cell to the left, and the state is rotated by one cell. So the cycles of all its rotations are joined with one another.
+
+*There is a cycle to which every cycle has a path.* By Lemma 4 it suffices to look at quiet cycles, and {**0**, **1**} has a path to a quiet cycle with one run of ones (proof of Proposition 9). If a quiet cycle has k >= 1 runs of ones and n - 6k >= 7, it has a path to a quiet cycle with k + 1 runs of ones (same proof; this step needs no condition on n mod 6). If n is not
+divisible by 6, n - 6k >= 7 holds for every k < m, so every cycle has a path to the quiet cycles with m runs of ones; as n - 6m >= 1, they are joined with one another. If n = 6m, then m >= 2, and n - 6k >= 7 holds for every k < m - 1. A quiet cycle with m runs of ones consists of two rotations of (0000 11)^m; one flip leads to the cycle of a rotation of w
+(same proof), and the flip of the single one of w to a quiet cycle with m - 1 runs of ones. So every cycle has a path to the quiet cycles with m - 1 >= 1 runs of ones, and as n - 6(m - 1) = 6 they are joined with one another.
+
+A cycle to which every cycle has a path lies in every closed class. So there is exactly one closed class K, and by Theorem `thm:A` [2.8] the selected cycles are the cycles of K. If n is not divisible by 6, we have seen that K contains the quiet cycles with m runs of ones. If n = 6m, K contains those with m - 1; from them one flip leads to w and all its rotations (proof of Proposition 9, T = 6), and
+the flip of the zero after the single one of w gives (0000 11)^m. So K contains the quiet cycles with m runs of ones, too. For n = 1, 2, 3, 4 (mod 6) all cycles of K are quiet by (a).
+
+For n = 8, 9, 10 the values in (a) are computed (Section 8). For rule 91 the complement conjugates; it preserves the resistances. []
 
 ## 8. Computations
 
-They test the statements; no proof for n >= 11 uses them. The rule enters by its number. Files: `scripts/balls37.py`, `scripts/flips37.py`, `scripts/quiet37.c`, `test_37.py`; outputs in `out/`.
+They test the statements; no proof for n >= 11 uses them. The rule enters by its number, in `quiet37.c` by the formula of Section 1. Files: `scripts/balls37.py`, `scripts/flips37.py`, `scripts/quiet37.c`, `test_37.py`; outputs in `out/`.
 
 | test | range | file |
 |---|---|---|
 | Lemma 2: the rules for the pictures against the rule itself, along the whole orbit of every state, with (2), (3) and the number of balls; Lemma 3 | all states, n = 3..16 | `balls37.txt` |
 | the words of the table in Section 5, with excesses 0..4 of the two neighbouring runs and of the two runs after them | 9250 words | `flips37.txt` |
+| the last column of that table, for every flip inside a run (up to reflection) | all quiet states with m = 2, 3, 4 and r = 1..4, up to rotation | `test_37.py` |
 | Proposition 5 as its proof goes: after every flip some state has at most m runs of ones | all quiet states with m runs of ones, n = 8..40 | `flips37.txt` |
 | Lemma 8: the states at the times 3i + 2, every place of the run with excess 1 | m = 2..20 | `flips37.txt` |
 | Section 6: the waves w, the way up | n <= 179; n = 11..100 | `flips37.txt` |
+| Theorem 1(c): the round trip of one cell of excess; the last flips, T = 0, 5, 6 | every k, n = 11..70 | `test_37.py` |
 | Proposition 5 and its converse: some flip of a quiet state with floor(n/6) runs of ones ends on a cycle that is not quiet iff n = 0, 5 (mod 6) | n = 8..70 | `quiet37.txt` |
 | the closed classes and their codes: k* = 0 or not | n = 8..30, from the one-flip graphs of 15 December 2026 (`proofs_open_c/out/g1/`) | `test_37.py` |
 | the value of k* | n = 8..22, from `data/ring_size/mechanisms.csv` | `test_37.py` |
 
-For n = 8, 9, 10 the last two lines are the source of Theorem 1; there k_010 and k_101 are the only indices that are not 0, by the codes of the closed class, and k* = 1.
+Lemma 4 has no test here; the verification tested it, as well as the table for m = 2 with code of its own (`verify_37/`).
 
-Computed, not proved: at n = 8..28 with n = 1, 2, 3, 4 (mod 6) there is one closed class, and it consists of the quiet cycles with m = floor(n/6) runs of ones and, unless n = 4 (mod 6), of those with m - 1 (for m = 1 this is the cycle {**0**, **1**}).
+For n = 8, 9, 10 the last two lines are the source of Theorem 1; there k_010 and k_101 are the only indices that are not 0, by the codes of the closed class, and k* = 1. The cycles of the closed class are quiet there: if no state of a cycle other than {**0**, **1**} contains 010 or 101, all runs have length at least 2; a run 000 would give 010 one step later; and a run
+00 gives no run of ones, so the number of runs of ones would drop, which is impossible on a cycle.
+
+Computed, not proved (n = 8..30, `verify_37/out/graph37.txt`): with m = floor(n/6), the quiet cycles in the closed class are exactly those with m and m - 1 runs of ones if n = 1, 2, 3 or 5 (mod 6), those with m if n = 4 (mod 6), and those with m, m - 1 and m - 2 if n = 0 (mod 6); zero runs of ones stand for the cycle {**0**, **1**}.
 
 ## 9. What this does not say
 
-* Which cycles are selected. For n = 1, 2, 3, 4 (mod 6) only that they are quiet; for n = 0, 5 (mod 6) only that the cycle of w or one of its rotations is among them. That G1 has only one closed class is not proved for any residue.
+* Which cycles are selected, completely: Theorem 1(c) names a part of them, the last paragraph of Section 8 says what the computation shows.
 * Nothing about the constant a in rho ~ a eps^(k*) log(1/eps), and nothing about other rules than 37 and 91.
-* Literature: none was searched for this rule before the proof was written. Nothing is claimed about novelty.
+* Literature: three web searches on 22 December 2026, after the proof was written ("elementary cellular automaton "rule 37" localized structures defects period-3 background finite ring cycles"; "Wolfram "A New Kind of Science" "rule 37" localized structures note background repetition particles"; "cellular automaton rule 37 transient length
+  domain walls annihilation "rule 37" elementary class 2 periodic ring size mod 6"). That the fixed points of rule 37 are the rotations of (001)^(n/3), for 3 | n only, is stated by Donoso-Leiva, Goles, Rios-Wilson and Sene (arXiv:2509.07797v2, Section 3.3.1; only what concerns this rule was read). No statement on noise for this rule on finite rings and none on
+  the remainder of n mod 6 was found. Nothing is claimed about novelty.
 
 ## 10. Weakest steps (named by the author)
 
 1. The cases (ii) and (iii) in the proof of Lemma 2, with empty O-intervals and several full intervals at once.
 2. Part (c) of the proof of Lemma 3, the way around the ring.
 3. In Section 5, that the table is complete and that the assumptions of Lemma 6 hold in each line.
+
+## 11. After the verification (22 December 2026)
+
+`VERIFICATION_37.md` found no error and no gap in a proof, and ten findings (U1 to U10). It also checked Theorem 1(c), which was not in the version that it read (it had the text as an addition), with one finding (A1) and two remarks. All are worked in:
+
+| finding | change |
+|---|---|
+| U1, U2 | the paragraph "Why the remainder mod 6 decides" |
+| U3 | the row on Lemma 2 in Section 0 |
+| U4 | Lemma 6 and its use in Section 5: "constant or" |
+| U5 | the text before the displays in the proof of Lemma 7 |
+| U6 | Section 8: why the selected cycles are quiet for n = 8, 9, 10 |
+| U7, U8 | `flips37.py`: all times of Lemma 8; two labels; one sentence in Section 8 |
+| U9 | tests for the last column of the table, for m = 2, for the moves of the excess and the last flips, and for the words of the statements; what has no test is named in Section 8 |
+| U10, remark 1 | Sections 8 and 9 |
+| A1, remark 2 | Theorem 1(c) and its proof are in Sections 0 and 7, in the stronger form of remark 2 (K contains the quiet cycles with floor(n/6) runs of ones for every n >= 11); Section 1 |
+
+The line numbers in the report refer to the version before these changes, except in its Section 8: there the same session read the changed text, too, with no new finding.
 
 Claude

@@ -86,6 +86,70 @@ def test_table_of_section_5():
             assert last == n - least - outer - v + (0 if s % 2 == 0 else 1 if z else -1)    # it ends where the next run has not been reached
 
 
+def cyclic_runs(x):
+    """The maximal runs of a state that is not constant, in cyclic order: (symbol, first cell, length)."""
+    n = len(x)
+    b = [i for i in range(n) if x[i] != x[i - 1]]
+    return [(x[i], i, j - i) for i, j in zip(b, b[1:] + [b[0] + n])]
+
+
+def allows_lemma_6(z, m):
+    """m + 1 runs of ones and the three assumptions of Lemma 6."""
+    r = cyclic_runs(z)
+    zeros = [(l, r[k - 1][2], r[(k + 1) % len(r)][2]) for k, (s, _, l) in enumerate(r) if s == 0]
+    return ones(z) == m + 1 and min(l for l, _, _ in zeros) >= 3 and not any(l == 3 and p > 1 and q > 1 for l, p, q in zeros) and (3, 1, 1) in zeros
+
+
+def is_s(z, m, r, length):
+    """(S7) for length 7 and (S8) for length 8: one flip in the middle of a run of so many zeros of a quiet state with m runs of ones."""
+    for c in (i for i in range(len(z)) if z[i]):
+        x = flip(z, c)
+        if len(set(x)) == 1 or not quiet(x) or ones(x) != m:
+            continue
+        runs = cyclic_runs(x)
+        (first, l), = [(i, l) for s, i, l in runs if s == 0 and (c - i) % len(x) < l]
+        others = sorted(l - (2 if s else 4) for s, i, l in runs if i != first)
+        if l == length and (c - first) % len(x) in ((3,) if length == 7 else (3, 4)):
+            return others == [0] * (len(runs) - 1) if r == (3 if length == 7 else 4) else length == 7 and r == 4 and others == [0] * (len(runs) - 2) + [1]
+    return False
+
+
+def test_the_last_column_of_the_table():
+    """Every flip inside a run of every quiet state with m = 2, 3, 4 runs of ones and r = 1..4, the shorter part on the left (the others are mirror images)."""
+    rows = {k + p + q: (int(s), last.strip()) for k, p, q, _, s, _, last in
+            re.findall(r"^\| ([ZO])(\d)(\d) \| ([01 ]+?)(?:, a >= 3)? \| (\d) \|(.*?)\| (.*?) \|$", DOC, flags=re.M)}
+    seen = set()
+    for m, r in itertools.product((2, 3, 4), (1, 2, 3, 4)):
+        for rs in flips37.quiet_states(m, r):
+            x = state(rs)
+            start = 0
+            for k, (s, l) in enumerate(rs):
+                for p in range(1, l - 1):
+                    q = l - 1 - p
+                    if p > q:
+                        break
+                    a = rs[k - 1][1]                                                # the run to the left
+                    name = ('O' if s else 'Z') + str(p) + str(q)
+                    time, last = rows[name]
+                    if name == 'Z13' and a == 2:
+                        continue                                                    # test_z13_with_a_2
+                    z = power(flip(x, start + p), time)
+                    what = last
+                    if last.startswith('a ='):
+                        cases = {c.split(': ')[0]: c.split(': ')[1] for c in last.split('; ')}
+                        what = cases['a = %d' % a if 'a = %d' % a in cases else 'a >= 3']
+                        assert a >= 3 or what == cases['a = 2']
+                    if what == 'm runs':
+                        assert ones(z) == m
+                    elif what == 'Lemma 6':
+                        assert allows_lemma_6(z, m), (rs, name, a)
+                    else:
+                        assert is_s(z, m, r, {'(S7)': 7, '(S8)': 8}[what]), (rs, name, a, what)
+                    seen.add((name, what))
+                start += l
+    assert {n for n, _ in seen} == set(rows) and len(seen) == 20                    # 17 lines, three of them with two cases
+
+
 def test_z13_with_a_2():
     for b1, c, a1, extra in itertools.product((4, 5, 6), (4, 5), (2, 3, 4), (0, 1)):
         x = [(0, b1), (1, 2), (0, 5), (1, a1), (0, c), (1, 2)] + [(0, 4), (1, 2)] * extra
@@ -164,6 +228,48 @@ def test_section_6():
         flips37.check_waves(k)
     for n in range(11, 60):
         flips37.check_steps_up(n)
+
+
+def test_theorem_1_c():
+    """The round trip of one cell of excess, and the last flips in the proofs of Proposition 9 and of Theorem 1(c)."""
+    for n in range(11, 71):
+        m = n // 6
+        for k in range(1, m + 1):
+            T = n - 6 * k
+            if T == 0:
+                continue
+            x = state([(0, T + 4), (1, 2)] + [(0, 4), (1, 2)] * (k - 1))
+            y, start, length = x, 0, T + 4                                          # the run that carries the cell, followed to the right
+            for _ in range(2 * k):
+                last = (start + length - 1) % n
+                z = flip(y, last)
+                assert quiet(z) and ones(z) == k and flip(z, last) == y
+                start, length = last, next(l for l in range(1, n) if z[(last + l) % n] != z[last])
+                y = z
+            assert y == x[1:] + x[:1]
+            z = power(flip(x, 5), 2)
+            assert T < 7 or quiet(z) and ones(z) == k + 1                           # one more run of ones
+        waves = lambda j: rotations(expand('0000 1 00000 11 (0000 11)^(k-2)' if n % 6 == 0 else '000 1 00000 11 (0000 11)^(k-1)', k=j))
+        if n % 6 == 5:
+            assert flip(state([(0, 9), (1, 2)] + [(0, 4), (1, 2)] * (m - 1)), 3) in waves(m)
+        if n % 6 == 0:
+            full = word('000011' * m)
+            assert flip(full, 5) in waves(m) and flip(state([(0, 10), (1, 2)] + [(0, 4), (1, 2)] * (m - 2)), 4) in waves(m)
+            w = expand('0000 1 00000 11 (0000 11)^(k-2)', k=m)
+            assert quiet(flip(w, 4)) and ones(flip(w, 4)) == m - 1 and flip(w, 5) == full
+
+
+def test_the_words_of_the_statements():
+    """What the tests of this file compute is what the document says."""
+    for words in ('(a) If n = 1, 2, 3 or 4 (mod 6), then k_010 = k_101 = 1, k_v = 0 for the six other codes v, and k* = 1. Every noise-selected cycle consists of quiet states',
+                  '(b) If n = 0 or 5 (mod 6), then k_v = 0 for every code v, and k* = 0.',
+                  'K contains every quiet cycle with floor(n/6) runs of ones. If n = 1, 2, 3 or 4 (mod 6), all cycles of K are quiet.',
+                  'if it is constant, or if all its runs of zeros have length at least 4 and all its runs of ones have length at least 2',
+                  'If x has a picture with N balls and n > 3N, the orbit of x ends on a quiet cycle',
+                  'a state in which every run of zeros has length at least 3, no run 000 lies between two runs of ones of length at least 2, and somewhere two single ones have exactly three zeros between them',
+                  'F^3 (E I_i) = E^- I_(i+1),  F^3 (E J_i) = E^- J_(i+1)  and  F^3 (E J_i*) = E^- J_(i+1)*',
+                  'if E begins with exactly two ones and ends with exactly three, F^3 (E I_i) = E^- J_(i+1)*;  if it begins with three and ends with two, F^3 (E I_i) = E^- J_(i+1)'):
+        assert words in DOC, words
 
 
 def test_every_quiet_state_with_all_flips(tmp_path):

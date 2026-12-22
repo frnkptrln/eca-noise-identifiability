@@ -110,7 +110,7 @@ def quiet_states(m, r):
 
 
 def check_numbers(m, r):
-    """Proposition 6 as the proof goes: for each flip inside a run some state of the orbit has at most m runs of ones."""
+    """Proposition 5 as the proof goes: for each flip inside a run some state of the orbit has at most m runs of ones."""
     flips, latest = 0, 0
     for rs in quiet_states(m, r):
         x = state(rs)
@@ -145,6 +145,9 @@ def check_long_orbits(m):
         rs[h] = (rs[h][0], rs[h][1] + 1)
         y = state([(0, 3), (1, 1), (0, 3)] + rs)
         i0 = min(h, 2 * m - 2 - h)                                                 # from this i on the run is at an end of E
+        for i in range(i0 + 1):                                                    # before that it is in E_i: the runs of E_0 without i runs at each end
+            e = [(a, l) if i % 2 == 0 else (1 - a, l + (2 if a else -2)) for a, l in rs[i:len(rs) - i]]
+            assert power(y, 3 * i + 2) in rotations(state(e) + word(I2(i)))
         for i in range(i0 + 1, m):
             assert rotations(power(y, 3 * i + 2)) & {word(E(i) + I1(i)), word(E(i) + I1(i))[::-1]}
         if i0 == m - 1:

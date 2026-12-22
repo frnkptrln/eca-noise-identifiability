@@ -1,0 +1,16 @@
+rule  37 n  8 m   13 gmin   12 (gmin-(m-1)=0) selected   13 zero_selected 1 codes_of_Sel db k_v[000..111] 00100100 kstar 1
+rule  37 n  9 m   22 gmin   21 (gmin-(m-1)=0) selected   19 zero_selected 1 codes_of_Sel db k_v[000..111] 00100100 kstar 1
+rule  37 n 10 m   26 gmin   25 (gmin-(m-1)=0) selected   25 zero_selected 0 codes_of_Sel db k_v[000..111] 00100100 kstar 1
+rule  37 n 11 m   36 gmin   35 (gmin-(m-1)=0) selected   36 zero_selected 1 codes_of_Sel ff k_v[000..111] 00000000 kstar 0
+rule  37 n 12 m   58 gmin   57 (gmin-(m-1)=0) selected   55 zero_selected 1 codes_of_Sel ff k_v[000..111] 00000000 kstar 0
+rule  37 n 13 m   66 gmin   65 (gmin-(m-1)=0) selected   65 zero_selected 0 codes_of_Sel db k_v[000..111] 00100100 kstar 1
+rule  37 n 14 m  103 gmin  102 (gmin-(m-1)=0) selected   98 zero_selected 0 codes_of_Sel db k_v[000..111] 00100100 kstar 1
+rule  37 n 15 m  154 gmin  153 (gmin-(m-1)=0) selected  150 zero_selected 0 codes_of_Sel db k_v[000..111] 00100100 kstar 1
+rule  37 n 16 m  231 gmin  230 (gmin-(m-1)=0) selected  140 zero_selected 0 codes_of_Sel db k_v[000..111] 00100100 kstar 1
+rule  37 n 17 m  349 gmin  348 (gmin-(m-1)=0) selected  348 zero_selected 0 codes_of_Sel ff k_v[000..111] 00000000 kstar 0
+rule  37 n 18 m  523 gmin  522 (gmin-(m-1)=0) selected  519 zero_selected 0 codes_of_Sel ff k_v[000..111] 00000000 kstar 0
+rule  91 n  8 m   13 gmin   12 (gmin-(m-1)=0) selected   13 zero_selected 1 codes_of_Sel db k_v[000..111] 00100100 kstar 1
+rule  91 n  9 m   22 gmin   21 (gmin-(m-1)=0) selected   19 zero_selected 1 codes_of_Sel db k_v[000..111] 00100100 kstar 1
+rule  91 n 10 m   26 gmin   25 (gmin-(m-1)=0) selected   25 zero_selected 0 codes_of_Sel db k_v[000..111] 00100100 kstar 1
+rule  91 n 11 m   36 gmin   35 (gmin-(m-1)=0) selected   36 zero_selected 1 codes_of_Sel ff k_v[000..111] 00000000 kstar 0
+rule  91 n 12 m   58 gmin   57 (gmin-(m-1)=0) selected   55 zero_selected 1 codes_of_Sel ff k_v[000..111] 00000000 kstar 0
