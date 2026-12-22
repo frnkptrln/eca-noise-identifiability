@@ -176,3 +176,96 @@ Mutations (`out/mutate30.txt`): 31 changes of the document, the scripts and the 
 The files of `out/` were written with these commands in several steps; `run_verify.sh` was not run as a whole in its last form.
 
 Claude
+
+## 9. The paper and the changes after this report
+
+22 December 2026, 04:39 to 04:50 CET by `date`. The same session as above, which has also written `VERIFICATION_73.md` and `VERIFICATION_45.md`. Read in the worktree of branch `rule-30`: `git diff b1fc09c..HEAD` with HEAD d2217ed, for `paper/ring_size_paper.tex` (d603dbfa2f62b76c;
+line numbers without a file name refer to it), `paper/test_paper.py` (c6933f03b0041dcb), `paper/TRACE.md` (d3b904f0daf7c8ef), `README.md` (b9f2b8c977bc4e9b), `.zenodo.json` (c5e108cdc36c32fd), `proofs_30/PROOF_30.md` (S30, 4f96850d3af2821d) with its scripts and tests, and the heads of the
+reports V30, V37, V45 and `VERIFICATION_paper_v3.md`. Tests, build and deliberate changes in copies outside the repository.
+
+**Verdict.**
+
+* **Theorem 6.17 and Corollary 6.18 say what S30 proves**, for every n >= 4. The paragraph after them and the outline are right in every sentence, except one on this report (Y3).
+* **P1 to P10 and X1 to X18:** every change is right and says what the finding asked for, except that one of the six phrases of X17 is still read by no test (Y7).
+* **S30:** the changes after the report are right, except one sentence of the introduction (Y2) and one reference (Y8). The proof with the new paragraphs on single flips is complete.
+* The 47 tests pass.
+* Findings Y1 to Y9: ERROR 1 (Y2, a sentence that no proof uses), GAP 1 (Y4, a source), IMPRECISION 6 (Y1, Y3, Y5, Y6, Y7, Y9), WORDING 1 (Y8).
+
+### 9.1 Theorem 6.17, Corollary 6.18 and the paragraph after them
+
+| clause | in S30 | |
+|---|---|---|
+| 6.17(a), n >= 4 | Lemma 3(a), n >= 3 | contained in it; "period" is defined in the paragraph on rule 45 |
+| 6.17(b): no other cycle lacks a code | Lemma 2, n >= 3 | the same |
+| 6.17(b): the named cycles do lack codes | not said in Lemma 2 | clear: {**0**} has 000 only, a checkerboard state 010 and 101 only, (11100)^(n/5) lacks 000, 010 and 101, the rotations of (111110000100)^(n/12) lack 101 |
+| 6.17(b): fixed points without another preimage; one cycle if 5 divides n, four if 12 does | Lemma 3(b), Section 2 | the same |
+| 6.17(c) | Theorem 1(a) | the same |
+| 6.18 | the sentence after Theorem 1 and the end of Section 4 | the same, rightly for (c) only |
+| "one or two orbits that must not end on an exceptional cycle"; k* = 0 at n = 10, 20, 40, 12, 24, 48; k* at n = 3, 5, 6; open from 80 on | Theorem 1(b) to (d), Section 5 | the same |
+
+### 9.2 Findings
+
+**Y1. IMPRECISION.** Introduction, lines 107-108: "computed k* for the 13 classes of rules for which it depends on n whether k* = 0, for n = 8, ..., 22". The number 13 needs its range. In `data/fw_sweep.csv` (n = 4..20) it depends on n for 27 classes, and rule 30 is one of them (k* = 1 at n = 5 and 6), as the paper says itself in Section 6.3.
+The 13 classes were chosen by the values for n = 8..20 (`report_ring_size.md`, line 61); in the study, n = 21 and 22 were computed for these classes only. *Proposed:* "computed $\kst$ for $n=\OpenNmin,\dots,\OpenNmax$ for the \NumSwitching{} classes of rules for which it depends on $n$, in the range $8\le n\le20$, whether $\kst=0$ (data file ...".
+
+**Y2. ERROR** (introduction of S30, line 5; no proof uses it). "at every n from 7 to 24 its index is 0 (...), so it is not among the classes for which it depends on n whether k* = 0." As it stands this is false: k* = 1 at n = 5 and 6, by Theorem 1(d). The words "in the range of the study" were lost in the change for V2.
+Moreover, "Rule 30 is not among the open cases of Section 6.2" is no longer true: Section 6.2 now ends with a paragraph "Rule 30". The same holds for the clause in the statement on the use of AI, line 2645, "which is not among the classes of Section 6.2".
+*Proposed* for S30: "Rule 30 is not one of the 13 classes of the ring-size study, for which it depends on n in the range 8 <= n <= 20 whether k* = 0: its index is 0 at every n of this range (`data/fw_sweep.csv`), and also at n = 7 and n = 21..24 (`out/g1_30.txt`). This document shows ..."; for line 2645: "which is not one of the classes of the study".
+
+**Y3. IMPRECISION.** Line 2544: "it also decided (a) and the exceptions in (b) for all $n$ at once, by two finite computations that do not follow the proof". This is right for (b). For (a) my computation starts from the same maps of the pairs as the proof and only goes through all of them instead of using that they take at most two values (Section 0 of this report).
+The same is true of the sentence on rule 45, line 2506; it repeats an inexact sentence of my own report (`VERIFICATION_45.md`, Sections 0 and 7). *Proposed* for both rules: "it also decided the exceptions in (b) for all $n$ at once by a finite computation that does not follow the proof, and (a) by going through all maps of the pairs that can arise".
+
+**Y4. GAP** (a source, Section 6.1). S30, Section 7, says what the three searches gave on rule 30, among it two notes of Wolfram's book: on the configurations of the infinite line that repeat after a given number of steps (p. 954), and on the growth of the longest cycle on a ring (p. 1087). Theorem 6.17(b) names the fixed points and cycles of length 3 and 5 of rule 30, that is, configurations of the first kind.
+The paper names such sources for rules 73, 37 and 45 (lines 1957-1961), but says nothing for rule 30. *Proposed* after line 1961: "For rule 30, notes in~\cite[pp.~954 and~1087]{Wolfram2002} treat the configurations of the infinite line that repeat after a given number of steps and the growth of the longest cycle on a ring; of these two notes only search excerpts were read."
+I have not seen the notes; the words follow S30.
+
+**Y5. IMPRECISION.** What is said about the last readings. (i) Lines 185-187 name no report for the paragraph on rule 30, which is new. *Proposed:* add "; for the paragraph on rule~30, \texttt{VERIFICATION\_30.md}". (ii) Lines 2647-2649 say who compared the paragraphs on rules 73, 45 and 37, but not that on rule 30, and with this section "no one has read the changed places again" is no longer true. They call what was found outside the outline for rule 73 "inexact"; but X1, a sentence of the README, was false.
+*Proposed:* "The session that had checked the documents on rules~73, 45 and~30 compared the paragraphs on these three rules with them; the session that had checked the revised text compared the paragraph on rule~37 with its document and read the other changes. They found one false sentence in the outline for rule~73, one in the README, and inexact ones in the outlines and in the other changes.
+The reader worked these findings in, and the first of the two sessions read the changed places again (\texttt{VERIFICATION\_30.md}, Section~9); what was changed after that no one has read again." (iii) The same in `paper/TRACE.md`, line 982 ("These changes were not read again by a separate session"), and in the last lines of S30, Section 9 ("The changes themselves were not checked again"); Part N of TRACE should say who compared the paragraph on rule 30.
+
+**Y6. IMPRECISION.** The heads of this report (line 9) and of `VERIFICATION_45.md` (line 10): "the two are the same". This is true of the files of `proofs_30/` and `proofs_45/`. But both reports also list the paper with its hash "as in commit bbb264d" and "9fd8344", and in 9bb639b and 1d65851 the paper is another version (caba3f64786c424f, 7e088a72dce71d20).
+*Proposed:* "the files of `proofs_30/` are the same in both; the paper that the report read is that of commit b1fc09c" and "the files of `proofs_45/` are the same in both; the paper that the report read is that of commit 32f2d75". In S30, line 247, "(commit bbb264d)" -> "(commit 9bb639b, in the report bbb264d)", because bbb264d is not in the history of the branch.
+
+**Y7. IMPRECISION.** `VERIFICATION_paper_v3.md`, third part of the head: "for X17 the tests read the proposed phrases of the outline on rule 37". They read five of the six; with "eight" instead of "seven cells are spare" all tests pass. *Proposed:* add to `test_rule_37` the phrase "if at least seven cells are spare, one flip leads to a cycle of quiet states with $k+1$ runs of ones".
+
+**Y8. WORDING.** S30, line 172, (b) and (c): "By Lemma 2 and the first paragraph all flips y of states of the cycles of K have p(y) = n." The first paragraph of Section 4 now covers the states with p(x) < n only; the rotations of w at n = 12, which (c) needs for k = 2, are in the second one. *Proposed:* "By Lemma 2 and the first two paragraphs".
+
+**Y9. IMPRECISION** (what the tests read). (i) `test_30.py`, docstring: "the rows and the values of Section 5". The rows are read. Of the values below the table only the three codes at n = 5, the factor 23 and "10^14" are; "only Q is selected" and, for n = 6, "all codes other than 000" can be changed and no test fails.
+*Proposed:* "the rows of the table in Section 5 and the codes at n = 5 below it". (ii) `paper/TRACE.md`, Part N, last lines: "Changed: the claims of the abstract and the introduction." Two more tests changed. *Proposed:* add "; the 13 classes and classes 18 and 146, from `data/fw_sweep.csv`; the sentence on class 122 in Section 6.2".
+
+### 9.3 The changes for P1 to P10 and X1 to X18
+
+| findings | place | result |
+|---|---|---|
+| P1 to P4 | outline for rule 73 | as proposed; right |
+| P9 | outline for rule 45 | as proposed; right |
+| X4, X5 | outline for rule 37 | as proposed; right |
+| P5, X6, X7, X8 | Section 6.1; S73, Section 9 | right. The statement on the fixed points of rules 37 and 45 is true (by hand: a one needs the code 010, zeros stand in pairs) |
+| P6, X11 | Section 6.2, class 45 | right; n = 29 is in `verify_45/out/graph45.txt` |
+| P7, X9, X10 | statement on the use of AI | right; now Y5 |
+| P8, X18 | introduction | right; now Y5 |
+| X12 | Code and data | right |
+| X1, X2, X3, X13, X18 | README, `.zenodo.json` | right; the JSON file is valid |
+| X2, X15 | TRACE | right |
+| X14 | heads of V37 and V45 | right for the proof folders (Y6) |
+| P10, X16, X17 | tests | right, up to Y7. The example on 36 cells is that of P1 and takes 12 steps |
+
+### 9.4 The other new sentences
+
+Right are: the abstract ("these five proofs" are 35, 73, 37, 45, 30); "Results"; the class of rules 30, 86, 135, 149; item (vi) and the numbers of searches in Section 6.1; in Section 6.2 the values of k* for classes 18 and 146 (no other class has k* >= 1 at every n = 8..20 and a value that changes), the pattern for class 122
+(k* = 1 at n = 4, 6, 10, 14, 18, 30 among the even n up to 30) and the paragraph "Rule 30"; the sentences on rule 30 in the statement on the use of AI, up to Y2; the seven folders; the README, also its paragraph in plain words on rule 30; Part N of TRACE, up to Y5 and Y9; the numbers 6.17 and 6.18.
+In S30: the general argument on single flips and the case n = 12; the row n = 10; the other rules; the estimate 2^(0.63 * 80) = 1.5 * 10^15; the sentence on 1.6956^n (4674 states with none or two predecessors at n = 16, and 1.6956^16 is 4669).
+
+### 9.5 Tests and build
+
+`python3 -m pytest -p no:cacheprovider paper/test_paper.py proofs_30 -q` with PYTHONDONTWRITEBYTECODE=1, in a copy of HEAD: 47 passed, 26 seconds. The PDF built from the source is byte for byte the one of the repository: 50 pages, no overfull line, no undefined reference.
+`test_rule_30` tests what its docstring says, and it would fail if Theorem 6.17(a) or (b) were false for some n <= 14 or (c) for some n <= 13. Of 15 deliberate changes 3 are noticed (6.17(a), classes 18 and 146, class 122). Not noticed are four in the paragraph on rule 30 outside the theorem, two in Section 6.1, "These five proofs", "seven folders",
+the phrase of Y7, and three in S30 (line 5 and two values of Section 5); with these twelve changes made at once the complete suite still passes. The docstrings do not say that these sentences are read, except for Y9.
+
+### 9.6 Not checked
+
+* All that needs the web: the entry `DonosoLeiva2025` and what stands there; the three searches for rule 30 and the sources that they gave; Wolfram's notes.
+* P1 to P10 and the argument on single flips are my own proposals, so this reading is no second pair of eyes for their content.
+* Files outside the request (`CITATION.cff`, the older reports and documents, `lean/`).
+
+Claude
