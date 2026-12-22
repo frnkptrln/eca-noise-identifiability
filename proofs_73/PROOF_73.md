@@ -327,7 +327,7 @@ The orbit of e_0 ends on the uniform cycle at n = 3, 6, 7 and that of **1** + e_
 
 * Which cycles belong to K. Not all do: at n = 12 it is 158 of 162. In particular nothing is said about whether the uniform cycle is selected; for n = 10..30 it is, except at n = 22, 23 and 30 (computed, `proofs_open_c/COMPUTED_22_37_45_73.md`).
 * Nothing about the constant a in rho ~ a eps^(k*) log(1/eps), and nothing about other rules than 73 and 109.
-* Literature: three web searches on 22 December 2026; the wording of the first two is not recorded. For the permanent walls and the odd runs see Section 0. No statement on noise for this rule on finite rings was found. Nothing is claimed about novelty.
+* Literature: three web searches on 22 December 2026; the wording is not recorded. For the permanent walls and the odd runs see Section 0. No statement on noise for this rule on finite rings was found. Nothing is claimed about novelty.
 
 ## 10. Weakest steps (named by the author)
 

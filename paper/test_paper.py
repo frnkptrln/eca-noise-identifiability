@@ -19,7 +19,7 @@ What "every number" means here.  The text of ring_size_paper.tex contains three 
 
 The values up to 30 cells (Section 6.2) enter through make_numbers.py from the output files of proofs_open_c/.  Here they
 are recomputed from other files, those of the verification (verify_open_c/out/), whose code is separate.
-The numbered statements that are new in version 3 (3.45 to 3.47, 5.10 to 5.16 with B.8 to B.10, 6.6(c), (d), 6.10 to 6.12) are
+The numbered statements that are new in version 3 (3.45 to 3.47, 5.10 to 5.16 with B.8 to B.10, 6.6(c), (d), 6.10 to 6.16) are
 tested on small rings with the code of section 7 of this file, written from the definitions of Section 2 of the paper,
 and against the same files.  These are tests, not proofs.
 """
@@ -1101,6 +1101,7 @@ def test_rule_26_in_words():
     text = " ".join(_body().split())
     rules = re.findall(r"\\item \\emph\{Rules? ([0-9]+)(?: and ([0-9]+))?\.\}", _statement("thm:main"))
     assert [int(r) for pair in rules for r in pair if r] == [154, 43, 142, 94, 26]                     # five rules
+    assert 5 + 3 + 1 + 2 + 2 == int(_macros()["NumSwitching"])                     # treated here; 35, 73, 37; 45; 122, 22; and 60, 90 in the note
     _says("thm:main", r"\emph{Rule 154.} For every $n\ge3$: $\kst=1$ if $n$ is a power of two, and $\kst=0$ otherwise",
           r"\emph{Rules 43 and 142.} For every $n\ge4$: $\kst=1$ if $4\mid n$, and $\kst=0$ otherwise",
           r"\emph{Rule 94.} For every $n\ge3$: $\kst=1$ if $3\mid n$ or $n=4$, and $\kst=0$ otherwise",
@@ -1115,6 +1116,8 @@ def test_rule_26_in_words():
             # abstract, introduction, Section 3
             r"We determine $\kst$ for five rules", r"on the arithmetic of $n$, for three reasons",
             r"The present paper proves the dependence on $n$ for five of these classes",
+            r"For three further classes it states the dependence on $n$ (for one of them from $n=10$ on, for another one from $n=11$ on), for a fourth one "
+            r"it does so at every $n\ge4$ that is not a power of two, and for two more in part",
             r"A single flip leads from a cycle without $\code{111}$ into one with $\code{111}$ only if the latter carries one or two of these "
             r"patterns, and such cycles exist for certain $n$ only",
             r"for even $n$, $n\in W$ iff $n-2$ is a positive multiple of $f(f-1)$ for some Fermat number $f$",
@@ -1163,7 +1166,8 @@ def test_rule_26_in_words():
 
 def test_rule_73():
     """Theorem 6.11 and Corollary 6.12: walls on all states, the closed class and its codes from the one-flip graph for n <= 13 and from the
-    verified graphs of 15 December up to n = 30; and what the outline says about the states without two neighbouring walls."""
+    verified graphs of 15 December up to n = 30; and the numbers of steps that the outline gives for the states all of whose runs have odd length
+    (the eight steps from tree73.txt, for states that i -> -i fixes and that have the cell 0 in the class of the ones)."""
     _says("73:thm:main", r"on a ring of $n\ge3$ cells", r"Every wall of a non-constant state $x$ is a wall of $Fx$, on the same cells. "
           r"Hence all states of a cycle have the same walls",
           r"If $n\ge10$, then $\Gone$ has a unique closed class $K$, and the states of the cycles in $K$ jointly contain all eight codes. "
@@ -1200,7 +1204,8 @@ def test_rule_73():
     assert all(_covers(73, n) and len(_verified(73, n)["closed"]) == 1 for n in range(10, 31))
     # the outline: how far from 0 a state is that has only runs of odd length and whose orbit reaches 0
     for words in (r"does so in at most two steps if $3\ndiv n$ and in at most five if $n\equiv6\pmod{12}$",
-                  r"if $n\equiv12\pmod{24}$ and $n\ge36$, one with the mirror symmetry of $e_0$ does so in at most eight",
+                  r"if $n\equiv12\pmod{24}$ and $n\ge36$, one that is fixed by the reflection $i\mapsto-i$ and whose runs of ones begin and end on even "
+                  r"cells, like the states on the orbit of $e_0$, does so in at most eight",
                   r"But the orbit of $e_0$ could reach $\zero$ only after $n/2$ steps or more"):
         assert words in text, words
     for n in (8, 10, 14, 16, 18):
@@ -1221,6 +1226,16 @@ def test_rule_73():
     tree = _source("proofs_73/out/tree73.txt")
     assert re.findall(r"n=(\d+) symmetric odd states by depth: [\d ]+; largest depth (\d+); e_0 has a depth: no", tree) == [
         (str(n), "8") for n in (36, 60, 84, 108, 132)]
+    x = [int(c) for c in "000000010111011100000111011101000000"]     # the condition on the even cells is needed: this state takes twelve steps
+    b = [i for i in range(36) if x[i] != x[i - 1]]
+    assert all(x[i] == x[-i % 36] for i in range(36)) and all((q - p) % 2 for p, q in zip(b, b[1:] + [b[0] + 36])) and x[b[0]] == 1 and b[0] % 2
+    x, t = sum(c << i for i, c in enumerate(x)), 0
+    while x:
+        x, t = _image(73, x, 36), t + 1
+    assert t == 12
+    for words in (r"leads to a cycle that has walls and whose windows all have one, two or three cells",
+                  r"it contains every cycle of this kind in which at most one window has more than one cell"):
+        assert words in text, words
 
 
 def _runs(x, n):
@@ -1243,6 +1258,12 @@ def test_rule_37():
           r"Consequently, for every $n\ge11$: $\kst=0$ if $n\equiv0$ or $n\equiv5\pmod6$, and $\kst=1$ otherwise")
     _says("37:cor:class", r"[rule 91]", r"The same values of all $k_v$ and of $\kst$ hold for rule 91 at every $n\ge11$")
     text = " ".join(_body().split())
+    for words in (r"One step turns a run of $b\ge3$ zeros into $b-2$ ones on its inner cells, a run of at least two ones into zeros, and an isolated one "
+                  r"into a one", r"a run of $a$ ones has the length $a+1$ and a run of $b$ zeros the length $b-1$",
+                  r"some two neighbouring borders stand still at a distance of at least $4$",
+                  r"the disturbance passes one run in three steps, on both sides",
+                  r"Quiet states contain neither $\code{010}$ nor $\code{101}$, but single flips of them do"):       # computed in test_37.py
+        assert words in text, words
     f = lambda a, b, c: 37 >> (4 * a + 2 * b + c) & 1
     assert r"Rule 37 has $f(a,b,c)=1$ exactly for $abc\in\{\code{000},\code{010},\code{101}\}$" in text
     assert [v for v in range(8) if 37 >> v & 1] == [0, 2, 5]
@@ -1394,12 +1415,14 @@ def test_section_on_open_cases():
              and all(_kstar()[(37, n)] == int(n % 6 not in (0, 5)) for n in range(8, 23))),
             (r"Class 45: $\kst=0$ for every $n\ge4$ that is not a power of two (Theorem~\ref{45:thm:main} and Corollary~\ref{45:cor:class})",
              {n for n in range(8, top + 1) if n & n - 1 and _verified(45, n)} <= covers(45)),
-            (r"$\kst\ge1$ at $n=\KposFortyFive$ and $\kst=0$ at the other $n$ with $\OpenNmin\le n\le\ExtNmax$, except that "
-             r"$n=\FortyFiveNotComputed$ was not computed",
-             {n for n in range(8, top + 1) if _verified(45, n)} - covers(45) == {int(_macros()["KposFortyFive"])}),
+            (r"$\kst\ge1$ at $n=\KposFortyFive$ and $\kst=0$ at the other $n$ with $\OpenNmin\le n\le\ExtNmax$ ($n=\FortyFiveNotComputed$ was "
+             r"computed only in the verification of the proof, \texttt{verify\_45/out/graph45.txt})",
+             {n for n in range(8, top + 1) if _verified(45, n)} - covers(45) == {int(_macros()["KposFortyFive"])}
+             and re.search(r" n=%s \(mod rotation\): [^\[]*closed classes 1: \[[^\]]*codes together all\]" % _macros()["FortyFiveNotComputed"],
+                           _source("verify_45/out/graph45.txt"))),
             (r"For $n=2^k$ the index is $0$ or $1$; it is $0$ if one of the orbits of $e_0$ and of $\one+e_0$ does not end on the cycle "
-             r"$\{\zero,\one\}$. By computation both end on it for $n=4$ and $n=8$, and neither does for $n=16$ and $n=32$. For $n=2^k\ge64$ the "
-             r"value is open", _kstar()[(45, 4)] == _kstar()[(45, 8)] == 1 and _covers(45, 16)),            # the orbits: test_rule_45
+             r"$\{\zero,\one\}$. By computation both end on it for $n=4$ and $n=8$, and there $\kst=1$; neither does for $n=16$ and $n=32$, so there "
+             r"$\kst=0$. For $n=2^k\ge64$ the value is open", _kstar()[(45, 4)] == _kstar()[(45, 8)] == 1 and _covers(45, 16)),   # the orbits: test_rule_45
             (r"Class 73: $\kst=0$ for every $n\ge10$ (Theorem~\ref{73:thm:main} and Corollary~\ref{73:cor:class}); in the range of the study, "
              r"$\kst\ge1$ at $n=\KposSeventyThree$ only",
              set(range(10, top + 1)) <= covers(73) and set(range(8, 23)) - covers(73) == {int(_macros()["KposSeventyThree"])}),

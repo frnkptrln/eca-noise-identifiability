@@ -904,7 +904,7 @@ Build: 46 pages (45 before), no overfull line, no undefined reference.
 
 ## Part L. Rule 37 (22 December 2026)
 
-Written by Claude, the reader outside the sessions, who also found the proof (in the night to 22 December 2026, after Part K). Source: S37 = `proofs_37/PROOF_37.md`, in the
+Written by Claude, the reader outside the sessions, who also found the proof (in the night to 22 December 2026, after the proof for rule 73). Source: S37 = `proofs_37/PROOF_37.md`, in the
 form that it has after its verification. Verification: V37 = `VERIFICATION_37.md`, by a separate session that had not written the proof (the one that wrote `VERIFICATION_paper_v3.md`).
 
 **Numbers of the statements.** No statement moved. New are 6.13 and 6.14 at the end of Section 6.3.
@@ -922,7 +922,7 @@ Sentences that are not numbered statements:
 * Section 6.2: class 37 moved from the open classes to the settled ones ("four" -> "five"), with the computed values for n = 8, 9, 10; the conjecture is gone.
 * Section 6.3, opening: rule 37; "Except for rules 73 and 37, they record no search of the literature".
 * Section 6.3, the outline: S37, Section 2 (formula (1)), Section 3 (Lemmas 2 and 3), Lemma 4, Proposition 5 with Lemmas 6 to 8, Proposition 9, Section 7. "Borders" are the balls of S37; "in the longest case the disturbance passes one run in three steps" is Lemma 7.
-* Statement on the use of AI: two sentences; "Code and data".
+* Statement on the use of AI: three sentences; "Code and data".
 
 Numbers. No new macro; `KzeroThirtySeven` is now used among the settled classes.
 
@@ -962,6 +962,25 @@ introduction, the words of Section 6.2.
 
 Dated notes were added to `proofs_open_c/README.md`, `proofs_open_c/COMPUTED_22_37_45_73.md` and `report_ring_size.md` (with its template).
 
-Build: 48 pages (48 before), no overfull line, no undefined reference.
+Build: 49 pages (48 before), no overfull line, no undefined reference.
+
+### After the reading of Parts K to M
+
+The text of Parts K to M (commit b1fc09c) was read by the two sessions that had verified the documents: the paragraphs on rules 73 and 45 in `VERIFICATION_45.md`, Section 9 (findings P1 to P10), the paragraph on rule 37 and all other changes in
+`VERIFICATION_paper_v3.md`, Section 14 (X1 to X18). No theorem and no corollary had to be changed. Changed places in the paper:
+
+* 6.11, outline: "one with the mirror symmetry of e_0" -> "one that is fixed by the reflection i -> -i and whose runs of ones begin and end on even cells, like the states on the orbit of e_0" (P1; the old sentence was false); the cycles in question have walls (P2, twice); the
+  states are described by the distances and by which neighbouring ones have a one between them (P3); "single flips" -> "paths of G1" (P4).
+* 6.13, outline: an interval between two borders may also read 01, 10 or 010 (X4, twice); the case that the orbit ends on {**0**, **1**} (X5).
+* 6.15, outline: one sentence on the second case of (d) (P9).
+* Introduction: the sentence on the numbers of classes (X18); "Status of the proofs" names V45 for the paragraphs on rules 73 and 45 (P8).
+* Section 6.1: the searches for rules 73, 37 and 45 were not checked either (P5, X6); a sentence on the fixed points of rules 37 and 45 with a new reference, `DonosoLeiva2025` (X7).
+* Section 6.2, class 45: n = 29 was computed in the verification (P6); the values of k* at n = 4, 8, 16, 32 (X11).
+* Statement on the use of AI: what V73 found (P7, X10); who wrote the paragraphs and who compared them (X9). "Code and data": where the computations for class 122 are (X12).
+
+Other files: `README.md` (X1, X2, X3, X13, X18), `.zenodo.json` (X18), `proofs_73/PROOF_73.md`, Section 9 (X8), this file (X2, X15), the heads of `VERIFICATION_37.md` and `VERIFICATION_45.md` (X14). `test_paper.py`: the docstrings (P10, X16); the new words of the outlines for rules
+73 and 37 and of the introduction (X17); an example on 36 cells that shows that the condition of P1 is needed; the line for n = 29 in `verify_45/out/graph45.txt`. These changes were not read again by a separate session.
+
+Build: 49 pages, no overfull line, no undefined reference.
 
 Claude

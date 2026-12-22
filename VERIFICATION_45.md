@@ -6,6 +6,9 @@
 > * Q1 to Q5, Q7 to Q9 are applied as proposed, or reworded to the same content; `verify_45/proposals.diff` is applied.
 > * Q6: the heuristic is left out of the document, which refers to the count given here. The remark on n = 64 went into Section 5.
 > * The sentences that no test had read (Section 5 of the report: the wording of Lemma 2, the condition for halving, the numbers of Section 7) are now read by tests.
+>
+> In the history of the branch that is merged into `main` the version of commit 9fd8344 is commit 1d65851; the two are the same. Section 9 was added by the verifying session after this block was written: it compares the paragraphs on rules 73
+> and 45 in the paper with their documents. P1 to P10 are applied as proposed, or reworded to the same content; `paper/TRACE.md`, "After the reading of Parts K to M", lists the changed places.
 
 Branch `rule-45`, commit 9fd8344, 22 December 2026, 03:11 to 03:46 CET by `date`. Separate session; I have not written the proof.
 I committed nothing and changed no existing file. Own code and outputs: `verify_45/`.

@@ -24,6 +24,10 @@
 > `VERIFICATION_26_all.md`, W24 with R18). For W18 the 38 changes of the text were repeated: all are noticed now. Of the remarks at the end of Section 13, those on "proves nothing", on the indices
 > k_v of rule 26, on U = sigma F and on the README are followed; the letters m, v and f keep their second meaning. `paper/TRACE.md`, Part J, "After the check of Part J", has every changed place.
 
+> **Third part, added on 22 December 2026 by Claude.** In the same night the proofs for rules 73, 37 and 45 were found and outlined in Section 6.3 of the paper. The same session read the paragraph on rule 37 and all other changes except the
+> paragraphs on rules 73 and 45 (Section 14, state of commit b1fc09c). X1 to X18 are applied as proposed, or reworded to the same content; for X17 the tests read the proposed phrases of the outline on rule 37 and of the introduction, the other sentences named there are still read
+> by no test. `paper/TRACE.md`, "After the reading of Parts K to M", lists the changed places.
+
 Object: the working tree `/home/claude/eca-noise-identifiability`, branch `paper-v3`, uncommitted changes against commit
 a9d319b, in the state of 21 December 2026, 22:08 CET (file times); `git diff` was read against `git show HEAD:<file>` and
 against tag v0.5 of the full clone. Also the two release texts in `/home/claude/out/eca-release/`. Verified on 21 December

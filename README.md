@@ -66,15 +66,14 @@ number leaves the remainder 2 on division by 3.
 
 For rule 73 the number of cells matters only on small rings: from ten cells on the selected loops always use the whole
 table. Under this rule two neighbouring ones between two zeros never change. Such pairs are walls, and the cells on one
-side of a wall do not notice what happens on the other. Single errors build walls and shift them, until only a few loops
-are left that can all be reached from each other by single errors, and these loops and the ones next to them use every entry.
+side of a wall do not notice what happens on the other. Single errors build walls and shift them. In this
+way one gets from every loop into one and the same large group of loops, which can all be reached from each other by single errors, and together the loops of this group use every entry.
 
-For rule 37 it matters how many stripes fit on the ring. The quiet loops of this rule consist of stripes of black and white cells that change their
-colours at every step, and a pair of stripes needs six cells. If there is room to spare, every error heals; if an error adds a pair for
-which there is no room, it runs around the ring until it meets itself and vanishes. Only if exactly one cell is missing for one more pair, or if the pairs fill the ring exactly,
-can an error run around for ever, and only then the selected loops use the whole table.
+For rule 37 it matters how many stripes fit on the ring. The quiet loops of this rule consist of stripes of zeros and stripes of ones that change places at every
+step, and a pair of stripes needs six cells. If there is room to spare, every error heals. If an error adds a pair for which there is no room, a pair vanishes again, at the latest when the disturbance has run around
+the ring and met itself. From eight cells on, only if exactly one cell is missing for one more pair, or if the pairs fill the ring exactly, can an error run around for ever, and only then do the selected loops use the whole table.
 
-Rule 45 looks irregular, and its loops can be very long. But all of them use the whole table, except for five very simple ones at most: the loop of all white and all black,
+Rule 45 looks irregular, and its loops can be very long. But all of them use the whole table, except for five very simple ones at most: the loop of the all-zero and the all-one pattern,
 and, if the number of cells is a multiple of three, four patterns that repeat every three cells. A single error in one of these five leads to a loop
 that uses the whole table, unless the number of cells is a power of two. For 4 and 8 cells it does not; for 16 and 32 it does;
 from 64 on this is open.
@@ -186,7 +185,7 @@ The changes made to the report after the verification were not verified in turn.
 Version 0.7 contains version 3 of the ring-size paper, the proof documents and computations for its new parts, and
 Lean proofs of a part of it. The note is unchanged.
 
-* `paper/ring_size_paper.pdf` (48 pages) — new since version 2 of the paper: k* for rule 94 at every n ≥ 3 (k* = 1 if 3 divides n or n = 4, and k* = 0 otherwise), with full proofs for three and four cells; k* for rule 26 at every n ≥ 3 (Section 5.2: k* = 2 if n is a power of 4; k* = 0 if n is not a power of two and lies in a union of residue classes, 2 mod 3, 2 and 11 mod 20, 37 mod 72 and further ones; k* = 1 otherwise), with full proofs; Section 6.3 with statements and outlines of proofs: rule 35 and the rules of its class (k* = 1 if 3 divides n, and k* = 0 otherwise, for every n ≥ 3), rule 122 (k* ≤ 1 for every n ≥ 3, and k* = 1 for every odd n), rules 73 and 109 (k* = 0 for every n ≥ 10), rules 37 and 91 (k* = 0 if n is 0 or 5 mod 6, and k* = 1 otherwise, for every n ≥ 11), rules 45, 75, 89 and 101 (k* = 0 for every n ≥ 4 that is not a power of two), partial results for rule 22, and for rule 94 the number of cycles without 101 in the closed class; computed values up to 30 cells for the classes that are still open, listed in Section 6.2 with the conjectures named as such. `paper/TRACE.md`, Parts H to M, lists every change. Not peer reviewed
+* `paper/ring_size_paper.pdf` (49 pages) — new since version 2 of the paper: k* for rule 94 at every n ≥ 3 (k* = 1 if 3 divides n or n = 4, and k* = 0 otherwise), with full proofs for three and four cells; k* for rule 26 at every n ≥ 3 (Section 5.2: k* = 2 if n is a power of 4; k* = 0 if n is not a power of two and lies in a union of residue classes, 2 mod 3, 2 and 11 mod 20, 37 mod 72 and further ones; k* = 1 otherwise), with full proofs; Section 6.3 with statements and outlines of proofs: rule 35 and the rules of its class (k* = 1 if 3 divides n, and k* = 0 otherwise, for every n ≥ 3), rule 122 (k* ≤ 1 for every n ≥ 3, and k* = 1 for every odd n), rules 73 and 109 (k* = 0 for every n ≥ 10), rules 37 and 91 (k* = 0 if n is 0 or 5 mod 6, and k* = 1 otherwise, for every n ≥ 11), rules 45, 75, 89 and 101 (k* = 0 for every n ≥ 4 that is not a power of two), partial results for rule 22, and for rule 94 the number of cycles without 101 in the closed class; computed values up to 30 cells for the classes that are still open, listed in Section 6.2. `paper/TRACE.md`, Parts H to M, lists every change. Not peer reviewed
 * `proofs_26_all/` — the proof document for Section 5.2 (rule 26), with scripts, tests and outputs; `VERIFICATION_26_all.md` with `verify_26_all/` — its verification by a separate session with own code
 * `proofs_73/` — the full proof for rule 73 in Section 6.3, with scripts, tests and outputs; `VERIFICATION_73.md` with `verify_73/` — its verification by a separate session with own code
 * `proofs_37/` — the full proof for rule 37 in Section 6.3, with scripts, tests and outputs; `VERIFICATION_37.md` with `verify_37/` — its verification by a separate session with own code
