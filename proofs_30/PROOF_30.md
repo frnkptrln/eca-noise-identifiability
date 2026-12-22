@@ -2,7 +2,7 @@
 
 Written on 22 December 2026 by Claude. Branch `rule-30`. Checked line by line by a separate session that had not written it: `VERIFICATION_30.md`; how its findings were handled is in Section 9.
 
-Rule 30 is not among the open cases of Section 6.2 of `paper/ring_size_paper.tex`: at every n from 7 to 24 its index is 0 (for n <= 20 this is also in `data/fw_sweep.csv`), so it is not among the classes for which it depends on n whether k* = 0. This document shows by the method of `proofs_45/PROOF_45.md` that this holds for all n >= 4,
+Rule 30 is not one of the 13 classes of the ring-size study, for which it depends on n in the range 8 <= n <= 20 whether k* = 0: its index is 0 at every n of this range (`data/fw_sweep.csv`), and also at n = 7 and n = 21..24 (`out/g1_30.txt`). This document shows by the method of `proofs_45/PROOF_45.md` that this holds for all n >= 4,
 except n = 5 and n = 6 and, perhaps, ring sizes of the forms 3 * 2^k and 5 * 2^k from 80 on.
 
 Status words: **PROVED** (by hand, no computation is used), **COMPUTED** (range stated), **OPEN**.
@@ -169,7 +169,7 @@ an edge of G1 (Lemma `lem:edge` [2.3]). As K is closed, C' is in K. Contradictio
 
 So every closed class contains a cycle with all eight codes. The set S of selected cycles contains a closed class (Theorem `thm:A` [2.8]), and k_v = 0 for all v by Lemma `lem:kzero` [2.2].
 
-(b), (c) Let n = 5 * 2^k with k >= 1, or n = 3 * 2^k with k >= 2. We show that every closed class K contains a cycle with all eight codes; then k* = 0 as before. Suppose that K does not. By Lemma 2 and the first paragraph all flips y of states of the cycles of K have p(y) = n. So by (8) no edge of G1 leads from a cycle of K to the cycle of an alternating state, and one leads away from that cycle. As K is closed and strongly connected, it does not contain the cycle of an alternating state.
+(b), (c) Let n = 5 * 2^k with k >= 1, or n = 3 * 2^k with k >= 2. We show that every closed class K contains a cycle with all eight codes; then k* = 0 as before. Suppose that K does not. By Lemma 2 and the first two paragraphs all flips y of states of the cycles of K have p(y) = n. So by (8) no edge of G1 leads from a cycle of K to the cycle of an alternating state, and one leads away from that cycle. As K is closed and strongly connected, it does not contain the cycle of an alternating state.
 
 Let n = 5 * 2^k. The cycles of K are {**0**} or Q. The orbit of e_0 does not end on {**0**} by (9). If {**0**} is in K, then Q is in K, too, and there is a path from Q to {**0**}. Its last edge comes from Q, because no other cycle is there; so the orbit of a flip of a state of Q ends on {**0**}. This contradicts (9). So K = {Q}, and the orbits of all flips of the states of Q end on Q, against the assumption of (b).
 
@@ -244,6 +244,6 @@ They test the statements; no proof uses them, except that (d), with the table an
 | V6 | the header of `orbit30.c`; the first line of Section 6 |
 | remarks | the shorter and more general argument in "Single flips" (Section 4) is the one of the report; the estimate for n = 80 (Section 5) |
 
-The line numbers in the report refer to the version before these changes (commit bbb264d). The changes themselves were not checked again, except by the tests.
+The line numbers in Sections 1 to 6 of the report refer to the version before these changes (commit 9bb639b, in the report bbb264d). The verifying session read the changes afterwards (Section 9 of the report); its findings Y2 and Y8 on this document are worked in, in the second paragraph and in Section 4, (b) and (c).
 
 Claude

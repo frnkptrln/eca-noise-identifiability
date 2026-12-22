@@ -7,7 +7,7 @@
 > * U9: tests were added for the last column of the table, for m = 2, for the moves of the excess and the last flips, and for the words of eight statements; the document says that Lemma 4 has no test of its own.
 > * Theorem 1(c) went into the document in the stronger form of Remark 2. The verifying session read this version as well (Section 8).
 >
-> In the history of the branch that is merged into `main` the version of commit 1890682 is commit 58720ff; the two are the same.
+> In the history of the branch that is merged into `main` commit 1890682 is commit 58720ff: the files of `proofs_37/` are the same in both.
 
 22 December 2026, 02:46 to 03:41 CET by `date`, by Claude, in a session that has written neither the proof nor its scripts. It is the session that wrote `VERIFICATION_paper_v3.md`.
 Object: commit 1890682 on the branch `rule-37`. I changed no existing file and committed nothing. New: this report and `verify_37/` (own programs, outputs in `verify_37/out/`).

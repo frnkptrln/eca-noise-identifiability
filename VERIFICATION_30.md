@@ -6,7 +6,9 @@
 > * V1 to V6 are applied as proposed, or reworded to the same content. For V5 the tests now read the row n = 10, "42 of 49", the three codes at n = 5, "4, 6 or 8" and the words of Theorem 1(b), (c); (5), (6) and (10) and the table of Section 6 are still read by no test.
 > * The argument on single flips in the remarks has replaced the longer one of the document. The estimate for n = 80 went into Section 5.
 >
-> In the history of the branch that is merged into `main` the version of commit bbb264d is commit 9bb639b; the two are the same.
+> In the history of the branch that is merged into `main` commit bbb264d is commit 9bb639b: the files of `proofs_30/` are the same in both; the paper that the report read is that of commit b1fc09c.
+>
+> Section 9 was added by the verifying session after this block was written. Y1 to Y9 are applied as proposed, or reworded to the same content; `paper/TRACE.md`, Part N, lists the changed places.
 
 Branch `rule-30`, 22 December 2026, 04:08 to 04:35 CET by `date`. Separate session; I have not written the proof. I committed nothing and changed no existing file. Own code and outputs: `verify_30/`.
 

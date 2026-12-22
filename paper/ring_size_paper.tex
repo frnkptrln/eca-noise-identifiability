@@ -104,8 +104,8 @@ We record the outcome by an integer $\kst\ge0$, defined in Section~\ref{sec:sett
 resistances; $\kst=0$ iff the states of the noise-selected cycles jointly contain all eight codes, that is, all
 eight configurations of a cell and its two neighbours. In \cite{PeterleinNote}, $\kst$ is the order in $\eps$ of the
 rate $\rho(\eps)\sim a\,\eps^{\kst}\log\frac1\eps$ at which the rule can be identified from a trajectory of the
-perturbed automaton, and it was computed there for small rings. A study that accompanies that note~\cite{PeterleinStudy} computed $\kst$
-for the \NumSwitching{} classes of rules for which it depends on $n$ whether $\kst=0$, for $n=\OpenNmin,\dots,\OpenNmax$ (data file
+perturbed automaton, and it was computed there for small rings. A study that accompanies that note~\cite{PeterleinStudy} computed $\kst$ for $n=\OpenNmin,\dots,\OpenNmax$
+for the \NumSwitching{} classes of rules for which it depends on $n$, in the range $8\le n\le20$, whether $\kst=0$ (data file
 \texttt{data/ring\_size/mechanisms.csv} of the repository named at the end; the value for rule 154 at $n=\OpenNmax$
 is in another file, see the caption of Table~\ref{tab:kstar}). The present paper proves the dependence
 on $n$ for five of these classes, for every $n$ from the bounds stated in Theorem~\ref{thm:main} on. For three further classes it states the dependence on $n$ (for one of them from $n=10$ on, for another one from $n=11$ on), for a fourth one it does so at every $n\ge4$ that is not a power of two, and for two
@@ -184,7 +184,7 @@ notation and on the place of a lemma were not applied, or only in part, and one 
 \texttt{report\_ring\_size.md}; the headers of the reports name them.
 What is new or changed in the present version was checked against its sources by two separate sessions
 (\texttt{VERIFICATION\_paper\_v3.md}; for the proofs of Section~\ref{sec:26all}, \texttt{VERIFICATION\_26\_all.md}; for the paragraphs on rules 73 and 45 in Section~\ref{sec:later},
-\texttt{VERIFICATION\_45.md}). The file \texttt{paper/TRACE.md} names
+\texttt{VERIFICATION\_45.md}; for the paragraph on rule 30, \texttt{VERIFICATION\_30.md}). The file \texttt{paper/TRACE.md} names
 for every statement its source, its verification and the changes of wording. Every computed value in the text and in
 Table~\ref{tab:kstar} is taken by a script from a data file or an output file of the repository, or checked by it
 against such a file.
@@ -1958,7 +1958,8 @@ this is the larger of the two healing times of Proposition~\ref{43:prop:heal}. F
 that every block of an even number of ones leads to a structure that stays fixed for ever, that a random state therefore
 ends in regions that develop independently of each other, many of them with period $3$, and that from a single one only blocks of odd width
 arise~\cite[p.~699, and the notes on pp.~885 and~954]{Wolfram2002}. That rules 37 and 45 have fixed points for $3\mid n$ only, namely the rotations of $(\code{001})^{n/3}$, is stated
-in~\cite[Section~3.3.1]{DonosoLeiva2025}.
+in~\cite[Section~3.3.1]{DonosoLeiva2025}. For rule 30, notes in~\cite[pp.~954 and~1087]{Wolfram2002} treat the configurations of the infinite line that repeat after a given number of steps and the growth of the longest
+cycle on a ring; of these two notes only search excerpts were read for this purpose.
 
 \emph{What was not found.}
 No claim of novelty is made. Not found in the sources reached:
@@ -2503,7 +2504,7 @@ conjugate rule 45 to the three other rules of its class and preserve the resista
 \noindent\emph{Full proof and verification.}
 \texttt{proofs\_45/PROOF\_45.md} (there Theorem~1 with Lemmas~2 and~3). Used from this paper:
 Lemmas~\ref{lem:kzero} and~\ref{lem:edge} and Theorem~\ref{thm:A}. The report \texttt{VERIFICATION\_45.md} re-derived every step
-and found no error and no gap in the proof; it also decided the exceptions in (b) and part (a) for all $n$ at once, by two finite computations that do not follow the proof.
+and found no error and no gap in the proof; it also decided the exceptions in (b) for all $n$ at once by a finite computation that does not follow the proof, and (a) by going through all maps of the pairs that can arise.
 
 \paragraph{Rule 30 and its class.}
 Rule 30 has $f(a,b,c)=1$ exactly for $abc\in\{\code{001},\code{010},\code{011},\code{100}\}$, so $F\zero=F\one=\zero$. By computation its index is $0$ at every $n$ with $7\le n\le24$. It has the same form as rule 45,
@@ -2541,7 +2542,7 @@ leads to a cycle that contains all codes, and the rest is as for rule 45.
 \noindent\emph{Full proof and verification.}
 \texttt{proofs\_30/PROOF\_30.md} (there Theorem~1 with Lemmas~2 and~3). Used from this paper:
 Lemmas~\ref{lem:kzero} and~\ref{lem:edge} and Theorem~\ref{thm:A}. The report \texttt{VERIFICATION\_30.md} re-derived every step
-and found no error and no gap; it also decided (a) and the exceptions in (b) for all $n$ at once, by two finite computations that do not follow the proof.
+and found no error and no gap; it also decided the exceptions in (b) for all $n$ at once by a finite computation that does not follow the proof, and (a) by going through all maps of the pairs that can arise.
 
 \begin{sloppypar}
 \section*{Statement on the use of AI}
@@ -2642,11 +2643,11 @@ document line by line, wrote its own programs before it opened those that belong
 Last it found the proof for the class of rule~45, for which Section~\ref{sec:open} had a conjecture for even $n$, and wrote it in \texttt{proofs\_45/\allowbreak PROOF\_45.md}. The session that had checked the document on rule~73
 checked this one in the same way and found no error and no gap in the proof (\texttt{VERIFICATION\_45.md}). It found one false entry in a table of computed orbits, a heuristic remark that a count does not support, and inexact wording; the
 entry is corrected, the remark is gone, and the wording is changed.
-After that it applied the method for rule~45 to rule~30, which is not among the classes of Section~\ref{sec:open}, and wrote the proof in \texttt{proofs\_30/\allowbreak PROOF\_30.md}; the same session as for rule~45 checked it
+After that it applied the method for rule~45 to rule~30, which is not one of the classes of the study, and wrote the proof in \texttt{proofs\_30/\allowbreak PROOF\_30.md}; the same session as for rule~45 checked it
 in the same way (\texttt{VERIFICATION\_30.md}). It found no error and no gap, and six inexact places in the document and its tests, which the reader corrected.
-The reader wrote the paragraphs on these four rules in Section~\ref{sec:later} and the sentences that go with them (\texttt{paper/TRACE.md}, Parts~K to~N). The session that had checked the documents on rules~73 and~45 compared the
-paragraphs on these two rules with them; the session that had checked the revised text compared the paragraph on rule~37 with its document and read the other changes. They found one false sentence in the outline for rule~73 and
-inexact ones in the outlines and in the other changes; the reader worked these findings in, and no one has read the changed places again.
+The reader wrote the paragraphs on these four rules in Section~\ref{sec:later} and the sentences that go with them (\texttt{paper/TRACE.md}, Parts~K to~N). The session that had checked the documents on rules~73, 45 and~30
+compared the paragraphs on these three rules with them; the session that had checked the revised text compared the paragraph on rule~37 with its document and read the other changes. They found one false sentence in the outline for rule~73, one in the
+\texttt{README.md}, and inexact ones in the outlines and in the other changes. The reader worked these findings in, and the first of the two sessions read the changed places again (\texttt{VERIFICATION\_30.md}, Section~9); what was changed after that no one has read again.
 
 The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
 changes of wording and notation. Nothing in this paper has been through peer review. The author selected the question,

@@ -979,7 +979,7 @@ The text of Parts K to M (commit b1fc09c) was read by the two sessions that had 
 * Statement on the use of AI: what V73 found (P7, X10); who wrote the paragraphs and who compared them (X9). "Code and data": where the computations for class 122 are (X12).
 
 Other files: `README.md` (X1, X2, X3, X13, X18), `.zenodo.json` (X18), `proofs_73/PROOF_73.md`, Section 9 (X8), this file (X2, X15), the heads of `VERIFICATION_37.md` and `VERIFICATION_45.md` (X14). `test_paper.py`: the docstrings (P10, X16); the new words of the outlines for rules
-73 and 37 and of the introduction (X17); an example on 36 cells that shows that the condition of P1 is needed; the line for n = 29 in `verify_45/out/graph45.txt`. These changes were not read again by a separate session.
+73 and 37 and of the introduction (X17); an example on 36 cells that shows that the condition of P1 is needed; the line for n = 29 in `verify_45/out/graph45.txt`. The session that had written V73 and V45 read these changes afterwards (`VERIFICATION_30.md`, Section 9); see Part N.
 
 Build: 49 pages, no overfull line, no undefined reference.
 
@@ -1010,7 +1010,11 @@ Sentences that are not numbered statements:
 
 Numbers. No new macro.
 
-`test_paper.py`: one new test, `test_rule_30`: the words of 6.17 and 6.18; (a) and (b) on all states and cycles, n = 4..14; the closed classes, n = 4..13; from the outputs of S30 the graphs for n = 7..24, the orbits for n = 40 and 48, and k* at n = 3, 5, 6. Changed: the claims of the abstract and the introduction.
+`test_paper.py`: one new test, `test_rule_30`: the words of 6.17 and 6.18; (a) and (b) on all states and cycles, n = 4..14; the closed classes, n = 4..13; from the outputs of S30 the graphs for n = 7..24, the orbits for n = 40 and 48, and k* at n = 3, 5, 6. Changed: the claims of the abstract and the introduction; the 13 classes and classes 18 and 146, from `data/fw_sweep.csv`; the sentence on class 122 in Section 6.2.
+
+The session that wrote V30 compared the paragraph on rule 30 with S30 and read all changes since the reading of Parts K to M (V30, Section 9, findings Y1 to Y9; no theorem and no corollary had to be changed). Changed after that, and read by no separate session: the range in the sentence on the 13 classes of the study (Y1); "not one of
+the classes of the study" in the statement on the use of AI (Y2); what the reports V45 and V30 decided by computation, in the last sentences on rules 45 and 30 (Y3); a sentence on two notes of Wolfram's book on rule 30 in Section 6.1 (Y4); who read what, in "Status of the proofs" and in the statement on the use of AI (Y5); the heads of V30,
+V37 and V45 (Y6); one more phrase in `test_rule_37` (Y7); two places in S30 (Y2, Y8) and the docstring of its tests (Y9).
 
 Build: 50 pages (49 before), no overfull line, no undefined reference.
 

@@ -1276,6 +1276,7 @@ def test_rule_37():
                   r"into a one", r"a run of $a$ ones has the length $a+1$ and a run of $b$ zeros the length $b-1$",
                   r"some two neighbouring borders stand still at a distance of at least $4$",
                   r"the disturbance passes one run in three steps, on both sides",
+                  r"if at least seven cells are spare, one flip leads to a cycle of quiet states with $k+1$ runs of ones",
                   r"Quiet states contain neither $\code{010}$ nor $\code{101}$, but single flips of them do"):       # computed in test_37.py
         assert words in text, words
     f = lambda a, b, c: 37 >> (4 * a + 2 * b + c) & 1

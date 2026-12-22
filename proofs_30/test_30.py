@@ -1,8 +1,8 @@
 """Tests for PROOF_30.md.  Run: python3 -m pytest proofs_30/test_30.py -q   (about 10 s, needs gcc)
 
 The larger runs are in out/ (made by run_all.sh); here the same programs run on smaller rings.  Read from the document and compared with the rule or
-with the outputs: the words of the statements, formula (2), the images of blocks and the kinds of blocks in Section 2, the table of T, the rows and the
-values of Section 5, and "42 of 49" in Section 7.
+with the outputs: the words of the statements, formula (2), the images of blocks and the kinds of blocks in Section 2, the table of T, the rows of
+the table in Section 5 and the codes at n = 5 below it, and "42 of 49" in Section 7.
 """
 import csv, itertools, os, re, subprocess, sys
 
