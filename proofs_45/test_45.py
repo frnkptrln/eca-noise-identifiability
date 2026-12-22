@@ -1,0 +1,146 @@
+"""Tests for PROOF_45.md.  Run: python3 -m pytest proofs_45/test_45.py -q   (about 10 s, needs gcc)
+
+The larger runs are in out/ (made by run_all.sh); here the same programs run on smaller rings, the tables and the displayed words of the document are
+read from it and compared with the rule, and the theorem is compared with older data of the repository.
+"""
+import csv, itertools, os, re, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, 'scripts'))
+import rule45
+from rule45 import F, bits, codes, image_of_block, period, word
+
+
+def read(*path):
+    with open(os.path.join(HERE, *path), encoding='utf-8') as fh:
+        return fh.read()
+
+
+DOC = read('PROOF_45.md')
+
+
+def test_one_step():
+    for n in range(3, 12):
+        rule45.check_one_step(n)
+    for a in range(1, 5):                                                           # the text of (2)
+        assert image_of_block(a, 1)[:a] == (1,) + (0,) * (a - 1)
+    assert '1^a -> 1 0^(a-1),      0 -> 1,      00 -> 00,      0^b -> 0 1^(b-2) 0  (b >= 3)' in DOC
+
+
+def test_the_words_in_the_proof_of_lemma_2():
+    """Every "word -> word" in Section 2 is the image of a block, and the sentences "a block ... becomes ..." agree with it."""
+    part = DOC[DOC.index('## 2. '):DOC.index('## 3. ')]
+    arrows = re.findall(r'\b(1[01]+) -> ([01]+)', part)
+    assert len(arrows) == 11
+    for w, y in arrows + re.findall(r'(?:block|and a block) (1[01]*0) becomes ([01]+)', part):
+        a = w.index('0')
+        assert image_of_block(a, len(w) - a) == word(y), (w, y)
+    kinds = {w for w, _ in arrows}
+    assert kinds == {'1' * a + '0' * b for a in (1, 2, 3) for b in (1, 2) if (a, b) in ((1, 2), (1, 1), (2, 1), (3, 1))} | {
+        '1' * a + '0' * b for a in (1, 2) for b in range(1, 5) if (a, b) != (1, 1)}
+    # which images begin or end as the proof says
+    ends = lambda s: {w for w, y in arrows if y.endswith(s)}
+    begins = lambda s: {w for w, y in arrows if y.startswith(s)}
+    assert {w for w in ('100', '10', '110', '1110') if w in begins('100')} == {'100', '1110'}
+    assert {w for w in ('100', '10', '110', '1110') if w in ends('0')} == {'100'}
+    seven = {'100', '1000', '10000', '110', '1100', '11000', '110000'}
+    assert seven & ends('010') == {'1000', '11000'} and seven & begins('101') == {'110', '10000', '1000'} and seven & ends('1') == {'110'}
+    assert seven & ends('0110') == {'10000', '110000'}
+
+
+def test_lemma_2():
+    for n in range(3, 15):
+        rule45.check_lemma_2(n, rule45.all_images(n))
+    assert rule45.check_lemma_2_for_all_n() == [s.strip() for s in read('out', 'rule45.txt').splitlines() if s.startswith('  code')]
+
+
+def test_the_table_of_T():
+    rows = re.findall(r'^\| T_([01]) \| ([01]{2}) \| ([01]{2}) \| ([01]{2}) \| ([01]{2}) \|$', DOC, flags=re.M)
+    assert len(rows) == 2
+    T = {int(r[0]): dict(zip(('00', '01', '10', '11'), r[1:])) for r in rows}
+    for y in (0, 1):
+        for a, b in itertools.product((0, 1), repeat=2):
+            c, d = T[y]['%d%d' % (a, b)]
+            assert int(d) == a and rule45.f[4 * int(c) + 2 * a + b] == y                 # f(x_(i-1), x_i, x_(i+1)) = z_i
+    pairs = ('00', '01', '10', '11')
+
+    def after(*word_of_z):                                                          # T_(z_1) T_(z_2) ..., the last one first
+        out = []
+        for s in pairs:
+            for y in reversed(word_of_z):
+                s = T[y][s]
+            out.append(s)
+        return ', '.join(out)
+    assert 'T_1 T_0 sends 00, 01, 10, 11 to %s' % after(1, 0) in DOC
+    assert 'Phi = T_0 T_0 T_1 sends 00, 01, 10, 11 to %s' % after(0, 0, 1) in DOC
+    assert 'Phi = T_0 T_1 T_1 sends them to %s' % after(0, 1, 1) in DOC
+
+
+def test_lemma_3():
+    for n in range(3, 13):
+        assert rule45.check_lemma_3(n, rule45.all_images(n)) == (0 if n % 2 else 2 ** (n // 2))
+    for n in range(6, 40, 3):
+        rule45.check_period_3(n)
+
+
+def test_when_the_period_is_halved():
+    """Section 5: p(F x) = p(x)/2 iff x is alternating, or vanishes on one parity class and is antisymmetric under half the period on the other."""
+    for n in range(4, 15):
+        for x in range(1 << n):
+            w = bits(x, n)
+            p = period(w)
+            special = n % 2 == 0 and p % 2 == 0 and (w in (word('01') * (n // 2), word('10') * (n // 2)) or any(
+                not any(w[c::2]) and all(w[i] != w[(i + p // 2) % n] for i in range(1 - c, n, 2)) for c in (0, 1)))
+            assert (2 * period(F(w)) == p) == special, (n, w)
+
+
+def test_theorem_1():
+    for n in range(4, 13):
+        _, _, full = rule45.check_theorem(n, rule45.all_images(n))
+        assert all(full) == (n not in (4, 8))
+
+
+def test_theorem_1_against_older_data():
+    for n in [n for n in range(8, 31) if n != 29]:
+        with open(os.path.join(HERE, '..', 'proofs_open_c', 'out', 'g1', 'g1_45_%d.txt' % n), encoding='utf-8') as fh:
+            closed = re.findall(r'closed_class_\d+: scc=\d+ size=(\d+) codes=(\d+)', fh.read())
+        assert len(closed) == 1 and closed[0][1] == ('07' if n == 8 else '01234567'), n
+        if n in (24, 30):
+            assert closed[0][0] == {24: '4409', 30: '23525'}[n]
+    with open(os.path.join(HERE, '..', 'data', 'ring_size', 'mechanisms.csv'), encoding='utf-8') as fh:
+        k = {int(r['n']): int(r['kstar']) for r in csv.DictReader(fh) if r['rule'] == '45' and r['kstar']}
+    assert set(k) >= set(range(8, 21)) and all(v == (1 if n == 8 else 0) for n, v in k.items())
+
+
+def test_the_class():
+    number = lambda g: sum(g(a, b, c) << (4 * a + 2 * b + c) for a in (0, 1) for b in (0, 1) for c in (0, 1))
+    f = lambda a, b, c: rule45.f[4 * a + 2 * b + c]
+    assert [number(lambda a, b, c: f(c, b, a)), number(lambda a, b, c: 1 - f(1 - a, 1 - b, 1 - c)), number(lambda a, b, c: 1 - f(1 - c, 1 - b, 1 - a))] == [101, 75, 89]
+    assert 'The same holds for rules 101, 75 and 89, the mirror image of rule 45, its complement, and the complement of the mirror image' in DOC
+    assert number(lambda a, b, c: 1 - (154 >> (4 * c + 2 * b + a) & 1)) == 45       # the mirror image of rule 154, then the complement
+
+
+def test_the_orbits_of_section_5(tmp_path):
+    exe = str(tmp_path / 'orbit45')
+    subprocess.run(['gcc', '-O2', '-o', exe, os.path.join(HERE, 'scripts', 'orbit45.c')], check=True)
+    out = read('out', 'orbit45.txt')
+    assert subprocess.run([exe, '4', '8', '16'], check=True, capture_output=True, text=True).stdout in out
+    got = {(int(n), s): (int(l), int(t), int(p)) for n, s, l, t, p in
+           re.findall(r'n = (\d+), orbit of (e_0|1 \+ e_0): cycle of length (\d+) after (\d+) steps, period of its states (\d+)', out)}
+    table = DOC[DOC.index('| n | orbit of e_0'):DOC.index('For n = 64')]
+    clean = table.replace('**', '')
+    assert got[4, 'e_0'][2] == got[4, '1 + e_0'][2] == 1 and '| 4 | ends on {0, 1} | ends on {0, 1} | 1:' in clean
+    assert '| 8 | ends on {0, 1} after %d steps | ends on {0, 1} after %d steps | 1' % (got[8, 'e_0'][1], got[8, '1 + e_0'][1]) in clean and got[8, 'e_0'][2] == 1
+    for n in (16, 32):
+        a, b = got[n, 'e_0'], got[n, '1 + e_0']
+        spell = lambda v: '{:,}'.format(v).replace(',', ' ')
+        assert '| %d | reaches a cycle of length %s after %s steps | the same cycle after %s steps | 0 |' % (n, spell(a[0]), spell(a[1]), spell(b[1])) in clean
+        assert a[2] == b[2] == n and a[0] == b[0]
+    assert all(10 ** 7 < got[n, s][0] + got[n, s][1] < 2 * 10 ** 8 for n in (32, 36) for s in ('e_0', '1 + e_0'))
+
+
+def test_output_files():
+    a = read('out', 'rule45.txt')
+    assert [int(n) for n in re.findall(r'^n = (\d+): \d+ cycles, \d+ of them lack a code \(those of Lemma 2\)', a, flags=re.M)] == list(range(3, 19))
+    assert [int(n) for n in re.findall(r'^one-flip graph, n = (\d+):', a, flags=re.M)] == list(range(4, 15))
+    assert '(1), (2): all states, n = 3..14' in a and 'n = 6, 9, ..., 60' in a
