@@ -19,7 +19,7 @@ What "every number" means here.  The text of ring_size_paper.tex contains three 
 
 The values up to 30 cells (Section 6.2) enter through make_numbers.py from the output files of proofs_open_c/.  Here they
 are recomputed from other files, those of the verification (verify_open_c/out/), whose code is separate.
-The numbered statements that are new in version 3 (3.45 to 3.47, 5.10 to 5.16 with B.8 to B.10, 6.6(c), (d), 6.10 to 6.16) are
+The numbered statements that are new in version 3 (3.45 to 3.47, 5.10 to 5.16 with B.8 to B.10, 6.6(c), (d), 6.10 to 6.18) are
 tested on small rings with the code of section 7 of this file, written from the definitions of Section 2 of the paper,
 and against the same files.  These are tests, not proofs.
 """
@@ -442,6 +442,16 @@ def test_other_classes_are_those_of_the_data_file():
     assert {int(c) for c in named} == classes - treated, sorted(classes - treated)
     m = _macros()
     assert int(m["NumOtherSwitching"]) == len(named) == int(m["NumSwitching"]) - len(treated)
+    # "it depends on n whether k* = 0", and the two classes whose index is positive and changes, from the sweep over all 88 classes
+    sweep = {}
+    for r in _csv("data/fw_sweep.csv"):
+        sweep.setdefault(int(r["rule"]), {})[int(r["n"])] = int(r["kstar"])
+    late = {r: {v for n, v in k.items() if n >= 8} for r, k in sweep.items()}
+    assert len(sweep) == 88 and {r for r, v in late.items() if 0 in v and len(v) > 1} == classes
+    assert {r for r, v in late.items() if 0 not in v and len(v) > 1} == {18, 146}
+    assert all(sweep[r] == {n: 2 if n in (4, 7, 8, 15, 16) else 1 for n in range(4, 21)} for r in (18, 146))
+    assert (r"those of rules 18 and 146, $\kst\ge1$ at every computed $n$, but the value changes: it is $2$ at $n=4$, $7$, $8$, $15$ and $16$ and $1$ at the "
+            r"other $n$ with $4\le n\le20$") in " ".join(par.split())
     assert r"\NumOtherSwitching{}" in par
     assert not re.search(r"\b(five|six|seven|eight|nine)\b", par.replace("For five of them it is settled", ""))    # that one is counted below
     # the settled classes and the open ones, as the section says
@@ -480,10 +490,11 @@ def test_ranges_of_the_reader_checks():
 # Numerals of the source that are not data (kind (b) of the module docstring), with the reason.
 ALLOWED = {
     # rule numbers
-    "18", "22", "26", "35", "37", "43", "45", "60", "73", "90", "94", "122", "142", "154", "184", "226",
+    "18", "22", "26", "30", "35", "37", "43", "45", "60", "73", "90", "94", "122", "142", "146", "154", "184", "226",
     # the other rules of class 35 (Corollary 6.2; test_rules_conjugate_to_rule_35 recomputes them from rule 35) and the other rule of
-    # class 73 (Corollary 6.12; test_rule_73), of class 37 (Corollary 6.14; test_rule_37) and of class 45 (Corollary 6.16; test_rule_45)
-    "49", "59", "115", "109", "91", "75", "89", "101",
+    # class 73 (Corollary 6.12; test_rule_73), of class 37 (Corollary 6.14; test_rule_37), of class 45 (Corollary 6.16; test_rule_45) and of
+    # class 30 (Corollary 6.18; test_rule_30)
+    "49", "59", "115", "109", "91", "75", "89", "101", "86", "135", "149",
     # ring sizes and constants in statements, proofs and captions (12, 16, 24, 31, 42: the simulated rings of the figures;
     # 12, 14, 16, 17, 18, 20 also: ring sizes quoted from reader_checks/README.md in the statement on the use of AI,
     # which test_ranges_of_the_reader_checks compares with that file; 11, 20, 72, 137, 272 and 65 792: the moduli and
@@ -493,6 +504,9 @@ ALLOWED = {
     "111",
     # rule 73: the bound n >= 36 in the outline (test_rule_73); rule 45: the powers of two in Section 6.2 (test_rule_45; also 16 and 64)
     "36", "32",
+    # rule 30: the ring sizes 3 * 2^k and 5 * 2^k (test_rule_30; also 10, 12, 20, 24); 15: a ring size of classes 18 and 146 in Section 6.2
+    # (test_other_classes_are_those_of_the_data_file)
+    "40", "48", "80", "15",
     # the simulated run that Aguiar and Severino report (Section 6.1): 100 cells, period 200; Complex Systems 24 (2015)
     "100", "200", "2015",
     # bibliographic: pages, sections, statement and equation numbers of references, volumes (24: also the volume of
@@ -1124,7 +1138,7 @@ def test_rule_26_in_words():
             r"For the other $n$ every cycle that does not contain $\code{111}$ is noise-selected, and $\kst=0$ iff some cycle that contains "
             r"$\code{111}$ is noise-selected as well",
             r"long domains that all have the same length $2^b+1$, and the short domains move through the long ones",
-            r"version~2 had it for $n=2^k$ with $k=2$, $k=4$ and odd $k$", r"Parts~H to~M of \texttt{paper/TRACE.md}",
+            r"version~2 had it for $n=2^k$ with $k=2$, $k=4$ and odd $k$", r"Parts~H to~N of \texttt{paper/TRACE.md}",
             r"the question which of the cycles that contain $\code{111}$ belong to it",
             # Section 4
             r"is entered by one flip from a cycle that does not contain it has one or two short domains",
@@ -1136,9 +1150,9 @@ def test_rule_26_in_words():
             r"$k_v$ was computed for $3\le n\le\WDefTop$ and all codes",
             r"some of their orbits end on a cycle that contains $\code{111}$ exactly if $n\in W$",
             # Section 6
-            r"(vi)~for any of the five rules and for rules 73, 37 and 45, which cycles small noise selects as a function of $n$",
+            r"(vi)~for any of the five rules and for rules 73, 37, 45 and 30, which cycles small noise selects as a function of $n$",
             r"It is not determined which of the cycles that contain $\code{111}$ lie in the closed class if $n\in W$ is not a power of two",
-            r"This subsection states further results on rules 35, 22, 94, 122, 73, 37 and 45"):
+            r"This subsection states further results on rules 35, 22, 94, 122, 73, 37, 45 and 30"):
         assert words in text, words
     # "At n = 22 there are cycles with ..."
     assert (r"At $n=22$ there are cycles with $a=1$, $\ell=4$ and $p=2$, that is, with $\chi=6$, four long domains, of length $5$, and "
@@ -1354,6 +1368,71 @@ def test_rule_45():
     assert orbits == [("e_0", "32"), ("1 + e_0", "32")]
 
 
+def test_rule_30():
+    """Theorem 6.17 and Corollary 6.18: (a) and (b) on all states and cycles for n <= 14, (c) from the one-flip graph for n <= 13; the values that the
+    text gives for the ring sizes 3 * 2^k and 5 * 2^k from the outputs of the document."""
+    _says("30:thm:main", r"on a ring of $n\ge4$ cells", r"If $Fx$ is not constant, its period is that of $x$ or half of it. If $Fx=\one$, then $3\mid n$ "
+          r"and $x$ is a rotation of $(\code{001})^{n/3}$. If $Fx=\zero$, then $x$ is constant",
+          r"The states of a cycle jointly contain all eight codes, with these exceptions: the cycle $\{\zero\}$; if $2\mid n$, the two checkerboard states, "
+          r"which are fixed points and have no other preimage than themselves; if $5\mid n$, the cycle of the five rotations of $(\code{11100})^{n/5}$; and "
+          r"if $12\mid n$, the four cycles of the rotations of $(\code{111110000100})^{n/12}$",
+          r"If $n$ has neither the form $3\cdot2^k$ nor the form $5\cdot2^k$ with $k\ge0$, every closed class of $\Gone$ contains a cycle whose states "
+          r"jointly contain all eight codes. Hence $k_v=0$ for every code $v$, and $\kst=0$")
+    _says("30:cor:class", r"[rules 86, 135 and 149]", r"Part (c) of Theorem~\ref{30:thm:main} holds for rules 86, 135 and 149 as well")
+    text = " ".join(_body().split())
+    f = lambda a, b, c: 30 >> (4 * a + 2 * b + c) & 1
+    assert r"Rule 30 has $f(a,b,c)=1$ exactly for $abc\in\{\code{001},\code{010},\code{011},\code{100}\}$" in text
+    assert [v for v in range(8) if 30 >> v & 1] == [1, 2, 3, 4] and all(f(a, b, c) == a ^ (b | c) for a in (0, 1) for b in (0, 1) for c in (0, 1))
+    number = lambda g: sum(g(a, b, c) << (4 * a + 2 * b + c) for a in (0, 1) for b in (0, 1) for c in (0, 1))
+    assert {number(lambda a, b, c: f(c, b, a)), number(lambda a, b, c: 1 - f(1 - a, 1 - b, 1 - c)), number(lambda a, b, c: 1 - f(1 - c, 1 - b, 1 - a))} == {
+        86, 135, 149}
+    period = lambda x, n: next(p for p in range(1, n + 1) if n % p == 0 and _rotate(x, p, n) == x)
+    word = lambda w, n: sum(1 << i for i in range(n) if w[i % len(w)] == "1")
+
+    def left_out(n):
+        while n % 2 == 0:
+            n //= 2
+        return n in (3, 5)
+    for n in range(4, 15):
+        F, full = _step(30, n), (1 << n) - 1
+        P = [period(x, n) for x in range(1 << n)]
+        thirds = {_rotate(word("001", n), k, n) for k in range(3)} if n % 3 == 0 else set()
+        assert all(x in (0, full) if F[x] == 0 else x in thirds if F[x] == full else P[F[x]] in (P[x], P[x] / 2) for x in range(1 << n))
+        cycles, ends = _cycles(F)
+        special = {frozenset({0})}
+        if n % 2 == 0:
+            special |= {frozenset({word(w, n)}) for w in ("01", "10")}
+            assert all(F.count(word(w, n)) == 1 and F[word(w, n)] == word(w, n) for w in ("01", "10"))
+        for w, count in (("11100", 1), ("111110000100", 4)):
+            if n % len(w) == 0:
+                turns = {_rotate(word(w, n), k, n) for k in range(len(w))}
+                found = {frozenset(C) for C in cycles if set(C) & turns}
+                assert len(found) == count and set().union(*found) == turns
+                special |= found
+        lacking = {frozenset(c) for c in cycles if set().union(*(_codes(x, n) for x in c)) != set(range(8))}
+        assert lacking == special, n
+        if n <= 13:
+            closed = _closed_classes(_one_flip_graph(cycles, ends, n))
+            good = all(any(frozenset(cycles[c]) not in special for c in K) for K in closed)
+            assert good or left_out(n)
+            assert good == (n not in (5, 6)), n
+    # the ring sizes that (c) leaves out, and the range of the study
+    for words in (r"$\kst=0$ for $n=10$, $20$, $40$ and for $n=12$, $24$, $48$", r"$\kst=2$ for $n=3$ and $\kst=1$ for $n=5$ and $n=6$",
+                  r"For the larger ring sizes of these two forms, from $n=80$ on, the value is open",
+                  r"$\kst$ is not known for the ring sizes of the forms $3\cdot2^k$ and $5\cdot2^k$ from $n=80$ on",
+                  r"By computation its index is $0$ at every $n$ with $7\le n\le24$"):
+        assert words in text, words
+    assert min(n for n in range(49, 200) if left_out(n)) == 80 and {n for n in range(7, 80) if left_out(n)} == {10, 20, 40, 12, 24, 48}
+    graphs = dict(re.findall(r"rule=30 n=(\d+) cycles=\d+ closed_classes=1 closed_class_0: scc=\d+ size=\d+ codes=(\d+)", _source("proofs_30/out/g1_30.txt")))
+    assert {int(n) for n, c in graphs.items() if c == "01234567"} == set(range(3, 25)) - {3, 5, 6}
+    assert {int(r["n"]): int(r["kstar"]) for r in _csv("data/fw_sweep.csv") if r["rule"] == "30"} == {n: int(n in (5, 6)) for n in range(4, 21)}
+    orbits = _source("proofs_30/out/orbit30.txt")
+    for start in (r"n = 48, orbit of e_0:", r"n = 48, orbit of (111110000100)^4 + e_0:", r"n = 40, orbit of (11100)^8 + e_0:"):
+        rest = orbits[orbits.index(start) + len(start):]
+        assert re.match(r" cycle of length \d+ after \d+ steps, period of its states (40|48), all eight codes", rest), start
+    assert re.findall(r"rule=30 n=(3|5|6) .*?k\*=(\d+)", _source("proofs_30/out/direct30.txt")) == [("3", "2"), ("5", "1"), ("6", "1")]
+
+
 def _between(start, end):
     """The text from one string to the next occurrence of the other, white space normalised."""
     body = _body()
@@ -1382,8 +1461,11 @@ def test_results_in_the_abstract_and_the_introduction():
          r"For rules 73 and 109, which form a class, $\kst=0$ for every $n\ge10$"),
         (37, 11, lambda n: int(n % 6 not in (0, 5)), r"for rule 37, $\kst=0$ if $n$ is $0$ or $5$ mod $6$ and $\kst=1$ otherwise ($n\ge11$)",
          r"For rules 37 and 91, which form a class, $\kst=0$ if $n\equiv0$ or $n\equiv5\pmod6$ and $\kst=1$ otherwise, for every $n\ge11$"),
-        (45, 4, lambda n: 0 if n & n - 1 else None, r"and for rule 45, $\kst=0$ for every $n\ge4$ that is not a power of two",
+        (45, 4, lambda n: 0 if n & n - 1 else None, r"for rule 45, $\kst=0$ for every $n\ge4$ that is not a power of two",
          r"For rules 45, 75, 89 and 101, which form a class, $\kst=0$ for every $n\ge4$ that is not a power of two"),
+        (30, 4, lambda n: None if n in (5, 6) else 0,
+         r"and for rule 30, $\kst=0$ for every $n\ge4$ that has neither the form $3\cdot2^k$ nor the form $5\cdot2^k$",
+         r"$\kst=0$ for every $n\ge4$ that has neither the form $3\cdot2^k$ nor the form $5\cdot2^k$ with $k\ge0$"),
         (122, 3, lambda n: 1 if n % 2 else None, "",
          r"For rule 122, $\kst\le1$ for every $n\ge3$, and $\kst=1$ for every odd $n$"),
         (26, 3, _kstar_26,
@@ -1428,6 +1510,10 @@ def test_section_on_open_cases():
              set(range(10, top + 1)) <= covers(73) and set(range(8, 23)) - covers(73) == {int(_macros()["KposSeventyThree"])}),
             (r"for rule 122 itself, $\kst=1$ for every odd $n\ge3$, and $\kst$ is $0$ or $1$ for every even $n\ge4$",
              all(not _covers(122, n) for n in range(3, top + 1, 2))),
+            (r"In this range $\kst=1$ exactly at $n=4$ and at the $n$ of the form $2^k\pm2$ with $k\ge3$",
+             {int(n) for n in _macros()["KoneOneTwentyTwo"].split(",")} == {n for n in range(4, top + 1, 2) if n == 4 or n in {
+                 2 ** k + s for k in range(3, 9) for s in (-2, 2)}} and {int(n) for n in _macros()["KzeroOneTwentyTwo"].split(",")} | {
+                 int(n) for n in _macros()["KoneOneTwentyTwo"].split(",")} == set(range(4, top + 1, 2))),
             (r"at $n=3$ the zero state is the only cycle; at $n={}$\ZeroOnlyOneTwentyTwo{} it is computed that there is no other "
              r"closed class; for larger $k$ it is open", len(_cycles(_step(122, 3))[0]) == 1),
             (r"$\kst$ is known for every $n\ge3$ (Theorem~\ref{26:thm:all})", True),                 # test_rule_26_the_set_W

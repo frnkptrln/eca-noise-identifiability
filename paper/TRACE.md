@@ -983,4 +983,35 @@ Other files: `README.md` (X1, X2, X3, X13, X18), `.zenodo.json` (X18), `proofs_7
 
 Build: 49 pages, no overfull line, no undefined reference.
 
+## Part N. Rule 30 (22 December 2026)
+
+Written by Claude, the reader outside the sessions, who also found the proof (in the night to 22 December 2026, after Part M). Source: S30 = `proofs_30/PROOF_30.md`, in the form that it has after its verification. Verification: V30 =
+`VERIFICATION_30.md`, by a separate session that had not written the proof (the one that wrote V73 and V45).
+
+**Numbers of the statements.** No statement moved. New are 6.17 and 6.18 at the end of Section 6.3.
+
+| no. | label | source | tag | verification | changes |
+|---|---|---|---|---|---|
+| Theorem 6.17 | `30:thm:main` | S30, Lemma 3(a) for (a), Lemmas 2 and 3(b) for (b), Theorem 1(a) for (c) | PROVED | V30 | n >= 4 throughout; "checkerboard state" for the alternating states of S30; the cycle Q and the rotations of w are written out |
+| Corollary 6.18 | `30:cor:class` | S30, the sentence after Theorem 1 | PROVED | V30 | as a corollary, for (c) |
+
+The paragraph after the corollary, on the ring sizes that (c) leaves out, is S30, Theorem 1(b), (c) (PROVED) with the values of (d) (COMPUTED: orbits for n = 10, 12, 20, 24, 40, 48; the definitions for n = 3, 5, 6).
+
+Sentences that are not numbered statements:
+
+* Abstract: rule 30 in the sentence on rules 35, 73, 37 and 45; "These four proofs are" -> "These five proofs are".
+* Introduction: one sentence in "Results"; the report V30 in "Status of the proofs"; "Parts H to N". Rule 30 is not among the classes whose index changes with n in the range of the study, so the counts of classes do not change.
+* Section 6.1: item (vi) of "What was not found"; the three searches for rule 30, which S30 records with their wording.
+* Section 6.2: a paragraph "Rule 30" at the end; class 122: the sentence on the ring sizes 4 and 2^k +- 2 (a pattern of the computed values up to n = 30, not a statement on all n).
+* Introduction and Section 6.2: "changes with n" -> "it depends on n whether k* = 0"; the old words were not exact, because k* also changes, between 1 and 2, for classes 18 and 146 (`data/fw_sweep.csv`); Section 6.2 names these two classes now. Found by the reader on 22 December 2026.
+* Section 6.3, opening: rule 30; "Except for rules 73, 37, 45 and 30, they record no search of the literature".
+* Section 6.3, the outline: S30, Section 3 for (a), Section 2 for (b), Section 4 for (c).
+* Statement on the use of AI: two sentences on rule 30, and the last sentences of the paragraph for four rules instead of three; "Code and data".
+
+Numbers. No new macro.
+
+`test_paper.py`: one new test, `test_rule_30`: the words of 6.17 and 6.18; (a) and (b) on all states and cycles, n = 4..14; the closed classes, n = 4..13; from the outputs of S30 the graphs for n = 7..24, the orbits for n = 40 and 48, and k* at n = 3, 5, 6. Changed: the claims of the abstract and the introduction.
+
+Build: 50 pages (49 before), no overfull line, no undefined reference.
+
 Claude
