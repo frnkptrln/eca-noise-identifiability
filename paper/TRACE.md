@@ -933,4 +933,35 @@ Dated notes were added to `proofs_open_c/README.md`, `proofs_open_c/COMPUTED_22_
 
 Build: 48 pages (46 before), no overfull line, no undefined reference.
 
+## Part M. Rule 45 (22 December 2026)
+
+Written by Claude, the reader outside the sessions, who also found the proof (in the night to 22 December 2026, after the proofs for rules 73 and 37). Source: S45 =
+`proofs_45/PROOF_45.md`, in the form that it has after its verification. Verification: V45 = `VERIFICATION_45.md`, by a separate session that had not written the proof (the one that wrote V73).
+
+**Numbers of the statements.** No statement moved. New are 6.15 and 6.16 at the end of Section 6.3.
+
+| no. | label | source | tag | verification | changes |
+|---|---|---|---|---|---|
+| Theorem 6.15 | `45:thm:main` | S45, Lemma 3(a) for (a), Lemmas 2 and 3(b) for (b), Theorem 1 for (c) and (d) | PROVED | V45 | n >= 4 throughout; "period" is defined before the theorem; the sets A and B of S45 are written out |
+| Corollary 6.16 | `45:cor:class` | S45, the sentence after Theorem 1 | PROVED | V45 | as a corollary, for (c) and (d) |
+
+Sentences that are not numbered statements:
+
+* Abstract: rule 45 in the sentence on rules 35, 73 and 37; "These three proofs are" -> "These four proofs are".
+* Introduction: "for a fourth one for all n >= 4 except the powers of two"; one sentence in "Results"; the report V45 in "Status of the proofs"; "Parts H to M".
+* Section 6.1: item (vi) of "What was not found"; the two searches for rule 45, which S45 records with their wording.
+* Section 6.2, class 45: rewritten. The conjecture for even n is gone; what is said on n = 2^k is Theorem 6.15(d) and the table in Section 5 of S45 (n = 4, 8, 16, 32). It stays among the open classes because of n = 2^k >= 64.
+* Section 6.3, opening: rule 45; "Except for rules 73, 37 and 45, they record no search of the literature".
+* Section 6.3, the outline: S45, Section 3 for (a), Section 2 for (b), Section 4 for (c) and (d).
+* Statement on the use of AI: three sentences; "Code and data".
+
+Numbers. No new macro.
+
+`test_paper.py`: one new test, `test_rule_45`: the words of 6.15 and 6.16; (a) and (b) on all states and cycles, n = 4..14; the closed classes, n = 4..13, and the verified graphs, n = 8..30 where they exist; the orbits of e_0 and **1** + e_0 for n = 4, 8, 16, and for n = 32 from the output of S45. Changed: the claims of the abstract and the
+introduction, the words of Section 6.2.
+
+Dated notes were added to `proofs_open_c/README.md`, `proofs_open_c/COMPUTED_22_37_45_73.md` and `report_ring_size.md` (with its template).
+
+Build: 48 pages (48 before), no overfull line, no undefined reference.
+
 Claude

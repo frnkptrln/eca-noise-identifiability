@@ -758,7 +758,8 @@ for every odd n. Proved on 21 December 2026 (`proofs_26_all/`, verified on
 22 December in `VERIFICATION_26_all.md`): k* of rule 26 for every
 n >= 3. Proved on 22 December 2026 (`proofs_73/`, verified on the same day in `VERIFICATION_73.md`): for class 73, k* = 0 for
 every n >= 10; and (`proofs_37/`, `VERIFICATION_37.md`) for class 37, k* = 0 iff n = 0 or 5 (mod 6), for every n >= 8
-(n = 8, 9, 10 computed). Section 6.2 of the paper lists what is open.
+(n = 8, 9, 10 computed); and (`proofs_45/`, `VERIFICATION_45.md`) for class 45, k* = 0 for every n >= 4 that is not a
+power of two. Section 6.2 of the paper lists what is open.
 
 **(a) Proved for all n.**
 * Rule 154: k* = 1 iff n is a power of two, for every n >= 3; the selected set is {0} at n = 2^k and the
