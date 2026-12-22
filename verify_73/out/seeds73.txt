@@ -1,0 +1,2 @@
+6.1: odd n = 5..2001: the seed of the proof has its first wall exactly at the time (n-3)/2 (999 rings); the run of length n-1-2t with its symbol for n <= 201: ok
+6.2: K = 1..300 (n = 8..2400): Lemma 6 for every cell and every t <= 4K-3 (all t for K <= 40 and every 25th K, the last four t otherwise; 7512634 cells), the cells at t_0 = 4K-3 and after, least period 3: ok

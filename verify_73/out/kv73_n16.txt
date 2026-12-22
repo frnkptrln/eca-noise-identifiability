@@ -1,0 +1,1 @@
+n=16: cycles 971, gamma_min 970 (m-1 = 970), selected cycles 967, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0

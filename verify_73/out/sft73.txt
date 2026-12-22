@@ -1,0 +1,5 @@
+D_2: nodes on two-sided paths 6, strongly connected components with a circuit 1: [6 nodes, more than one circuit] 
+D_3: nodes on two-sided paths 6, strongly connected components with a circuit 1: [one circuit of 6 cells, word (3)] 
+D_4: nodes on two-sided paths 18, strongly connected components with a circuit 1: [18 nodes, more than one circuit] 
+D_5: nodes on two-sided paths 48, strongly connected components with a circuit 1: [48 nodes, more than one circuit] 
+D_6: nodes on two-sided paths 24, strongly connected components with a circuit 2: [one circuit of 12 cells, word (24)] [one circuit of 12 cells, word (1113)] 

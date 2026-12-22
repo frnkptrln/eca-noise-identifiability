@@ -11,7 +11,7 @@ Lemma 2: n = 13, 209 cycles, 156 of them with an edge to more walls
 Lemma 2: n = 14, 327 cycles, 263 of them with an edge to more walls
 Lemma 2: n = 15, 559 cycles, 475 of them with an edge to more walls
 Lemma 2: n = 16, 971 cycles, 854 of them with an edge to more walls
-Lemma 3: 19 flips between two walls, each also on three rings
+Lemma 3: 25 flips between two walls, each also on three rings
 one-flip graph: n = 3, 4 cycles, one closed class with 4; codes missing on it: 001 010 100
 one-flip graph: n = 4, 7 cycles, one closed class with 7; codes missing on it: 101
 one-flip graph: n = 5, 6 cycles, one closed class with 6; codes missing on it: none

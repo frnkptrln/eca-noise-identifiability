@@ -1,6 +1,6 @@
 # Rule 73: k* = 0 on every ring of at least ten cells
 
-Written on 22 December 2026 by Claude. Branch `rule-73`.
+Written on 22 December 2026 by Claude. Branch `rule-73`. Checked line by line by a separate session that had not written it: `VERIFICATION_73.md`; how its findings were handled is in Section 11.
 
 Starting point: Section 6.2 of `paper/ring_size_paper.tex`, "Class 73": k* >= 1 at n = 9, k* = 0 at the other n from 8 to 30 (computed), and the conjecture that k* = 0 for every n >= 10.
 This document proves the conjecture.
@@ -12,20 +12,20 @@ Status words: **PROVED** (by hand, no computation is used), **COMPUTED** (range 
 **Theorem 1. PROVED** (given Lemmas 2.2, 2.3 and Theorem 2.8 of the paper). For rule 73 and every n >= 10 the one-flip graph G1 has exactly one closed class K, and every code occurs in a state of a
 cycle of K. So the noise-selected cycles are the cycles of K, k_v = 0 for every code v, and k* = 0.
 
-The same holds for rule 109, the complement of rule 73 (rule 73 is its own mirror image). For n <= 9 the values are computed only: k* = 0 at n = 5, 7, 8 and k* >= 1 at n = 3, 4, 6, 9
+The same holds for rule 109, the complement of rule 73: x -> x + **1** takes one rule to the other, keeps all Hamming distances and so all resistances, and takes a code to its complement. Rule 73 is its own mirror image. For n <= 9 the values are computed only: k* = 0 at n = 5, 7, 8 and k* >= 1 at n = 3, 4, 6, 9
 (`out/rule73.txt`; for n = 9 also `proofs_open_c/` and `verify_open_c/`).
 
 | # | statement | status |
 |---|---|---|
 | (1) to (4) | what one step does to a run; two neighbouring ones between zeros, a *wall*, stay for ever | **PROVED** |
-| Lemma 2 | one flip makes one more wall, as long as two walls are more than three cells apart | **PROVED** |
+| Lemma 2 | from a cycle other than {**0**, **1**} that has no wall, or two consecutive walls with more than three cells between them, one flip leads to a cycle with more walls | **PROVED** |
 | Lemma 3 | five moves by which one flip or two rearrange close walls | **PROVED** |
 | Lemma 4 | with these moves all cycles with close walls lead to the same ones, for n >= 10 | **PROVED** |
 | Proposition 5 | the cycle {**0**, **1**} has an edge to another cycle, for every n >= 7 | **PROVED** |
 
 The first four are short. Proposition 5 is the longer part: {**0**, **1**} has no wall, and it can be left only through the orbit of a single deviating cell.
 
-That runs of two ones stay for ever and cut the ring into independent regions, and that runs of odd length stay odd, is known: Wolfram, *A New Kind of Science*, pp. 699, 885 and 954.
+Known are, for this rule on the line, from Wolfram's *A New Kind of Science* (p. 699, the note "Rule 73" on p. 885, the note "Density oscillations in rule 73" on p. 954; read on the web pages of the book on 22 December 2026): every block of an even number of ones leads to a structure that stays fixed for ever; from random states independent regions arise, many of them with period 3, whose borders come from such blocks; and from a single one only blocks of odd width arise. What is used here is proved below.
 
 ## 1. Setting and what is used
 
@@ -64,7 +64,7 @@ with 0 let G z be the next word: the first and the last letter stay 0, the other
     (ii) an isolated one that has at least two zeros on one side.
 
 In case (i) flip the third one of the run: its first two ones become a wall. In case (ii) flip the zero next to the one, on the side with at least two zeros: the one and its new neighbour become a wall. In both cases no run of exactly
-two ones is touched: in (i) a one of a longer run becomes a zero, in (ii) the zero that becomes a one has the isolated one on one side and a zero on the other. So the new state has all walls of x and one more, and the cycle
+two ones is touched: in (i) a one of a longer run becomes a zero, in (ii) the zero that becomes a one has the isolated one on one side and a zero on the other. So the new state has all walls of x and at least one more, and the cycle
 on which its orbit ends has more walls than C (4). This is an edge.
 
 Suppose now that no state of C has (i) or (ii). Then in each state of C every run of ones is a wall, or an isolated one with exactly one zero on each side. If C has no wall, its states are alternating, and F maps an alternating state to **0**
@@ -106,8 +106,8 @@ words, the flips and what follows. In a tight cycle every window of length 3 rea
 | (e) | 00011000, 4 | 00001000, 01100010 | {01100010, 01101000} |
 | | 01101000, 6 | 01101100 | windows (1,1,2) |
 
-The two directions of (a) and of (b), and the moves (2,3) -> (1,1,1) and (1,1,1) -> (2,3) of (d), follow by reflection. In (e) the two windows of length 3 may read 000 at different times. Then take a time with 01011000 and flip the fourth cell: 01001000,
-00000010, 01111000, 01001010, 00000000, 01111110, 01000010, 00011000. Now both read 000 at the same time, and the table applies. []
+The two directions of (a) and of (b), and the moves (2,3) -> (1,1,1) and (1,1,1) -> (2,3) of (d), follow by reflection. In (e) the two windows of length 3 may read 000 at different times. Then the word reads 01011000 and 00011010 in turn. We take a
+time with 00011010 and flip the fourth cell: 00001010, 01100000, 01101110, 01101010, and again 01100000. At a time with 01101110 we flip the seventh cell, and the word is 01101100: windows (1,1,2). []
 
 ## 5. All tight cycles lead to the same ones
 
@@ -191,7 +191,7 @@ If u_j = 0, the code at p_j is 000 by (7); if u_j = 1, it is 010, 111, 011 or 11
 F x is an odd state with the same base class, or **0**. It is **0** iff all u_j are 1 and all v_j are equal, that is, as x is not **1**, iff x is alternating.
 
 *Gap words.* The *marks* of an odd state are the indices j with u_j = 1; there is at least one. The distances from each mark to the next are the *gaps*; they sum to N. A gap of length 1, from j to j + 1, is *joined* if v_j = 1 and *split* if v_j = 0. In a longer gap all v_j are 0 by (7).
-We write the cyclic sequence of the gaps with J for a joined gap and the length for the others, so that 1 means a split gap. An odd state is determined by its base class, one mark and this word. For example, the word (J 2) at N = 3 is a run of three ones followed by three zeros.
+We write the cyclic sequence of the gaps with J for a joined gap and the length for the others, so that 1 means a split gap. An odd state is determined by its base class, one mark and the word read from this mark on. For example, the word (J 2) at N = 3 is a run of three ones followed by three zeros.
 
 *Preimages.* Let y be an odd state. If F x = y for an odd state x, both have the same base class.
 
@@ -224,7 +224,7 @@ preimages of the states of D_d.
 (b) If N = 3M and M is odd, D_6 is empty. If N = 3M and M is even, the states of D_6 have one of the words (2 4 2 4 ... 2 4) and (1 1 1 3 ... 1 1 1 3), with M/2 periods.
 
 *Proof.* (a) *D_2.* All gaps of a state of D_1 are split gaps of length 1. By (R1) and (R3) s has no two consecutive ones and no three consecutive zeros. So the ones of s are separated by one or two zeros. A one becomes J. A single zero between two ones becomes a split gap 1, as both its marks are not empty. Of two consecutive
-zeros the mark between them is empty, and they become a gap 2. So the words of D_2 are J g_1 J g_2 ... J g_m with g_i in {1, 2}. *D_3.* Every gap of such a word is joined or next to a joined gap. So s = 0 everywhere, and by (R3) no g_i is 1. The state of D_2 has the word (J 2 J 2 ... J 2), and N = 3M. All its marks
+zeros the mark between them is empty, and they become a gap 2. So the words of D_2 are J g_1 J g_2 ... J g_m with g_i in {1, 2}. *D_3.* Every gap of such a word is joined or next to a joined gap. So s = 0 everywhere, and by (R3) no g_i is 1. So a state of D_2 with an odd preimage has the word (J 2 J 2 ... J 2), and N = 3M. All its marks
 are empty, and the marks of x are the inner points of the gaps 2: the word is (3, ..., 3).
 
 (b) *D_4.* Let y be in D_3. Only (R1) restricts s; let c_1, ..., c_M be its values on the gaps 3. A gap with c = 1 becomes J J J. If c = 0 on all gaps, all marks are empty and the word of x is (1 2 1 2 ... 1 2). Otherwise between two consecutive ones of c there are k >= 1 zeros, and between the
@@ -271,7 +271,7 @@ with J on this side and a split gap 1 on the other.
 *z_8.* Let s' be the function on the gaps of z_7. *Between two consecutive gaps of z_6 with s = 1 there are at least two gaps with s = 0.* If there were only one, it would be a gap 2, and z_7 would read J 1 1 J, which (9) excludes; or a gap 4, and z_7 would read J 1 1 1 1 J, where by (9) the first and the last of the four need s' = 1 on the second and on the third,
 against (R1). By symmetry it follows that s(a_0) = 0, because otherwise b_0 alone would lie between a_0 and its mirror image; and in the same way s(b_k) = 0.
 
-For a mark m of z_6 let s'(m) be the value of s' on the gap of z_7 across m if m is empty, and s'(m) = 0 if it is not; in the second case s' = 0 on both gaps of z_7 that end at m, because one of them is joined. Let m_i be the mark between b_i and a_i, and m'_i the mark between a_i and b_(i+1).
+For a mark m of z_6 let s'(m) be the value of s' on the gap of z_7 across m if m is empty, and s'(m) = 0 if it is not; in the second case s' = 0 on both gaps of z_7 at m, because one of them is joined. Let m_i be the mark between b_i and a_i, and m'_i the mark between a_i and b_(i+1).
 
 **Claim.** s(a_i) = 0 and s'(m_i) = 0 for i = 0, ..., k. Moreover, for i < k, s'(m'_i) = 0, and if m'_i is empty, the gap of z_8 that ends at m'_i follows on a J.
 
@@ -311,28 +311,45 @@ They test the statements; no proof uses them. The rule enters by its number. Fil
 | test | range | file |
 |---|---|---|
 | (1) to (4): every state | n = 3..14 | `rule73.txt` |
-| Lemma 2: every cycle with no wall or a window of length >= 5 has a flip that makes one more wall and keeps the others; no window of length 4 | n = 5..16 | `rule73.txt` |
+| Lemma 2: every cycle other than the uniform one with no wall or a window of length >= 5 has a flip that makes at least one more wall and keeps the others; no window of length 4 | n = 5..16 | `rule73.txt` |
 | Lemma 3: the flips of the table and their mirror images, on the words and on three whole rings each | - | `rule73.txt` |
 | Theorem 1 and Lemma 4: the whole one-flip graph; the values for n <= 9 | n = 3..14 | `rule73.txt` |
 | 6.1: a wall at the time (n - 3)/2 and not before | odd n = 5..401 | `uniform73.txt` |
 | Lemma 6 and period 3 from t_0 on | n = 8, 16, ..., 400 | `uniform73.txt` |
-| (7), (8), Lemma 7 against all odd states; D_1, D_3, D_6 and the depths of Lemma 8 | n = 4..24 | `uniform73.txt` |
+| the converse of (7), (8), Lemma 7 against all odd states; D_1, D_3, D_6 and the depths of Lemma 8 | n = 4..24 | `uniform73.txt` |
 | Proposition 5 by simulation of the seed that the proof uses | n = 8..60 | `uniform73.txt` |
-| 6.6: all symmetric odd states with a depth: the largest depth is 8 | n = 36, 60, 84, 108, 132 | `tree73.txt` |
+| 6.6: all odd states that are symmetric under i -> -i and have the cell 0 in their base class: the largest depth is 8 | n = 36, 60, 84, 108, 132 | `tree73.txt` |
 | Theorem 1 against the one-flip graphs of 15 December 2026: one closed class, all eight codes | n = 10..30 | `test_73.py`, `proofs_open_c/out/g1/` |
 
 The orbit of e_0 ends on the uniform cycle at n = 3, 6, 7 and that of **1** + e_0 at n = 4, 5, 6, 12, 13, and at no other n <= 60.
 
 ## 9. What this does not say
 
-* Which cycles belong to K. Not all do: at n = 12 it is 158 of 162. In particular nothing is said about whether the uniform cycle is selected.
+* Which cycles belong to K. Not all do: at n = 12 it is 158 of 162. In particular nothing is said about whether the uniform cycle is selected; for n = 10..30 it is, except at n = 22, 23 and 30 (computed, `proofs_open_c/COMPUTED_22_37_45_73.md`).
 * Nothing about the constant a in rho ~ a eps^(k*) log(1/eps), and nothing about other rules than 73 and 109.
-* Literature: two web searches on 22 December 2026. The permanent walls and the odd runs are in Wolfram's book (Section 0). No statement on noise for this rule on finite rings was found in them. Nothing is claimed about novelty.
+* Literature: three web searches on 22 December 2026; the wording of the first two is not recorded. For the permanent walls and the odd runs see Section 0. No statement on noise for this rule on finite rings was found. Nothing is claimed about novelty.
 
 ## 10. Weakest steps (named by the author)
 
 1. The claim in 6.6 and its use of "the gap that ends at m'_i follows on a J".
 2. The second case in the proof of Lemma 8(b), the parts (11) with k >= 2.
 3. Lemma 6 at r' = 3, where the right neighbour does not carry the value of H.
+
+## 11. After the verification (22 December 2026)
+
+`VERIFICATION_73.md` found no error and no gap, nine imprecisions (S1 to S9) and two points of wording (S10, S11). All are worked in:
+
+| finding | change |
+|---|---|
+| S1, S2 | "at least one more wall"; the hypothesis of Lemma 2 in the table of Section 0 and in Section 8 |
+| S3 | the case of opposite phases in the proof of Lemma 3(e): two flips instead of three, as the report proposes |
+| S4 | the word read from the mark on (Section 6.3) |
+| S5, S6, S8 | the scripts and the test as in `verify_73/proposals.diff`: the four missing mirror images of flips, formula (8), the last column of the table of Lemma 3 |
+| S7 | the row on 6.6 in Section 8 names the condition on the cell 0 |
+| S9 | the sentences on Wolfram's book: what it says, and that the pages were read on its web pages |
+| S10, S11 | the reason for rule 109; two places in Sections 6.4 and 6.6 |
+| Section 5 of the report | two statements that no test had read (the words of D_6, the list of seeds in Section 8) are read by a test |
+
+The line numbers in the report refer to the version before these changes. The changes themselves were not checked again, except by the tests.
 
 Claude

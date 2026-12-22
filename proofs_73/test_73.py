@@ -30,20 +30,37 @@ def test_lemma_3():
 
 def test_the_table_of_lemma_3_is_the_one_in_the_document():
     text = read('PROOF_73.md')
-    rows = re.findall(r'^\| (?:\([a-e]\))? ?\| ([01]+), (\d) \| ([01, ]+) \|', text, flags=re.M)
+    rows = re.findall(r'^\| (?:\([a-e]\))? ?\| ([01]+), (\d) \| ([01, ]+) \| (.+) \|$', text, flags=re.M)
     assert len(rows) == 11
-    for z, j, orbit in rows:
+    for z, j, orbit, last in rows:
+        c = rule73.end(rule73.word(orbit.split(', ')[-1]))
+        if last[0] == '{':
+            assert {rule73.word(w) for w in last[1:-1].split(', ')} == set(c)
+        else:
+            assert last == 'windows (%s)' % ','.join(str(len(w)) for w in rule73.windows((1, 1) + c[0]))
         y = rule73.flip(rule73.word(z), int(j) - 1)
         for w in orbit.split(', '):
             assert y == rule73.word(w), (z, j)
             y = rule73.G(y)
         assert rule73.word(z) in rule73.end(rule73.word(z)) and rule73.word(orbit.split(', ')[-1]) in rule73.end(y)
     # the case of opposite phases in (e)
-    seq = re.search(r'take a time with ([01]+) and flip the fourth cell: ([01,\s]+)\.', text)
-    y = rule73.flip(rule73.word(seq[1]), 3)
-    for w in seq[2].replace('\n', ' ').split(', '):
+    seq = re.search(r'reads ([01]+) and ([01]+) in turn\. We take a\s+time with ([01]+) and flip the fourth cell: ([01, ]+), and again ([01]+)\. '
+                    r'At a time with ([01]+) we flip the seventh cell, and the word is ([01]+): windows \(1,1,2\)', text)
+    a, b, c, orbit, again, d, last = [seq[k] for k in range(1, 8)]
+    assert b == c and rule73.G(rule73.word(a)) == rule73.word(b) and rule73.G(rule73.word(b)) == rule73.word(a)
+    y = rule73.flip(rule73.word(c), 3)
+    for w in orbit.split(', ') + [again]:
         assert y == rule73.word(w)
         y = rule73.G(y)
+    assert d in orbit and rule73.flip(rule73.word(d), 6) == rule73.word(last) and rule73.G(rule73.word(last)) == rule73.word(last)
+
+
+def test_the_flips_in_the_script():
+    """MOVES of rule73.py has the flips of the table, those for opposite phases and all mirror images."""
+    have = {(rule73.word(z), j) for z, j, _ in rule73.MOVES}
+    rows = re.findall(r'^\| (?:\([a-e]\))? ?\| ([01]+), (\d) \|', read('PROOF_73.md'), flags=re.M)
+    for z, j in [(z, int(j)) for z, j in rows] + [('00011010', 4), ('01101110', 7)]:
+        assert (rule73.word(z), j) in have and (rule73.word(z)[::-1], len(z) + 1 - j) in have, (z, j)
 
 
 def test_theorem_1_and_lemma_4():
@@ -104,6 +121,15 @@ def test_the_seed_does_not_return():
         s = uniform73.seeds(n)
         x = s[0] if n % 4 == 1 else s[1] if n % 4 == 3 else s[1] if n % 8 == 0 else s[0]
         assert not uniform73.ends_uniform(x, n), n
+
+
+def test_the_words_of_D_6_and_the_list_of_seeds():
+    text = read('PROOF_73.md')
+    words = re.search(r'D_6 have one of the words \(([\d ]+) \.\.\. ([\d ]+)\) and \(([\d ]+) \.\.\. ([\d ]+)\), with M/2 periods', text)
+    assert [words[k] for k in range(1, 5)] == ['2 4 2 4', '2 4', '1 1 1 3', '1 1 1 3']         # as in check_odd_states
+    seeds = re.search(r'The orbit of e_0 ends on the uniform cycle at n = ([\d, ]+) and that of \*\*1\*\* \+ e_0 at n = ([\d, ]+), and at no other n <= 60', text)
+    for k in (0, 1):
+        assert [int(v) for v in seeds[k + 1].split(',')] == [n for n in range(3, 61) if uniform73.ends_uniform(uniform73.seeds(n)[k], n)]
 
 
 def test_output_files():

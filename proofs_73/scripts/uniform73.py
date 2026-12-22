@@ -136,6 +136,8 @@ def check_odd_states(N):
     for x in odd_states(N):
         assert is_odd_state(x, n)
         y = step(x, n)
+        c, e = [x >> i & 1 for i in range(n)], [y >> i & 1 for i in range(n)]
+        assert all(e[2 * j] == (not c[2 * j] or c[2 * j - 1] != c[2 * j + 1]) and e[2 * j + 1] == (not c[2 * j] and not c[(2 * j + 2) % n]) for j in range(N))   # (8)
         assert y != full and (y == 0) == (cyclic(gap_word(x, N)[1]) == ' '.join(['1'] * N))
         assert y == 0 or is_odd_state(y, n) and all(i % 2 == 0 for i in range(n) if y >> i & 1 and not y >> (i - 1) % n & 1)   # the same class
         pre.setdefault(y, set()).add(x)

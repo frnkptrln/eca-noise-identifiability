@@ -1,0 +1,19 @@
+start in the middle of a gap 2: S_m at the cells 6m-3..6m+2 for m = 1..2: sizes [7, 5], then periodic (S_3 = S_1)
+   second symmetric point at cell 6 (middle of a gap 4), N = 6, n = 12: a symmetric chain z_6..z_9 does not exist
+   second symmetric point at cell 12 (middle of a gap 2), N = 12, n = 24: a symmetric chain z_6..z_9 EXISTS
+   by the period 2 this decides every m
+start in the middle of a gap 4: S_m at the cells 6m-3..6m+2 for m = 1..3: sizes [6, 7, 4], then periodic (S_4 = S_2)
+   second symmetric point at cell 6 (middle of a gap 2), N = 6, n = 12: a symmetric chain z_6..z_9 does not exist
+   second symmetric point at cell 12 (middle of a gap 4), N = 12, n = 24: a symmetric chain z_6..z_9 EXISTS
+   second symmetric point at cell 18 (middle of a gap 2), N = 18, n = 36: a symmetric chain z_6..z_9 does not exist
+   by the period 2 this decides every m
+Part B: chains that start symmetrically in the middle of b_0 and are free at the right end
+   i = 0: all four statements hold on all chains with z_6 prescribed up to r >= 0 cells beyond m'_i; at r = 0: 18 chains, m_i empty in 13, m'_i empty in 12; at r = 8: 24 chains, m_i empty in 19, m'_i empty in 18;  at r = 0 they hold in [18, 18, 18, 18] of 18
+   i = 1: all four statements hold on all chains with z_6 prescribed up to r >= 0 cells beyond m'_i; at r = 0: 54 chains, m_i empty in 44, m'_i empty in 36; at r = 8: 72 chains, m_i empty in 62, m'_i empty in 54;  at r = 0 they hold in [54, 54, 54, 54] of 54
+   i = 2: all four statements hold on all chains with z_6 prescribed up to r >= 0 cells beyond m'_i; at r = 0: 54 chains, m_i empty in 44, m'_i empty in 36; at r = 8: 72 chains, m_i empty in 62, m'_i empty in 54;  at r = 0 they hold in [54, 54, 54, 54] of 54
+   i = 3: all four statements hold on all chains with z_6 prescribed up to r >= 0 cells beyond m'_i; at r = 0: 54 chains, m_i empty in 44, m'_i empty in 36; at r = 8: 72 chains, m_i empty in 62, m'_i empty in 54;  at r = 0 they hold in [54, 54, 54, 54] of 54
+   i = 4: all four statements hold on all chains with z_6 prescribed up to r >= 0 cells beyond m'_i; at r = 0: 54 chains, m_i empty in 44, m'_i empty in 36; at r = 8: 72 chains, m_i empty in 62, m'_i empty in 54;  at r = 0 they hold in [54, 54, 54, 54] of 54
+Part D: symmetric odd states over z_6 = (2 4 .. 2 4) on rings of n = 12m cells, m odd
+   depth 7: exists for m = 1, 3, 5, ...: [True, True]; the set at m = 3 is that at m = 1, so this decides every odd m
+   depth 8: exists for m = 1, 3, 5, ...: [False, True, True]; the set at m = 5 is that at m = 3, so this decides every odd m
+   depth 9: exists for m = 1, 3, 5, ...: [False, False]; the set at m = 3 is that at m = 1, so this decides every odd m
