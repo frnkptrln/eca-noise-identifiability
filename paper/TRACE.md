@@ -902,4 +902,35 @@ Dated notes were added to `proofs_open_c/README.md`, `proofs_open_c/COMPUTED_22_
 
 Build: 46 pages (45 before), no overfull line, no undefined reference.
 
+## Part L. Rule 37 (22 December 2026)
+
+Written by Claude, the reader outside the sessions, who also found the proof (in the night to 22 December 2026, after Part K). Source: S37 = `proofs_37/PROOF_37.md`, in the
+form that it has after its verification. Verification: V37 = `VERIFICATION_37.md`, by a separate session that had not written the proof (the one that wrote `VERIFICATION_paper_v3.md`).
+
+**Numbers of the statements.** No statement moved. New are 6.13 and 6.14 at the end of Section 6.3.
+
+| no. | label | source | tag | verification | changes |
+|---|---|---|---|---|---|
+| Theorem 6.13 | `37:thm:main` | S37, Section 2 for (a), Theorem 1(c) for (b), Theorem 1(a), (b), (c) for (c) and (d) | PROVED | V37 | "quiet" is defined before the theorem; n >= 11 throughout; (b) adds gamma_min = m - 1 from Theorem 2.8 |
+| Corollary 6.14 | `37:cor:class` | S37, the sentence after Theorem 1 | PROVED | V37 | as a corollary |
+
+Sentences that are not numbered statements:
+
+* Abstract: rule 37 in the sentence on rules 35 and 73; "these two proofs are" -> "These three proofs are".
+* Introduction: "two further classes" -> "three further classes", "for two of them from n = 10 and n = 11 on"; one sentence in "Results"; the report V37 in "Status of the proofs"; "Parts H to L".
+* Section 6.1: item (vi) of "What was not found"; the three searches for rule 37, which S37 records with their wording.
+* Section 6.2: class 37 moved from the open classes to the settled ones ("four" -> "five"), with the computed values for n = 8, 9, 10; the conjecture is gone.
+* Section 6.3, opening: rule 37; "Except for rules 73 and 37, they record no search of the literature".
+* Section 6.3, the outline: S37, Section 2 (formula (1)), Section 3 (Lemmas 2 and 3), Lemma 4, Proposition 5 with Lemmas 6 to 8, Proposition 9, Section 7. "Borders" are the balls of S37; "in the longest case the disturbance passes one run in three steps" is Lemma 7.
+* Statement on the use of AI: two sentences; "Code and data".
+
+Numbers. No new macro; `KzeroThirtySeven` is now used among the settled classes.
+
+`test_paper.py`: one new test, `test_rule_37`: the words of 6.13 and 6.14; part (a) and the first sentence of the outline on all states, n = 3..14; one closed class, its codes, the quiet states in it, n = 11..14; the verified graphs, n = 11..30. Changed: the lists of the settled and
+the open classes, the claims of the abstract and the introduction, the words of Section 6.2.
+
+Dated notes were added to `proofs_open_c/README.md`, `proofs_open_c/COMPUTED_22_37_45_73.md` and `report_ring_size.md` (with its template).
+
+Build: 48 pages (46 before), no overfull line, no undefined reference.
+
 Claude

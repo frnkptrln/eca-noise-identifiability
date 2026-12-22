@@ -73,8 +73,8 @@ $\kst=1$ if $3$ divides $n$ or $n=4$, and $\kst=0$ otherwise ($n\ge3$). For rule
 residue classes, the first of which are $2$ mod $3$ and $2$ and $11$ mod $20$; and $\kst=1$ otherwise. The proofs use that the selected set is a union of closed classes of the graph of one-flip transitions
 between cycles, a restatement of known results on stochastic stability, and they share one structure: a quantity that
 is conserved or monotone along orbits, a description of the periodic states, and one-flip moves that change it in a
-controlled way. For rule 35, $\kst=1$ if $3$ divides $n$ and $\kst=0$ otherwise ($n\ge3$), and for rule 73,
-$\kst=0$ for every $n\ge10$; these two proofs are outlined here and given in full in the repository. The values of $\kst$ for rules 154, 43 and 142 and the
+controlled way. For rule 35, $\kst=1$ if $3$ divides $n$ and $\kst=0$ otherwise ($n\ge3$); for rule 73,
+$\kst=0$ for every $n\ge10$; and for rule 37, $\kst=0$ if $n$ is $0$ or $5$ mod $6$ and $\kst=1$ otherwise ($n\ge11$). These three proofs are outlined here and given in full in the repository. The values of $\kst$ for rules 154, 43 and 142 and the
 general theorem behind them have also been proved in Lean~4.
 \end{abstract}
 
@@ -107,7 +107,7 @@ perturbed automaton, and it was computed there for small rings. A study that acc
 for the \NumSwitching{} classes of rules for which it changes with $n$, for $n=\OpenNmin,\dots,\OpenNmax$ (data file
 \texttt{data/ring\_size/mechanisms.csv} of the repository named at the end; the value for rule 154 at $n=\OpenNmax$
 is in another file, see the caption of Table~\ref{tab:kstar}). The present paper proves the dependence
-on $n$ for five of these classes, for every $n$ from the bounds stated in Theorem~\ref{thm:main} on. For two further classes it states the dependence on $n$, for one of them from $n=10$ on, and for two more a part of it, with outlines of proofs
+on $n$ for five of these classes, for every $n$ from the bounds stated in Theorem~\ref{thm:main} on. For three further classes it states the dependence on $n$, for two of them from $n=10$ and $n=11$ on, and for two more a part of it, with outlines of proofs
 that are given in full in the repository (Section~\ref{sec:later}).
 
 \paragraph{Results.}
@@ -134,7 +134,8 @@ the theorems with exact computations for $n\le\TableNmax$.
 Section~\ref{sec:later} states further results with outlines of their proofs; the full proofs are in documents of the
 repository. For rule 35, $\kst=1$ if $3\mid n$ and $\kst=0$ otherwise, for every $n\ge3$, and the same holds for the
 other rules of its class (Theorem~\ref{35:thm:main}, Corollary~\ref{35:cor:class}). For rules 73 and 109, which form a class,
-$\kst=0$ for every $n\ge10$ (Theorem~\ref{73:thm:main}, Corollary~\ref{73:cor:class}). For rule 122, $\kst\le1$ for every
+$\kst=0$ for every $n\ge10$ (Theorem~\ref{73:thm:main}, Corollary~\ref{73:cor:class}). For rules 37 and 91, which form a class,
+$\kst=0$ if $n\equiv0$ or $n\equiv5\pmod6$ and $\kst=1$ otherwise, for every $n\ge11$ (Theorem~\ref{37:thm:main}, Corollary~\ref{37:cor:class}). For rule 122, $\kst\le1$ for every
 $n\ge3$, and $\kst=1$ for every odd $n$ (Theorem~\ref{122:thm:kst}). For rule 22 the results are partial
 (Propositions~\ref{22:prop:seed} and~\ref{22:prop:cond}). For rule 94 with $3\ndiv n$ and $n\ge8$ it is determined
 which cycles without $\code{101}$ lie in the closed class, and how many (Theorems~\ref{94:thm:zero}
@@ -169,7 +170,7 @@ rules 43 and 142, for rule 94 with $3\ndiv n$ and $n\ge5$, and for Section~\ref{
 the proofs of Section~\ref{sec:setting}, for rule 154, and for rule 94 with
 $3\mid n$ and $n\ge6$, in the text of this paper (\texttt{VERIFICATION\_paper.md}); the source document for rule 94 on
 three and four cells and the documents of Section~\ref{sec:later} (\texttt{VERIFICATION\_open\_c.md},
-\texttt{VERIFICATION\_open\_35\_22.md}, \texttt{VERIFICATION\_open\_94\_122.md}, \texttt{VERIFICATION\_73.md}). The session that verified the paper
+\texttt{VERIFICATION\_open\_35\_22.md}, \texttt{VERIFICATION\_open\_94\_122.md}, \texttt{VERIFICATION\_73.md}, \texttt{VERIFICATION\_37.md}). The session that verified the paper
 also compared every numbered statement that the paper then had with its source and tested it,
 Proposition~\ref{prop:order} excepted, on small rings with code of its own. None of these reports records a false statement in a theorem,
 proposition, lemma or corollary as it stands here. What they found about statements and proofs is corrected: two false
@@ -217,7 +218,7 @@ $\kst$ is known for rule 26 at every $n\ge3$; version~2 had it for $n=2^k$ with 
 Theorem~\ref{thm:main}, the computed values for $n>\OpenNmax$, and the paragraph on Lean.
 Section~\ref{sec:open} is rewritten. No proof of version~2 is changed, none of its statements is withdrawn, and they
 keep their numbers. A first form of Section~\ref{sec:later} was already in the repository, in a text that still carried
-the date of version~2. Parts~H to~K of \texttt{paper/TRACE.md} list all changes.
+the date of version~2. Parts~H to~L of \texttt{paper/TRACE.md} list all changes.
 
 \section{Setting}\label{sec:setting}
 
@@ -1967,13 +1968,13 @@ the cycle with $n/2$ walls, any role of $4\mid n$, and the periodic states of ru
 Lemma~\ref{43:lem:pww};
 (v)~for rule 26, the quantity $\chi$, the domain states, the paths to the zero state, the description of the cycles that contain
 $\code{111}$ (Theorem~\ref{26:thm:waves}) and the ring sizes of the set $W$;
-(vi)~for any of the five rules and for rule 73, which cycles small noise selects as a function of $n$.
+(vi)~for any of the five rules and for rules 73 and 37, which cycles small noise selects as a function of $n$.
 These negatives are provisional. The searches were short; they are listed in the files
 \texttt{literature\_ring\_size.md} and \texttt{literature\_addendum.md} of the repository, except the two short
 searches for rule 26 and for rule 94 with $3\ndiv n$, which are recorded in the two proof documents of
 \texttt{proofs\_94\_26/}, without the wording of the queries, and two further searches for rule 26 on 21 December 2026, recorded in
 \texttt{proofs\_26\_all/\allowbreak PROOF\_26\_all.md}, and three for rule 73 on 22 December 2026, recorded in
-\texttt{proofs\_73/\allowbreak PROOF\_73.md}, also without the wording. For rule 26 and for rule
+\texttt{proofs\_73/\allowbreak PROOF\_73.md}, also without the wording. The three searches for rule 37 on the same day are recorded with their wording in \texttt{proofs\_37/\allowbreak PROOF\_37.md}. For rule 26 and for rule
 94 with $3\ndiv n$ the searches were not checked by the verification of those proofs, and for rule 154 and for rule
 94 with $3\mid n$ no session searched after the statements were proved, except to look up sources named by a search
 outside the sessions; that search, reported to have found no prior statement, was not repeated.
@@ -2000,7 +2001,7 @@ In the range $n=\OpenNmin,\dots,\OpenNmax$ of the study~\cite{PeterleinStudy} (d
 \texttt{data/\allowbreak ring\_size/\allowbreak mechanisms.csv}) the index $\kst$ changes with $n$ for \NumOtherSwitching{} classes of rules
 besides those of Sections~\ref{sec:main} and~\ref{sec:26}; they are named here by their smallest rule number.
 
-For four of them it is settled at which $n$ the index is $0$.
+For five of them it is settled at which $n$ the index is $0$.
 Class 35: $\kst=1$ if $3\mid n$ and $\kst=0$ otherwise, for every $n\ge3$ (Theorem~\ref{35:thm:main} and
 Corollary~\ref{35:cor:class}); in the range of the study, $\kst\ge1$ at $n=\KposThirtyFive$.
 Class 60: $\kst\ge1$ iff $n$ is a power of two, for every $n\ge4$, by Proposition~1 of~\cite{PeterleinNote}, whose proof
@@ -2013,6 +2014,8 @@ states on cycles of rules 60 and 90 as a function of the largest power of two th
 state is left for $n=2^j$ is an inference recorded in the study, not a statement read in that note.
 Class 73: $\kst=0$ for every $n\ge10$ (Theorem~\ref{73:thm:main} and Corollary~\ref{73:cor:class}); in the range of the study,
 $\kst\ge1$ at $n=\KposSeventyThree$ only.
+Class 37: $\kst=0$ if $n\equiv0$ or $n\equiv5\pmod6$, and $\kst=1$ otherwise, for every $n\ge8$; this is Theorem~\ref{37:thm:main} with
+Corollary~\ref{37:cor:class} for $n\ge11$ and a computed value at the smaller $n$. Computed up to $n=\ExtNmax$, $\kst=0$ at $n={}$\KzeroThirtySeven.
 
 The others are open, wholly or in part. For $\OpenNmin\le n\le\OpenNmax$ the computed values below are also those of the
 study; all of them, up to $n=\ExtNmax$, were computed from the one-flip graph on all $2^n$ states (output files in
@@ -2029,8 +2032,6 @@ state is selected alone iff the orbit of a single one reaches $\zero$, and $\kst
 the orbit of a single one reaches $\zero$ is not determined either; it contains the ring sizes of
 Proposition~\ref{22:prop:seed}(b) and no multiple of $4$ that is not a power of two, and by computation it contains
 further ring sizes.
-\item Class 37: $\kst=0$ at $n={}$\KzeroThirtySeven{} and $\kst\ge1$ at the other $n$ with $\OpenNmin\le n\le\ExtNmax$, so in
-this range $\kst=0$ iff $n\equiv0$ or $n\equiv5\pmod 6$. Conjecture: this holds for every $n\ge8$.
 \item Class 45: $\kst\ge1$ at $n=\KposFortyFive$ and $\kst=0$ at the other $n$ with $\OpenNmin\le n\le\ExtNmax$, except that
 $n=\FortyFiveNotComputed$ was not computed. For odd $n$ rule 45 is a bijection, being the mirror image of rule 154 with
 the output negated (compare Lemma~\ref{154:lem:collisions}), and for a bijection $\kst=0$~\cite{PeterleinNote}.
@@ -2058,10 +2059,10 @@ The ring of three cells is not covered (see the end of Section~\ref{sec:43}).
 
 \subsection{Further statements, with proofs in the repository}\label{sec:later}
 
-This subsection states further results on rules 35, 22, 94, 122 and 73. For each rule it gives the statements with
+This subsection states further results on rules 35, 22, 94, 122, 73 and 37. For each rule it gives the statements with
 their hypotheses, an outline of the proofs, and a paragraph that names the document with the full proofs, the results of
 this paper on which they rest, and the report of their verification by a separate session. The outlines are not proofs.
-The documents use the definitions of Section~\ref{sec:setting}. Except for rule 73, they record no search of the literature for these
+The documents use the definitions of Section~\ref{sec:setting}. Except for rules 73 and 37, they record no search of the literature for these
 statements; nothing is claimed about their novelty.
 
 \paragraph{Rule 35 and its class.}
@@ -2407,6 +2408,50 @@ Lemmas~\ref{lem:kzero} and~\ref{lem:edge} and Theorem~\ref{thm:A}. The report \t
 and found no error and no gap; it computed $\Gone$ from all states and all $k_v$ from the definitions on small rings, and it followed the paths of the proof flip by flip on
 larger ones, with code of its own.
 
+\paragraph{Rule 37 and its class.}
+Rule 37 has $f(a,b,c)=1$ exactly for $abc\in\{\code{000},\code{010},\code{101}\}$, so $F\zero=\one$ and $F\one=\zero$. We call a state
+\emph{quiet} if it is constant, or if each of its maximal runs of zeros has at least four cells and each of its maximal runs of ones at least two.
+
+\begin{theorem}[rule 37]\label{37:thm:main}
+Let $F$ be the global map of rule 37 on a ring of $n\ge11$ cells.
+\begin{enumerate}[label=\textup{(\alph*)},nosep,leftmargin=2.2em]
+\item If $x$ is quiet, then $Fx$ is quiet and $F^2x=x$. A non-constant quiet state has at most $n/6$ runs of ones.
+\item $\Gone$ has a unique closed class $K$, and $K$ contains the cycle of every quiet state with $\lfloor n/6\rfloor$ runs of ones. Hence $\Sel=K$ and $\gmin=m-1$.
+\item If $n\not\equiv0$ and $n\not\equiv5\pmod6$, then all states of the cycles in $K$ are quiet, $k_{\code{010}}=k_{\code{101}}=1$, and $k_v=0$ for the six other codes $v$.
+\item If $n\equiv0$ or $n\equiv5\pmod6$, then the states of the cycles in $K$ jointly contain all eight codes, so $k_v=0$ for every code $v$.
+\end{enumerate}
+Consequently, for every $n\ge11$: $\kst=0$ if $n\equiv0$ or $n\equiv5\pmod6$, and $\kst=1$ otherwise.
+\end{theorem}
+
+\begin{corollary}[rule 91]\label{37:cor:class}
+The same values of all $k_v$ and of $\kst$ hold for rule 91 at every $n\ge11$.
+\end{corollary}
+
+\noindent\emph{Outline of the proof.}
+One step turns a run of $b\ge3$ zeros into $b-2$ ones on its inner cells, a run of at least two ones into zeros, and an isolated one into a one. So in a quiet
+state the runs of ones and of zeros exchange their roles: a run of $b$ zeros becomes one of $b-2$ ones and a run of $a$ ones one of $a+2$ zeros. This gives the first sentence of (a); the second one is a count of cells.
+
+For the other states the document follows the borders between the runs. They are placed such that a run of $a$ ones has the length $a+1$ and a run of $b$ zeros
+the length $b-1$; these lengths add up to $n$, and in a quiet state they are all at least $3$ and the borders stand still. Along any orbit a border moves by at most one cell per step, and only
+because an interval of length at most $2$ pushes its two borders apart; borders vanish in pairs, and no new ones appear. Suppose that a state has fewer than
+$n/6$ runs of ones, so that the mean length is larger than $3$. Then, on the cycle on which its orbit ends, some two neighbouring borders stand still at a distance of at least $4$, and from
+this interval it follows, run by run around the ring, that the states of the cycle are quiet. Consider now, for each cycle, the least number of borders of a state whose orbit ends on it. From every cycle
+that does not consist of quiet states an edge of $\Gone$ leads to a cycle for which this number is smaller; so every cycle has a path to a cycle of quiet states.
+
+A single flip adds at most one run of ones. So if $6\ndiv n$, an edge from a cycle of quiet states to another kind of cycle can only start at a state with $\lfloor n/6\rfloor$ runs of ones. For $n\equiv1$, $2$, $3$ and $4$
+the few flips of such states are followed explicitly. In the longest case the disturbance passes one run in three steps, on both sides, until its two ends meet on the
+other side of the ring; in every case a state with at most $\lfloor n/6\rfloor$ runs of ones follows. So no edge leaves the set of cycles of quiet states. Quiet states contain neither $\code{010}$ nor $\code{101}$, but single flips of them do. For
+$n\equiv0$ and $n\equiv5$ one flip of a suitable quiet state gives an explicit state that three steps move by three cells; its cycle contains all eight codes.
+
+For (b): if a quiet state has $k\ge1$ runs of ones and $6k<n$, single flips can move the $n-6k$ spare cells from run to run, and moving one of them once around the ring rotates the state by one cell. So any two cycles of quiet states with the same $k$ are joined by
+paths in both directions; and if at least seven cells are spare, one flip leads to a cycle of quiet states with $k+1$ runs of ones. So there is a cycle that can be reached from every cycle, and the cycles of quiet states with $\lfloor n/6\rfloor$ runs of ones can be reached from it. Theorem~\ref{thm:A} and
+Lemma~\ref{lem:kzero} give the rest. For the corollary, the complement conjugates rule 37 to rule 91, preserves the resistances and exchanges $\code{010}$ and $\code{101}$; rule 37 is its own mirror image, so the class has no further rule.
+
+\noindent\emph{Full proof and verification.}
+\texttt{proofs\_37/PROOF\_37.md} (there Theorem~1, with Lemmas 2 to 4 and 6 to 8 and Propositions~5 and~9). Used from this paper:
+Lemmas~\ref{lem:kzero} and~\ref{lem:edge} and Theorem~\ref{thm:A}. The report \texttt{VERIFICATION\_37.md} re-derived every step and found no error and no gap in a proof; with code of its own it tested
+the description by borders on all possible positions of the borders on small rings, and it computed $\Gone$ from all states and all $k_v$ from the definitions on small rings.
+
 \begin{sloppypar}
 \section*{Statement on the use of AI}
 This statement follows the form of the statement in \cite{PeterleinNote}. The proofs, the computations, the
@@ -2500,6 +2545,8 @@ In the same night, after that work, the reader named above took up the class of 
 that Section~\ref{sec:later} outlines and wrote it in \texttt{proofs\_73/\allowbreak PROOF\_73.md}. The separate session that had checked
 \texttt{PROOF\_26\_all.md} read this document line by line, wrote its own programs before it opened those that belong to the proof, and found no error and no gap
 (\texttt{VERIFICATION\_73.md}). Its findings concern wording, the description of the computations and their tests, and the sentences on~\cite{Wolfram2002}; the reader worked them in.
+The same reader then found the proof for the class of rule~37, for which Section~\ref{sec:open} had a conjecture as well, and wrote it in \texttt{proofs\_37/\allowbreak PROOF\_37.md}. The separate session that had checked the revised text of this paper read this
+document line by line, wrote its own programs before it opened those that belong to the proof, and found no error and no gap in a proof (\texttt{VERIFICATION\_37.md}). Its findings concern wording, one line that was missing for $n=8$, $9$ and $10$, and the coverage of the tests; the reader worked them in.
 
 The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
 changes of wording and notation. Nothing in this paper has been through peer review. The author selected the question,
@@ -2532,11 +2579,11 @@ Propositions~\ref{94:prop:three} and~\ref{94:prop:four} are from \texttt{proofs\
 for Section~\ref{sec:later} are \texttt{proofs\_open\_35\_22/PROOF\_35.md},
 \texttt{proofs\_open\_35\_22/PROOF\_22.md}, \texttt{proofs\_open\_94\_122/PROOF\_94\_zero\_8.md},
 \texttt{proofs\_open\_94\_122/PROOF\_122.md}, \texttt{proofs\_open\_c/PROOF\_94.md},
-\texttt{proofs\_open\_c/PROOF\_122.md} and \texttt{proofs\_73/PROOF\_73.md}; the computations up to $n=\ExtNmax$ are
-described in \texttt{proofs\_open\_c/}, for the classes of Section~\ref{sec:open} in \texttt{COMPUTED\_22\_37\_45\_73.md}. Scripts and outputs are in the same four
+\texttt{proofs\_open\_c/PROOF\_122.md}, \texttt{proofs\_73/PROOF\_73.md} and \texttt{proofs\_37/PROOF\_37.md}; the computations up to $n=\ExtNmax$ are
+described in \texttt{proofs\_open\_c/}, for the classes of Section~\ref{sec:open} in \texttt{COMPUTED\_22\_37\_45\_73.md}. Scripts and outputs are in the same five
 folders, and the reports and code of their verification in \texttt{VERIFICATION\_open\_35\_22.md},
-\texttt{VERIFICATION\_open\_94\_122.md}, \texttt{VERIFICATION\_open\_c.md}, \texttt{VERIFICATION\_73.md}, \texttt{verify\_open\_35\_22/},
-\texttt{verify\_open\_94\_122/}, \texttt{verify\_open\_c/} and \texttt{verify\_73/}.
+\texttt{VERIFICATION\_open\_94\_122.md}, \texttt{VERIFICATION\_open\_c.md}, \texttt{VERIFICATION\_73.md}, \texttt{VERIFICATION\_37.md}, \texttt{verify\_open\_35\_22/},
+\texttt{verify\_open\_94\_122/}, \texttt{verify\_open\_c/}, \texttt{verify\_73/} and \texttt{verify\_37/}.
 \end{sloppypar}
 
 \bibliographystyle{plain}
