@@ -12,6 +12,7 @@ for n in 4 8 16 32 12 20 24 28 36; do "$T/orbit45v" $n; done > out/orbit45v.txt
 for n in $(seq 4 30); do "$T/flips45" $n; done > out/flips45.txt
 { for a in "8 2000" "12 5000" "16 20000" "20 20000" "24 5000" "28 2000"; do "$T/close45" $a; done; for n in 4 8 12 16 20 24 28 32 36 40 44; do "$T/close45" $n seeds; done; } > out/close45.txt
 { for n in $(seq 3 26); do "$T/graph45" $n; done; for n in 12 18 24 27 28 29 30; do "$T/graph45" $n rot; done; } > out/graph45.txt
+for n in 28 30; do "$T/graph45" $n; done > out/graph45_full.txt
 python3 -B compare45.py > out/compare45.txt
 # the author's tests on a copy in a new temporary folder: do they notice wrong statements?
 M=$(mktemp -d); mkdir -p "$M/proofs_open_c/out" "$M/data"; cp -r ../proofs_45 "$M/"; cp -r ../proofs_open_c/out/g1 "$M/proofs_open_c/out/"; cp -r ../data/ring_size "$M/data/"; python3 -B mutate45.py "$M" > out/mutate45.txt

@@ -7,7 +7,7 @@
 > * Q6: the heuristic is left out of the document, which refers to the count given here. The remark on n = 64 went into Section 5.
 > * The sentences that no test had read (Section 5 of the report: the wording of Lemma 2, the condition for halving, the numbers of Section 7) are now read by tests.
 
-Branch `rule-45`, commit 9fd8344, 22 December 2026, 03:11 to 03:43 CET by `date`. Separate session; I have not written the proof.
+Branch `rule-45`, commit 9fd8344, 22 December 2026, 03:11 to 03:46 CET by `date`. Separate session; I have not written the proof.
 I committed nothing and changed no existing file. Own code and outputs: `verify_45/`.
 
 Files read, with the first 16 digits of their sha256 (all as in commit 9fd8344):
@@ -42,7 +42,7 @@ Files read, with the first 16 digits of their sha256 (all as in commit 9fd8344):
 | Theorem 1(b) | **correct, proved** | Q2 (what is said about it in lines 6 and 125) |
 | the other rules; n = 3 | correct | |
 | Section 5, table | **one entry wrong**, all numbers right | Q1 |
-| Section 5, when the period is halved | correct | Q3, Q5 |
+| Section 5, when the period is halved | correct, if p(x) is even | Q3, Q5 |
 | Section 5, heuristic | not supported as worded | Q6 |
 | Section 6 | what is claimed is computed, with three small exceptions | Q7 |
 | Section 7 | numbers right; one list incomplete; one source without "read" or "excerpt" | Q4, Q8 |
@@ -69,8 +69,8 @@ condition. *Proposed:* "holds iff p(x) is even, x vanishes on all cells of one p
 **Q6. IMPRECISION.** Lines 137-138, the heuristic: "if the states of the orbits behaved like random states, each halving would have a probability that stays away from 0 and 1". The text gives no count, and a count gives something else. Let n be divisible by 4. Of about 2^n states with period n,
 2^(n/4+1) have an image with period n/2, so a halving takes about 2^(3n/4-1) steps. An orbit can run into its own past only through the 2^(n/2+1) states that vanish on one parity class (Lemma 3.6). This alone would take about 2^(3n/4) steps, and the probability of a halving before it would be e sqrt(pi) erfc(1) = 0.76 for every n.
 But it is enough that the orbit meets a *rotation* of an earlier state: from then on it repeats itself up to rotation, and no halving can come. There are n rotations, so this happens already after about 2^(3n/4)/sqrt(n) steps. The probability of a halving at the period n is then the integral of 2 exp(-2t - n t^2), about sqrt(pi/n), and it goes to 0.
-Random states for n = 8, 12, 16, 20, 24, 28 (`out/close45.txt`): mean number of steps in units of 2^(3n/4) 0.23, 0.15, 0.16, 0.18, 0.11, 0.12, by this count 0.22, 0.19, 0.17, 0.16, 0.15, 0.14; share with a halving 0.56, 0.67, 0.60, 0.20, 0.40, 0.10, by this count 0.44, 0.38, 0.34, 0.31, 0.29, 0.27 (it varies strongly from ring to ring, because
-a few large cycles catch most of the states). The conclusion of the sentence stays and becomes stronger: the probability that both orbits end on {**0**, **1**} would fall faster than geometrically in k.
+Random states for n = 8, 12, 16, 20, 24, 28 (`out/close45.txt`): mean number of steps in units of 2^(3n/4) 0.23, 0.15, 0.16, 0.18, 0.11, 0.12, by this count 0.22, 0.19, 0.17, 0.16, 0.15, 0.14; share with a halving 0.56, 0.67, 0.60, 0.20, 0.40, 0.10, by this count 0.44, 0.38, 0.34, 0.31, 0.29, 0.27 (it varies strongly from ring to ring).
+The conclusion of the sentence stays and becomes stronger: the probability that both orbits end on {**0**, **1**} would fall faster than geometrically in k.
 *Proposed:* "each halving at the period p would have a probability of about sqrt(pi/p), because an orbit repeats itself as soon as it meets a rotation of an earlier state", and "faster than geometrically"; or leave the bracket out.
 
 **Q7. IMPRECISION.** Section 6. (i) Line 148, last part ("of the states made of them only those of Lemma 2 are periodic"): the script tests only that 01 and 0001 do not return after six steps. It is true, because they become constant; `proposals.diff` tests that. (ii) Line 142, "The rule enters by its number": `orbit45.c` steps with formula (1) and compares it with
@@ -131,7 +131,7 @@ The rule enters by its number; `close45.c` steps with formula (1) and compares i
 | the table of T, the three products, the images of blocks, rule numbers, read from the text | - | all right | `lemma45.txt` (B), (C) |
 | the inside of the six cases: which blocks are left if x, F x, F^2 x, ... avoid v | all states, n = 3..16 | exactly the lists of the text; no violation of any step | `cases45.txt` |
 | (1), (2), codes and blocks, Lemma 3(a), all pairs of states with the same image, the condition for halving in both directions, Lemma 3(b), p(x + e_0) = n | all states, n = 3..22 | 0 failures | `states45.txt` |
-| all cycles, their codes, the one-flip graph | n = 3..26; modulo rotation n = 27..30, with n = 29 | the cycles that lack a code are those of Lemma 2; one closed class for every n; it has a cycle with all codes except at n = 4 and 8 (and 3) | `graph45.txt` |
+| all cycles, their codes, the one-flip graph | n = 3..26, 28, 30; modulo rotation n = 27..30, so also n = 29 | the cycles that lack a code are those of Lemma 2; one closed class for every n (at n = 27 and 29 because {**0**, **1**}, which every rotation fixes, is in it); it has a cycle with all codes except at n = 4 and 8 (and 3) | `graph45.txt`, `graph45_full.txt` |
 | where the orbits of x + e_0 end, for x = **0**, **1** and all six states of A and B (Section 4) | n = 4..30 | never on A, B or {**0**, **1**} unless n is a power of two; period n/2^j; the period does fall on the way, for example to 6 at n = 12 and 24 | `flips45.txt` |
 | k_v from the definitions; tested against the full matrix (n <= 7) and the stationary law (n <= 9) | n = 3..16; rules 101, 75, 89: n = 3..11 | k* = 1 at n = 4 and 8 with k_000 = k_111 = 0, the six others 1; otherwise 0 | `kv45.txt` |
 | both seeds, own cycle finding | n = 4, 8, 16, 32 and 12, 20, 24, 28, 36 | the numbers of Section 5; Q1 | `orbit45v.txt`, `same45.txt` |
@@ -176,6 +176,6 @@ With `proposals.diff` (Q1, Q7) all programs and tests pass, `rule45.txt` stays t
 ## 8. Files
 
 `verify_45/`: `r45.h` (F, codes, period), `states45.c`, `graph45.c`, `lemma45.py`, `cases45.py`, `flips45.c`, `kv45.c`, `kv_small.py`, `orbit45v.c`, `same45.c`, `close45.c`, `compare45.py`, `mutate45.py`, `proposals.diff` (the changes proposed in Q1 and Q7; it applies to commit 9fd8344), `run_verify.sh` (writes `out/` again, in 6 minutes).
-`graph45.c`, `kv45.c` and `kv_small.py` are built on my programs for rules 26 and 73. All files of `out/` are from one run of `run_verify.sh`.
+`graph45.c`, `kv45.c` and `kv_small.py` are built on my programs for rules 26 and 73. All files of `out/` are from one run of `run_verify.sh`, except `graph45_full.txt`, which was added to it afterwards and written by a separate run.
 
 Claude
