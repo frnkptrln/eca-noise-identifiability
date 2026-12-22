@@ -76,8 +76,8 @@ the ring and met itself. From eight cells on, only if exactly one cell is missin
 
 Rule 45 looks irregular, and its loops can be very long. But all of them use the whole table, except for five very simple ones at most: the loop of the all-zero and the all-one pattern,
 and, if the number of cells is a multiple of three, four patterns that repeat every three cells. A single error in one of these five leads to a loop
-that uses the whole table, unless the number of cells is a power of two. For 4 and 8 cells it does not; for 16 and 32 it does;
-from 64 on this is open.
+that uses the whole table, unless the number of cells is a power of two. For 4 and 8 cells it does not; for 16, 32 and 64 it does;
+from 128 on this is open.
 
 Rule 30, the best known of the irregular rules, behaves in the same way. Only a few very simple loops leave table entries unused: the all-zero pattern and patterns that
 repeat every two, five or twelve cells. A single error in one of them leads to a loop that uses the whole table, unless the number of cells is three or five times

@@ -9,6 +9,8 @@
 >
 > In the history of the branch that is merged into `main` commit 9fd8344 is commit 1d65851: the files of `proofs_45/` are the same in both; the paper that the report read is that of commit 32f2d75. Section 9 was added by the verifying session after this block was written: it compares the paragraphs on rules 73
 > and 45 in the paper with their documents. P1 to P10 are applied as proposed, or reworded to the same content; `paper/TRACE.md`, "After the reading of Parts K to M", lists the changed places.
+>
+> The result for n = 64 (`proofs_45/PROOF_45.md`, Sections 5 and 10) came after this report; Section 10 checks it. Z1 to Z5 are applied as proposed, or reworded to the same content; `PROOF_45.md`, Section 10, says how.
 
 Branch `rule-45`, commit 9fd8344, 22 December 2026, 03:11 to 03:46 CET by `date`. Separate session; I have not written the proof.
 I committed nothing and changed no existing file. Own code and outputs: `verify_45/`.
@@ -269,5 +271,86 @@ of the two corollaries the rule numbers are computed. Of the outlines only three
 
 * Rule 37 and all changes that do not concern rules 73 and 45: the other session reads them. What Wolfram's book says, and the literature searches.
 * The small programs for this section are not in the repository, because I was to change this file only. The examples in P1 to P3 can be checked by hand.
+
+Claude
+
+## 10. n = 64
+
+22 December 2026, 05:57 to 06:07 CET by `date`. The same session as above. Read in the worktree of branch `rule-30` with the changes that are not committed (`git status`: eight files changed, `proofs_45/out/n64/` and three programs new). First 16 digits of the sha256: `out/n64/log.txt` 46da44736b113231 (the running
+recomputation reads `/home/claude/regel45/n64par/lauf/log_entschieden`, which is the same file), `run.txt` d03da9f785ffc589, `verify.txt` c64eabf4e865c5de (three progress lines), `scripts/bahn64.c` cd5662d39114c893, `ketten64.c` 8f9a01d064640931, `verify64.c` 9993cb42efa48404 (the same as the source of the
+running process), `PROOF_45.md` 7cc4a4e30fb4fd61 (S45; line numbers below refer to it), `test_45.py` 2fa92d113e6d0d8d, `paper/ring_size_paper.tex` 4b41d84d76c0de2d, `paper/ring_size_paper.pdf` f19e93c8df64301b, `paper/test_paper.py` aa08cf13aac06081, `paper/TRACE.md` af8a8b2d9f6a97e5, `README.md` d1ce2e70d1d013a2.
+
+*Order.* I read `ketten64.c` and `bahn64.c`, wrote my own program `check64.c` and ran it on the link and on 17 stretches before I opened `verify64.c` at 06:01. My programs are outside the repository (`/tmp/v45n64/`), because I was to change this file only.
+
+**Verdict.**
+
+* **The conclusion is right.** From the recorded states of the orbit of **1** + e_0 and the link it follows that this orbit never reaches {**0**, **1**}; so k* = 0 at n = 64 by Theorem 1(b). I checked the link and 17 of the 2621 stretches with my own program, among them the first one from **1** + e_0, the last one to the state at the link and the one where `bahn64.c` ends: all right.
+* **ERROR in `verify64.c` (Z1):** its check of the link takes the wrong state, the one at the step 113 064 598 562. The running recomputation will therefore print "rotated by -1 cells" and no line VERIFIED at about 07:00, and `test_n_64` and `test_rule_45` will fail. Its recomputation of the stretches is right, and so is the link itself.
+* Findings Z1 to Z5: ERROR 2 (Z1; Z2, two counts in S45, no consequence), IMPRECISION 2 (Z3, Z4), WORDING 1 (Z5).
+
+### 10.1 Why the conclusion follows
+
+Let r_0 = (0, **1** + e_0) be the start and r_1, ..., r_2621 the recorded states of chain 1 with their steps: the 2620 marks of the lines "m 1" and, last, the state at the link (line "l 1 5720088039685 ... 1 43"). If every stretch is right, that is, x_(s_(i+1)) = F^(s_(i+1) - s_i)(x_(s_i)), then every r_i is F^(s_i)(**1** + e_0).
+The link says: F(x_link) = sigma^26 F(x_43), where x_43 is mark 43 (the 44th line "m 1", step s = 113 385 433 744), x_link the state at the step s + L, L = 5 606 702 605 941, and sigma^26 moves cell i to cell i + 26. As F commutes with rotations, x_(t+L) = sigma^26 x_t for every t >= s + 1, and since sigma^26 has the order 32,
+x_(t+32L) = x_t. If some state x_u were constant, all later ones would be ({**0**, **1**} is a cycle); taking t = s + 1 + 32Lm >= u gives that x_(s+1) is constant. But x_(s+1) = F(x_43) = f5d57777d575ff57 has the least period 64. So the orbit never reaches {**0**, **1**}, it ends on another cycle, and by Theorem 1(b) the second case there cannot occur: k* = 0.
+
+Nothing else is used. That only states that vanish on a parity class are recorded, and that links are looked for in a hash of their images, decides where the programs look, not whether a found link is right; the other chains do not enter, because chain 1 is linked to itself.
+
+A remark: x_43 and x_link are not rotations of each other, only their images are. So the orbit enters its cycle, up to rotation, through two different preimages, at the step s + 1. A program that compares the recorded states themselves, as `bahn64.c` does, and as `close45.c` did for my remark on n = 64 in Section 1, finds this closing only one period later, at about 1.1 * 10^13 steps. `ketten64.c` compares the images and found it at 5.7 * 10^12.
+
+### 10.2 Own computations
+
+`check64.c`: the step from the rule number (`verify_45/r45.h`) and, for speed, y = rotl(x, 1) ^ (x | ~rotr(x, 1)), compared on 10^6 random states. It reads the lines of chain 1 from `log.txt`.
+
+* The records: 2621 after the start; the steps increase; every record vanishes on a parity class; no image is constant. Mean stretch 2.18 * 10^9 steps, the longest 18 625 848 124.
+* The link: mark 43 is at the step 113 385 433 744 with the state 5144505011040045; the state at the link 1511455440104414; their images f5d57777d575ff57 and df55d7fd5fd755dd. The only rotation that maps the first image onto the second is by 26 cells, from cell i to cell i + 26; the first image is not constant. So F^5720088039686(**1** + e_0) is that rotation of F^113385433745(**1** + e_0), as S45 says.
+* 17 stretches recomputed step by step, 3.98 * 10^10 steps, 0.70 % of the 5.72 * 10^12: number 0 (from **1** + e_0 to the step 2 031 493 497), 43 and 44 (to and from mark 43), 826 (from the last state of `bahn64.c` at 1 757 026 614 979 to the first one of `ketten64.c` at 1 757 562 699 470), 827, 919 (the longest), 2620 (the last one, to the state at the link),
+  and ten drawn at random (seed 20261222): 373, 623, 778, 881, 1574, 1956, 2024, 2120, 2130, 2235. All end on the recorded state. None of them contains a state that vanishes on a parity class and is not recorded, and none a constant state.
+* **1** + e_0 has no preimage: the map of the pairs once around the ring, in the order of Lemma 3(a), sends 00, 01, 10, 11 to 01, 00, 01, 01 at n = 64 and has no fixed pair at n = 62 and 66 either; by brute force, no preimage at any even n <= 20.
+
+### 10.3 The programs
+
+* `ketten64.c`. Right. The step in the registers (`ternarylogic` with 45, the left neighbour first) and the scalar step are compared with the rule number. The test over 16 steps on two 32-bit halves is a necessary condition for a state that vanishes on a parity class, so none is missed; the exact test follows. For such a state x the program stops a chain if F(x) is constant, records x with the least rotation of F(x) as a node, or links the chain to the node with the same least rotation; `status` follows the links, and a chain that comes back to itself is periodic up to rotation. On a restart it checks every state that it computes again against the log.
+* `bahn64.c`. Right. Two steps at a time through w = not F(x), with F(F(x)) = rotl(w, 1) ^ (w & ~rotr(w, 1)); I checked both identities by hand. It records the states that vanish on a parity class, which is what was taken over; of my stretches, 0, 43, 44, 373, 623, 778 and 826 lie in this part.
+* `verify64.c`. The stretches: right; every stretch from one record to the next, with the step compared with the rule number on 10^6 states. The link: Z1.
+
+### 10.4 Findings
+
+**Z1. ERROR** (`verify64.c`, the check of the link). `X[0]` is the start, and a line "m" that repeats the start is skipped. For chain 1 the start does not vanish on a parity class and is not a mark, so mark j of `ketten64.c` is `X[j+1]`; the program takes `X[i2]` = `X[43]`, the state at the step 113 064 598 562 (mark 42). I ran a copy of the program in which only the loop over the stretches is left out, on the same log:
+it prints "Link: image of the state at step 5720088039685 = image of the state at step 113064598562 (mark 43), rotated by -1 cells; that image is not constant." and no line VERIFIED. The running process (PID 6862) uses the same source and the same log, so it will end in the same way. With this end of `verify.txt` `test_n_64` and `test_rule_45` fail (tried in a copy). For a chain whose start is logged as mark 0, as for chain 0, the index would have been right.
+*Proposed:* keep for every mark its place in the arrays:
+
+```
+static long *P,np=0;                                          /* P[j]: index in S, X of mark j */
+P=malloc(8*4000000);
+... if(m&&S[m-1]==a&&X[m-1]==b){ P[np++]=m-1; continue; } S[m]=a; X[m]=b; P[np++]=m; m++;
+u y=X[P[i2]] ...   and S[P[i2]] instead of S[i2] in the two lines of output
+```
+
+With this change the copy prints "... = image of the state at step 113385433744 (mark 43), rotated by 26 cells; that image is not constant." and "VERIFIED: F^5720088039686(x0) is the rotation by 26 cells of F^113385433745(x0), and not constant; so the orbit of x0 never becomes constant.", and both tests pass. The stretches computed by the running process stay valid; only the check of the link has to be run again with the corrected program, and S45 should say which run gave which part.
+
+**Z2. ERROR** (S45, line 142; no consequence). "it reads the 2621 recorded states of the orbit of **1** + e_0 and the state at the link, recomputes every one of the 2622 stretches between them". The 2621 states after the start include the state at the link: there are 2620 marks and the state at the link, so 2621 stretches (`verify.txt`: "2621 logged states after the start", "of 2621 segments"; `test_n_64` asks for "0 wrong of 2621").
+*Proposed:* "it reads the 2620 recorded states of the orbit of **1** + e_0 and the state at the link, recomputes each of the 2621 stretches between consecutive ones, from the start to the state at the link,". "in about 75 minutes" should be the time of the finished run; at 720 s it had 16.9 % of the steps.
+
+**Z3. IMPRECISION** (S45, line 136). "so an orbit can run into a rotation of itself, or of another orbit, only at the image of such a state". It can also do so at its start, if the start has a preimage; the earlier version said why this does not happen here, and the sentence is gone. Only where the programs look depends on it. (The sentence about the map is right: at n = 64 it sends 00, 01, 10, 11 to 01, 00, 01, 01.)
+*Proposed:* "... only at the image of such a state or at its start. e_0 is such a state and is recorded at the step 0, the other orbits start at such states, and **1** + e_0 has no preimage for even n: the map of the pairs once around the ring exchanges 00 and 01 and sends the two others to 01."
+
+**Z4. IMPRECISION** (the paper). `paper/ring_size_paper.pdf` is not built again: `git status` shows only the source as changed, and the PDF still says "For n = 2^k >= 64 the value is open". The sentence in the source is right.
+
+**Z5. WORDING** (the record). `paper/TRACE.md`, line 967, quotes "from 128 on" instead of "from 64 on"; the paper has "For $n=2^k\ge128$" instead of "For $n=2^k\ge64$". The statement on the use of AI, line 2650, ends with "what was changed after that no one has read again"; the value at n = 64 was added after that, and this section reads it.
+*Proposed:* quote the paper's words in TRACE; at the end of the statement on the use of AI, "The value at n = 64 in Section~\ref{sec:open} was computed afterwards; the session that had verified the document on rule~45 checked it (\texttt{VERIFICATION\_45.md}, Section~10)."
+
+### 10.5 The texts
+
+* S45, Sections 0, 5, 6, 7, 10: right, up to Z2 and Z3. The table row for n = 64 (e_0 not decided, followed for 5.7 * 10^12 steps: its last record is at 5 716 012 816 779; **1** + e_0 periodic up to rotation), "COMPUTED" for k* = 0 at n = 64, "k >= 7" open, and the new row of Section 6 are right. "Four orbits at a time in the registers of each of two threads" and "a million random states" are what the programs do.
+* Paper, Section 6.2, class 45: right; it needs only one of the two orbits, by Theorem 6.15(d). README, the paragraph in plain words: right; `COMPUTED_22_37_45_73.md`: right.
+* `test_n_64`: it computes the link from the log itself, with the step compared with the rule, and reads the end of `verify.txt` and the two sentences of S45. `test_rule_45` and `test_section_on_open_cases`: the new words and the line VERIFIED. They test what they say; at present they fail only because `verify.txt` is not finished (45 passed, 2 failed, in a copy of the worktree), and after Z1 they pass.
+* The placeholders. For @@PRUEF64@@ (S45, Section 5): "the session that verified this document checked the link and 17 of the 2621 stretches (0.7 % of the steps, among them the first, the last and the one where `bahn64.c` ends) with a program of its own and found them right; it found an error in the check of the link in `verify64.c`, which is corrected (`VERIFICATION_45.md`, Section 10)." For @@PRUEF64B@@, @@PRUEF64C@@ and @@PRUEF64D@@: "`VERIFICATION_45.md`, Section 10, checks it" with how Z1 to Z5 were handled.
+
+### 10.6 Not checked
+
+* The other 2604 stretches: `verify64.c` recomputes them; its run was at 16.9 % when I finished. Its result has to be read when it is done.
+* The orbit of e_0, the other chains, the runs of `ketten64.c` before the last one, and the programs in `/home/claude/regel45/n64par/` that are not in the repository (`link1.c`, `pruefe.c`, `tempo.c`).
+* The author of the computation and I are both Claude, in separate sessions, so a common blind spot is possible. The link and the stretches that I computed do not use the author's code.
 
 Claude

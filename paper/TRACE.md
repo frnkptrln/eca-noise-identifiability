@@ -964,6 +964,9 @@ Dated notes were added to `proofs_open_c/README.md`, `proofs_open_c/COMPUTED_22_
 
 Build: 49 pages (48 before), no overfull line, no undefined reference.
 
+Added on the morning of 22 December 2026, after all readings: in Section 6.2, class 45, the value at n = 64 (k* = 0, because the orbit of **1** + e_0 does not end on {**0**, **1**}), and "For $n=2^k\ge128$" instead of "For $n=2^k\ge64$"; one sentence at the end of the statement on the use of AI. Source: S45, Section 5 and Section 10, with the
+programs and outputs in `proofs_45/`. `VERIFICATION_45.md`, Section 10, checks it (findings Z1 to Z5, all worked in; S45, Section 10). `test_paper.py`, `test_rule_45` and `test_section_on_open_cases`, read the new words and the output of the recomputation.
+
 ### After the reading of Parts K to M
 
 The text of Parts K to M (commit b1fc09c) was read by the two sessions that had verified the documents: the paragraphs on rules 73 and 45 in `VERIFICATION_45.md`, Section 9 (findings P1 to P10), the paragraph on rule 37 and all other changes in

@@ -169,6 +169,35 @@ def test_the_orbits_of_section_5(tmp_path):
     assert all(10 ** 7 < got[n, s][0] + got[n, s][1] < 2 * 10 ** 8 for n in (32, 36) for s in ('e_0', '1 + e_0'))
 
 
+def test_n_64():
+    """Section 5: the link in the orbit of 1 + e_0 at n = 64, from the recorded states; the recomputation of all stretches is in out/n64/verify.txt."""
+    G = lambda x: ((x << 1 | x >> 63) ^ (x | ~(x >> 1 | x << 63))) & (2 ** 64 - 1)
+    for _ in range(2000):                                                           # formula (1) on 64 cells, against the rule
+        x = int.from_bytes(os.urandom(8), 'little')
+        w = bits(x, 64)
+        assert bits(G(x), 64) == F(w)
+    states = {}
+    link = None
+    for line in read('out', 'n64', 'log.txt').splitlines():
+        p = line.split()
+        if p[0] == 's' and p[1] == '1':
+            assert int(p[2], 16) == 2 ** 64 - 2                                     # 1 + e_0
+        if p[0] == 'm' and p[1] == '1':
+            states.setdefault('list', []).append((int(p[2]), int(p[3], 16)))
+        if p[0] == 'l' and p[1] == '1':
+            link = (int(p[2]), int(p[3], 16), int(p[4]), int(p[5]))
+    marks = states['list']
+    s, x, k2, i2 = link
+    assert k2 == 1 and len(marks) == 2620 and (s, marks[i2][0]) == (5720088039685, 113385433744)
+    z1, z2 = G(x), G(marks[i2][1])
+    rot = [j for j in range(64) if ((z2 << j | z2 >> (64 - j)) & (2 ** 64 - 1)) == z1]
+    assert rot == [26] and z2 not in (0, 2 ** 64 - 1)
+    v = read('out', 'n64', 'verify.txt')
+    assert 'segments: 0 wrong of 2621.' in v and 'VERIFIED: F^5720088039686(x0) is the rotation by 26 cells of F^113385433745(x0), and not constant' in v
+    assert 'F^(5 720 088 039 686)(**1** + e_0) is a rotation of F^(113 385 433 745)(**1** + e_0)' in ' '.join(DOC.split())
+    assert '| 64 | not decided; followed for 5.7 * 10^12 steps | becomes periodic up to rotation and is never constant (see below) | 0 |' in DOC
+
+
 def test_output_files():
     a = read('out', 'rule45.txt')
     assert [int(n) for n in re.findall(r'^n = (\d+): \d+ cycles, \d+ of them lack a code \(those of Lemma 2\)', a, flags=re.M)] == list(range(3, 19))

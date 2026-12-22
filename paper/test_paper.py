@@ -503,7 +503,7 @@ ALLOWED = {
     # the code 111 in the title of Section 5.2, as the bookmark of the PDF has it
     "111",
     # rule 73: the bound n >= 36 in the outline (test_rule_73); rule 45: the powers of two in Section 6.2 (test_rule_45; also 16 and 64)
-    "36", "32",
+    "36", "32", "128",
     # rule 30: the ring sizes 3 * 2^k and 5 * 2^k (test_rule_30; also 10, 12, 20, 24); 15: a ring size of classes 18 and 146 in Section 6.2
     # (test_other_classes_are_those_of_the_data_file)
     "40", "48", "80", "15",
@@ -1316,7 +1316,7 @@ def test_rule_37():
 
 def test_rule_45():
     """Theorem 6.15 and Corollary 6.16: (a) and (b) on all states and cycles for n <= 14, (c) and (d) from the one-flip graph for n <= 13 and
-    from the verified graphs of 15 December; the orbits of e_0 and 1 + e_0 for powers of two (n = 32 from the output of the document)."""
+    from the verified graphs of 15 December; the orbits of e_0 and 1 + e_0 for powers of two (n = 32 and 64 from the outputs of the document)."""
     _says("45:thm:main", r"on a ring of $n\ge4$ cells", r"For every state $x$ the period of $Fx$ is that of $x$ or half of it",
           r"The states of a cycle jointly contain all eight codes, with these exceptions: the cycle $\{\zero,\one\}$ and, if $3\mid n$, the three "
           r"rotations of $(\code{001})^{n/3}$, which are fixed points, and the cycle of the three rotations of $(\code{011})^{n/3}$. No state outside "
@@ -1367,6 +1367,7 @@ def test_rule_45():
     orbits = re.findall(r"n = 32, orbit of (e_0|1 \+ e_0): cycle of length \d+ after \d+ steps, period of its states (\d+)(?= n =)",
                         _source("proofs_45/out/orbit45.txt"))
     assert orbits == [("e_0", "32"), ("1 + e_0", "32")]
+    assert "VERIFIED: F^5720088039686(x0) is the rotation by 26 cells of F^113385433745(x0), and not constant" in _source("proofs_45/out/n64/verify.txt")    # n = 64
 
 
 def test_rule_30():
@@ -1504,8 +1505,9 @@ def test_section_on_open_cases():
              and re.search(r" n=%s \(mod rotation\): [^\[]*closed classes 1: \[[^\]]*codes together all\]" % _macros()["FortyFiveNotComputed"],
                            _source("verify_45/out/graph45.txt"))),
             (r"For $n=2^k$ the index is $0$ or $1$; it is $0$ if one of the orbits of $e_0$ and of $\one+e_0$ does not end on the cycle "
-             r"$\{\zero,\one\}$. By computation both end on it for $n=4$ and $n=8$, and there $\kst=1$; neither does for $n=16$ and $n=32$, so there "
-             r"$\kst=0$. For $n=2^k\ge64$ the value is open", _kstar()[(45, 4)] == _kstar()[(45, 8)] == 1 and _covers(45, 16)),   # the orbits: test_rule_45
+             r"$\{\zero,\one\}$. By computation both end on it for $n=4$ and $n=8$, and there $\kst=1$; neither does for $n=16$ and $n=32$, and the orbit "
+             r"of $\one+e_0$ does not for $n=64$, so at these three ring sizes $\kst=0$. For $n=2^k\ge128$ the value is open",
+             _kstar()[(45, 4)] == _kstar()[(45, 8)] == 1 and _covers(45, 16)),   # the orbits: test_rule_45
             (r"Class 73: $\kst=0$ for every $n\ge10$ (Theorem~\ref{73:thm:main} and Corollary~\ref{73:cor:class}); in the range of the study, "
              r"$\kst\ge1$ at $n=\KposSeventyThree$ only",
              set(range(10, top + 1)) <= covers(73) and set(range(8, 23)) - covers(73) == {int(_macros()["KposSeventyThree"])}),

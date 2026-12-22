@@ -2044,7 +2044,7 @@ further ring sizes.
 then a bijection, being the mirror image of rule 154 with the output negated (compare Lemma~\ref{154:lem:collisions}), and for a bijection $\kst=0$~\cite{PeterleinNote}. The computed values agree:
 $\kst\ge1$ at $n=\KposFortyFive$ and $\kst=0$ at the other $n$ with $\OpenNmin\le n\le\ExtNmax$ ($n=\FortyFiveNotComputed$ was computed only in the verification of the proof,
 \texttt{verify\_45/out/graph45.txt}). For $n=2^k$ the index is $0$ or $1$; it is $0$ if one of the
-orbits of $e_0$ and of $\one+e_0$ does not end on the cycle $\{\zero,\one\}$. By computation both end on it for $n=4$ and $n=8$, and there $\kst=1$; neither does for $n=16$ and $n=32$, so there $\kst=0$. For $n=2^k\ge64$ the value is open.
+orbits of $e_0$ and of $\one+e_0$ does not end on the cycle $\{\zero,\one\}$. By computation both end on it for $n=4$ and $n=8$, and there $\kst=1$; neither does for $n=16$ and $n=32$, and the orbit of $\one+e_0$ does not for $n=64$, so at these three ring sizes $\kst=0$. For $n=2^k\ge128$ the value is open.
 \item Class 122: for rule 122 itself, $\kst=1$ for every odd $n\ge3$, and $\kst$ is $0$ or $1$ for every even $n\ge4$
 (Theorem~\ref{122:thm:kst}). At which even $n$ it is $0$ is open. For this it is necessary that the cycle $\mathit{CB}$
 of the two checkerboard states is selected (Corollary~\ref{122:cor:k}(ii)). Computed for the even
@@ -2647,7 +2647,8 @@ After that it applied the method for rule~45 to rule~30, which is not one of the
 in the same way (\texttt{VERIFICATION\_30.md}). It found no error and no gap, and six inexact places in the document and its tests, which the reader corrected.
 The reader wrote the paragraphs on these four rules in Section~\ref{sec:later} and the sentences that go with them (\texttt{paper/TRACE.md}, Parts~K to~N). The session that had checked the documents on rules~73, 45 and~30
 compared the paragraphs on these three rules with them; the session that had checked the revised text compared the paragraph on rule~37 with its document and read the other changes. They found one false sentence in the outline for rule~73, one in the
-\texttt{README.md}, and inexact ones in the outlines and in the other changes. The reader worked these findings in, and the first of the two sessions read the changed places again (\texttt{VERIFICATION\_30.md}, Section~9); what was changed after that no one has read again.
+\texttt{README.md}, and inexact ones in the outlines and in the other changes. The reader worked these findings in, and the first of the two sessions read the changed places again (\texttt{VERIFICATION\_30.md}, Section~9); what was changed after that no one has read again. The value at $n=64$ in Section~\ref{sec:open} was computed
+afterwards; the session that had verified the document on rule~45 checked it (\texttt{VERIFICATION\_45.md}, Section~10).
 
 The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
 changes of wording and notation. Nothing in this paper has been through peer review. The author selected the question,

@@ -20,8 +20,8 @@ The same holds for rules 101, 75 and 89, the mirror image of rule 45, its comple
 | Lemma 2 | a cycle in which some code never occurs is {**0**, **1**} or, if 3 divides n, one of four cycles of states with period 3 | **PROVED** |
 | Lemma 3(a) | the least spatial period of F x is that of x or half of it | **PROVED** |
 | Lemma 3(b) | no other state has an orbit that ends on one of the four cycles whose states have period 3 | **PROVED** |
-| - | k* = 1 at n = 4, 8; k* = 0 at n = 16, 32 | **COMPUTED** |
-| - | n = 2^k, k >= 6 | **OPEN** |
+| - | k* = 1 at n = 4, 8; k* = 0 at n = 16, 32, 64 | **COMPUTED** |
+| - | n = 2^k, k >= 7 | **OPEN** |
 
 Why powers of two: a single flip of a state with period 1 or 3 has the least period n. Along its orbit the period can only be halved. So the orbit can come back to **0** only if n is a power of two.
 
@@ -130,16 +130,27 @@ For n = 2^k the first question is whether the orbits of e_0 and of **1** + e_0 b
 | 8 | ends on {**0**, **1**} after 14 steps | ends on {**0**, **1**} after 18 steps | 1 (`data/ring_size/mechanisms.csv`) |
 | 16 | reaches a cycle of length 976 after 81 steps | the same cycle after 469 steps | 0 |
 | 32 | reaches a cycle of length 26 636 800 after 2 205 592 steps | reaches this cycle, moved by one cell, after 865 183 steps | 0 |
+| 64 | not decided; followed for 5.7 * 10^12 steps | becomes periodic up to rotation and is never constant (see below) | 0 |
 
-For n = 64 the orbits were not computed: for n = 32 and 36 they have between 10^7 and 2 * 10^8 states, and the lengths grow quickly with n. The whole orbit is not needed, as the verifying session remarked: if an orbit meets a rotation of an earlier state that is not constant, it never becomes constant, and by the next paragraph it is enough to look for this at the states
-that vanish on all cells of one parity (e_0 is one of them, and **1** + e_0 has no preimage for even n: the map of the pairs once around the ring exchanges 00 and 01 and sends the two others to 01). By its estimate, which is a heuristic, this takes about 3 * 10^13 steps at n = 64.
+For n = 64 the whole orbits are too long to follow. They are not needed, as the verifying session remarked: if an orbit meets a rotation of an earlier state that is not constant, it never becomes constant. By the next paragraph two different
+states can have the same image only if both vanish on all cells of one parity, so an orbit can run into a rotation of itself, or of another orbit, only at the image of such a state or at its start. e_0 is such a state and is recorded at the step 0, the other orbits start at such states, and **1** + e_0 has no
+preimage for even n: the map of the pairs once around the ring exchanges 00 and 01 and sends the two others to 01. The program `scripts/ketten64.c` follows the orbits of e_0 and
+**1** + e_0 and six to eight further orbits from random states of this kind, four orbits at a time in the registers of each of two threads, and records every state of this kind with its step. Once the image of such a state is a rotation of the image of a recorded one,
+the orbit continues as the recorded one does from there. The first 1.76 * 10^12 steps of the two orbits were computed before by `scripts/bahn64.c` (one orbit at a time) and taken over. Result (`out/n64/run.txt`, `out/n64/log.txt`): after 2621 such states, at the step
+5 720 088 039 685, the image of the state of the orbit of **1** + e_0 is the image of its state at the step 113 385 433 744, moved by 26 cells. So F^(5 720 088 039 686)(**1** + e_0) is a rotation of F^(113 385 433 745)(**1** + e_0), and this state is not constant: the orbit of
+**1** + e_0 becomes periodic up to rotation and never reaches {**0**, **1**}. By Theorem 1(b), k* = 0 at n = 64. The orbit of e_0 was not decided.
+
+This is **COMPUTED**. `scripts/verify64.c` checks it separately: it reads the 2620 recorded states of the orbit of **1** + e_0 and the state at the link, recomputes each of the 2621 stretches between consecutive ones, from the start to the state at the link,
+with plain 64-bit operations (formula (1), compared with the rule number on a million random states), and checks the rotation at the link. All 5.72 * 10^12 steps were recomputed, with no difference, in 65 minutes on two cores (`out/n64/verify.txt`). The first version of the program
+took the partner of the link from the wrong place (finding Z1 of the report); the link was checked again with the corrected version, which is the one in `scripts/`, and the output file says which run gave which part. Both programs and both computations are Claude's;
+the session that verified this document checked the link and 17 of the 2621 stretches (0.7 % of the steps, among them the first, the last and the one where `bahn64.c` ends) with a program of its own and found them right (`VERIFICATION_45.md`, Section 10).
 
 What would have to happen can be said exactly. Rule 45 is the mirror image of rule 154 followed by the complement. So by Lemma `154:lem:collisions` [3.6] of the paper two different states have the same image only if n is even and either both vanish on all cells of one parity and differ in all cells of the other, or they are the two alternating states; and by (1) such states do have the same image. Therefore **PROVED** (given Lemma 3.6): p(F x) = p(x)/2 holds iff p(x) is even, x vanishes on all cells of one parity
 and x_(i+p(x)/2) = 1 + x_i on the cells of the other (for p(x) = 2 these are the two alternating states). For n = 2^k the orbit of e_0 ends on {**0**, **1**} iff it meets such a state k times. This document gives no reason why the two orbits should not both do so for some larger power of two; for a heuristic count see finding Q6 of the report.
 
 ## 6. Computations
 
-They test the statements; no proof uses them, except that the table of Section 5 is computed. The rule enters by its number, in `orbit45.c` by formula (1), which is compared with the number on 100 000 random states for each n. Files: `scripts/rule45.py`, `scripts/orbit45.c`, `test_45.py`; outputs in `out/`.
+They test the statements; no proof uses them, except that the table of Section 5 is computed, with the result for n = 64. The rule enters by its number, in `orbit45.c` by formula (1), which is compared with the number on 100 000 random states for each n. Files: `scripts/rule45.py`, `scripts/orbit45.c`, `test_45.py`; outputs in `out/`.
 
 | test | range | file |
 |---|---|---|
@@ -151,11 +162,12 @@ They test the statements; no proof uses them, except that the table of Section 5
 | Theorem 1(a): the whole one-flip graph | n = 4..14 | `rule45.txt` |
 | Theorem 1 against the one-flip graphs of 15 December 2026 | n = 8..30 without 29 | `test_45.py`, `proofs_open_c/out/g1/` |
 | the orbits of Section 5, and whether the two cycles are the same | n = 4, 8, 16, 32 | `orbit45.txt` |
+| the orbit of **1** + e_0 at n = 64, up to rotation (`ketten64.c`, the first part with `bahn64.c`), and its recomputation (`verify64.c`); not in `run_all.sh`, because it takes hours | n = 64 | `n64/` |
 | when the period is halved (Section 5), all states | n = 4..14 | `test_45.py` |
 
 ## 7. What this does not say
 
-* Powers of two from 64 on (Section 5).
+* Powers of two from 128 on (Section 5). At n = 64 the orbit of e_0.
 * Which cycles are selected. For n = 6, 8, 18, 22, 24, 26, 28 and 30 it is not all cycles (for example 4409 of 4411 at n = 24 and 23525 of 23528 at n = 30); at the other n from 4 to 30 it is (computed: `proofs_open_c/out/g1/`, `verify_45/out/graph45.txt`).
 * Nothing about the constant a in rho ~ a eps^(k*) log(1/eps), and nothing about other rules than 45, 75, 89 and 101.
 * Literature: two web searches on 22 December 2026 ("elementary cellular automaton rule 45 finite ring spatial period of image same or half, preimages period doubling, left permutive rule 30 rule 45"; ""rule 45" cellular automaton periodic boundary reversible odd number of cells cycles powers of two transient state zero small noise bit flips").
@@ -184,5 +196,11 @@ They test the statements; no proof uses them, except that the table of Section 5
 | Section 5 of the report | two more tests: the words of the statements, and the list in Section 7 |
 
 The line numbers in the report refer to the version before these changes. The changes themselves were not checked again, except by the tests.
+
+## 10. n = 64 (22 December 2026, morning)
+
+The computation for n = 64 in Section 5 was made after the verification and is not in `VERIFICATION_45.md`, Sections 1 to 9. Section 10 of the report checks it: the conclusion is right; it found one error in the check of the link in `verify64.c` (Z1), one in the count of
+the stretches in Section 5 (Z2), and three smaller points (Z3 to Z5). All are worked in: the program is corrected and the link checked again, the count is corrected, the starts of the orbits are named in Section 5, the paper is built again, and the record says
+who checked the value at n = 64. The changes after the report were not read again.
 
 Claude
