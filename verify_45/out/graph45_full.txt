@@ -1,0 +1,1 @@
+n=28: cycles 6127, periodic states 4250500 of 268435456, longest cycle 989212; cycles that lack a code 1 (those of Lemma 2); edges 339301, SCCs 4, closed classes 1: [cycles 6124, with all eight codes 6124, {0,1} in it 0, cycles of A and B in it 0, codes together all]; e_0 ends on {0,1}: 0, 1+e_0: 0; contradictions 0

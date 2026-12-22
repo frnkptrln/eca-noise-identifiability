@@ -84,13 +84,12 @@ def test_lemma_3():
 
 
 def test_when_the_period_is_halved():
-    """Section 5: p(F x) = p(x)/2 iff x is alternating, or vanishes on one parity class and is antisymmetric under half the period on the other."""
+    """Section 5: p(F x) = p(x)/2 iff p(x) is even and x vanishes on one parity class and is antisymmetric under half the period on the other."""
     for n in range(4, 15):
         for x in range(1 << n):
             w = bits(x, n)
             p = period(w)
-            special = n % 2 == 0 and p % 2 == 0 and (w in (word('01') * (n // 2), word('10') * (n // 2)) or any(
-                not any(w[c::2]) and all(w[i] != w[(i + p // 2) % n] for i in range(1 - c, n, 2)) for c in (0, 1)))
+            special = p % 2 == 0 and any(not any(w[c::2]) and all(w[i] != w[(i + p // 2) % n] for i in range(1 - c, n, 2)) for c in (0, 1))
             assert (2 * period(F(w)) == p) == special, (n, w)
 
 
@@ -110,6 +109,34 @@ def test_theorem_1_against_older_data():
     with open(os.path.join(HERE, '..', 'data', 'ring_size', 'mechanisms.csv'), encoding='utf-8') as fh:
         k = {int(r['n']): int(r['kstar']) for r in csv.DictReader(fh) if r['rule'] == '45' and r['kstar']}
     assert set(k) >= set(range(8, 21)) and all(v == (1 if n == 8 else 0) for n, v in k.items())
+
+
+def test_which_cycles_are_selected():
+    """Section 7: at which n from 4 to 30 the closed class is not the set of all cycles (n = 29 from the verification)."""
+    listed = re.search(r'For n = ([\d, ]+) and (\d+) it is not all cycles \(for example 4409 of 4411 at n = 24 and 23525 of 23528 at n = 30\)', DOC)
+    listed = {int(v) for v in listed[1].split(',')} | {int(listed[2])}
+    sizes = {}
+    for n in range(4, 8):
+        count, closed, _ = rule45.check_theorem(n, rule45.all_images(n))
+        sizes[n] = (sum(closed), count)
+    for n in [n for n in range(8, 31) if n != 29]:
+        with open(os.path.join(HERE, '..', 'proofs_open_c', 'out', 'g1', 'g1_45_%d.txt' % n), encoding='utf-8') as fh:
+            text = fh.read()
+        sizes[n] = (int(re.search(r'^closed_class_0: scc=\d+ size=(\d+)', text, flags=re.M)[1]), int(re.search(r'^cycles=(\d+)', text, flags=re.M)[1]))
+    assert {n for n, (a, b) in sizes.items() if a != b} == listed and sizes[24] == (4409, 4411) and sizes[30] == (23525, 23528)
+
+
+def test_the_words_of_the_statements():
+    """What the tests of this file compute is what the document says."""
+    for words in ('(a) If n is not a power of two, every closed class of the one-flip graph G1 contains a cycle whose states contain all eight codes. So k_v = 0 for every code v, and k* = 0.',
+                  'or the cycle {**0**, **1**} is the only noise-selected cycle; then k_000 = k_111 = 0, k_v = 1 for the six other codes, and k* = 1',
+                  'The second case can only occur if the orbit of e_0 and that of **1** + e_0 both end on {**0**, **1**}.',
+                  'Then C = {**0**, **1**}, or 3 divides n and C consists of a state of A or is B.',
+                  '(a) p(F x) = p(x) or p(F x) = p(x)/2, for every state x.', 'A state of A or B has exactly one preimage, namely the one on its cycle.',
+                  'Then p(x + e_0) = n.'):
+        assert words in DOC, words
+    assert ('p(F x) = p(x)/2 holds iff p(x) is even, x vanishes on all cells of one parity and x_(i+p(x)/2) = 1 + x_i on the cells of the other '
+            '(for p(x) = 2 these are the two alternating states)') in ' '.join(DOC.split())
 
 
 def test_the_class():
@@ -134,7 +161,10 @@ def test_the_orbits_of_section_5(tmp_path):
     for n in (16, 32):
         a, b = got[n, 'e_0'], got[n, '1 + e_0']
         spell = lambda v: '{:,}'.format(v).replace(',', ' ')
-        assert '| %d | reaches a cycle of length %s after %s steps | the same cycle after %s steps | 0 |' % (n, spell(a[0]), spell(a[1]), spell(b[1])) in clean
+        text, line = {16: ('the same cycle after %s steps', 'the two cycles are the same'),
+                      32: ('reaches this cycle, moved by one cell, after %s steps', 'the second cycle is the first one moved by 1 cell, and not the same')}[n]
+        assert '| %d | reaches a cycle of length %s after %s steps | %s | 0 |' % (n, spell(a[0]), spell(a[1]), text % spell(b[1])) in clean
+        assert 'n = %d, %s\n' % (n, line) in out
         assert a[2] == b[2] == n and a[0] == b[0]
     assert all(10 ** 7 < got[n, s][0] + got[n, s][1] < 2 * 10 ** 8 for n in (32, 36) for s in ('e_0', '1 + e_0'))
 

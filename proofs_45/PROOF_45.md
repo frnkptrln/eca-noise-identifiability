@@ -1,9 +1,9 @@
 # Rule 45: k* = 0 on every ring whose size is not a power of two
 
-Written on 22 December 2026 by Claude. Branch `rule-45`.
+Written on 22 December 2026 by Claude. Branch `rule-45`. Checked line by line by a separate session that had not written it: `VERIFICATION_45.md`; how its findings were handled is in Section 9.
 
 Starting point: Section 6.2 of `paper/ring_size_paper.tex`, "Class 45": k* >= 1 at n = 8 and k* = 0 at the other computed n from 8 to 30; k* = 0 for odd n, because rule 45 is then a bijection; the conjecture is that k* = 0 for every even n >= 10.
-This document proves the conjecture for all n that are not powers of two, and reduces it for n = 2^k to the orbits of two states.
+This document proves the conjecture for all n that are not powers of two, and shows for n = 2^k that k* = 0 if the orbit of one of two states does not end on {**0**, **1**}.
 
 Status words: **PROVED** (by hand, no computation is used), **COMPUTED** (range stated), **OPEN**.
 
@@ -19,7 +19,7 @@ The same holds for rules 101, 75 and 89, the mirror image of rule 45, its comple
 |---|---|---|
 | Lemma 2 | a cycle in which some code never occurs is {**0**, **1**} or, if 3 divides n, one of four cycles of states with period 3 | **PROVED** |
 | Lemma 3(a) | the least spatial period of F x is that of x or half of it | **PROVED** |
-| Lemma 3(b) | no other state has an orbit that ends on one of the four cycles of period 3 | **PROVED** |
+| Lemma 3(b) | no other state has an orbit that ends on one of the four cycles whose states have period 3 | **PROVED** |
 | - | k* = 1 at n = 4, 8; k* = 0 at n = 16, 32 | **COMPUTED** |
 | - | n = 2^k, k >= 6 | **OPEN** |
 
@@ -34,7 +34,7 @@ Ring Z/nZ, n >= 3, states x in {0,1}^n, written from left to right in the order 
 F **0** = **1** and F **1** = **0**.
 
 Used from the paper: Lemma `lem:kzero` [2.2] (k_v = 0 iff a selected cycle contains v; k_v <= 1 if some flip of a state of a selected cycle contains v), Lemma `lem:edge` [2.3] (for two different cycles, G1 has an edge C -> C' iff there are a state x of C and a cell j such that the orbit of x + e_j ends on C'), Theorem `thm:A` [2.8], first
-sentence (the set of selected cycles is a union of closed classes of G1; it is not empty).
+sentence (the set of selected cycles is a union of closed classes of G1; it is not empty). Section 5 uses Lemma `154:lem:collisions` [3.6] as well; Theorem 1 does not.
 
 *Blocks.* A state that is not constant is a cyclic sequence of blocks 1^a 0^b with a, b >= 1: a maximal run of ones and the run of zeros after it. By the codes one step gives, cell by cell,
 
@@ -122,49 +122,67 @@ For n = 3 rule 45 is a bijection with five cycles, {**0**, **1**}, the three sta
 
 ## 5. Powers of two
 
-For n = 2^k the question is whether the orbits of e_0 and of **1** + e_0 both end on {**0**, **1**}. If one of them does not, k* = 0 by Theorem 1(b).
+For n = 2^k the first question is whether the orbits of e_0 and of **1** + e_0 both end on {**0**, **1**}. If one of them does not, k* = 0 by Theorem 1(b). If both do, {**0**, **1**} is a closed class, and the one-flip graph has to show whether it is the only selected one, as it does at n = 4 and 8.
 
 | n | orbit of e_0 | orbit of **1** + e_0 | k* |
 |---|---|---|---|
 | 4 | ends on {**0**, **1**} | ends on {**0**, **1**} | 1: it is the only cycle |
 | 8 | ends on {**0**, **1**} after 14 steps | ends on {**0**, **1**} after 18 steps | 1 (`data/ring_size/mechanisms.csv`) |
 | 16 | reaches a cycle of length 976 after 81 steps | the same cycle after 469 steps | 0 |
-| 32 | reaches a cycle of length 26 636 800 after 2 205 592 steps | the same cycle after 865 183 steps | 0 |
+| 32 | reaches a cycle of length 26 636 800 after 2 205 592 steps | reaches this cycle, moved by one cell, after 865 183 steps | 0 |
 
-For n = 64 the orbits were not computed: for n = 32 and 36 they have between 10^7 and 2 * 10^8 states, and the lengths grow quickly with n.
+For n = 64 the orbits were not computed: for n = 32 and 36 they have between 10^7 and 2 * 10^8 states, and the lengths grow quickly with n. The whole orbit is not needed, as the verifying session remarked: if an orbit meets a rotation of an earlier state that is not constant, it never becomes constant, and by the next paragraph it is enough to look for this at the states
+that vanish on all cells of one parity. By its estimate, which is a heuristic, this takes about 3 * 10^13 steps at n = 64.
 
-What would have to happen can be said exactly. Rule 45 is the mirror image of rule 154 followed by the complement. So by Lemma `154:lem:collisions` [3.6] of the paper two different states have the same image only if n is even and either both vanish on all cells of one parity and differ in all cells of the other, or they are the two alternating states; and by (1) such states do have the same image. Therefore p(F x) = p(x)/2 holds iff x
-is an alternating state, or x vanishes on all cells of one parity and x_(i+p(x)/2) = 1 + x_i on the cells of the other. For n = 2^k the orbit of e_0 ends on {**0**, **1**} iff it meets such a state k times. This document gives no reason why the two orbits should not both do so for some larger power of two. (A heuristic, not a proof: if the states of the orbits behaved like random
-states, each halving would have a probability that stays away from 0 and 1, and the probability that both orbits end on {**0**, **1**} would fall geometrically in k.)
+What would have to happen can be said exactly. Rule 45 is the mirror image of rule 154 followed by the complement. So by Lemma `154:lem:collisions` [3.6] of the paper two different states have the same image only if n is even and either both vanish on all cells of one parity and differ in all cells of the other, or they are the two alternating states; and by (1) such states do have the same image. Therefore **PROVED** (given Lemma 3.6): p(F x) = p(x)/2 holds iff p(x) is even, x vanishes on all cells of one parity
+and x_(i+p(x)/2) = 1 + x_i on the cells of the other (for p(x) = 2 these are the two alternating states). For n = 2^k the orbit of e_0 ends on {**0**, **1**} iff it meets such a state k times. This document gives no reason why the two orbits should not both do so for some larger power of two; for a heuristic count see finding Q6 of the report.
 
 ## 6. Computations
 
-They test the statements; no proof uses them, except that the table of Section 5 is computed. The rule enters by its number. Files: `scripts/rule45.py`, `scripts/orbit45.c`, `test_45.py`; outputs in `out/`.
+They test the statements; no proof uses them, except that the table of Section 5 is computed. The rule enters by its number, in `orbit45.c` by formula (1), which is compared with the number on 100 000 random states for each n. Files: `scripts/rule45.py`, `scripts/orbit45.c`, `test_45.py`; outputs in `out/`.
 
 | test | range | file |
 |---|---|---|
 | (1) and (2), all states | n = 3..14 | `rule45.txt` |
 | Lemma 2: the cycles in which a code never occurs | all cycles, n = 3..18 | `rule45.txt` |
-| Lemma 2 for all n at once: the finite graphs of the words of length 7 (for 111: 9) in whose triangle of images the code does not occur have no closed paths other than simple circles, and these are the words 0, 1, 01, 001, 011, 0001 and their rotations; of the states made of them only those of Lemma 2 are periodic | - | `rule45.txt` |
+| Lemma 2 for all n at once: the finite graphs of the words of length 7 (for 111: 9) in whose triangle of images the code does not occur have no closed paths other than simple circles, and these are the words 0, 1, 01, 001, 011, 0001 and their rotations; of the states made of them those of Lemma 2 are periodic, and the others become constant | - | `rule45.txt` |
 | Lemma 3(a) and the number of preimages, all states | n = 3..16 | `rule45.txt` |
 | Lemma 3(b) and p(x + e_0) = n | n = 6, 9, ..., 60 | `rule45.txt` |
 | Theorem 1(a): the whole one-flip graph | n = 4..14 | `rule45.txt` |
 | Theorem 1 against the one-flip graphs of 15 December 2026 | n = 8..30 without 29 | `test_45.py`, `proofs_open_c/out/g1/` |
-| the orbits of Section 5 | n = 4, 8, 16, 32 | `orbit45.txt` |
+| the orbits of Section 5, and whether the two cycles are the same | n = 4, 8, 16, 32 | `orbit45.txt` |
+| when the period is halved (Section 5), all states | n = 4..14 | `test_45.py` |
 
 ## 7. What this does not say
 
 * Powers of two from 64 on (Section 5).
-* Which cycles are selected. For n = 24 and n = 30 it is not all cycles (4409 of 4411, 23525 of 23528; `proofs_open_c/out/g1/`).
+* Which cycles are selected. For n = 6, 8, 18, 22, 24, 26, 28 and 30 it is not all cycles (for example 4409 of 4411 at n = 24 and 23525 of 23528 at n = 30); at the other n from 4 to 30 it is (computed: `proofs_open_c/out/g1/`, `verify_45/out/graph45.txt`).
 * Nothing about the constant a in rho ~ a eps^(k*) log(1/eps), and nothing about other rules than 45, 75, 89 and 101.
 * Literature: two web searches on 22 December 2026 ("elementary cellular automaton rule 45 finite ring spatial period of image same or half, preimages period doubling, left permutive rule 30 rule 45"; ""rule 45" cellular automaton periodic boundary reversible odd number of cells cycles powers of two transient state zero small noise bit flips").
-  That the fixed points of rule 45 are the states of A is stated in arXiv:2509.07797v2, Section 3.3.1. For rule 30, which has the same form (1) without the "not", the doubling of the periods of the diagonals that a single one leaves behind is the subject of a note by M. Brunnbauer (2019, attached to OEIS A364240); of this only a search excerpt was read. No statement on noise for rule 45
+  That the fixed points of rule 45 are the states of A is stated in arXiv:2509.07797v2, Section 3.3.1 (only what concerns rules 37 and 45 was read). For rule 30, which has the same form (1) without the "not", the doubling of the periods of the diagonals that a single one leaves behind is the subject of a note by M. Brunnbauer (2019, attached to OEIS A364240); of this only a search excerpt was read. No statement on noise for rule 45
   on finite rings and none like Theorem 1 was found. Nothing is claimed about novelty.
 
 ## 8. Weakest steps (named by the author)
 
 1. The case v = 111 in the proof of Lemma 2, which has the most kinds of blocks.
 2. Lemma 3(a): that the pairs s_k form a cycle of Phi, and the choice of the numbering such that T_1 T_0 is a factor.
-3. The use of Lemma 3(b) in Section 4: that C' is not a cycle of period 3.
+3. The use of Lemma 3(b) in Section 4: that C' is not a cycle whose states have period 3.
+
+## 9. After the verification (22 December 2026)
+
+`VERIFICATION_45.md` found Theorem 1 proved as it stands, no gap, one error in the table of Section 5 that no proof uses (Q1), and eight further findings (Q2 to Q9). All are worked in:
+
+| finding | change |
+|---|---|
+| Q1 | the table of Section 5: for n = 32 the second orbit reaches the first cycle moved by one cell, not the same cycle; `orbit45.c` compares the two cycles now, and the test reads this |
+| Q2 | the second paragraph, and the first lines of Section 5: only one direction is proved for powers of two |
+| Q3, Q5 | the statement on halving in Section 5: "p(x) is even", its status, and what it uses |
+| Q4 | Section 7, first two bullets: the complete list |
+| Q6 | the heuristic at the end of Section 5 was not supported by a count and is gone; the remark on n = 64 is new |
+| Q7 | Section 6: three places |
+| Q8, Q9 | the literature line; two places in Sections 0 and 8 |
+| Section 5 of the report | two more tests: the words of the statements, and the list in Section 7 |
+
+The line numbers in the report refer to the version before these changes. The changes themselves were not checked again, except by the tests.
 
 Claude

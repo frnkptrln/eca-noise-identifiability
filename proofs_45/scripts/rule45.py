@@ -221,7 +221,7 @@ def check_lemma_2_for_all_n():
             y = z = x * m
             for _ in range(6):
                 z = F(z)
-            assert (z == y) == (w in ('0', '1', '001', '011'))
+            assert z == y if w in ('0', '1', '001', '011') else len(set(z)) == 1          # the others become constant, so they never return
         lines.append('code %d%d%d, words of length %d: %s' % (v >> 2, v >> 1 & 1, v & 1, length, ' '.join(found)))
     return lines
 

@@ -1,0 +1,19 @@
+(A) v = 000: d = 2 (words of 7 cells): circuits ['001', '011']; on a cycle of F that avoids v: ['001', '011']
+(A) v = 001: d = 2 (words of 7 cells): circuits ['0', '01', '011', '1']; on a cycle of F that avoids v: ['0', '011', '1']
+(A) v = 010: d = 2 (words of 7 cells): circuits ['0', '011', '1']; on a cycle of F that avoids v: ['0', '011', '1']
+(A) v = 011: d = 2 (words of 7 cells): circuits ['0', '0001', '001', '01', '1']; on a cycle of F that avoids v: ['0', '001', '1']
+(A) v = 100: d = 2 (words of 7 cells): circuits ['0', '01', '011', '1']; on a cycle of F that avoids v: ['0', '011', '1']
+(A) v = 101: d = 2 (words of 7 cells): circuits ['0', '001', '1']; on a cycle of F that avoids v: ['0', '001', '1']
+(A) v = 110: d = 2 (words of 7 cells): circuits ['0', '0001', '001', '01', '1']; on a cycle of F that avoids v: ['0', '001', '1']
+(A) v = 111: d = 3 (words of 9 cells): circuits ['001', '011']; on a cycle of F that avoids v: ['001', '011']
+(A) so for every n >= 3 a cycle that lacks a code is {0,1}, a fixed point (001)^(n/3) or its rotations, or the cycle of (011)^(n/3)
+(B) products of T_0 and T_1: 20 different maps; longest cycle of any of them 2; those with a 2-cycle: 4
+(B) T_1 T_0: 01 00 01 01 | T_0 T_0 T_1: 11 11 10 10 | T_0 T_1 T_1: 10 00 11 11
+(B) z = 001: every power of Phi has the one fixed point 10
+(B) z = 011: every power of Phi has the one fixed point 11
+(C) table row T_0: 10 00 11 11 ok
+(C) table row T_1: 00 10 01 01 ok
+(C) the three products in the text: ok
+(C) images of blocks in the text: 100 -> 100, 10 -> 11, 110 -> 101, 1110 -> 1001, 100 -> 100, 1000 -> 1010, 10000 -> 10110, 110 -> 101, 1100 -> 1000, 11000 -> 10010, 110000 -> 100110 : ok
+(C) mirror image 101, complement 75, complement of the mirror image 89; rule 45 = complement of the mirror image of rule 154: ok
+(C) formula (1): ok
