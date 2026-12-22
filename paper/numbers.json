@@ -97,6 +97,12 @@
    "where": "last n; every line agrees with the theorem"
   },
   {
+   "macro": "WLowTop",
+   "value": "42",
+   "file": "verify_26_all/out/lowp.txt",
+   "where": "last n; every part of p = 1 and p = 2 at every n, no failure"
+  },
+  {
    "macro": "WWaveTop",
    "value": "1\\,300",
    "file": "verify_26_all/out/waves_own.txt",

@@ -96,7 +96,8 @@ $(\code{011})^{n/3}$ under rule 94, is left by no single flip, and every other c
 by single flips; it is selected, alone or with its rotations. And on the states whose ones lie on cells of one
 parity, rules 154 and 26 act as the linear rule 90, which sends every state to the zero state exactly when $n$ is a
 power of two. Under rule 26, finally, the cycles that contain $\code{111}$ carry patterns that travel around the ring and must come back in step
-with what they left behind, which is possible for certain $n$ only (Theorem~\ref{26:thm:waves}).
+with what they left behind. A single flip leads from a cycle without $\code{111}$ into one with $\code{111}$ only if the latter carries one or two of these patterns, and
+such cycles exist for certain $n$ only (Lemma~\ref{26:lem:flips}, Theorem~\ref{26:thm:waves}, Lemma~\ref{26:lem:edges111}).
 
 We record the outcome by an integer $\kst\ge0$, defined in Section~\ref{sec:setting} from the potentials and
 resistances; $\kst=0$ iff the states of the noise-selected cycles jointly contain all eight codes, that is, all
@@ -125,7 +126,7 @@ the zero state is the only noise-selected cycle (Theorem~\ref{26:thm:main}). For
 contain $\code{111}$ is noise-selected, and $\kst=0$ iff some cycle that contains $\code{111}$ is noise-selected as well; which ones are, is not determined. The proof rests on a
 description of the cycles that contain $\code{111}$ (Theorem~\ref{26:thm:waves}): each of their states cuts the ring into short
 domains of one cell and long domains that all have the same length $2^b+1$, and the short domains move through the long ones at a common
-speed (Sections~\ref{sec:26} and~\ref{sec:26all}). The general tool is Theorem~\ref{thm:A}: the noise-selected set is a
+speed (Section~\ref{sec:26all}). The general tool is Theorem~\ref{thm:A}: the noise-selected set is a
 union of closed classes of the one-flip graph, whose edges are the transitions between cycles that need one flip.
 The proofs have a common structure, which Section~\ref{sec:mechanism} states once. Table~\ref{tab:kstar} compares
 the theorems with exact computations for $n\le\TableNmax$.
@@ -161,7 +162,7 @@ except that Proposition~\ref{prop:order} is quoted from the note~\cite{Peterlein
 computation. Section~\ref{sec:later} gives outlines only and names the documents with the full proofs. Nothing in this
 paper has been through peer review. The proofs were produced in the sessions described in the statement at the end of
 the paper, and each was read line by line by a separate session that had not written it: the source documents for
-rules 43 and 142, for rule 94 with $3\ndiv n$ and $n\ge5$, and for rule 26 (\texttt{VERIFICATION\_43\_142.md},
+rules 43 and 142, for rule 94 with $3\ndiv n$ and $n\ge5$, and for Section~\ref{sec:26even} (\texttt{VERIFICATION\_43\_142.md},
 \texttt{VERIFICATION\_94\_26.md}); the source document of Section~\ref{sec:26all} (\texttt{VERIFICATION\_26\_all.md});
 the proofs of Section~\ref{sec:setting}, for rule 154, and for rule 94 with
 $3\mid n$ and $n\ge6$, in the text of this paper (\texttt{VERIFICATION\_paper.md}); the source document for rule 94 on
@@ -203,7 +204,7 @@ the paper says, with these exceptions, was checked by separate sessions that had
 \texttt{VERIFICATION\_\allowbreak lean\_\allowbreak 43\_142.md}); one clause that was added afterwards to the
 Lean form of Lemma~\ref{lem:sym} was not read again. There is no Lean proof of
 Proposition~\ref{prop:order}, so the Lean theorems are about the integers $k_v$ and $\kst$ and not about the stationary
-law; and there is none of any statement on rules 94 and 26 (Sections~\ref{sec:94} and~\ref{sec:26} and the appendices; part (d) of Theorem~\ref{thm:main}),
+law; and there is none of any statement on rules 94 and 26 (Sections~\ref{sec:94} and~\ref{sec:26} and the appendices; parts (c) and (d) of Theorem~\ref{thm:main}),
 of any statement of Section~\ref{sec:later}, or of any computed value.
 
 \paragraph{Changes since version 2.}
@@ -214,7 +215,7 @@ $\kst$ is known for rule 26 at every $n\ge3$; version~2 had it for $n=2^k$ with 
 Theorem~\ref{thm:main}, the computed values for $n>\OpenNmax$, and the paragraph on Lean.
 Section~\ref{sec:open} is rewritten. No proof of version~2 is changed, none of its statements is withdrawn, and they
 keep their numbers. A first form of Section~\ref{sec:later} was already in the repository, in a text that still carried
-the date of version~2. Parts~H and~I of \texttt{paper/TRACE.md} list all changes.
+the date of version~2. Parts~H to~J of \texttt{paper/TRACE.md} list all changes.
 
 \section{Setting}\label{sec:setting}
 
@@ -394,8 +395,8 @@ of Theorem~\ref{26:thm:all}, a union of residue classes; and $\kst=1$ otherwise.
 
 Parts (a), (b) and (c) are Theorem~\ref{154:thm:main}, Theorem~\ref{43:thm:main} and Corollary~\ref{94:cor:all},
 proved in Sections~\ref{sec:154}, \ref{sec:43} and~\ref{sec:94}. Part (d) is Theorem~\ref{26:thm:all}, proved in
-Section~\ref{sec:26all} and Appendix~\ref{app:26}; there $\Sel$ is described except for the question which of the cycles that contain
-$\code{111}$ belong to it. For the other rules the statements proved in the sections named also give the
+Section~\ref{sec:26all} and Appendix~\ref{app:26}; there and in Proposition~\ref{26:prop:indices} all indices $k_v$ are determined, and $\Sel$ is described except for the
+question which of the cycles that contain $\code{111}$ belong to it. For the other rules the statements proved in the sections named also give the
 noise-selected set and all indices $k_v$: Theorem~\ref{154:thm:main}; Corollaries~\ref{43:cor:div}
 and~\ref{43:cor:ndiv} for rules 43 and 142; for rule 94, Theorem~\ref{94:thm:main} for $n\ge5$ and
 Propositions~\ref{94:prop:three} and~\ref{94:prop:four} for $n=3$ and $n=4$, to which the theorem does not extend
@@ -1415,8 +1416,10 @@ the two even numbers next to $n/2$ are joined by flips in both directions (Lemma
 and 26 the states without ones on both parity classes evolve under rule 90, which is nilpotent iff $n$ is a power of
 two (Lemmas~\ref{154:lem:nilpotent}, \ref{26:lem:parity}). For rule 94 the number $a$ of short blocks of a block
 word satisfies $2a+3b=n$, so $a=0$ is possible iff $3\mid n$, and merging reaches it. For rule 26 the arithmetic of $n$ enters a second time: a
-cycle that contains $\code{111}$ and is entered by one flip from a cycle that does not has one or two short domains, all its long
-domains have the same length $2^b+1$, and the short domains must come back to a long domain at times that are odd multiples of $2^{b-1}$ (Theorem~\ref{26:thm:waves}).
+cycle that contains $\code{111}$ and is entered by one flip from a cycle that does not contain it has one or two short domains (Definition~\ref{26:def:gaps},
+Lemma~\ref{26:lem:flips}); all its long
+domains have the same length $2^b+1$, and the time between two consecutive jumps of short domains over the same long domain is an odd multiple of $2^{b-1}$
+(Theorem~\ref{26:thm:waves} and its proof).
 
 \begin{table}[!htb]
 \centering\small
@@ -1433,13 +1436,13 @@ flip of an interior cell: $w+2$; of an isolated cell: $w-2$; slides: $w$ unchang
 all: the states of $M$, and the periodic states of rule 90 in $E\cup O$ (Lemma~\ref{154:lem:periodic}) &
 deleting a one of the parity class with fewer ones: that number drops by $1$; inside $M$ every flip joins two
 cycles in both directions (Lemma~\ref{154:lem:moves}) \\
-26 & number $\chi(x)$ of odd distances between consecutive ones, for even $n$ the number of parity changes; cannot increase
-(Lemmas~\ref{26:lem:chi}, \ref{26:lem:noincrease}) &
+26 & number $\chi(x)$ of odd distances between consecutive ones, for even $n$ the number of parity changes, and number $p(x)$ of short domains;
+neither can increase (Lemmas~\ref{26:lem:chi}, \ref{26:lem:noincrease}) &
 the states with $\chi=0$ that are periodic under rule 90, and the domain states (Lemmas~\ref{26:lem:parity},
 \ref{26:lem:domain}, \ref{26:lem:step}); the cycles that contain $\code{111}$ (Theorem~\ref{26:thm:waves}) &
-deleting a singleton group: $\chi-2$; flips of free cells of domain states: $\chi$ unchanged
-(Lemmas~\ref{26:lem:singleton}, \ref{26:lem:domain}); flips from domain states into cycles that contain $\code{111}$: $\chi+2$
-(Proposition~\ref{26:prop:exist}) \\
+deleting a singleton group, for odd $n$ a short domain: $\chi-2$; flips of free cells of domain states: $\chi$ unchanged
+(Lemmas~\ref{26:lem:singleton}, \ref{26:lem:domain}, \ref{26:lem:odd}); the flip of Proposition~\ref{26:prop:exist}, from a domain state into a cycle that contains
+$\code{111}$: $\chi+2$ \\
 94 & the set of cells that are not frozen, $\Zn\setminus\Fz(x)$; cannot increase (Lemma~\ref{94:lem:freeze}) &
 all (Proposition~\ref{94:prop:periodic}); for $3\mid n$ only the block words are needed &
 growth and freezing flips: the frozen set grows; on block words with $a$ short blocks: swap, $a$ unchanged; merge,
@@ -1658,7 +1661,8 @@ code $v\ne\code{111}$, and $\kst=0$ iff some cycle that contains $\code{111}$ li
 
 From here on $n\ge3$ is arbitrary, even or odd. On an odd ring the parity of a cell has no meaning. We use instead the
 parity of the distances between consecutive ones, which gives the notions of Section~\ref{sec:26even} for even $n$.
-Lemma~\ref{26:lem:frame} and its proof hold for every $n\ge3$.
+What Definition~\ref{26:def} says about the moving frame $U=\sigma F$ and about carrier words, Lemma~\ref{26:lem:frame} and Lemma~\ref{26:lem:carrier} hold for every
+$n\ge3$, with the same proofs.
 
 \begin{definition}[gaps, sources, domains]\label{26:def:gaps}
 Let $x\ne\zero$. The \emph{gap} of a one of $x$ is the distance, a number from $1$ to $n$, from the preceding one in cyclic
@@ -1765,7 +1769,7 @@ divides $N\ge1$, then
 $D_i(t+1)$ is the domain of $u(t+1)$ that begins in $D_i(t)$. Let $D_i(t)=\{s\}$ be short. The source $s$ is not killed in the step from
 $t$ to $t+1$: otherwise $D_{i-1}(t)$ would be short with its next source killed, and $D_i(t)$ would be long by
 Lemma~\ref{26:lem:noincrease}. So $D_i(t+1)$ begins at $s$. If the next source $s+1$ is not killed, then $D_i(t+1)=\{s\}$. If $s+1$ is killed,
-then $D_{i+1}(t)$ is long; let $d=2r+1$ be its length, so that its cells are $s+1,\dots,s+d$. Its only one at time $t+1$ is the last cell $s+d$. So
+then $D_{i+1}(t)$ is long; let $d=2r+1$ be its length, so that its cells are $s+1,\dots,s+d$. Its only one at time $t+1$ is the last cell $s+d$ (Lemma~\ref{26:lem:noincrease}). So
 $D_{i+1}(t+1)$ begins at $s+d$, and it is short, because the source $s+d+1$ after the long domain $D_{i+1}(t)$ is not killed. $D_i(t+1)$ consists of the cells
 $s,\dots,s+d-1$; its free cells $s+2,s+4,\dots,s+2r$ are odd offsets of $D_{i+1}(t)$ and carry $0$ at time $t+1$. We say that the short
 domain \emph{jumps} over the long domain next to it on the right: the lengths $(1,d)$ of the neighbours $D_i$, $D_{i+1}$ become $(d,1)$, the long
@@ -1784,8 +1788,8 @@ before it, and so on down to $z_0=1$, a contradiction. In particular a source is
 $\code{111}$ (Lemma~\ref{26:lem:step}(b)). As $u(t)$ is periodic, the time until the next jump is bounded; so every short domain has also jumped before any
 given time.
 
-\emph{Step 3: a short domain that jumps at time $T$ over a long domain of length $2r+1$ jumps next at time $T+r+1$.} Here ``at time $T$''
-means in the step from $T-1$ to $T$. Let $S$ be the short and $X$ the long domain. At time $T$ the free cells of $X$ carry $0$, and by
+\emph{Step 3: a short domain that jumps at time $T$ over a long domain of length $2r+1$ jumps next at time $T+r+1$.} A jump at time $T$ is
+one that is made in the step from $T-1$ to $T$. Let $S$ be the short and $X$ the long domain. At time $T$ the free cells of $X$ carry $0$, and by
 Lemma~\ref{26:lem:step}(a) and Pascal's rule, as long as $X$ keeps its cells, their values are
 \begin{equation}\label{26:eq:pascal}
 z_k(T+t)\equiv\tbinom tk\pmod 2,\qquad 0\le k\le r.
@@ -1811,15 +1815,15 @@ domain to the left of $S$ in the cyclic order of the short domains ($S'=S$ if $p
 $\binom Lr$ is odd; so by~\eqref{26:eq:lucas} $r$ is the largest power of two that divides $L$. Let $X^+$ be the next long domain to the right of
 $X$ ($X^+=X$ if $\ell=1$). The next jump of $S$ after $T$ is made over $X^+$, at time $T+r+1$, and the next jump of $S'$ after $T'$ also, at time $T'+r+1$
 (Step 3). Between these two times no short domain jumps over $X^+$: its jump before that one would be over $X$ and $r+1$ steps earlier (Step 3), hence between $T$
-and $T'$. So the time between these two consecutive jumps over $X^+$ is $L$ again, and if $2r^++1$ is the length of $X^+$,
+and $T'$, but $T'$ is the time of the next jump over $X$ after $T$. So the time between these two consecutive jumps over $X^+$ is $L$ again, and if $2r^++1$ is the length of $X^+$,
 then $r^+$ is also the largest power of two that divides $L$. Going on around the ring we reach every long domain. So all long domains have the same
 length $2r+1$, and $r=2^a$; this is (a). Every short domain $S$ has its number $L=L_S$, and for each of them $2^a$ is the largest power of two that divides $L_S$.
 
 \emph{Step 5: one lap.} Let $S$ jump over $X$ at time $T$. The next jumps over $X$ are made by the short domains to the left of $S$, one after the other, and
-the $p$-th of them is again made by $S$, at time $T+\sum L_{S'}$, the sum over all $p$ short domains. On the other hand $S$ jumps every
+the $p$-th of them is again made by $S$, at time $T+\sum_QL_Q$, the sum over all $p$ short domains $Q$. On the other hand $S$ jumps every
 $r+1$ steps, over the $\ell$ long domains in turn; so it jumps over $X$ again at time $T+\ell(r+1)$. Hence
 \begin{equation}\label{26:eq:lap}
-\ell(2^a+1)=\sum_{S'}L_{S'},\qquad\text{a sum of $p$ odd multiples of $2^a$.}
+\ell(2^a+1)=\sum_QL_Q,\qquad\text{a sum of $p$ odd multiples of $2^a$.}
 \end{equation}
 For $a=0$ this gives $2\ell\equiv p\pmod2$. For $a\ge1$, $2^a+1$ is odd, so $2^a\mid \ell$, and division of~\eqref{26:eq:lap} by $2^a$ gives
 $\ell/2^a\equiv p\pmod 2$. This is (b). With $\ell+p=\chi\equiv n\pmod2$, which is~\eqref{26:eq:parity}, the last sentence of the theorem follows.
@@ -1836,7 +1840,7 @@ $F^{r+1}=\sigma^{d-r-1}=\sigma^r$ on these states and on their rotations.
 \noindent
 The conditions in (a) and (b) are necessary, not sufficient: $a=0$, $\ell=2$, $p=6$ satisfy them at $n=12$, where no cycle contains $\code{111}$. For $a=0$ the long
 domains have length $3$ and $F^2=\sigma$. The cycles of the carrier words (Lemma~\ref{26:lem:carrier}) are of this kind, but not every cycle of this kind passes
-through a carrier word: at $n=11$ one of two does. At $n=22$ there are cycles with $a=1$, $\ell=4$ and $p=2$, that is, with $\chi=6$, four domains of length $5$, and $F^3=\sigma^2$. Figure~\ref{fig:26} shows two larger examples.
+through a carrier word: at $n=11$ one of two does. At $n=22$ there are cycles with $a=1$, $\ell=4$ and $p=2$, that is, with $\chi=6$, four long domains, of length $5$, and $F^3=\sigma^2$. Figure~\ref{fig:26} shows two larger examples.
 
 \begin{proposition}[cycles with one or two short domains]\label{26:prop:exist}
 Let $a\ge0$, $r=2^a$, $d=2r+1$, $p\in\{1,2\}$, $\ell\ge1$ and $n=p+\ell d$. Suppose that $a=0$ and $p=2$, or that $a\ge1$, $2^a\mid \ell$ and
@@ -1874,10 +1878,11 @@ $\code{111}$ lie in the closed class if $n\in W$ is not determined here.
 They are tests; no proof uses them. The ranges given here are those of the verification, which used programs of its own
 (\texttt{verify\_26\_all/}, files in \texttt{out/}); the proof document has smaller ones. All $2^n$ states were examined: for $3\le n\le\WLemmaTop$ for
 Lemmas~\ref{26:lem:step} to~\ref{26:lem:flips}, and for $3\le n\le\WCycleTop$ for Theorem~\ref{26:thm:waves} on every cycle and for the single flips of all states with
-$p=0$, whose orbits end on a cycle that contains $\code{111}$ exactly for the $n\in W$. From the definitions of Section~\ref{sec:setting}, $k_v$ was computed for
+$p=0$; some of their orbits end on a cycle that contains $\code{111}$ exactly if $n\in W$. In these ranges only $a\le1$ occurs in Theorem~\ref{26:thm:waves}; $a=2$ begins
+at $n=37$. For $n\le\WLowTop$ all states with one or two short domains were examined, and beyond that only the states of Proposition~\ref{26:prop:exist}, for all
+admissible $n\le\WWaveTop$. From the definitions of Section~\ref{sec:setting}, $k_v$ was computed for
 $3\le n\le\WDefTop$ and all codes; the study~\cite{PeterleinStudy} has $\kst$ for $\TableMechNmin\le n\le\OpenNmax$; and one-flip graphs computed before the
-theorem was found (\texttt{proofs\_open\_c/out/g1/}) decide for $\TableMechNmin\le n\le\ExtNmax$ whether $\kst=0$. All agree with Theorem~\ref{26:thm:all}. The states of
-Proposition~\ref{26:prop:exist} were tested for all admissible $n\le\WWaveTop$.
+theorem was found (\texttt{proofs\_open\_c/out/g1/}) decide for $\TableMechNmin\le n\le\ExtNmax$ whether $\kst=0$. All agree with Theorem~\ref{26:thm:all}.
 
 \section{Related work and open cases}\label{sec:relopen}
 
@@ -1962,7 +1967,7 @@ These negatives are provisional. The searches were short; they are listed in the
 \texttt{literature\_ring\_size.md} and \texttt{literature\_addendum.md} of the repository, except the two short
 searches for rule 26 and for rule 94 with $3\ndiv n$, which are recorded in the two proof documents of
 \texttt{proofs\_94\_26/}, without the wording of the queries, and two further searches for rule 26 on 21 December 2026, recorded in
-\texttt{proofs\_26\_all/\allowbreak PROOF\_26\_all.md}. For rule 26 and for rule
+\texttt{proofs\_26\_all/\allowbreak PROOF\_26\_all.md}, also without the wording. For rule 26 and for rule
 94 with $3\ndiv n$ the searches were not checked by the verification of those proofs, and for rule 154 and for rule
 94 with $3\mid n$ no session searched after the statements were proved, except to look up sources named by a search
 outside the sessions; that search, reported to have found no prior statement, was not repeated.
@@ -1980,7 +1985,7 @@ list of references says. The session that read \cite{Young1993}, on 24 November 
 texts named above as not read or as seen in abstract or excerpts only, and reached none of them. Two further versions that this subsection names were not read and are not in the list of
 references: the conference version of \cite{BagnoliBaiaMatteuzzi2025} and the journal version of \cite{Fuks2005b}.
 A further text on rules 26 and 154, a paper of Aguiar and Severino in Complex Systems 24 (2015), was read in part. For periodic boundary
-conditions it reports one simulated run of rule 26, on 100 cells, which ends on a cycle of period 200, and proves nothing; it is not used here.
+conditions it reports one simulated run of rule 26, on 100 cells, which ends on a cycle of period 200, and it states no theorem; it is not used here.
 
 \subsection{Open cases}\label{sec:open}
 
@@ -2352,7 +2357,7 @@ The proofs for rule 154 and for rule 94 with $3\mid n$, $n\ge6$, were found on 1
 task was to verify that study; they were checked inside that session, with separate code, and had no verification
 by a separate session until the verification of this paper described below. The proofs for rules 43 and 142
 (17 November 2026) and for rule 94 with $3\ndiv n$, $n\ge5$, and
-rule 26 (18 November 2026) were each written in one session and then verified by a separate session that had not
+rule 26 on even rings (18 November 2026) were each written in one session and then verified by a separate session that had not
 seen the work; it read the proofs line by line and tested every lemma exhaustively on small rings with its own code.
 The verification of the second pair read the computed tables of the proof documents before it wrote its tests, and
 says so in its report. For rules 43 and 142 it found no false statement and no gap in a proof. For rule 94 with
@@ -2408,7 +2413,7 @@ then checked every proof line by line and recomputed the stated values with code
 (\texttt{VERIFICATION\_open\_c.md}), and it found no error and no gap. The three reports on these documents say what was
 read before the tests were written and what was not recomputed.
 
-On 21 December 2026 a session revised the text into the present version. It transferred the proofs of
+On 21 December 2026 a session revised the text into a first form of the present version, still without Section~\ref{sec:26all}. It transferred the proofs of
 Propositions~\ref{94:prop:three} and~\ref{94:prop:four} from the proof document of 15 December, extended
 Section~\ref{sec:later} by the other results of that day, rewrote Section~\ref{sec:open}, the abstract and parts of the
 introduction and of this statement, and added the paragraph on Lean, under the instruction to state only what the
@@ -2427,8 +2432,8 @@ Section~\ref{sec:open} still listed as open. It found the proofs of Section~\ref
 \texttt{proofs\_26\_all/\allowbreak PROOF\_26\_all.md}. A separate session that had not written them derived the main steps for itself before it read their proofs, read the document line by line
 and tested every statement with code of its own (\texttt{VERIFICATION\_26\_all.md}). It found no false statement in a theorem, proposition or lemma. It
 found one false sentence in a remark that no proof uses, two places in the proof of Theorem~\ref{26:thm:waves} where a reason of one line was missing, and
-inexact wording. The reader worked these findings into the document and then wrote Section~\ref{sec:26all}, the end of Appendix~\ref{app:26} and the sentences that go with
-them into this paper (\texttt{paper/TRACE.md}, Part~J). The session that had verified the document compared the proofs printed here with it, and the
+inexact wording. On the next day the reader worked these findings into the document and then wrote Section~\ref{sec:26all}, the end of Appendix~\ref{app:26} and the
+sentences that go with them into this paper (\texttt{paper/TRACE.md}, Part~J). The session that had verified the document compared the proofs printed here with it, and the
 session that had checked the revised text read the other changes; the two reports say what they found and how it was handled.
 
 The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
@@ -2441,7 +2446,7 @@ Repository: \url{https://github.com/frnkptrln/eca-noise-identifiability}; archiv
 \href{https://doi.org/10.5281/zenodo.23399100}{doi:10.5281/zenodo.23399100} (all versions). The ring-size study, its report
 \texttt{report\_ring\_size.md}, the data files of Table~\ref{tab:kstar} and the proof documents for rule 154 and
 for rule 94 with $3\mid n$, $n\ge6$, are in version 0.3 of the repository~\cite{PeterleinStudy}; the proof documents for
-rules 43 and 142, for rule 94 with $3\ndiv n$, $n\ge5$, and for rule 26 (Section~\ref{sec:26}), their
+rules 43 and 142, for rule 94 with $3\ndiv n$, $n\ge5$, and for rule 26 on even rings (Section~\ref{sec:26even}), their
 output files and the folder \texttt{paper/} are in version 0.4, and version~2 of this paper is in
 version 0.5. The present version of this paper, the proof documents for Sections~\ref{sec:26all} and~\ref{sec:later} and for
 Propositions~\ref{94:prop:three} and~\ref{94:prop:four}, and the Lean files are in version 0.7. This paper is archived as
@@ -2457,8 +2462,8 @@ between the two and what is not formalized, and says how to build them. The proo
 \texttt{proofs\_94\_26/PROOF\_26.md}; each comes with scripts that test its lemmas exhaustively on small rings.
 Propositions~\ref{94:prop:three} and~\ref{94:prop:four} are from \texttt{proofs\_open\_c/PROOF\_94.md}. Section~\ref{sec:26all} is from
 \texttt{proofs\_26\_all/PROOF\_26\_all.md}, with its scripts, tests and outputs in the same folder and the report and code of its verification in
-\texttt{VERIFICATION\_26\_all.md} and \texttt{verify\_26\_all/}; it contains the results of the earlier document
-\texttt{proofs\_open\_c/PROOF\_26.md}. The documents
+\texttt{VERIFICATION\_26\_all.md} and \texttt{verify\_26\_all/}; it replaces the earlier document
+\texttt{proofs\_open\_c/PROOF\_26.md} and answers the questions that the earlier one leaves open. The documents
 for Section~\ref{sec:later} are \texttt{proofs\_open\_35\_22/PROOF\_35.md},
 \texttt{proofs\_open\_35\_22/PROOF\_22.md}, \texttt{proofs\_open\_94\_122/PROOF\_94\_zero\_8.md},
 \texttt{proofs\_open\_94\_122/PROOF\_122.md}, \texttt{proofs\_open\_c/PROOF\_94.md} and

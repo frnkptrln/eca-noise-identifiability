@@ -3,9 +3,9 @@
 Written on 21 and 22 December 2026 by Claude. Branch `rule-26-all`. Checked line by line by a separate session that had not written it:
 `VERIFICATION_26_all.md`. Its findings R1 to R14 are worked in; Section 12 lists them. The version that it read is commit 4ecb8ea.
 
-Starting point: Section 5 and Section 6.2 of `paper/ring_size_paper.tex`. For rule 26 the paper leaves two questions open:
-the value of k*, 1 or 2, for n = 2^k with even k >= 6; and whether a cycle that contains 111 lies in the closed class K for
-the even n that are neither powers of two nor 2 mod 6. It names the gap: "the cycles that contain 111 are not described". Odd n
+Starting point: Section 5 and Section 6.2 of `paper/ring_size_paper.tex` as it was at commit 51bddf2 (Section 5.2 of the paper now contains the results of
+this document). For rule 26 two questions are open there: the value of k*, 1 or 2, for n = 2^k with even k >= 6; and whether a cycle that contains 111 lies in the closed class K for
+the even n that are neither powers of two nor 2 mod 6. The gap is named there: "the cycles that contain 111 are not described". Odd n
 is not treated there. This document describes these cycles, for even and odd n, as far as this is needed, and with that determines k* for every n >= 3.
 
 Status words: **PROVED** (by hand, no computation is used), **COMPUTED** (range stated).
@@ -217,13 +217,13 @@ of a pair is short and the second long. Therefore we can follow each of the p sh
 time. The cyclic order of the short domains among themselves does not change, nor does that of the long ones; a long domain keeps its
 length, and it keeps its cells between two jumps over it. M >= 1, because otherwise all cells carry ones, and F(1^n) = 0.
 
-*Step 2: every short domain jumps again and again.* (As u(t) is periodic, the time until the next jump is bounded; so every short domain
-has also jumped before any given time.) Suppose that a short domain {s} does not jump at any time from t_0 on. Then s - 1
+*Step 2: every short domain jumps again and again.* Suppose that a short domain {s} does not jump at any time from t_0 on. Then s - 1
 carries 0 at every time t >= t_0 (Lemma 1(b)). So the domain before {s}, whose last cell is s - 1, is never short from t_0 on, and
 hence no short domain jumps over it from t_0 on. So it keeps its cells and its source, and by Lemma 1(a) the values z_1, ..., z_r on its
 free cells satisfy z_k(t + 1) = z_k(t) + z_(k-1)(t) with z_0 = 1. As z_r(t) = 0 for all t >= t_0, the same follows for z_(r-1), then for
 z_(r-2), and finally for z_0 = 1, a contradiction. In particular some source is killed at some time, and then the state contains 111
-(remark after Lemma 1). So C contains 111.
+(remark after Lemma 1). So C contains 111. As u(t) is periodic, the time until the next jump is bounded; so every short domain
+has also jumped before any given time.
 
 *Step 3: the time between two jumps of the same short domain.* We say that a jump happens at time T if it is made in the step from T - 1
 to T. Let the short domain S jump at time T over the long domain X of length 2r + 1. **Then its next jump happens at time T + r + 1.**
@@ -273,7 +273,7 @@ U^(r+1) = sigma^d on the states u(t). As U = sigma F, F^(r+1) = sigma^(d - r - 1
 states of C. []
 
 For a = 0 the long domains have length 3 and (c) reads F^2 = sigma. The cycles of the carrier words of the paper (Lemma `26:lem:carrier` [B.3]) are of
-this kind, but not every cycle of this kind passes through a carrier word (n = 11: one of two; n = 16: two of three, as the paper says). The three
+this kind, but not every cycle of this kind passes through a carrier word (n = 11: one of two; n = 16: two of three). The three
 cycles with chi = 6 at n = 22 have a = 1, M = 4, p = 2: four domains of length 5, and F^3 = sigma^2.
 
 ## 7. Cycles with one or two short domains
@@ -387,7 +387,7 @@ They test the statements; no proof uses them. The rule enters by its number, in 
 | test | range | result |
 |---|---|---|
 | Lemma 1 (the step recomputed from the domains), the two inequalities of Lemma 2, formula (3) for chi > 0: every state; Lemma 3: every flip of every state with p = 0 | n = 3..24 | `out/lemmas.txt` |
-| Lemma 2 with the case of equality and (4), formula (3) for every state other than 0 | n = 3..13 | `test_26_all.py` |
+| the case of equality of Lemma 2, with (4); formula (3) for every state other than 0 | n = 3..13 | `test_26_all.py` |
 | Theorem 4 with (a), (b): every state of every cycle; (c): one state of every cycle with p >= 1 (enough, as F commutes with sigma); "contains 111 iff p >= 1" | n = 3..30 | `out/cycles.txt` |
 | Lemma 8: every flip of every state with p = 0, up to rotation, followed to its cycle; a cycle with 111 is reached iff n lies in W | n = 3..30 | `out/edges.txt` |
 | Proposition 5: every admissible (n, a, p); Lemma 7 | n < 1200; arithmetic n < 200000 | `out/waves.txt` |
@@ -397,7 +397,8 @@ They test the statements; no proof uses them. The rule enters by its number, in 
 No run found a violation. In the range n <= 30 a flip of a state with p = 0 ends on a cycle with 111 exactly at n = 5, 8, 11, 14, 17, 20, 22,
 23, 26, 29, the elements of W; for n <= 24 the largest p directly after such a flip is 3, one step later it is 2. The numbers of cycles and of cycles
 with 111 agree with Table A of `proofs_open_c/PROOF_26.md` for the even n from 6 to 30, chi included. At n = 13 there are cycles with 111 with (p, chi) = (3, 5) and
-(4, 7); they are not reached, as Lemma 8 says. All these cycles have a <= 1; a = 2 begins at n = 37, and (W3) decides for the first time at n = 31. There and beyond, these files test only Proposition 5.
+(4, 7); they are not reached, as Lemma 8 says. All cycles with 111 at n <= 30 have a <= 1; a = 2 begins at n = 37, and (W3) decides for the first time at n = 31. For n >= 31 these files test only
+Proposition 5 and the arithmetic of Lemma 7.
 The verification went further, with its own programs (`VERIFICATION_26_all.md`, Section 4): Lemma 2 with the case of equality and (4) on all states for n <= 27, Theorem 4 with the steps of its proof on all cycles
 for n <= 31, Lemma 8 for n <= 37, all cycles with p = 1 or 2 for n <= 42, k_v from the definitions for n <= 19. It found no violation either.
 
@@ -440,5 +441,9 @@ Witnesses at ring sizes where nothing was known (cell 0 first; the flip of the c
 | R6 | Section 9 | what the runs test and what they do not; a test of the case of equality in Lemma 2 is new in `test_26_all.py` |
 | R7 | Section 10 | the literature sentence is about the two searches of that day only |
 | R8 to R14 | throughout | wording: "either ... or" after Lemma 1; binom(t, k) instead of C(t, k); M and D_v against the letters of the paper; where the terms of Section 0 are defined; "as far as this is needed" and the remark after (6); k = 2 in Lemma 7; the heading of Section 7, "to the right", "the number r of X^+". R14 (the dates in the first line) needed no change |
+
+The same session then read this changed version (Section 9 of the report) and found no error and no gap in it. Its points R15 to R17 are applied: the paper has changed
+since, so that the open questions and the sentence on n = 16 are those of commit 51bddf2; the sentence on earlier jumps stands at the end of Step 2, after its reason;
+three places in Section 9 say more exactly what is tested.
 
 Claude

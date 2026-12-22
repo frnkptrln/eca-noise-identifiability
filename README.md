@@ -56,6 +56,11 @@ or where the all-zero pattern recovers, the noise selects that pattern, and it l
 remove one cell, and this is no longer so: the stripes do not fit, and for rule 154 every loop is selected, the
 all-zero pattern included.
 
+Rule 26 is less simple. If the number of cells is a power of two, the noise selects the all-zero pattern, as for
+rule 154. For every other number only one table entry can stay unused, the one for three neighbouring cells that are
+all on, and whether it is used depends on remainders of the number of cells: it is used, for example, whenever the
+number leaves the remainder 2 on division by 3.
+
 This section is a summary without formulas. The statements, their ranges and their proofs are in the paper.
 
 ## What is computed

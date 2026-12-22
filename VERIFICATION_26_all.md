@@ -1,13 +1,15 @@
 # Verification of `proofs_26_all/PROOF_26_all.md`: rule 26 on every ring (the cycles that contain 111, k* for every n >= 3)
 
 > **Handling of the findings.** Added on 22 December 2026 by Claude, who wrote the document (not the verifying session). The report below,
-> Sections 0 to 8, is unchanged; line numbers in it are those of the version that it read, commit 4ecb8ea. `proofs_26_all/PROOF_26_all.md`, Section 12, lists the changed places.
+> Sections 0 to 9, is unchanged; line numbers in Sections 0 to 8 are those of the version that it read first, commit 4ecb8ea. `proofs_26_all/PROOF_26_all.md`, Section 12, lists the changed places.
 >
 > * Applied as proposed, or reworded to the same content: R1, R3 to R13. R14 needed no change: the final version is of 22 December.
 > * R2: closed with another line than the proposed one (nobody jumps over X^+ between the two times, because the jump of the same short domain before that one would be over X
 >   and between T and T').
 > * R6: the case of equality in Lemma 2 has a test now (`proofs_26_all/test_26_all.py`, n = 3..13). The paper names the ranges of `verify_26_all/`, not those of the document.
 > * The formula for the number of periodic states (end of Section 4) is mentioned in Section 10 of the document as computed, not proved.
+> * The verifying session then read the changed document and compared the text of the paper with it (Section 9, state of commit 297181d). R15 to R23 are applied as proposed, or
+>   reworded to the same content; R18 is the only gap, closed by the proposed line. `paper/TRACE.md`, Part J, lists the changed places of the paper.
 
 Branch `rule-26-all`, 21 December 2026, 23:45, to 22 December 2026, 00:48 CET by `date`. Separate session; I have not written the proof.
 I committed nothing and changed no existing file. Own code and outputs: `verify_26_all/`.
@@ -233,5 +235,97 @@ cycles, cycles with 111 and (p, chi) at n = 3..30, the counts of flips in `edges
 
 The short part of this script ran once as a whole (22 December, 00:20). The long runs were started one by one with the same commands, and the script was edited afterwards (`gamma26.py`, the list of n for `flips26`, the comparison);
 so `all` has not been run in one go. `out/gamma.txt`, `out/compare.txt` (with the argument 4ecb8ea) and `out/mutations.txt` were made by hand.
+
+Claude
+
+## 9. The changed document and the text of the paper
+
+22 December 2026, 00:49 to 01:01 CET by `date`. The same session as above. Read with `git show`: commit 297181d, that is `proofs_26_all/PROOF_26_all.md` (sha256 0d6ef0c8c8b58c53, the same at 61989a1) and
+`test_26_all.py` (c6860539f2ac63b6), both against commit 4ecb8ea; `paper/ring_size_paper.tex` (9740b67810c4dc30) and `ring_size_paper.pdf` (8b401d455ab044a4). Line numbers of the document and page numbers of the paper refer to these versions.
+
+**Verdict.**
+
+* *Document:* R1 to R14 are handled correctly. The changed and new sentences are true, except for small points in Section 9 (R17); the opening paragraph and one new phrase about the paper no longer fit the paper as it is now (R15). No ERROR, no GAP.
+* *Paper:* every statement of Section 5.2 and of the second part of Appendix B, and Theorem 3.1(d), says the same as the document. Every printed step is justified by what is printed, and the references name the right lemmas, equations and
+  parts, up to one GAP that one line closes (R18) and one missing reference (R23). Outside the proofs, three sentences are inexact (R19 to R21).
+* Findings R15 to R23: ERROR none; GAP 1 (R18); IMPRECISION 4 (R15, R19, R20, R21); WORDING 4 (R16, R17, R22, R23).
+
+### 9.1 The changed document
+
+| place | result |
+|---|---|
+| Sections 0 and 1, "either is short or", binom(t, k), the notes on M and D_v, "to the right", k = 2 in Lemma 7, the heading of Section 7, "the number r of X^+" | R5, R8 to R13 are done |
+| the statements of all lemmas, propositions and theorems | unchanged, except for binom instead of C and the note on M in Theorem 4 (compared by program) |
+| u(t) for all integers t; the parenthesis in Step 2 | correct. For each time modulo the period and each of the p short domains the waiting time until the next jump is finite, so there is a largest one, say B; a short domain, followed back from the time t to t - B, jumps between these times. Place of the sentence: R16 |
+| Step 4, why nobody jumps over X^+ between T + r + 1 and T' + r + 1 | correct, and simpler than the line that I had proposed, because it does not need to know which short domain jumps. A short domain that did so has an earlier jump (Step 2). That one is over the long domain before X^+, which is X (also if M = 1), and r + 1 steps earlier (Step 3), so strictly between T and T'; but T' is the time of the next jump over X after T |
+| the remark after (6) | correct; (0, 2, 6) is the only triple that (a) and (b) allow at n = 12, and 6 > 2 * 2 |
+| end of Section 6 | R1 and R4 are done; "as the paper says": R15 |
+| Section 9 | R6 is done; R17 |
+| Section 10 | R7 is done; the sentences on the number of states and on K are right |
+| Section 12 | correct |
+| `test_lemma_2_case_of_equality` | tests the statement: formula (3) for every x other than 0, chi = 0 on odd rings included; exactly one source of U u in every domain, the first one; (4) under its hypotheses; U from the number of the rule. It also makes sure that the cases occur (1471 killed sources at n <= 13). It notices a wrong statement: with the last one instead of the first, with the first free cell or a short domain in (4), with (4) without p(U u) = p(u), with one source per domain without chi(U u) = chi(u), with the other parity in (3), with gaps counted to the following one, and with rule 90 it fails. With rule 58 it passes, and rightly: Lemma 2 and its proof hold for rule 58 too |
+
+All 10 tests pass at 297181d.
+
+### 9.2 The paper against the document
+
+The number M of the document is the letter ell in the paper.
+
+| document | paper | statement | proof as printed |
+|---|---|---|---|
+| Section 2, formula (3) | Definition 5.10, (4) | the same; for even n the notions of Definition 5.1 | - |
+| Lemma 1, the remark after it, Corollary | Lemma 5.11(a), (b), (c) and the remark | the same | complete; for (c) see R18 |
+| Lemma 2 with (4) | Lemma 5.12 | the same | complete |
+| Lemma 3 | Lemma 5.13 | the same, said of the cycle that is reached | complete |
+| Theorem 4 | Theorem 5.14 | the same | complete, with what R2 and R3 asked for; R18, R23 |
+| Proposition 5 | Proposition 5.15 | the same | complete, both cases and ell = 1 (n = 5) included; for "so y is periodic" see R18 |
+| Theorem 6 | Theorem 5.16, Theorem 3.1(d) | the same; the paper also says that the closed class contains every cycle without 111, which Lemma B.10 and Proposition 5.9 give | complete, n = 4 included |
+| Lemmas 7, 8, 9 | Lemmas B.8, B.9, B.10 | the same | complete |
+
+*What Section 5.2 uses from Section 5.1.* Lemma 5.6 for even n with chi(u) = 0 and for n = 4; Proposition 5.9 for even n >= 6 that is not a power of two; Theorem 5.7(d), Proposition 5.8(a), (b) and Lemma B.5 for n = 2^k >= 8: all within their hypotheses.
+Definition 5.1, Lemma 5.2 and Lemma B.3 are used for odd n as well (R18). The statements and proofs of all these results, and of 2.2, 2.3 and 2.8, are word for word those of commit 51bddf2, which I had read (compared by program).
+
+*Figure 3 and its caption* are right. I read the 1050 + 589 cells off the figure file and compared them with a simulation of my own of the states y of Proposition 5.15: no difference. The outlined cell is the flipped cell p - 1, all long domains have length 5, every short domain jumps every three steps.
+
+*Numbers.* Right: the list to 130; the moduli and residues; 6, 20, 272, 65 792; the ranges 27, 31, 19 and 1300 (they are those of `verify_26_all/out/`); the study, n = 8..22; the older one-flip graphs, n = 8..30 (one closed class each, with all eight codes exactly where k* = 0); the row of rule 26 in Table 1.
+The passages on rule 26 in the abstract and in "Results" (values of k*, residue classes, selected cycles, long domains of the length 2^b + 1) are right.
+
+### 9.3 Findings
+
+**R15. IMPRECISION** (document, lines 6-9 and 276). "For rule 26 the paper leaves two questions open", the quotation "the cycles that contain 111 are not described" and "Odd n is not treated there" were true of the paper at commit 51bddf2. The paper at 297181d has Section 5.2 and none of this. In the same way "n = 16: two of three, as the
+paper says": this sentence is no longer in the paper (the words "as the paper says" come from my proposed text in R1). *Proposed:* line 6: "Starting point: Section 5 and Section 6.2 of `paper/ring_size_paper.tex` as it was at commit 51bddf2. There two questions are open for rule 26: ... (Section 5.2 of the paper now contains the results of this document.)";
+line 276: "(n = 11: one of two; n = 16: two of three)".
+
+**R16. WORDING** (document, lines 220-221). The parenthesis in Step 2 uses that every short domain jumps again, and the sentences after it prove this. *Proposed:* put it at the end of Step 2, as the paper does.
+
+**R17. WORDING** (document, Section 9). (i) Line 390, "Lemma 2 with the case of equality and (4)": the new test has the case of equality, not the two inequalities. *Proposed:* "the case of equality of Lemma 2, with (4); formula (3) for every state other than 0". (ii) Line 400, "All these cycles have a <= 1", stands after a sentence on n = 13.
+*Proposed:* "All cycles with 111 at n <= 30 have a <= 1". (iii) Line 400, "There and beyond, these files test only Proposition 5": they also test the arithmetic of Lemma 7. *Proposed:* "For n >= 31 these files test only Proposition 5 and the arithmetic of Lemma 7."
+
+**R18. GAP, closed by one line** (paper, Section 5.2, first paragraph, p. 22). "Lemma 5.2 and its proof hold for every n >= 3." The proofs of Lemma 5.11(c), Theorem 5.14 and Proposition 5.15 also use for odd n that U commutes with F and that a state is periodic under F iff it is periodic under U. This is said in Definition 5.1, where n is even.
+The reason given there (sigma^n = 1) has nothing to do with parity, so it is true. In the same way the remark after Theorem 5.14 uses Lemma B.3 at n = 11, and the proof of that lemma has no parity in it. *Line to add:* "The moving frame U = sigma F with what Definition 5.1 says about it, Lemma 5.2 and Lemma B.3 hold for every n >= 3, with the same proofs."
+
+**R19. IMPRECISION** (paper, Table 2, row 26, column (3), p. 20). "flips from domain states into cycles that contain 111: chi + 2 (Proposition 5.15)". This holds for the flips of Proposition 5.15, not for all such flips. By hand, n = 11: x = 10010110000 has the sources 0, 3, 6 and the lengths 3, 3, 5; x + e_1 = 11010110000 has the sources 0, 1, 6 and
+the lengths 1, 5, 5 and is the state y of Proposition 5.15 for a = 1, ell = 2, p = 1. Both have chi = 3. Computed, up to rotation: chi on the cycle that is reached equals chi(x) for 6 of the 14 flips at n = 11 and for 6 of the 22 at n = 31, and is chi(x) + 2 for the others and at n = 5, 8, 14, 17, 20, 22, 23, 26, 29.
+*Proposed:* "the flip of Proposition 5.15, from a domain state into a cycle that contains 111: chi + 2".
+
+**R20. IMPRECISION** (paper, Introduction, "The question", p. 1). "... the cycles that contain 111 carry patterns that travel around the ring and must come back in step with what they left behind, which is possible for certain n only (Theorem 5.14)." Cycles that contain 111 exist on every ring except n = 3, 4, 6, 7, 9, 12: the carrier words need only n = 5x + 3y with x >= 1 (and for those six n Theorem 5.14(a), (b) with (7) leaves no values of a, ell and p). So this is
+not the way in which the arithmetic of n enters. It enters for the cycles with one or two short domains, the only ones into which a single flip leads from a cycle without 111. *Proposed:* "... in step with what they left behind. A single flip leads from a cycle without 111 into such a cycle only if the latter carries one or two of these patterns, and cycles with one or two of them exist for certain n only (Lemma 5.13, Theorem 5.14, Lemma B.9)."
+
+**R21. IMPRECISION** (paper, Section 4, p. 19). "the short domains must come back to a long domain at times that are odd multiples of 2^(b-1) (Theorem 5.14)". What is an odd multiple of 2^(b-1) is the time between two consecutive jumps over the same long domain. For p = 2 these jumps are made by different short domains, and the time after which the same one
+comes back is a sum of two odd multiples, so an even one. Also, "one or two short domains" is Lemma 5.13, not Theorem 5.14. *Proposed:* "... has one or two short domains (Lemma 5.13); all its long domains have the same length 2^b + 1, and the time between two consecutive jumps of short domains over the same long domain is an odd multiple of 2^(b-1) (Theorem 5.14 and its proof)."
+
+**R22. WORDING** (paper, Table 2, row 26, p. 20). Column (1) names chi only, but the proof of Theorem 5.16 rests on p, which cannot increase either (Lemma 5.12). Column (3): "singleton group" is defined for even n only; for odd n the move is the deletion of a short domain (Lemma B.10). *Proposed:* (1) "..., and the number p(x) of short domains; neither can increase
+(Lemmas 5.3, 5.12)"; (3) "deleting a singleton group, for odd n a short domain: chi - 2 (Lemmas 5.5, B.10)".
+
+**R23. WORDING** (paper, proof of Theorem 5.14 and the text after it, pp. 24, 25). (i) Step 1, "If s + 1 is killed, then D_(i+1)(t) is long; ... Its only one at time t + 1 is the last cell s + d": add "(Lemma 5.12)". (ii) Step 3, "Here "at time T" means in the step from T - 1 to T" stands against "'At time t' refers to u(t)", and the next sentences use "at time T" in the
+other sense. *Proposed:* "A jump at time T is one that is made in the step from T - 1 to T." (iii) Step 4, "hence between T and T'": add ", but T' is the time of the next jump over X after T". (iv) S' is the neighbour of S in Step 4 and a summation index in Step 5 and (7). *Proposed:* sum over Q of L_Q. (v) "with chi = 6, four domains of length 5": "four long domains, of length 5" (there are six domains).
+
+### 9.4 Not checked
+
+* Everything else that changed in the paper, its tests, TRACE, README and the release texts (read by another session).
+* What Section 10 of the document says was read of Aguiar and Severino; the network was not used.
+* Section 5.1 and the first part of Appendix B were not read again, only compared as said in 9.2.
+* The PDF was not built from the source. I read Section 5.2, the last part of Appendix B and the passages named above in both and saw no difference.
+* The small programs for this section (changed versions of the new test, the change of chi, the reading of the figure) are not in the repository, because I was to change this file only. R19 and R20 can be checked by hand.
 
 Claude

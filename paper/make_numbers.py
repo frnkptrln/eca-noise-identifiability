@@ -19,7 +19,8 @@ Reads (never writes) these files, paths relative to the repository root:
                                                  N = 23..30, compared with mechanisms.csv for N = 8..22; rule 122 from N = 3)
   data/ring_size/seed_orbits.csv                 the orbit of a single one (used for rule 122, odd n)
   proofs_open_c/out/r22/dist22.txt               rule 22, n = 3..30: R(n), is the zero state the whole closed class, codes
-  proofs_26_all/out/*.txt                        rule 26, every n: the tests of the statements on the cycles that contain 111
+  verify_26_all/out/                             rule 26, every n: the ranges of the tests of the verification (lemmas_all.txt,
+                                                 cycles.txt, kv.txt, lowp.txt, waves_own.txt)
   lean/lean-toolchain, lean/lakefile.lean        the versions of Lean and of Mathlib
 
 Writes, into the folder of this script (or --outdir):
@@ -264,6 +265,14 @@ def build():
     assert [(int(f) > 0, w == "1") for f, w in flips] == [(in_w(n),) * 2 for n in range(3, int(numbers[-1]["value"]) + 1)]
     num("WDefTop", verified("kv.txt", r"n=(\d+): .*; k\* = \d+, Theorem 6: \d+ ok; k\* = k_111: yes; k_v = 0 for v != 111: (?:yes|no)")[-1][1],
         f"{R26V}/kv.txt", "last n; every line agrees with the theorem")
+    with open(os.path.join(ROOT, R26V, "lowp.txt")) as fh:        # n = 5.. (no such state below), p = 1 and 2, the largest n in parts
+        low = [re.match(r"n=(\d+) p=([12]) part (\d+)/(\d+): .*; failures 0$", ln) for ln in fh.read().splitlines()]
+    done = {}
+    for h in low:
+        done.setdefault((int(h[1]), int(h[2])), set()).update(int(h[3]) + int(h[4]) * j for j in range(12 // int(h[4])))
+    low_top = max(n for n, _ in done)
+    assert done == {(n, p): set(range(12)) for n in range(5, low_top + 1) for p in (1, 2)}
+    num("WLowTop", low_top, f"{R26V}/lowp.txt", "last n; every part of p = 1 and p = 2 at every n, no failure")
     with open(os.path.join(ROOT, R26V, "waves_own.txt")) as fh:   # the script stops at the first failure
         hit = re.match(r"Proposition 5 \(a\), \(b\), 111 on the cycle, F\^\(r\+1\) = sigma\^r: all (\d+) admissible \(n, a, p\) with n <= (\d+);", fh.read())
     num("WWaveTop", rf"{int(hit[2]):,}".replace(",", r"\,"), f"{R26V}/waves_own.txt", "first line: the largest n")

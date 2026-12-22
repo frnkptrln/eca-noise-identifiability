@@ -215,6 +215,24 @@ def _seed_122():
     return str(top)
 
 
+def _low_top():
+    """The largest n such that verify_26_all/out/lowp.txt covers all states with one and with two short domains for 5..n."""
+    parts = {}
+    with open(os.path.join(ROOT, "verify_26_all/out/lowp.txt")) as fh:
+        for line in fh:
+            head, _, rest = line.partition(":")
+            n, p, _, part = head.split()
+            i, of = map(int, part.split("/"))
+            assert rest.rstrip().endswith("failures 0"), head
+            parts.setdefault((int(n[2:]), int(p[2:])), {}).setdefault(of, set()).add(i)
+    complete = lambda n, p: any(got == set(range(of)) for of, got in parts.get((n, p), {}).items())
+    top = 4                                                                   # no state with p = 1 or 2 is periodic below 5
+    while complete(top + 1, 1) and complete(top + 1, 2):
+        top += 1
+    assert {n for n, _ in parts} == set(range(5, top + 1))
+    return top
+
+
 def test_every_number_against_data_files():
     m = _macros()
     k = _kstar()
@@ -263,7 +281,7 @@ def test_every_number_against_data_files():
         "WLemmaTop": str(last("lemmas_all.txt", "failures 0")),
         "WCycleTop": str(last("cycles.txt", "failures 0")),
         "WDefTop": str(last("kv.txt", " ok; k* = k_111: yes;")),
-        "WWaveTop": r"%s\,%s" % waves.groups(),
+        "WWaveTop": r"%s\,%s" % waves.groups(), "WLowTop": str(_low_top()),
         "WListTop": "130", "WNotTwoModThree": _join(n for n in range(3, 131) if _in_W(n) and n % 3 != 2),
         "ExtNmax": str(top),
         "NinetyFourFourClosed": str(len(g94[4]["closed_classes"])),
@@ -991,6 +1009,10 @@ def test_rule_26_on_all_states():
                 a = (d - 1).bit_length() - 2
                 assert d == 2 ** (a + 1) + 1 and n == p[x] + M * d and M % 2 ** a == 0
                 assert p[x] % 2 == 0 if a == 0 else (M // 2 ** a - p[x]) % 2 == 0
+                if n % 2 == 0:                                                                    # the last sentence of 5.14
+                    assert p[x] % 2 == 0 == M % 2 ** (a + 1)
+                else:
+                    assert (a == 0 and p[x] % 2 == 0 and M % 2) or (a >= 1 and p[x] % 2 and M // 2 ** a % 2)
                 y = x
                 for _ in range(2 ** a + 1):
                     y = F[y]
@@ -1013,6 +1035,8 @@ def test_rule_26_on_all_states():
 
 def test_rule_26_waves():
     """Proposition 5.15 for all admissible n, a, p with n <= 130, and Figure 3 for n = 31 and 42."""
+    assert (r"the flip of Proposition~\ref{26:prop:exist}, from a domain state into a cycle that contains $\code{111}$: $\chi+2$"
+            in " ".join(_body().split()))
     seen = set()
     for n in range(3, 131):
         for a in range(0, 7):
@@ -1028,6 +1052,7 @@ def test_rule_26_waves():
                 assert u == _rotate(y, d, n) and with111, (n, a, p)
                 x = y ^ 1 << (p - 1)
                 assert sorted(_lengths(y, n))[:p + 1] == [1] * p + [d] and min(_lengths(x, n)) >= 3, (n, a, p)
+                assert len(_lengths(y, n)) == len(_lengths(x, n)) + 2, (n, a, p)                  # Table 2, row 26, column (3)
                 seen.add(n)
     assert seen == {n for n in range(3, 131) if _in_W(n)} and {31, 42} <= seen
 
@@ -1056,6 +1081,73 @@ def test_rule_26_the_set_W():
         assert _from_the_definitions(26, n)[2] == ([0] * 7 + [_kstar_26(n)] if n != 4 else [0, 1, 1, 2, 1, 1, 2, 2]), n
     assert sorted(_lengths(_wave(22, 1, 2), 22)) == [1, 1, 5, 5, 5, 5]        # "At n = 22 there are cycles with a = 1, ell = 4, p = 2"
     assert 6 in _jsonl("proofs_94_26/out/g1_26.jsonl")[22]["c_of_cycles_with_111"]
+
+
+def test_rule_26_in_words():
+    """Sentences on rule 26 outside the numbered statements, and parts of statements that the tests above compute but do not read.
+    What they say is computed in test_table_against_data_files (the values), test_rule_26_on_all_states, test_rule_26_waves and
+    test_rule_26_the_set_W; what is computed only here stands next to the sentence."""
+    text = " ".join(_body().split())
+    rules = re.findall(r"\\item \\emph\{Rules? ([0-9]+)(?: and ([0-9]+))?\.\}", _statement("thm:main"))
+    assert [int(r) for pair in rules for r in pair if r] == [154, 43, 142, 94, 26]                     # five rules
+    _says("thm:main", r"\emph{Rule 154.} For every $n\ge3$: $\kst=1$ if $n$ is a power of two, and $\kst=0$ otherwise",
+          r"\emph{Rules 43 and 142.} For every $n\ge4$: $\kst=1$ if $4\mid n$, and $\kst=0$ otherwise",
+          r"\emph{Rule 94.} For every $n\ge3$: $\kst=1$ if $3\mid n$ or $n=4$, and $\kst=0$ otherwise",
+          r"\emph{Rule 26.} For every $n\ge3$: $\kst=2$ if $n$ is a power of $4$; $\kst=0$ if $n$ is not a power of two and lies in the set "
+          r"$W$ of Theorem~\ref{26:thm:all}, a union of residue classes; and $\kst=1$ otherwise")
+    _says("26:def:gaps", r"if $x$ has a single one, its gap is $n$")
+    _says("26:thm:waves", r"Consequently, if $n$ is even, then $p$ is even and $2^{a+1}\mid \ell$; if $n$ is odd, then either $a=0$, $p$ is even "
+          r"and $\ell$ is odd, or $a\ge1$ and $p$ and $\ell/2^a$ are odd")
+    _says("26:prop:exist", r"$p\in\{1,2\}$, $\ell\ge1$ and $n=p+\ell d$")
+    _says("26:lem:arith", r"with $n=p+\ell(2^{a+1}+1)$ iff $n\in W$", r"iff $n-2$ is a positive multiple of $f(f-1)$ for some Fermat number")
+    for words in (
+            # abstract, introduction, Section 3
+            r"We determine $\kst$ for five rules", r"on the arithmetic of $n$, for three reasons",
+            r"The present paper proves the dependence on $n$ for five of these classes",
+            r"A single flip leads from a cycle without $\code{111}$ into one with $\code{111}$ only if the latter carries one or two of these "
+            r"patterns, and such cycles exist for certain $n$ only",
+            r"for even $n$, $n\in W$ iff $n-2$ is a positive multiple of $f(f-1)$ for some Fermat number $f$",
+            r"For the other $n$ every cycle that does not contain $\code{111}$ is noise-selected, and $\kst=0$ iff some cycle that contains "
+            r"$\code{111}$ is noise-selected as well",
+            r"long domains that all have the same length $2^b+1$, and the short domains move through the long ones",
+            r"version~2 had it for $n=2^k$ with $k=2$, $k=4$ and odd $k$", r"Parts~H to~J of \texttt{paper/TRACE.md}",
+            r"the question which of the cycles that contain $\code{111}$ belong to it",
+            # Section 4
+            r"is entered by one flip from a cycle that does not contain it has one or two short domains",
+            r"the time between two consecutive jumps of short domains over the same long domain is an odd multiple of $2^{b-1}$",
+            # Section 5
+            r"For even $k$ the value of $\kst$ is $2$; this is proved in Theorem~\ref{26:thm:all}",
+            r"\chi(x)\equiv n\pmod 2\qquad\text{for every }x\ne\zero",
+            r"every short domain jumps over one of them every three steps", r"Left, $n=42=2+8\cdot5$; right, $n=31=1+6\cdot5$",
+            r"$k_v$ was computed for $3\le n\le\WDefTop$ and all codes",
+            r"some of their orbits end on a cycle that contains $\code{111}$ exactly if $n\in W$",
+            # Section 6
+            r"(vi)~for any of the five rules, which cycles small noise selects as a function of $n$",
+            r"It is not determined which of the cycles that contain $\code{111}$ lie in the closed class if $n\in W$ is not a power of two",
+            r"This subsection states further results on rules 35, 22, 94 and 122"):
+        assert words in text, words
+    # "At n = 22 there are cycles with ..."
+    assert (r"At $n=22$ there are cycles with $a=1$, $\ell=4$ and $p=2$, that is, with $\chi=6$, four long domains, of length $5$, and "
+            r"$F^3=\sigma^2$") in text
+    y = z = _wave(22, 1, 2)
+    for _ in range(3):
+        z = _image(26, z, 22)
+    assert sorted(_lengths(y, 22)) == [1, 1, 5, 5, 5, 5] and z == _rotate(y, 2, 22)
+    # "only a <= 1 occurs; a = 2 begins at n = 37"
+    assert r"In these ranges only $a\le1$ occurs in Theorem~\ref{26:thm:waves}; $a=2$ begins at $n=37$" in text
+    smallest = {a: min(p + l * (2 ** (a + 1) + 1) for l in range(2 ** a, 2 ** (a + 2), 2 ** a) for p in range(1, 9)
+                       if (l // 2 ** a - p) % 2 == 0) for a in range(1, 6)}
+    assert smallest[1] == 11 and smallest[2] == 37 and all(smallest[a] > 37 for a in range(3, 6))
+    with open(os.path.join(ROOT, "verify_26_all/out/cycles.txt")) as fh:
+        assert set(re.findall(r"^ +a=(\d+) M=", fh.read(), flags=re.M)) == {"0", "1"}
+    # what the statement on the use of AI says about the verification of the document, in the words of the report
+    report = _source("VERIFICATION_26_all.md")
+    for in_paper, in_report in (
+            ("It found no false statement in a theorem, proposition or lemma", "found no false statement on the way to it"),
+            ("found one false sentence in a remark that no proof uses", "**ERROR: one, in a remark that no proof uses**"),
+            (r"two places in the proof of Theorem~\ref{26:thm:waves} where a reason of one line was missing",
+             "**GAP: two, both in the proof of Theorem 4, each closed by one line**")):
+        assert in_paper in text and in_report in report, in_paper
 
 
 def _between(start, end):
