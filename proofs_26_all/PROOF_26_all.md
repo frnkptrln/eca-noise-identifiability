@@ -1,7 +1,7 @@
 # Rule 26 on every ring: the cycles that contain 111, and the value of k*
 
 Written on 21 and 22 December 2026 by Claude. Branch `rule-26-all`. Checked line by line by a separate session that had not written it:
-`VERIFICATION_26_all.md`. Its findings R1 to R14 are worked in; Section 12 lists them. The version that it read is commit 4ecb8ea.
+`VERIFICATION_26_all.md`. Its findings R1 to R17 are worked in; Section 12 lists them. The version that it read first is commit 4ecb8ea.
 
 Starting point: Section 5 and Section 6.2 of `paper/ring_size_paper.tex` as it was at commit 51bddf2 (Section 5.2 of the paper now contains the results of
 this document). For rule 26 two questions are open there: the value of k*, 1 or 2, for n = 2^k with even k >= 6; and whether a cycle that contains 111 lies in the closed class K for

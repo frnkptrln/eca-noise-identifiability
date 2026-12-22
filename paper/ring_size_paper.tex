@@ -1879,8 +1879,8 @@ They are tests; no proof uses them. The ranges given here are those of the verif
 (\texttt{verify\_26\_all/}, files in \texttt{out/}); the proof document has smaller ones. All $2^n$ states were examined: for $3\le n\le\WLemmaTop$ for
 Lemmas~\ref{26:lem:step} to~\ref{26:lem:flips}, and for $3\le n\le\WCycleTop$ for Theorem~\ref{26:thm:waves} on every cycle and for the single flips of all states with
 $p=0$; some of their orbits end on a cycle that contains $\code{111}$ exactly if $n\in W$. In these ranges only $a\le1$ occurs in Theorem~\ref{26:thm:waves}; $a=2$ begins
-at $n=37$. For $n\le\WLowTop$ all states with one or two short domains were examined, and beyond that only the states of Proposition~\ref{26:prop:exist}, for all
-admissible $n\le\WWaveTop$. From the definitions of Section~\ref{sec:setting}, $k_v$ was computed for
+at $n=37$. For $n\le\WLowTop$ all states with one or two short domains were examined; for larger $n$ only chosen or random states, among them those of
+Proposition~\ref{26:prop:exist} for all admissible $n\le\WWaveTop$. From the definitions of Section~\ref{sec:setting}, $k_v$ was computed for
 $3\le n\le\WDefTop$ and all codes; the study~\cite{PeterleinStudy} has $\kst$ for $\TableMechNmin\le n\le\OpenNmax$; and one-flip graphs computed before the
 theorem was found (\texttt{proofs\_open\_c/out/g1/}) decide for $\TableMechNmin\le n\le\ExtNmax$ whether $\kst=0$. All agree with Theorem~\ref{26:thm:all}.
 
@@ -2432,9 +2432,10 @@ Section~\ref{sec:open} still listed as open. It found the proofs of Section~\ref
 \texttt{proofs\_26\_all/\allowbreak PROOF\_26\_all.md}. A separate session that had not written them derived the main steps for itself before it read their proofs, read the document line by line
 and tested every statement with code of its own (\texttt{VERIFICATION\_26\_all.md}). It found no false statement in a theorem, proposition or lemma. It
 found one false sentence in a remark that no proof uses, two places in the proof of Theorem~\ref{26:thm:waves} where a reason of one line was missing, and
-inexact wording. On the next day the reader worked these findings into the document and then wrote Section~\ref{sec:26all}, the end of Appendix~\ref{app:26} and the
+inexact wording. The reader worked these findings into the document and wrote Section~\ref{sec:26all}, the end of Appendix~\ref{app:26} and the
 sentences that go with them into this paper (\texttt{paper/TRACE.md}, Part~J). The session that had verified the document compared the proofs printed here with it, and the
-session that had checked the revised text read the other changes; the two reports say what they found and how it was handled.
+session that had checked the revised text read the other changes; the two reports say what they found and how it was handled. All this was done on
+21 and 22 December 2026.
 
 The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
 changes of wording and notation. Nothing in this paper has been through peer review. The author selected the question,

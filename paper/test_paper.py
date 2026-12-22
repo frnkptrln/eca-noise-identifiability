@@ -530,6 +530,7 @@ DATES = {
     "14 December 2026": (1, "VERIFICATION_paper_update.md", "the paper update of 14 December 2026"),
     "15 December 2026": (1, "VERIFICATION_open_c.md", "Branch `open-cases-c`, 15 December 2026"),
     "15 December": (1, "proofs_open_c/PROOF_94.md", "Date: 2026-12-15."),
+    "21 and 22 December 2026": (1, "proofs_26_all/PROOF_26_all.md", "Written on 21 and 22 December 2026"),
 }
 _DATE = r"(?<!\d)\d{1,2}(?: and \d{1,2})? (?:November|December)(?: 2026)?(?!\d)"
 
@@ -1013,6 +1014,12 @@ def test_rule_26_on_all_states():
                     assert p[x] % 2 == 0 == M % 2 ** (a + 1)
                 else:
                     assert (a == 0 and p[x] % 2 == 0 and M % 2) or (a >= 1 and p[x] % 2 and M // 2 ** a % 2)
+                u, s, jumps = x, _sources(x, n)[lengths[x].index(d)], []                          # Section 4: follow one long domain
+                for t in range(4 * M * (2 ** a + 1)):
+                    u = _rotate(F[u], 1, n)
+                    if not u >> s & 1:                                                            # its source is killed: a jump over it
+                        s, jumps = (s - 1) % n, jumps + [t]
+                assert len(jumps) == 4 * p[x] and {(j - i) % 2 ** (a + 1) for i, j in zip(jumps, jumps[1:])} == {2 ** a}, (n, x)
                 y = x
                 for _ in range(2 ** a + 1):
                     y = F[y]

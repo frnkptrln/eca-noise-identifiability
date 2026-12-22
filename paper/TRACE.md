@@ -843,7 +843,7 @@ false statement in a theorem, proposition or lemma. No numbered statement was ch
 | finding | place | before | now |
 |---|---|---|---|
 | R18, W24 | Section 5.2, first paragraph | only "Lemma 5.2 and its proof hold for every n >= 3" | also what Definition 5.1 says about the moving frame and the carrier words, and Lemma B.3 (the one gap: Section 5.2 uses this for odd n) |
-| R20, W17 | introduction, third reason | "which is possible for certain n only" | cycles that contain 111 exist for almost every n; for certain n only those with one or two short domains, the only ones that a single flip can enter |
+| R20, W17 | introduction, third reason | "which is possible for certain n only" | cycles that contain 111 exist for almost every n; for certain n only those with one or two short domains, the only ones that a single flip can enter from a cycle without 111 |
 | R19 | Table 2, row 26, column (3) | "flips from domain states into cycles that contain 111: chi + 2" | the flip of Proposition 5.15 (others can leave chi as it is) |
 | R21, W25 | Section 4 | "must come back to a long domain at times that are odd multiples of 2^(b-1) (Theorem 5.14)" | the time between two consecutive jumps over the same long domain; Lemma 5.13 named for "one or two" |
 | R22 | Table 2, row 26, columns (1), (3) | chi only; "singleton group" | also p; "for odd n a short domain", Lemma B.10 |
@@ -852,12 +852,15 @@ false statement in a theorem, proposition or lemma. No numbered statement was ch
 | W19 | "Changes since version 2" | "Parts H and I" | "Parts H to J" |
 | W20 | paragraph on Lean | "part (d) of Theorem 3.1" | "parts (c) and (d)" |
 | W21 | "Code and data" | "contains the results of the earlier document" | "replaces the earlier document ... and answers the questions that the earlier one leaves open" |
-| W22 | four places | "rule 26" or "Section 5" where only the first part is meant | "Section 5.1", "rule 26 on even rings" |
-| W23 | statement on the use of AI | "into the present version"; no date for what was done on 22 December | "into a first form of the present version, still without Section 5.2"; "On the next day" |
-| W26 | "Computations" | "whose orbits end on a cycle that contains 111 exactly for the n in W" | "some of their orbits ... exactly if n is in W"; what the runs over all states do not reach (a >= 2), and the run for one and two short domains (new macro `WLowTop`) |
+| W22 | four places | "rule 26" or "Section 5" where only the first part is meant | "Section 5.1", "rule 26 on even rings"; "Sections 5 and 5.2" -> "Section 5.2" (introduction) |
+| W23 | statement on the use of AI | "into the present version"; no date for what was done on 22 December | "into a first form of the present version, still without Section 5.2"; "All this was done on 21 and 22 December 2026" |
+| W26 | "Computations" | "whose orbits end on a cycle that contains 111 exactly for the n in W" | "some of their orbits ... exactly if n is in W"; what the runs over all states do not reach (a >= 2), the run for one and two short domains (new macro `WLowTop`), and that only chosen or random states were examined beyond it |
 | W27 | Section 6.1 | - | the wording of the two new queries is not recorded either |
 | W28, W29 | this file; a comment in `make_numbers.py` | - | corrected above; corrected |
 | remarks | Section 6.1; after Theorem 3.1; README | "proves nothing"; "For the other rules ... all indices k_v"; rule 26 not mentioned in "In plain words" | "states no theorem"; all k_v are determined for rule 26 too; one paragraph |
+
+The session that wrote Section 13 read these changes too (hand-back of 22 December 2026, 01:26, not part of its report) and gave eight more points, all applied: two sentences of the paper (W26: "only" the states
+of 5.15 beyond n = 42; W23: the order of the work), and wording in this file, in the tests, in S26 and in the README; the time between two jumps is now computed in `test_rule_26_on_all_states`.
 
 R15 to R17 concern S26 (its Section 12). Of the remarks in Section 13 of the report, the letters with a second meaning (m, v, f) are not changed: no sentence is ambiguous.
 

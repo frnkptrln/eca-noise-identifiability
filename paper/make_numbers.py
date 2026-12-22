@@ -265,7 +265,7 @@ def build():
     assert [(int(f) > 0, w == "1") for f, w in flips] == [(in_w(n),) * 2 for n in range(3, int(numbers[-1]["value"]) + 1)]
     num("WDefTop", verified("kv.txt", r"n=(\d+): .*; k\* = \d+, Theorem 6: \d+ ok; k\* = k_111: yes; k_v = 0 for v != 111: (?:yes|no)")[-1][1],
         f"{R26V}/kv.txt", "last n; every line agrees with the theorem")
-    with open(os.path.join(ROOT, R26V, "lowp.txt")) as fh:        # n = 5.. (no such state below), p = 1 and 2, the largest n in parts
+    with open(os.path.join(ROOT, R26V, "lowp.txt")) as fh:        # n = 5.. (below 5 no such state is periodic), p = 1 and 2, the largest n in parts
         low = [re.match(r"n=(\d+) p=([12]) part (\d+)/(\d+): .*; failures 0$", ln) for ln in fh.read().splitlines()]
     done = {}
     for h in low:
