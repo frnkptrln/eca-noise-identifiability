@@ -1,0 +1,47 @@
+(1), (2): all states, n = 3..14
+Lemma 2 for all n: closed paths in the graphs of the words without a code
+  code 000, words of length 9: 01 00111
+  code 001, words of length 7: 0 1 01
+  code 010, words of length 7: 0 1 00111
+  code 011, words of length 7: 0 1 01 001
+  code 100, words of length 7: 0 1 01
+  code 101, words of length 13: 0 1 001 00001 00111 000010011111
+  code 110, words of length 7: 0 1 01 001
+  code 111, words of length 9: 0 01
+n = 3: 1 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3: all states, 3, 3, 1, 1 with 0, 1, 2, 3 preimages
+one-flip graph, n = 3: 1 cycles; closed classes with 1 cycles; with a cycle that has all codes: no
+n = 4: 4 cycles, 3 of them lack a code (those of Lemma 2); Lemma 3: all states, 5, 6, 5, 0 with 0, 1, 2, 3 preimages
+one-flip graph, n = 4: 4 cycles; closed classes with 4 cycles; with a cycle that has all codes: yes
+n = 5: 2 cycles, 2 of them lack a code (those of Lemma 2); Lemma 3: all states, 6, 20, 6, 0 with 0, 1, 2, 3 preimages
+one-flip graph, n = 5: 2 cycles; closed classes with 1 cycles; with a cycle that has all codes: no
+n = 6: 3 cycles, 3 of them lack a code (those of Lemma 2); Lemma 3: all states, 12, 41, 10, 1 with 0, 1, 2, 3 preimages
+one-flip graph, n = 6: 3 cycles; closed classes with 1 cycles; with a cycle that has all codes: no
+n = 7: 9 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3: all states, 22, 84, 22, 0 with 0, 1, 2, 3 preimages
+one-flip graph, n = 7: 9 cycles; closed classes with 9 cycles; with a cycle that has all codes: yes
+n = 8: 5 cycles, 3 of them lack a code (those of Lemma 2); Lemma 3: all states, 33, 190, 33, 0 with 0, 1, 2, 3 preimages
+one-flip graph, n = 8: 5 cycles; closed classes with 2 cycles; with a cycle that has all codes: yes
+n = 9: 3 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3: all states, 57, 399, 55, 1 with 0, 1, 2, 3 preimages
+one-flip graph, n = 9: 3 cycles; closed classes with 3 cycles; with a cycle that has all codes: yes
+n = 10: 6 cycles, 4 of them lack a code (those of Lemma 2); Lemma 3: all states, 101, 822, 101, 0 with 0, 1, 2, 3 preimages
+one-flip graph, n = 10: 6 cycles; closed classes with 3 cycles; with a cycle that has all codes: yes
+n = 11: 13 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3: all states, 166, 1716, 166, 0 with 0, 1, 2, 3 preimages
+one-flip graph, n = 11: 13 cycles; closed classes with 12 cycles; with a cycle that has all codes: yes
+n = 12: 12 cycles, 7 of them lack a code (those of Lemma 2); Lemma 3: all states, 280, 3537, 278, 1 with 0, 1, 2, 3 preimages
+one-flip graph, n = 12: 12 cycles; closed classes with 7 cycles; with a cycle that has all codes: yes
+n = 13: 5 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3: all states, 482, 7228, 482, 0 with 0, 1, 2, 3 preimages
+one-flip graph, n = 13: 5 cycles; closed classes with 4 cycles; with a cycle that has all codes: yes
+n = 14: 18 cycles, 3 of them lack a code (those of Lemma 2); Lemma 3: all states, 813, 14758, 813, 0 with 0, 1, 2, 3 preimages
+one-flip graph, n = 14: 18 cycles; closed classes with 16 cycles; with a cycle that has all codes: yes
+n = 15: 31 cycles, 2 of them lack a code (those of Lemma 2); Lemma 3: all states, 1373, 30023, 1371, 1 with 0, 1, 2, 3 preimages
+one-flip graph, n = 15: 31 cycles; closed classes with 27 cycles; with a cycle that has all codes: yes
+n = 16: 9 cycles, 3 of them lack a code (those of Lemma 2); Lemma 3: all states, 2337, 60862, 2337, 0 with 0, 1, 2, 3 preimages
+one-flip graph, n = 16: 9 cycles; closed classes with 6 cycles; with a cycle that has all codes: yes
+n = 17: 7 cycles, 1 of them lack a code (those of Lemma 2)
+one-flip graph, n = 17: 7 cycles; closed classes with 6 cycles; with a cycle that has all codes: yes
+n = 18: 18 cycles, 3 of them lack a code (those of Lemma 2)
+one-flip graph, n = 18: 18 cycles; closed classes with 15 cycles; with a cycle that has all codes: yes
+n = 19: 5 cycles, 1 of them lack a code (those of Lemma 2)
+one-flip graph, n = 19: 5 cycles; closed classes with 3 cycles; with a cycle that has all codes: yes
+n = 20: 27 cycles, 4 of them lack a code (those of Lemma 2)
+one-flip graph, n = 20: 27 cycles; closed classes with 25 cycles; with a cycle that has all codes: yes
+p(x + e_j) = n: n = 4..60
