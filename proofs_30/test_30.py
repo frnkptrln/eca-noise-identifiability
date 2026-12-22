@@ -1,9 +1,10 @@
 """Tests for PROOF_30.md.  Run: python3 -m pytest proofs_30/test_30.py -q   (about 10 s, needs gcc)
 
-The larger runs are in out/ (made by run_all.sh); here the same programs run on smaller rings, and the tables and the displayed words of the document
-are read from it and compared with the rule.
+The larger runs are in out/ (made by run_all.sh); here the same programs run on smaller rings.  Read from the document and compared with the rule or
+with the outputs: the words of the statements, formula (2), the images of blocks and the kinds of blocks in Section 2, the table of T, the rows and the
+values of Section 5, and "42 of 49" in Section 7.
 """
-import itertools, os, re, subprocess, sys
+import csv, itertools, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, 'scripts'))
@@ -101,6 +102,12 @@ def test_lemma_3():
 def test_single_flips():
     for n in range(4, 40):
         rule30.check_single_flips(n)
+    for n in range(3, 14):
+        rule30.check_single_flips_of_all_states(n)
+    w = rule30.W
+    assert {sum(a != b for a, b in zip(w, w[k:] + w[:k])) for k in range(1, 12)} == {4, 6, 8}
+    assert 'but two different rotations of w differ in 4, 6 or 8 cells.' in ' '.join(DOC.split())
+    assert F(w) == w[4:] + w[:4] == w[-8:] + w[:-8] and 'So w becomes its rotation by eight cells' in DOC
 
 
 def test_theorem_1():
@@ -117,6 +124,7 @@ def test_the_older_program(tmp_path):
         m = re.match(r'rule=30 n=(\d+) cycles=(\d+) closed_classes=1 closed_class_0: scc=\d+ size=(\d+) codes=(\d+)$', s)
         got[int(m[1])] = (int(m[2]), int(m[3]), m[4])
     assert sorted(got) == list(range(3, 25)) and {n for n, g in got.items() if g[2] != '01234567'} == {3, 5, 6} and got[24][:2] == (49, 42)
+    assert 'for example 42 of 49 are at n = 24' in DOC
     for n in range(3, 15):
         count, closed, _ = rule30.check_theorem(n, rule30.all_images(n))
         assert (count, closed) == (got[n][0], [got[n][1]])
@@ -127,10 +135,13 @@ def test_the_words_of_the_statements():
     text = ' '.join(DOC.split())
     for words in ('Let n >= 4 be neither of the form 3 * 2^k nor of the form 5 * 2^k with k >= 0. Then every closed class of the one-flip graph G1 contains a cycle whose states contain all eight codes. '
                   'So k_v = 0 for every code v, and k* = 0.',
+                  'Let n = 5 * 2^k with k >= 1. If the orbit of some flip of a state of Q (the cycle of the rotations of (11100)^(n/5)) does not end on Q, then k* = 0.',
+                  'Let n = 3 * 2^k with k >= 2, and let w = (111110000100)^(n/12). If the orbit of e_0 ends neither on {**0**} nor on a cycle of rotations of w, and the orbit of some '
+                  'flip of w does not end on a cycle of rotations of w, then k* = 0.',
                   'Then C = {**0**}, or C consists of an alternating state, or C = Q, or C is one of the four cycles of rotations of w.',
                   'If z is not constant, then p(z) = p(x) or p(z) = p(x)/2. If z = **0**, then x = **0** or x = **1**. If z = **1**, then 3 divides n and x is a rotation of (001)^(n/3).',
-                  'The only preimage of an alternating state is this state itself.', 'or a state of Q with n >= 10, or a rotation of w. Then p(x + e_j) = n for every cell j.'):
-        assert words in text or words.replace('or a state of Q', 'a state of Q') in text, words
+                  'The only preimage of an alternating state is this state itself.', 'Let x be a state with p(x) < n. Then p(x + e_j) = n for every cell j.'):
+        assert words in text, words
 
 
 def test_the_class():
@@ -152,6 +163,7 @@ def test_the_orbits_of_section_5(tmp_path):
     full = lambda n: {name: g[0] for name, g in got[n].items() if g[2] == 'all eight codes'}
     flips = lambda n: {int(name.split('_')[1]): g for name, g in got[n].items() if name != 'e_0'}
     assert {j for j, g in flips(10).items() if g[2] == 'all eight codes' and g[0] == 15} == {0, 2, 3} and all(flips(10)[j][:2] == (5, 5) for j in (1, 4))
+    assert '| 10 | - | for the cells 0, 2 and 3 they end on cycles of length 15 with all eight codes; for the cells 1 and 4 on Q |' in DOC
     spell = lambda v: '{:,}'.format(v).replace(',', ' ')
     for n in (20, 40):
         assert len(flips(n)) == 5 and {g[2] for g in flips(n).values()} == {'all eight codes'}
@@ -177,10 +189,14 @@ def test_the_small_rings():
     assert {n: g[1] for n, g in got.items()} == {3: 2, 4: 0, 5: 1, 6: 1, 7: 0, 8: 0}
     assert got[5][0] == [1, 0, 1, 0, 0, 1, 0, 0] and got[6][0] == [0] + [1] * 7
     assert 'k* = 2 at n = 3, and k* = 1 at n = 5 and at n = 6.' in DOC
+    assert 'and k_v = 1 for the codes 000, 010 and 101 that do not occur on it' in DOC and [v for v in range(8) if got[5][0][v]] == [0, 2, 5]
+    with open(os.path.join(HERE, '..', 'data', 'fw_sweep.csv'), encoding='utf-8') as fh:
+        old = {int(r['n']): int(r['kstar']) for r in csv.DictReader(fh) if r['rule'] == '30'}
+    assert old == {n: int(n in (5, 6)) for n in range(4, 21)}                        # the source for n <= 20 that the second paragraph names
 
 
 def test_output_files():
     a = read('out', 'rule30.txt')
     assert [int(n) for n in re.findall(r'^n = (\d+): \d+ cycles, \d+ of them lack a code \(those of Lemma 2\)', a, flags=re.M)] == list(range(3, 21))
     assert [int(n) for n in re.findall(r'^one-flip graph, n = (\d+):', a, flags=re.M)] == list(range(3, 21))
-    assert '(1), (2): all states, n = 3..14' in a and 'p(x + e_j) = n: n = 4..60' in a
+    assert '(1), (2): all states, n = 3..14' in a and 'p(x) < n implies p(x + e_j) = n: all states, n = 3..16' in a and 'p(x + e_j) = n for the states of Lemma 2: n = 4..60' in a

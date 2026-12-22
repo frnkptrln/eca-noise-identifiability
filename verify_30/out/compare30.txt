@@ -1,0 +1,22 @@
+graph30.txt: n = 3..26; one closed class for every n: True; k* = 0 (all codes on the closed class) for all n but [3, 5, 6]; a cycle with all eight codes in it for all n but [3, 5, 6]
+special cycles in the closed class: {0} for n = [3, 4, 6, 7, 9, 12, 14, 24] ; others that lack a code: n (number) = [(4, 2), (5, 1), (10, 1), (12, 2), (15, 1), (20, 3)]
+rule30.txt: cycles and cycles that lack a code n = 3..20, closed classes n = 3..20, numbers of preimages n = 3..14: agree
+the circuits of the finite graphs of Lemma 2 agree for all eight codes: ['0', '1', '01', '001', '00001', '00111', '000010011111']
+g1_30.txt: cycles, closed classes, size and codes agree for n = 3..24
+data/fw_sweep.csv has rule 30 for n = 4..20: cycles, selected cycles, gamma_min and k* = 0 or not agree; k* there: {5: 1, 6: 1} and 0 at the other n; rule 30 in data/ring_size/mechanisms.csv: False
+k* from the definitions, n = 3..16: {3: 2, 5: 1, 6: 1} and 0 at the other n; k_v at n = 3, 5, 6: [0, 1, 1, 2, 1, 2, 2, 1] [1, 0, 1, 0, 0, 1, 0, 0] [0, 1, 1, 1, 1, 1, 1, 1] ; direct30.txt agrees for n = 3..8
+rule 86: k_v is that of rule 30 at the corresponding code, n = 3..11
+rule 135: k_v is that of rule 30 at the corresponding code, n = 3..11
+rule 149: k_v is that of rule 30 at the corresponding code, n = 3..11
+orbit30.txt: length, period and codes agree for all 57 orbits with n = [10, 12, 20, 24, 40, 48] ; not in my run: [3, 5, 6]
+  n = 10: different cycles: 3; e_0 on no. 1 (length 15); flips at the cells 0, 1, ...: no. 2 (15), no. 3 (5), no. 2 (15), no. 1 (15), no. 3 (5)
+  n = 12: different cycles: 4; e_0 on no. 1 (length 102); flips at the cells 0, 1, ...: no. 1 (102), no. 2 (102), no. 1 (102), no. 3 (102), no. 1 (102), no. 2 (102), no. 2 (102), no. 1 (102), no. 3 (102), no. 2 (102), no. 3 (102), no. 4 (102)
+  n = 20: different cycles: 3; e_0 on no. 1 (length 3420); flips at the cells 0, 1, ...: no. 1 (3420), no. 2 (6150), no. 3 (6150), no. 2 (6150), no. 2 (6150)
+  n = 24: different cycles: 1; e_0 on no. 1 (length 185040); flips at the cells 0, 1, ...: no. 1 (185040), no. 1 (185040), no. 1 (185040), no. 1 (185040), no. 1 (185040), no. 1 (185040), no. 1 (185040), no. 1 (185040), no. 1 (185040), no. 1 (185040), no. 1 (185040), no. 1 (185040)
+  n = 40: different cycles: 6; e_0 on no. 1 (length 19211080); flips at the cells 0, 1, ...: no. 2 (19211080), no. 3 (19211080), no. 4 (59742), no. 5 (131664120), no. 6 (19211080)
+  n = 48: different cycles: 4; e_0 on no. 1 (length 3035918676); flips at the cells 0, 1, ...: no. 2 (3035918676), no. 3 (3035918676), no. 2 (3035918676), no. 2 (3035918676), no. 4 (185040), no. 1 (3035918676), no. 3 (3035918676), no. 2 (3035918676), no. 2 (3035918676), no. 1 (3035918676), no. 4 (185040), no. 3 (3035918676)
+Section 5: all lengths, numbers of flips and codes in the table are right; n = 10: the cells 0, 2, 3 end on the cycles no. [2, 2, 1]
+Section 5: longest cycles 131664120 and 3035918676, factor 23.06; at this rate 8.6e+14 at n = 80
+Section 7, 42 of 49 at n = 24: right
+flips30.txt: n = 4..32, 108 flips, none ends on an alternating state; on {0}: [(6, '0', 1), (6, '10', 2)] ; on Q: [(5, '0', 1), (10, '11100', 2)] ; on a cycle of w: []
+states30.txt: n = 3..20, 2097144 states, no failure

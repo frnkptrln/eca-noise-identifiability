@@ -1,8 +1,8 @@
 # Rule 30: k* = 0 on every ring whose size is neither 3 * 2^k nor 5 * 2^k
 
-Written on 22 December 2026 by Claude. Branch `rule-30`. Not yet checked by a separate session.
+Written on 22 December 2026 by Claude. Branch `rule-30`. Checked line by line by a separate session that had not written it: `VERIFICATION_30.md`; how its findings were handled is in Section 9.
 
-Rule 30 is not among the open cases of Section 6.2 of `paper/ring_size_paper.tex`: at every n from 8 to 24 its index is 0, so it does not change with n in the range of the study. This document shows by the method of `proofs_45/PROOF_45.md` that this holds for all n >= 4,
+Rule 30 is not among the open cases of Section 6.2 of `paper/ring_size_paper.tex`: at every n from 7 to 24 its index is 0 (for n <= 20 this is also in `data/fw_sweep.csv`), so it is not among the classes for which it depends on n whether k* = 0. This document shows by the method of `proofs_45/PROOF_45.md` that this holds for all n >= 4,
 except n = 5 and n = 6 and, perhaps, ring sizes of the forms 3 * 2^k and 5 * 2^k from 80 on.
 
 Status words: **PROVED** (by hand, no computation is used), **COMPUTED** (range stated), **OPEN**.
@@ -15,7 +15,7 @@ Status words: **PROVED** (by hand, no computation is used), **COMPUTED** (range 
 (c) **PROVED** (given the same). Let n = 3 * 2^k with k >= 2, and let w = (111110000100)^(n/12). If the orbit of e_0 ends neither on {**0**} nor on a cycle of rotations of w, and the orbit of some flip of w does not end on a cycle of rotations of w, then k* = 0.
 (d) **COMPUTED**. k* = 0 at n = 10, 20, 40 and at n = 12, 24, 48, by (b) and (c). k* = 2 at n = 3, and k* = 1 at n = 5 and at n = 6.
 
-The same holds for rules 86, 135 and 149, the mirror image of rule 30, its complement, and the complement of the mirror image, with the mirror images and complements of Q and w.
+The same holds for rules 86, 135 and 149, the mirror image of rule 30, its complement, and the complement of the mirror image, with the mirror images or complements of the states, cycles and codes named in it ({**1**} and **1** + e_0 for rules 135 and 149).
 
 | # | statement | status |
 |---|---|---|
@@ -150,8 +150,11 @@ If z is constant, p = 1 and Phi is T_0 or T_1. The only cycles of T_0 are the fi
 
 ## 4. Proof of Theorem 1
 
-*Single flips.* Let n >= 4 and let x be **0**, an alternating state, a state of Q with n >= 10, or a rotation of w. Then p(x + e_j) = n for every cell j. This is clear for x = **0**. In the other cases suppose y = x + e_j is equal to its rotation y' by p cells, 0 < p < n. Then x and the rotation x' of x by p cells differ exactly in the two cells where e_j and its rotation differ. But two alternating states are equal or differ in n >= 4 cells, two states of Q are equal or
-differ in 2n/5 or 4n/5 cells, at least 4, and two rotations of w are equal or differ in at least n/3 >= 4 cells (4, 6 or 8 in twelve).
+*Single flips.* Let x be a state with p(x) < n. Then p(x + e_j) = n for every cell j. For let p = p(x), suppose that y = x + e_j has the period q < n, and let x' be the rotation of x by q cells. Then x + x' = e_j + e_(j+q) has exactly two ones. But x + x' is not changed by the rotation by p cells, so the number of its ones is a
+multiple of n/p >= 2. So n/p = 2, the two ones are p cells apart, q = p, and x' = x, a contradiction.
+
+For n >= 4 this applies to **0**, to the alternating states, to the states of Q if n >= 10, and to the rotations of w if n >= 24. It also holds for the rotations x of w if n = 12: if x + e_j is equal to its rotation by q cells, 0 < q < 12, then x and its rotation by q cells differ in exactly two cells; but two
+different rotations of w differ in 4, 6 or 8 cells.
 
 *Where such an orbit can end.* Let y be a state with p(y) = n >= 4, and let C' be the cycle on which its orbit ends.
 
@@ -174,7 +177,7 @@ Let n = 3 * 2^k. The cycles of K are {**0**} or consist of rotations of w. By th
 
 (d) See Section 5.
 
-*The other rules.* The mirror image and the complement map cycles to cycles and preserve the Hamming distance and so all resistances. []
+*The other rules.* The mirror image and the complement map cycles to cycles and preserve the Hamming distance and so all resistances; and they map the codes to their mirror images and complements. So k_v goes over to the corresponding code, and k* is the same. []
 
 ## 5. The exceptions
 
@@ -182,7 +185,7 @@ For n = 10, 20 and 40 one orbit is enough by (b), for n = 12, 24 and 48 two are 
 
 | n | orbit of e_0 | orbits of the flips of (11100)^(n/5) or of w |
 |---|---|---|
-| 10 | - | for the cells 0, 2 and 3 they end on a cycle of length 15 with all eight codes; for the cells 1 and 4 on Q |
+| 10 | - | for the cells 0, 2 and 3 they end on cycles of length 15 with all eight codes; for the cells 1 and 4 on Q |
 | 20 | - | all end on cycles of length 3 420 or 6 150 with all eight codes |
 | 40 | - | all end on cycles of length 59 742, 19 211 080 or 131 664 120 with all eight codes |
 | 12 | ends on a cycle of length 102 with all eight codes | all end on cycles of length 102 with all eight codes |
@@ -191,11 +194,11 @@ For n = 10, 20 and 40 one orbit is enough by (b), for n = 12, 24 and 48 two are 
 
 For n = 3, 5 and 6 the values are computed from the definitions with `proofs_open_c/scripts/direct.py` (output `out/direct30.txt`). At n = 3 the zero state is the only cycle; k* = 2. At n = 5 there are two cycles, {**0**} and Q; only Q is selected, and k_v = 1 for the codes 000, 010 and 101 that do not occur on it. At n = 6 the orbit of e_0 returns to **0**; {**0**} is the only selected cycle, and k_v = 1 for all codes other than 000.
 
-For n = 80 and n = 96 the orbits were not computed. From n = 40 to n = 48 the longest cycle found grows by a factor of 23; at this rate an orbit on 80 cells would have more than 10^14 states. This is an extrapolation from two values. The document gives no reason why the orbits should not end on Q or on cycles of rotations of w for some larger n of these forms.
+For n = 80 and n = 96 the orbits were not computed. From n = 40 to n = 48 the longest cycle found grows by a factor of 23; at this rate an orbit on 80 cells would have more than 10^14 states. This is an extrapolation from two values; the growth 2^(0.63 n) of the longest cycle that Wolfram gives (Section 7) leads to about 10^15 at n = 80. The whole orbit is not needed: once an orbit meets a rotation of an earlier state, it is decided where it ends. By the estimate of the verifying session, a rough extrapolation, this takes 10^13 to 4 * 10^13 steps at n = 80. The document gives no reason why the orbits should not end on Q or on cycles of rotations of w for some larger n of these forms.
 
 ## 6. Computations
 
-They test the statements; no proof uses them, except that (d) and the tables of Section 5 are computed. The rule enters by its number, in `orbit30.c` by formula (1), which is compared with the number on 100 000 random states for each n. Files: `scripts/rule30.py`, `scripts/orbit30.c`, `test_30.py`; outputs in `out/`.
+They test the statements; no proof uses them, except that (d), with the table and the values of Section 5, is computed. The rule enters by its number, in `orbit30.c` by formula (1), which is compared with the number on 100 000 random states for each n. Files: `scripts/rule30.py`, `scripts/orbit30.c`, `test_30.py`; outputs in `out/`.
 
 | test | range | file |
 |---|---|---|
@@ -203,7 +206,8 @@ They test the statements; no proof uses them, except that (d) and the tables of 
 | Lemma 2: the cycles in which a code never occurs | all cycles, n = 3..20 | `rule30.txt` |
 | Lemma 2 for all n at once: the finite graphs of the words of length 7 (for 000 and 111: 9, for 101: 13) in whose triangle of images the code does not occur have no closed paths other than simple circles, and these are the words 0, 1, 01, 001, 00001, 00111, 000010011111 and their rotations; of the states made of them those of Lemma 2 are periodic, and the others become constant or a state of Q | - | `rule30.txt` |
 | Lemma 3 and the number of preimages, all states | n = 3..16 | `rule30.txt` |
-| p(x + e_j) = n | n = 4..60 | `rule30.txt` |
+| p(x + e_j) = n, for all states with p(x) < n | n = 3..16 | `rule30.txt` |
+| the same for the states of the cycles of Lemma 2 | n = 4..60 | `rule30.txt` |
 | Theorem 1: the whole one-flip graph | n = 3..20 | `rule30.txt` |
 | the same with an older program, `proofs_open_c/scripts/g1ring.c` | n = 3..24 | `g1_30.txt` |
 | the orbits of Section 5 | n = 3, 5, 6, 10, 12, 20, 24, 40, 48 | `orbit30.txt` |
@@ -215,12 +219,31 @@ They test the statements; no proof uses them, except that (d) and the tables of 
 * Which cycles are selected. It is not always all of them; for example 42 of 49 are at n = 24 (`out/g1_30.txt`).
 * Nothing about the constant a in rho ~ a eps^(k*) log(1/eps).
 * Nothing about the questions that are usually asked about rule 30, the pattern that a single one leaves behind on the infinite line and its middle column.
-* Literature: not searched for this document. The two searches for rule 45 (`proofs_45/PROOF_45.md`, Section 7) named rule 30 as well; what they gave on it is noted there. Nothing is claimed about novelty.
+* Literature: three web searches on 22 December 2026 (""rule 30" cellular automaton finite ring periodic boundary spatial period of preimage doubled cycle structure state transition diagram size N"; ""rule 30" small noise perturbation cycles finite ring stationary distribution random bit flips selected attractor";
+  "Wolfram "Random sequence generation by cellular automata" rule 30 maximal cycle length finite size table evolution to homogeneous state size 6 12"). Only search excerpts were read. By them it is known that most states of a ring have exactly one predecessor under rule 30 and about 1.6956^n of them (the root of z^3 = z^2 + 2) none
+  or two, and that the longest cycle grows roughly like 2^(0.63 n) (Wolfram, *A New Kind of Science*, note on p. 1087); which configurations of the infinite line repeat after a given number of steps (the note on p. 954); how the periods of the diagonals double that a single one leaves behind (Rowland 2006 and others). The number of
+  cycles at one ring size and the effect of vanishing noise on the entropy are in Table 2 of Bagnoli, Baia and Matteuzzi (arXiv:2406.15408, in the references of the paper). No statement like Theorem 1 was found. Nothing is claimed about novelty.
 
 ## 8. Weakest steps (named by the author)
 
 1. The case v = 101 in the proof of Lemma 2: that (5) and (6) hold for every state of the cycle, and the three excluded neighbours.
 2. The case v = 000 there: the step from x to F x that excludes B' = 110.
 3. (9) in Section 4: that an orbit reaches **0** only through **1** and a state of period 3.
+
+## 9. After the verification (22 December 2026)
+
+`VERIFICATION_30.md` found Theorem 1 proved as it stands, no error and no gap, and six points (V1 to V6). All are worked in:
+
+| finding | change |
+|---|---|
+| V1 | Section 5, the row n = 10: "cycles", because the three flips end on two different ones |
+| V2 | the second paragraph: the source of the values for n <= 20 |
+| V3 | Section 0 and the end of Section 4: the states and codes for the three other rules |
+| V4 | Section 7: the literature; three searches were made after the report |
+| V5 | the tests read the row n = 10, the codes at n = 5, "42 of 49", "4, 6 or 8" and the words of Theorem 1(b) and (c); the docstring names what is read |
+| V6 | the header of `orbit30.c`; the first line of Section 6 |
+| remarks | the shorter and more general argument in "Single flips" (Section 4) is the one of the report; the estimate for n = 80 (Section 5) |
+
+The line numbers in the report refer to the version before these changes (commit bbb264d). The changes themselves were not checked again, except by the tests.
 
 Claude

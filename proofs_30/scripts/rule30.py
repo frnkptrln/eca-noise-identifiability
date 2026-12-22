@@ -166,6 +166,12 @@ def check_lemma_3(n, step):
     return [count.count(k) for k in range(4)]
 
 
+def check_single_flips_of_all_states(n):
+    """p(x) < n implies p(x + e_j) = n, for all states."""
+    p = [period(bits(x, n)) for x in range(1 << n)]
+    assert all(p[x] == n or all(p[x ^ 1 << j] == n for j in range(n)) for x in range(1 << n)), n
+
+
 def check_single_flips(n):
     """p(x + e_j) = n for the states x of the cycles of Lemma 2, but for n = 5 and Q."""
     for c in special(n):
@@ -306,6 +312,9 @@ if __name__ == '__main__':
         print(text, flush=True)
         print('one-flip graph, n = %d: %d cycles; closed classes with %s cycles; with a cycle that has all codes: %s' % ((n,) + (lambda r: (
             r[0], ', '.join(map(str, r[1])), ', '.join('yes' if g else 'no' for g in r[2])))(check_theorem(n, step))), flush=True)
+    for n in range(3, 17):
+        check_single_flips_of_all_states(n)
+    print('p(x) < n implies p(x + e_j) = n: all states, n = 3..16')
     for n in range(4, 61):
         check_single_flips(n)
-    print('p(x + e_j) = n: n = 4..60')
+    print('p(x + e_j) = n for the states of Lemma 2: n = 4..60')

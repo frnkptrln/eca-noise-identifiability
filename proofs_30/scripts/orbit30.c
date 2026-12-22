@@ -1,6 +1,6 @@
 /* Orbits under rule 30 on n <= 64 cells of e_0, of the flips of (11100)^(n/5) if 5 | n, and of the flips of (111110000100)^(n/12) if 12 | n:
    steps before the cycle, length and least spatial period of the cycle (Brent), and the codes that occur in its states.
-   Usage: orbit30 n [n ...]        cell i = bit i; the rule enters by its number */
+   Usage: orbit30 n [n ...]        cell i = bit i; the steps use formula (1), which is compared with the rule number on 100 000 random states */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

@@ -1,0 +1,34 @@
+unchanged: 14 passed
+document, case v = 000: 1100 -> 1010: noticed by test_the_words_in_the_proof_of_lemma_2
+document, kinds of blocks: the image of S: noticed by test_the_words_in_the_proof_of_lemma_2
+document, (5): 'a block R or U': NOT NOTICED
+document, (6): length 5 after an R: NOT NOTICED
+document, Section 2: w becomes its rotation by six cells: NOT NOTICED
+document, Lemma 2: three cycles of rotations of w: noticed by test_the_words_of_the_statements
+document, table of T_0: noticed by test_the_table_of_T
+document, the values of T_0 T_1: noticed by test_the_table_of_T
+document, single flips: rotations of w differ in 2, 6 or 8 cells: NOT NOTICED
+document, (10): n = 3 * 2^j for Q: NOT NOTICED
+document, Theorem 1(b): k* = 1: NOT NOTICED
+document, Theorem 1(c): without the condition on w (not proved in the document): NOT NOTICED
+document, Section 5, n = 10: the cells 0, 2 and 4: NOT NOTICED
+document, Section 5, n = 24: another length: noticed by test_the_orbits_of_section_5
+document, Section 5, n = 48: nine and three: noticed by test_the_orbits_of_section_5
+document, Section 5, n = 5: codes 000, 010 and 111: NOT NOTICED
+document, Section 6: graph up to n = 30: NOT NOTICED
+document, Section 6: words of length 11 for 101: NOT NOTICED
+document, Section 7: 41 of 49: NOT NOTICED
+document: rules 86, 135 and 147: noticed by test_the_class
+rule30.py: rule 86: noticed by test_lemma_2, test_one_step, test_the_class, test_the_table_of_T
+rule30.py: Lemma 2 without Q: noticed by test_lemma_2
+rule30.py: Lemma 2 without the cycles of w: noticed by test_lemma_2, test_single_flips
+rule30.py: Lemma 2 for all n with words of length 11 for 101: noticed by test_lemma_2
+rule30.py: Lemma 3(a), the period never changes: noticed by test_lemma_3
+rule30.py: Lemma 3(b), two preimages: noticed by test_lemma_3
+rule30.py: single flips, period n/2: noticed by test_single_flips
+rule30.py: Theorem 1 also at 5 * 2^k: noticed by test_the_older_program, test_theorem_1
+orbit30.c: another formula for F: noticed by test_the_orbits_of_section_5
+output: another length at n = 48: noticed by test_the_orbits_of_section_5
+output: 41 selected cycles at n = 24: noticed by test_the_older_program
+unchanged again: 14 passed ; 31 mutations, 19 noticed, 12 not noticed
+copy equal to the original at the end

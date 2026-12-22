@@ -44,4 +44,5 @@ n = 19: 5 cycles, 1 of them lack a code (those of Lemma 2)
 one-flip graph, n = 19: 5 cycles; closed classes with 3 cycles; with a cycle that has all codes: yes
 n = 20: 27 cycles, 4 of them lack a code (those of Lemma 2)
 one-flip graph, n = 20: 27 cycles; closed classes with 25 cycles; with a cycle that has all codes: yes
-p(x + e_j) = n: n = 4..60
+p(x) < n implies p(x + e_j) = n: all states, n = 3..16
+p(x + e_j) = n for the states of Lemma 2: n = 4..60

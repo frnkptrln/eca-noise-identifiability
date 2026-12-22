@@ -1,0 +1,19 @@
+(A) v = 000: d = 3 (words of 9 cells): circuits ['00111', '01']; on a cycle of F that avoids v: ['00111', '01']
+(A) v = 001: d = 1 (words of 5 cells): circuits ['0', '01', '1']; on a cycle of F that avoids v: ['0', '01']
+(A) v = 010: d = 2 (words of 7 cells): circuits ['0', '00111', '1']; on a cycle of F that avoids v: ['0', '00111']
+(A) v = 011: d = 1 (words of 5 cells): circuits ['0', '001', '01', '1']; on a cycle of F that avoids v: ['0', '01']
+(A) v = 100: d = 1 (words of 5 cells): circuits ['0', '01', '1']; on a cycle of F that avoids v: ['0', '01']
+(A) v = 101: d = 5 (words of 13 cells): circuits ['0', '00001', '000010011111', '001', '00111', '1']; on a cycle of F that avoids v: ['0', '000010011111', '00111']
+(A) v = 110: d = 1 (words of 5 cells): circuits ['0', '001', '01', '1']; on a cycle of F that avoids v: ['0', '01']
+(A) v = 111: d = 3 (words of 9 cells): circuits ['0', '01']; on a cycle of F that avoids v: ['0', '01']
+(A) so for every n >= 3 a cycle that lacks a code is {0}, an alternating state, Q or a cycle of rotations of w; and w lacks 101 only
+(B) products with the factor T_1 T_0: 34 different maps; longest cycle of any of them 2
+(B) cycles of T_0: 00, 11 ; cycles of T_1: 00->10->01
+(B) T_1 T_0: 10 01 01 01 | T_0 T_1: 11 00 10 10 ; cycles of T_0 T_1: 10
+(C) table row T_0: 00 10 11 11 ok
+(C) table row T_1: 10 00 01 01 ok
+(C) the two products in the text: ok
+(C) images of blocks in the text: 10 -> 10, 110 -> 100, 100 -> 111, 1100 -> 1011, 11100 -> 10011, 11100 -> 10011, 100 -> 111, 100 -> 111, 1100 -> 1011, 110 -> 100 ; general ones: 1^a 00 -> 1 0^(a-1) 11; 1^a 0^b -> 1 0^(a-1) 1 0^(b-2) 1; 1 0^b -> 1 1 0^(b-2) 1; 1 1 0^b -> 1 0 1 0^(b-2) 1 (200 cases), 1^a 0 -> 1 0^a: ok
+(C) the four kinds P, U, R, S and their images: ok
+(C) mirror image 86, complement 135, complement of the mirror image 149: ok
+(C) formula (1): ok
