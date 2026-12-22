@@ -6,8 +6,9 @@ Exact computation (no sampling, no seeds) of how well the rule of an elementary 
 automaton on a ring of 12 cells can be identified from a trajectory when the dynamics is
 corrupted by independent bit flips with probability ε per cell and step.
 
-* `paper/ring_size_paper.pdf` — the ring-size paper (version 3, 22 December 2026; its own record: https://doi.org/10.5281/zenodo.24482169): for which ring sizes small noise selects cycles that leave part of the rule table unused, proved for rules 154, 43, 142, 94 and 26, with further results for rules 35, 22, 94 and 122 whose full proofs are in the next folders
+* `paper/ring_size_paper.pdf` — the ring-size paper (version 3, 22 December 2026; its own record: https://doi.org/10.5281/zenodo.24482169): for which ring sizes small noise selects cycles that leave part of the rule table unused, proved for rules 154, 43, 142, 94 and 26, with further results for rules 35, 22, 94, 122 and 73 whose full proofs are in the next folders
 * `proofs_26_all/` — the proof document of 21 and 22 December 2026 for rule 26: the cycles that contain 111, and k* for every ring size, with scripts, tests and outputs; verified in `VERIFICATION_26_all.md`
+* `proofs_73/` — the proof document of 22 December 2026 for rule 73: k* = 0 on every ring of at least ten cells, with scripts, tests and outputs; verified in `VERIFICATION_73.md`
 * `proofs_open_35_22/`, `proofs_open_94_122/`, `proofs_open_c/` — the proof documents of 8 and 15 December 2026 for Section 6.3 of the paper and for rule 94 on three and four cells, and the computations up to 30 cells, with scripts and outputs; verified in `VERIFICATION_open_35_22.md`, `VERIFICATION_open_94_122.md` and `VERIFICATION_open_c.md`
 * `lean/` — Lean 4 proofs of the general theorem of the paper (Theorem 2.8) and of its results for rules 154, 43 and 142; `lean/README.md` lists the statements, the differences from the paper and what is not formalized
 * `report_boundaries.md` — the same question on a row with walls instead of a ring (version 0.6): computed for rows up to 20 cells, proved for the additive rules 60, 90 and 150
@@ -60,6 +61,11 @@ Rule 26 is less simple. If the number of cells is a power of two, the noise sele
 rule 154. For every other number only one table entry can stay unused, the one for three neighbouring cells that are
 all 1, and whether it is used depends on remainders of the number of cells: it is used, for example, whenever the
 number leaves the remainder 2 on division by 3.
+
+For rule 73 the number of cells matters only on small rings: from ten cells on the selected loops always use the whole
+table. Under this rule two neighbouring ones between two zeros never change. Such pairs are walls, and the cells on one
+side of a wall do not notice what happens on the other. Single errors build walls and shift them, until only a few loops
+are left that can all be reached from each other by single errors, and these loops and the ones next to them use every entry.
 
 This section is a summary without formulas. The statements, their ranges and their proofs are in the paper.
 
@@ -168,9 +174,10 @@ The changes made to the report after the verification were not verified in turn.
 Version 0.7 contains version 3 of the ring-size paper, the proof documents and computations for its new parts, and
 Lean proofs of a part of it. The note is unchanged.
 
-* `paper/ring_size_paper.pdf` (45 pages) — new since version 2 of the paper: k* for rule 94 at every n ≥ 3 (k* = 1 if 3 divides n or n = 4, and k* = 0 otherwise), with full proofs for three and four cells; k* for rule 26 at every n ≥ 3 (Section 5.2: k* = 2 if n is a power of 4; k* = 0 if n is not a power of two and lies in a union of residue classes, 2 mod 3, 2 and 11 mod 20, 37 mod 72 and further ones; k* = 1 otherwise), with full proofs; Section 6.3 with statements and outlines of proofs: rule 35 and the rules of its class (k* = 1 if 3 divides n, and k* = 0 otherwise, for every n ≥ 3), rule 122 (k* ≤ 1 for every n ≥ 3, and k* = 1 for every odd n), partial results for rule 22, and for rule 94 the number of cycles without 101 in the closed class; computed values up to 30 cells for the classes that are still open, listed in Section 6.2 with the conjectures named as such. `paper/TRACE.md`, Parts H to J, lists every change. Not peer reviewed
+* `paper/ring_size_paper.pdf` (46 pages) — new since version 2 of the paper: k* for rule 94 at every n ≥ 3 (k* = 1 if 3 divides n or n = 4, and k* = 0 otherwise), with full proofs for three and four cells; k* for rule 26 at every n ≥ 3 (Section 5.2: k* = 2 if n is a power of 4; k* = 0 if n is not a power of two and lies in a union of residue classes, 2 mod 3, 2 and 11 mod 20, 37 mod 72 and further ones; k* = 1 otherwise), with full proofs; Section 6.3 with statements and outlines of proofs: rule 35 and the rules of its class (k* = 1 if 3 divides n, and k* = 0 otherwise, for every n ≥ 3), rule 122 (k* ≤ 1 for every n ≥ 3, and k* = 1 for every odd n), rules 73 and 109 (k* = 0 for every n ≥ 10), partial results for rule 22, and for rule 94 the number of cycles without 101 in the closed class; computed values up to 30 cells for the classes that are still open, listed in Section 6.2 with the conjectures named as such. `paper/TRACE.md`, Parts H to K, lists every change. Not peer reviewed
 * `proofs_26_all/` — the proof document for Section 5.2 (rule 26), with scripts, tests and outputs; `VERIFICATION_26_all.md` with `verify_26_all/` — its verification by a separate session with own code
-* `proofs_open_35_22/`, `proofs_open_94_122/`, `proofs_open_c/` — the full proofs for Section 6.3 and for rule 94 on three and four cells, with scripts and outputs; `VERIFICATION_open_35_22.md`, `VERIFICATION_open_94_122.md`, `VERIFICATION_open_c.md` with `verify_open_35_22/`, `verify_open_94_122/`, `verify_open_c/` — their verification by separate sessions with own code
+* `proofs_73/` — the full proof for rule 73 in Section 6.3, with scripts, tests and outputs; `VERIFICATION_73.md` with `verify_73/` — its verification by a separate session with own code
+* `proofs_open_35_22/`, `proofs_open_94_122/`, `proofs_open_c/` — the other full proofs for Section 6.3 and for rule 94 on three and four cells, with scripts and outputs; `VERIFICATION_open_35_22.md`, `VERIFICATION_open_94_122.md`, `VERIFICATION_open_c.md` with `verify_open_35_22/`, `verify_open_94_122/`, `verify_open_c/` — their verification by separate sessions with own code
 * `lean/` — Lean 4 with Mathlib: the lemmas of Section 2 and Theorem 2.8, all results for rule 154 (Section 3.1) and all numbered statements for rules 43 and 142 (Section 3.2) of the paper, some of them in a weaker or a different form (`lean/README.md` lists every difference). Not formalized: the link from k* to the noisy chain (Proposition 2.1), rules 94 and 26, Section 6.3, and every computed value. `VERIFICATION_lean_theorem_a.md`, `VERIFICATION_lean_rule154.md`, `VERIFICATION_lean_rule154_full.md`, `VERIFICATION_lean_43_142.md` — the Lean statements compared with the paper by separate sessions
 * `VERIFICATION_paper_update.md` — reading of the first form of Section 6.3 (14 December 2026); `VERIFICATION_paper_v3.md` — check of version 3 of the paper
 
@@ -212,6 +219,6 @@ session as commits and worked the findings of the verification into the report; 
 
 Version 0.7 (25 November to 22 December 2026) was produced in the same way: the proof documents of 8 and 15 December
 in three sessions and the text of version 3 of the paper in two further ones, each checked by a separate session that
-had not written it. The proof document for rule 26 of 21 and 22 December and Section 5.2 of the paper were written by Claude in the conversation
-named above and checked by a separate session that had not written them. The Lean files were written by two sessions and by Claude in the conversation named above;
+had not written it. The proof documents for rule 26 (21 and 22 December) and rule 73 (22 December), Section 5.2 of the paper and its paragraph on rule 73 were
+written by Claude in the conversation named above and checked by separate sessions that had not written them. The Lean files were written by two sessions and by Claude in the conversation named above;
 separate sessions compared their statements with the paper (four reports). The paper has its own statement with the detail.

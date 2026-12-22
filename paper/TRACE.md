@@ -866,4 +866,40 @@ R15 to R17 concern S26 (its Section 12). Of the remarks in Section 13 of the rep
 
 Build: 45 pages (39 in the state of Part I), no overfull line, no undefined reference. `test_paper.py`: 29 passed.
 
+## Part K. Rule 73 (22 December 2026)
+
+Written by Claude, the reader outside the sessions, who also found the proof (in the night to 22 December 2026, after Part J). Source: S73 =
+`proofs_73/PROOF_73.md`, in the form that it has after its verification. Verification: V73 = `VERIFICATION_73.md`, by a separate session that had not written the proof.
+
+**Numbers of the statements.** No statement moved. New are 6.11 and 6.12 at the end of Section 6.3. (In Part I these two numbers belonged to statements on rule 26 that
+Part J replaced; they are in no archived version.)
+
+| no. | label | source | tag | verification | changes |
+|---|---|---|---|---|---|
+| Theorem 6.11 | `73:thm:main` | S73, formula (4) for (a), Theorem 1 for (b) | PROVED | V73 | "wall" is defined before the theorem; (b) adds S = K and gamma_min = m - 1 from Theorem 2.8 |
+| Corollary 6.12 | `73:cor:class` | S73, the sentence after Theorem 1 | PROVED | V73 | as a corollary |
+
+Sentences that are not numbered statements:
+
+* Abstract: rule 73 in the sentence on rule 35; "this proof is" -> "these two proofs are".
+* Introduction: "a sixth class" -> "two further classes", "for one of them from n = 10 on"; one sentence in "Results"; one clause in "What was known" (Wolfram's book, pp. 699, 954); the
+  report V73 in "Status of the proofs"; "Parts H to K".
+* Section 6.1: what Wolfram's book says about rule 73 (p. 699 and the notes on pp. 885 and 954, read on the web pages of the book on 22 December 2026; the note on p. 954 is among those read
+  before, see Part B); item (vi) of "What was not found"; the three searches for rule 73.
+* Section 6.2: class 73 moved from the open classes to the settled ones ("three" -> "four"); the conjecture is gone.
+* Section 6.3, opening: rule 73; "Except for rule 73, they record no search of the literature".
+* Section 6.3, the outline: S73, Section 2 (formulas (1a) to (4)), Lemmas 2 to 4, Proposition 5 with 6.1 to 6.6, Section 7. The numbers of steps are those of S73: "at most two" is Lemma 8(a), "at most
+  five" Lemma 8(b) for odd M, "at most eight" the end of 6.6, "n/2 steps or more" formula (10).
+* Statement on the use of AI: one paragraph; "Code and data"; the note of the entry `Wolfram2002` in `refs.bib`.
+
+Numbers. No new macro; `KposSeventyThree` is now used for the range of the study.
+
+`test_paper.py`: one new test, `test_rule_73`: the words of 6.11 and 6.12; walls on all states, one closed class with all codes that contains every cycle with at most one window of more than one cell, and an
+edge from {**0**, **1**}, all n = 10..13 (walls n = 3..13); the verified graphs, n = 10..30; the numbers of steps in the outline on all states for n = 8, 10, 14, 16, 18, and for n = 36, 60, 84, 108, 132
+from the output of S73. Changed: the lists of the settled and the open classes, the claims of the abstract and the introduction, the words of Section 6.2.
+
+Dated notes were added to `proofs_open_c/README.md`, `proofs_open_c/COMPUTED_22_37_45_73.md` and `report_ring_size.md` (with its template).
+
+Build: 46 pages (45 before), no overfull line, no undefined reference.
+
 Claude

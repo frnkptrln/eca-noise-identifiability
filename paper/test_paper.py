@@ -19,7 +19,7 @@ What "every number" means here.  The text of ring_size_paper.tex contains three 
 
 The values up to 30 cells (Section 6.2) enter through make_numbers.py from the output files of proofs_open_c/.  Here they
 are recomputed from other files, those of the verification (verify_open_c/out/), whose code is separate.
-The numbered statements that are new in version 3 (3.45 to 3.47, 5.10 to 5.16 with B.8 to B.10, 6.6(c), (d), 6.10) are
+The numbered statements that are new in version 3 (3.45 to 3.47, 5.10 to 5.16 with B.8 to B.10, 6.6(c), (d), 6.10 to 6.12) are
 tested on small rings with the code of section 7 of this file, written from the definitions of Section 2 of the paper,
 and against the same files.  These are tests, not proofs.
 """
@@ -445,9 +445,9 @@ def test_other_classes_are_those_of_the_data_file():
     assert r"\NumOtherSwitching{}" in par and not re.search(r"\b(five|six|seven|eight|nine)\b", par)
     # the settled classes and the open ones, as the section says
     settled, still_open = par.split("The others are open, wholly or in part.")
-    assert re.findall(r"Class (\d+):", settled) == ["35", "60", "90"]
-    assert "For three of them it is settled at which $n$ the index is $0$." in settled
-    assert re.findall(r"Class (\d+):", still_open) == ["22", "37", "45", "73", "122"]
+    assert re.findall(r"Class (\d+):", settled) == ["35", "60", "90", "73"]
+    assert "For four of them it is settled at which $n$ the index is $0$." in settled
+    assert re.findall(r"Class (\d+):", still_open) == ["22", "37", "45", "122"]
     # every class of the paragraph has its computed values through a macro of its own
     for word in ("ThirtyFive", "ThirtySeven", "FortyFive", "SeventyThree", "OneTwentyTwo", "TwentyTwo", "Sixty",
                  "Ninety"):
@@ -480,8 +480,9 @@ def test_ranges_of_the_reader_checks():
 ALLOWED = {
     # rule numbers
     "18", "22", "26", "35", "37", "43", "45", "60", "73", "90", "94", "122", "142", "154", "184", "226",
-    # the other rules of class 35 (Corollary 6.2; test_rules_conjugate_to_rule_35 recomputes them from rule 35)
-    "49", "59", "115",
+    # the other rules of class 35 (Corollary 6.2; test_rules_conjugate_to_rule_35 recomputes them from rule 35) and the other rule of
+    # class 73 (Corollary 6.12; test_rule_73)
+    "49", "59", "115", "109",
     # ring sizes and constants in statements, proofs and captions (12, 16, 24, 31, 42: the simulated rings of the figures;
     # 12, 14, 16, 17, 18, 20 also: ring sizes quoted from reader_checks/README.md in the statement on the use of AI,
     # which test_ranges_of_the_reader_checks compares with that file; 11, 20, 72, 137, 272 and 65 792: the moduli and
@@ -489,6 +490,8 @@ ALLOWED = {
     "10", "11", "12", "14", "16", "17", "20", "24", "31", "42", "64", "72", "137", "272", "65", "792",
     # the code 111 in the title of Section 5.2, as the bookmark of the PDF has it
     "111",
+    # rule 73: the bound n >= 36 in the outline (test_rule_73)
+    "36",
     # the simulated run that Aguiar and Severino report (Section 6.1): 100 cells, period 200; Complex Systems 24 (2015)
     "100", "200", "2015",
     # bibliographic: pages, sections, statement and equation numbers of references, volumes (24: also the volume of
@@ -517,7 +520,7 @@ QUOTED_PHRASES = {
 # The dates up to 24 November 2026 are those of version 2 (git log, headers of the reports, literature_addendum.md).
 # For the later ones: a document that carries the date, and the words with which it does.
 DATES = {
-    "22 December 2026": (1, "paper/TRACE.md", "Part I. Version 3 (22 December 2026)"),            # this version
+    "22 December 2026": (2, "paper/TRACE.md", "Part I. Version 3 (22 December 2026)"),            # this version; the searches for rule 73
     "24 November 2026": (3, "literature_addendum.md", "## Update of 24 November 2026"),
     "20 November 2026": (3, "literature_addendum.md", "## Update of 20 November 2026"),
     "21 December 2026": (2, "VERIFICATION_paper_v3.md", "in the state of 21 December 2026, 22:08 CET"),
@@ -1117,7 +1120,7 @@ def test_rule_26_in_words():
             r"For the other $n$ every cycle that does not contain $\code{111}$ is noise-selected, and $\kst=0$ iff some cycle that contains "
             r"$\code{111}$ is noise-selected as well",
             r"long domains that all have the same length $2^b+1$, and the short domains move through the long ones",
-            r"version~2 had it for $n=2^k$ with $k=2$, $k=4$ and odd $k$", r"Parts~H to~J of \texttt{paper/TRACE.md}",
+            r"version~2 had it for $n=2^k$ with $k=2$, $k=4$ and odd $k$", r"Parts~H to~K of \texttt{paper/TRACE.md}",
             r"the question which of the cycles that contain $\code{111}$ belong to it",
             # Section 4
             r"is entered by one flip from a cycle that does not contain it has one or two short domains",
@@ -1129,9 +1132,9 @@ def test_rule_26_in_words():
             r"$k_v$ was computed for $3\le n\le\WDefTop$ and all codes",
             r"some of their orbits end on a cycle that contains $\code{111}$ exactly if $n\in W$",
             # Section 6
-            r"(vi)~for any of the five rules, which cycles small noise selects as a function of $n$",
+            r"(vi)~for any of the five rules and for rule 73, which cycles small noise selects as a function of $n$",
             r"It is not determined which of the cycles that contain $\code{111}$ lie in the closed class if $n\in W$ is not a power of two",
-            r"This subsection states further results on rules 35, 22, 94 and 122"):
+            r"This subsection states further results on rules 35, 22, 94, 122 and 73"):
         assert words in text, words
     # "At n = 22 there are cycles with ..."
     assert (r"At $n=22$ there are cycles with $a=1$, $\ell=4$ and $p=2$, that is, with $\chi=6$, four long domains, of length $5$, and "
@@ -1155,6 +1158,68 @@ def test_rule_26_in_words():
             (r"two places in the proof of Theorem~\ref{26:thm:waves} where a reason of one line was missing",
              "**GAP: two, both in the proof of Theorem 4, each closed by one line**")):
         assert in_paper in text and in_report in report, in_paper
+
+
+def test_rule_73():
+    """Theorem 6.11 and Corollary 6.12: walls on all states, the closed class and its codes from the one-flip graph for n <= 13 and from the
+    verified graphs of 15 December up to n = 30; and what the outline says about the states without two neighbouring walls."""
+    _says("73:thm:main", r"on a ring of $n\ge3$ cells", r"Every wall of a non-constant state $x$ is a wall of $Fx$, on the same cells. "
+          r"Hence all states of a cycle have the same walls",
+          r"If $n\ge10$, then $\Gone$ has a unique closed class $K$, and the states of the cycles in $K$ jointly contain all eight codes. "
+          r"Hence $\Sel=K$, $\gmin=m-1$, and $k_v=0$ for every code $v$", r"Consequently, $\kst=0$ for every $n\ge10$")
+    _says("73:cor:class", r"[rule 109]", r"Theorem~\ref{73:thm:main}(b) and its consequence hold for rule 109 as well")
+    text = " ".join(_body().split())
+    f = lambda a, b, c: 73 >> (4 * a + 2 * b + c) & 1
+    assert r"Rule 73 has $f(a,b,c)=1$ exactly for $abc\in\{\code{000},\code{011},\code{110}\}$" in text
+    assert [v for v in range(8) if 73 >> v & 1] == [0, 3, 6]
+    number = lambda g: sum(g(a, b, c) << (4 * a + 2 * b + c) for a in (0, 1) for b in (0, 1) for c in (0, 1))
+    assert number(lambda a, b, c: f(c, b, a)) == 73 and number(lambda a, b, c: 1 - f(1 - a, 1 - b, 1 - c)) == 109
+
+    def walls(x, n):
+        c = [x >> i & 1 for i in range(n)]
+        return {i for i in range(n) if (c[i - 1], c[i], c[(i + 1) % n], c[(i + 2) % n]) == (0, 1, 1, 0)}
+    for n in range(3, 14):
+        F = _step(73, n)
+        full = (1 << n) - 1
+        assert F[0] == full and F[full] == 0 and all(F[x] != full for x in range(1, full))
+        assert all(walls(x, n) <= walls(F[x], n) for x in range(1, full))
+        if n >= 10:
+            cycles, ends = _cycles(F)
+            closed = _closed_classes(_one_flip_graph(cycles, ends, n))
+            assert len(closed) == 1
+            K = next(iter(closed))
+            assert set().union(*(_codes(x, n) for c in K for x in cycles[c])) == set(range(8))
+            for c, C in enumerate(cycles):                      # the cycles with at most one window of more than one cell lie in K
+                w = sorted(walls(C[0], n))
+                gaps = [(b - a - 1) % n + 1 - 2 for a, b in zip(w, w[1:] + w[:1])]
+                if w and max(gaps) <= 3 and sum(g > 1 for g in gaps) <= 1:
+                    assert c in K
+            seed = {ends[1], ends[full - 1]}                    # an edge from {0, 1}
+            assert seed != {ends[0]}
+    assert all(_covers(73, n) and len(_verified(73, n)["closed"]) == 1 for n in range(10, 31))
+    # the outline: how far from 0 a state is that has only runs of odd length and whose orbit reaches 0
+    for words in (r"does so in at most two steps if $3\ndiv n$ and in at most five if $n\equiv6\pmod{12}$",
+                  r"if $n\equiv12\pmod{24}$ and $n\ge36$, one with the mirror symmetry of $e_0$ does so in at most eight",
+                  r"But the orbit of $e_0$ could reach $\zero$ only after $n/2$ steps or more"):
+        assert words in text, words
+    for n in (8, 10, 14, 16, 18):
+        steps = {0: 0}
+
+        def odd(x):
+            c = [x >> i & 1 for i in range(n)]
+            b = [i for i in range(n) if c[i] != c[i - 1]]
+            return bool(b) and all((q - p) % 2 for p, q in zip(b, b[1:] + [b[0] + n]))
+        states, images = {x for x in range(1, (1 << n) - 1) if odd(x)}, {}
+        for x in states:
+            images.setdefault(_image(73, x, n), []).append(x)
+        level = [0]
+        while level:
+            level = [x for y in level for x in images.get(y, []) if x not in steps]
+            steps.update(dict.fromkeys(level, len(steps) and max(steps.values()) + 1))
+        assert max(steps.values()) == (5 if n % 12 == 6 else 2) and 1 not in steps, n
+    tree = _source("proofs_73/out/tree73.txt")
+    assert re.findall(r"n=(\d+) symmetric odd states by depth: [\d ]+; largest depth (\d+); e_0 has a depth: no", tree) == [
+        (str(n), "8") for n in (36, 60, 84, 108, 132)]
 
 
 def _between(start, end):
@@ -1181,6 +1246,8 @@ def test_results_in_the_abstract_and_the_introduction():
          r"For rule 94, $\kst=1$ if $3\mid n$ or $n=4$, and $\kst=0$ otherwise, for every $n\ge3$"),
         (35, 3, lambda n: int(n % 3 == 0), r"For rule 35, $\kst=1$ if $3$ divides $n$ and $\kst=0$ otherwise ($n\ge3$)",
          r"For rule 35, $\kst=1$ if $3\mid n$ and $\kst=0$ otherwise, for every $n\ge3$"),
+        (73, 10, lambda n: 0, r"and for rule 73, $\kst=0$ for every $n\ge10$",
+         r"For rules 73 and 109, which form a class, $\kst=0$ for every $n\ge10$"),
         (122, 3, lambda n: 1 if n % 2 else None, "",
          r"For rule 122, $\kst\le1$ for every $n\ge3$, and $\kst=1$ for every odd $n$"),
         (26, 3, _kstar_26,
@@ -1210,8 +1277,9 @@ def test_section_on_open_cases():
              covers(37) == {n for n in range(8, top + 1) if n % 6 in (0, 5)} and _covers(37, 7)),         # false at n = 7
             (r"Conjecture: $\kst=0$ for every even $n\ge10$.",
              set(range(10, top + 1, 2)) <= covers(45) and 8 not in covers(45)),
-            (r"Conjecture: $\kst=0$ for every $n\ge10$.",
-             set(range(10, top + 1)) <= covers(73) and 9 not in covers(73)),
+            (r"Class 73: $\kst=0$ for every $n\ge10$ (Theorem~\ref{73:thm:main} and Corollary~\ref{73:cor:class}); in the range of the study, "
+             r"$\kst\ge1$ at $n=\KposSeventyThree$ only",
+             set(range(10, top + 1)) <= covers(73) and set(range(8, 23)) - covers(73) == {int(_macros()["KposSeventyThree"])}),
             (r"for rule 122 itself, $\kst=1$ for every odd $n\ge3$, and $\kst$ is $0$ or $1$ for every even $n\ge4$",
              all(not _covers(122, n) for n in range(3, top + 1, 2))),
             (r"at $n=3$ the zero state is the only cycle; at $n={}$\ZeroOnlyOneTwentyTwo{} it is computed that there is no other "
@@ -1224,7 +1292,7 @@ def test_section_on_open_cases():
              r"(Proposition~\ref{22:prop:seed}(c), (d))",
              all(_orbit_reaches_zero(22, n) == (n & (n - 1) == 0) for n in range(4, 41, 4))),
             (r"Where it was computed, this graph has exactly one closed class",
-             all(len(_verified(r, n)["closed"]) == 1 for r in (22, 37, 45, 73, 122) for n in range(8, top + 1)
+             all(len(_verified(r, n)["closed"]) == 1 for r in (22, 37, 45, 122) for n in range(8, top + 1)
                  if _verified(r, n))),
             (r"Class 35: $\kst=1$ if $3\mid n$ and $\kst=0$ otherwise, for every $n\ge3$", True),
             (r"Class 60: $\kst\ge1$ iff $n$ is a power of two, for every $n\ge4$", True)):       # values: _kstar, above
