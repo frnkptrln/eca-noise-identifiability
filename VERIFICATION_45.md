@@ -179,3 +179,92 @@ With `proposals.diff` (Q1, Q7) all programs and tests pass, `rule45.txt` stays t
 `graph45.c`, `kv45.c` and `kv_small.py` are built on my programs for rules 26 and 73. All files of `out/` are from one run of `run_verify.sh`, except `graph45_full.txt`, which was added to it afterwards and written by a separate run.
 
 Claude
+
+## 9. The paragraphs in the paper
+
+22 December 2026, 03:48 to 03:57 CET by `date`. The same session as above, which has also written `VERIFICATION_73.md`. Read in the worktree of branch `rule-73-paper`, HEAD b1fc09c: `paper/ring_size_paper.tex` (sha256 8cd3a711f9618028; line numbers below refer to it),
+`paper/ring_size_paper.pdf` (70598bfc42b0aaa1), `paper/test_paper.py` (e820ae837d3cf73e), `proofs_73/PROOF_73.md` (eb24d9016f7f166f), `proofs_45/PROOF_45.md` (b65d5b46ddd5d193).
+
+**Verdict.**
+
+* **Theorem 6.11, Corollary 6.12, Theorem 6.15 and Corollary 6.16 say what the two documents prove**, with the same or stronger hypotheses. Nothing is claimed that does not follow from the documents and from Theorem 2.8 of the paper.
+* The outline for rule 45 is right in every sentence. The outline for rule 73 has **one false sentence (P1)**: the bound of eight steps holds only for some of the states that it speaks of. The document is right there, so the proof is not touched. Three more sentences of this outline are inexact (P2 to P4).
+* Findings P1 to P10: ERROR 1 (P1); GAP none; IMPRECISION 7 (P2 to P8); WORDING 2 (P9, P10).
+
+### 9.1 The theorems and corollaries
+
+| clause | in the document | |
+|---|---|---|
+| 6.11(a), n >= 3 | (4) in Section 2, n >= 3 | the same |
+| 6.11(b), n >= 10: unique closed class K, all eight codes on it, Sel = K, k_v = 0, k* = 0 | Theorem 1, Section 7 | the same |
+| 6.11(b): gamma_min = m - 1 | not in the document | the second sentence of Theorem 2.8, which the outline cites; computed from the definitions for n = 10..16 (`verify_73/out/kv73.txt`, `kv73_n16.txt`) |
+| 6.12 | Section 0 | the same; part (a) is rightly left out, because the walls of rule 109 are runs of two zeros |
+| 6.15(a), n >= 4 | Lemma 3(a), n >= 3 | weaker, so proved |
+| 6.15(b): no other cycle lacks a code; three fixed points and one cycle | Lemma 2 and the lines before it, n >= 3 | the same |
+| 6.15(b): the named cycles do lack codes | not said in Lemma 2 | clear: {**0**, **1**} has 000 and 111 only, (001)^(n/3) has 001, 010, 100, and (011)^(n/3) has 011, 101, 110 |
+| 6.15(b), last sentence | Lemma 3(b) | the same |
+| 6.15(c) | Theorem 1(a) | the same |
+| 6.15(d) | Theorem 1(b) | the same, and rightly in one direction only (Q2) |
+| 6.16 | Section 0 and the end of Section 4 | the same |
+
+### 9.2 Findings
+
+**P1. ERROR** (outline for rule 73; the proof in the document is not touched). Lines 2398-2399: "if n = 12 (mod 24) and n >= 36, one with the mirror symmetry of e_0 does so in at most eight". This is false for some states that i -> -i fixes, namely with the cell 0 in the class of the zeros. By hand, n = 36:
+000000010111011100000111011101000000 is fixed by i -> -i, all its runs are odd, and it reaches **0** after 12 steps (alternating after 11). The document speaks of the orbit of e_0, whose runs of ones begin and end on the parity class of the cell 0 (this is S7 of `VERIFICATION_73.md` again; line 321 of the document has the condition now).
+*Proposed:* "one that is fixed by the reflection i -> -i and whose runs of ones begin and end on even cells, like the states on the orbit of e_0, does so in at most eight". In this form it is true for every such n (`verify_73/out/sym73.txt`, Part D). `test_rule_73` cannot see the mistake: it reads `tree73.txt`, which has only the states with the cell 0 in the base class.
+
+**P2. IMPRECISION.** Lines 2384-2385 ("a cycle all of whose windows have one, two or three cells") and line 2402 ("it contains every cycle in which at most one window has more than one cell"). A cycle without a wall has no window and meets both conditions, but it need not lie in K. At n = 14 the cycle of 11101001000000 (three states) does not, and 27 others;
+at n = 22 {**0**, **1**} does not. The document says "has a wall" (tight cycle). Moreover, line 2402 has no bound on the one large window; the document proves the statement for windows of at most three cells only (computed, it holds for all cycles with walls for n = 10..24).
+*Proposed:* "leads to a cycle that has walls and whose windows all have one, two or three cells"; "and it contains every cycle of this kind in which at most one window has more than one cell".
+
+**P3. IMPRECISION.** Lines 2396-2397: "Such a state is described by the distances between the ones that it has on the cells of one parity". The distances do not suffice: 101000 and 111000 have only odd runs, and both have their ones on even cells at 0 and 2. The document marks a distance as *joined* or *split*, and its rule on the predecessors depends on this.
+*Proposed:* "Such a state is described by the distances between the ones that it has on the cells of one parity and by which neighbouring ones among them have a one between them, and its predecessors with the same property by a rule on these data."
+
+**P4. IMPRECISION.** Lines 2402-2403: "The eight codes are read off from these cycles and from cycles that single flips reach from them." If 3 divides n, one flip is not enough: the code 111 then occurs neither on these cycles nor on a cycle that one flip reaches from them (computed for n = 12, 15, 18, 21, 24). The document takes a path to the windows 3, 2, 1, ..., 1 and flips once more.
+*Proposed:* "and from cycles that paths of G1 reach from them".
+
+**P5. IMPRECISION.** Section 6.1, lines 1978-1979: "For rule 26 and for rule 94 with 3 not dividing n the searches were not checked by the verification of those proofs". The same is true for rules 73 and 45 (Section 7 of `VERIFICATION_73.md` and of this report) and, by `VERIFICATION_37.md`, line 187, for rule 37. As the sentence stands, a reader takes them for checked.
+*Proposed:* "For rules 26, 73, 37 and 45 and for rule 94 with 3 not dividing n ...".
+
+**P6. IMPRECISION.** Section 6.2, class 45, line 2038: "except that n = 29 was not computed". It has been computed since, in the verification: 2342 cycles, one closed class, all eight codes on it, so k* = 0 (`verify_45/out/graph45.txt`; the flips of cell 0 only, the others are their rotations).
+*Proposed:* "at the other n with 8 <= n <= 30 (n = 29 was computed only in the verification of the proof, `verify_45/out/graph45.txt`)".
+
+**P7. IMPRECISION.** Statement on the use of AI, lines 2585-2587, on `VERIFICATION_73.md`. (i) "wrote its own programs before it opened those that belong to the proof": twelve of them, but four more (`dist73.py`, `claim66.py`, `route73.c`, `symq73.c`) were written afterwards, as Section 4 of that report says. (ii) "Its findings concern wording, the description of the
+computations and their tests, and the sentences on Wolfram": four of them (S1 to S4) are about inexact sentences in the text, one of these in the proof of Lemma 2. (iii) Not said: the case of opposite phases in the proof of Lemma 3(e) now has the shorter form that the report proposed.
+*Proposed:* "wrote most of its own programs before it opened ..."; "Its findings concern inexact sentences, the description of the computations and their tests, and the sentences on [Wolfram]; it also proposed a shorter form of one case in the proof of Lemma 3. The reader worked all this in." What is said about this report (lines 2590-2592) is right.
+
+**P8. IMPRECISION.** "Status of the proofs", lines 183-184: "What is new or changed in the present version was checked against its sources by two separate sessions (`VERIFICATION_paper_v3.md`; for the proofs of Section 5.2, `VERIFICATION_26_all.md`)". The paragraphs on rules 73, 37 and 45 are new and are in neither report.
+*Proposed,* once this section is in the repository: add "for the paragraphs on rules 73 and 45 in Section 6.3, `VERIFICATION_45.md`, Section 9", and the place of the other session's report for rule 37 and the other changes.
+
+**P9. WORDING.** Outline for rule 45, line 2487, part (d): nothing is said on the last sentence of Theorem 6.15(d). *Proposed:* add "If {**0**, **1**} is the only selected cycle, it is a closed class by Theorem 2.8, so by Lemma 2.3 the orbits of e_0 and of **1** + e_0 end on it."
+
+**P10. WORDING.** The docstring of `test_rule_73`: "what the outline says about the states without two neighbouring walls". The test is about the states all of whose runs have odd length. *Proposed:* "about the states all of whose runs have odd length". After P1 it should also say that the bound of eight steps is read from `tree73.txt`, for the states with the cell 0 in the base class.
+
+### 9.3 The outlines, sentence by sentence
+
+*Rule 73.* Apart from P1 to P4 every sentence is true and says what the document does. The numbers of steps: at most two if 3 does not divide n is Lemma 8(a) (D_3 is empty); at most five for n = 6 (mod 12) is Lemma 8(b) (D_6 is empty); eight is Section 6.6 (there is no z_9), with P1; n/2 or more is (10);
+n = 12 is computed step by step in Section 6.6. The other places: the runs are (1a) to (3); the flips that make a wall are Lemma 2; the exchanges and replacements are Lemma 3(a) to (e); three cells, and the way around the ring for 3 | n, are Lemma 4; odd n, 8 | n and period 3 are Sections 6.1 and 6.2.
+
+*Rule 45.* Every sentence is true and says what the document does, up to P9. One is a little sharper than the document: "the period of x is that of z times the length of a cycle of this map". The document shows that the period divides this product and is one or two times that of z. Equality holds, because a period j p of x, with p the period of z, brings the pair back after j rounds
+(also checked on all states, n = 3..13).
+
+### 9.4 The other passages on rules 73 and 45
+
+Right, and in agreement with the documents: the abstract; the introduction (number of classes: five, three, one, two; "Results"); the class numbers and ranges in Section 6.2 ("n = 9 only", "0 or 1", both orbits at n = 4 and 8, neither at n = 16 and 32, open from 64 on), up to P6; the opening of Section 6.3; "one false entry in a table of computed orbits in the source for rule 45";
+the two paragraphs "Full proof and verification"; the list of folders at the end. The PDF agrees with the source in the two paragraphs.
+
+*The documents after their verification.* I have read what changed in `PROOF_73.md` after my report (its Section 11) and in `PROOF_45.md` (its Section 9 and the clause on **1** + e_0). All of it is right. The new form of the case in Lemma 3(e) is my own proposal, so this reading is no second pair of eyes for it; its words are computed in `verify_73/out/dist73.txt`.
+
+### 9.5 The tests
+
+`test_rule_73` and `test_rule_45` pass, and they test what their docstrings say, up to P10. The theorems, corollaries and rule tables are read word by word. Computed are 6.11(a), the closed class with its codes, and 6.15(a) to (d); Sel, gamma_min and k_v in 6.11(b) are not computed there, they follow from Theorem 2.8;
+of the two corollaries the rule numbers are computed. Of the outlines only three phrases for rule 73 (the numbers of steps) are read; the docstrings do not claim more.
+
+34 changes of the two paragraphs, in a copy: 19 are noticed, among them all 15 in the theorems, corollaries and rule tables and all 4 in the numbers of steps. Not noticed are the 15 other changes in the outlines, for example "moves it by two cells", "For 4 | n", "at most two windows", "n/3^j", "two preimages". So the tests would not have found P2 to P4.
+
+### 9.6 Not checked
+
+* Rule 37 and all changes that do not concern rules 73 and 45: the other session reads them. What Wolfram's book says, and the literature searches.
+* The small programs for this section are not in the repository, because I was to change this file only. The examples in P1 to P3 can be checked by hand.
+
+Claude
