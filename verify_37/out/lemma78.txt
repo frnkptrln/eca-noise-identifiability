@@ -1,0 +1,4 @@
+Lemma 7: 16240 equations, all right, with the place of the words (E^- begins at the second cell of the second run of E)
+   E = 1^a 0000 1^b with I_1: a,b -> the word after three steps (empty: none of the three): {(2, 2): ['I2'], (2, 3): ['J2*'], (2, 4): [], (3, 2): ['J2'], (3, 3): [], (3, 4): [], (4, 2): [], (4, 3): [], (4, 4): []}
+Lemma 8: m = 2..40, every place of the run with excess 1: 1716 orbits; the states at the times 2, 5, ..., 3m-1, the single ones at the time 3m with their gaps, and the end are as stated
+   first time with at most m runs of ones, minus 3m, by case and by the final state (1, 2, 3 in the order of the text): {('S7 r=3', 1): [3], ('S8 fourth', 2): [2], ('S8 fifth', 2): [2], ('S7 r=4', 2): [2], ('S7 r=4', 3): [2]}

@@ -1,0 +1,15 @@
+graph45.txt: n = 3..30, one closed class for every n: True ; a cycle with all eight codes in it for n = [5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30] ; for no other n >= 4 than [4, 8]
+cycles outside the closed class: n=6: 5 of 6, n=8: 1 of 7, n=18: 199 of 201, n=22: 271 of 272, n=24: 4409 of 4411, n=26: 1348 of 1353, n=28: 6124 of 6127, n=30: 23525 of 23528 ; {0,1} outside it for n = [18, 26, 28, 30]
+rule45.txt: cycles and cycles that lack a code n = 3..18, states without a preimage n = 3..16, closed classes n = 4..14: agree
+orbit45.txt: lengths, steps and periods agree for n = [4, 8, 12, 16, 20, 24, 28, 32, 36]
+the same cycle for both seeds? {'4': 'yes', '8': 'yes', '16': 'yes', '32': 'no (but one is a rotation of the other)', '12': 'yes', '20': 'yes', '24': 'no', '28': 'no', '36': 'no (but one is a rotation of the other)'}
+same45.txt: n = 16 all 976 states common; n = 32 no common state, the cycles agree after a rotation by any odd number of cells
+g1_45_29.txt does not exist; mine: 2342 cycles, closed class 2342
+graphs of 15 December: cycles, periodic states, size and codes of the closed class agree for n = 8..30 without 29
+k* from the definitions: {3: 0, 4: 1, 5: 0, 6: 0, 7: 0, 8: 1, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 15: 0, 16: 0} ; k_v at n = 4 and 8: [0, 1, 1, 1, 1, 1, 1, 0] [0, 1, 1, 1, 1, 1, 1, 0] ; mechanisms.csv agrees where both exist: [8, 9, 10, 11, 12, 13, 14, 15, 16]
+rule 101: k_v is that of rule 45 at the corresponding code, n = 3..11
+rule 75: k_v is that of rule 45 at the corresponding code, n = 3..11
+rule 89: k_v is that of rule 45 at the corresponding code, n = 3..11
+Section 7, 4409 of 4411 and 23525 of 23528: right
+Section 5, n = 32: length and steps right; 'the same cycle': no (but one is a rotation of the other)
+states on the orbits for n = 32 and 36: [28842392, 27501983, 135745678, 136330414] (text: between 10^7 and 2 * 10^8)

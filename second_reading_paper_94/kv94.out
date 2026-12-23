@@ -1,0 +1,9 @@
+n=3 m=4 gmin=3 selected=1 states=1 k(000..111)=0-1-1-1-1-1-1-1 kstar=1 ['000']
+n=4 m=3 gmin=2 selected=2 states=2 k(000..111)=1-1-0-1-1-0-1-1 kstar=1 ['0101', '1010']
+n=5 m=11 gmin=10 selected=11 states=16 k(000..111)=0-0-0-0-0-0-0-0 kstar=0 
+n=6 m=9 gmin=10 selected=3 states=3 k(000..111)=1-1-1-0-1-0-0-1 kstar=1 ['011011', '101101', '110110']
+n=7 m=22 gmin=21 selected=22 states=43 k(000..111)=0-0-0-0-0-0-0-0 kstar=0 
+n=8 m=27 gmin=26 selected=27 states=43 k(000..111)=0-0-0-0-0-0-0-0 kstar=0 
+n=9 m=31 gmin=32 selected=3 states=3 k(000..111)=1-1-1-0-1-0-0-1 kstar=1 ['011011011', '101101101', '110110110']
+n=10 m=73 gmin=72 selected=67 states=127 k(000..111)=0-0-0-0-0-0-0-0 kstar=0 
+n=11 m=78 gmin=77 selected=77 states=143 k(000..111)=0-0-0-0-0-0-0-0 kstar=0 

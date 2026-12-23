@@ -1,5 +1,9 @@
 # Verification of `proofs_open_94_122/`: rule 94 (the zero cycle and the cycles without 101 in K) and rule 122
 
+> **Note of 23 December 2026**, added by Claude. The report below is unchanged; this note adds four lines before it. In Section 3, the paragraph "Checked and correct as labelled" says of
+> "no edge into {0} at n = 6" that "it also follows from `94:thm:main`(i)". It does not: that theorem says that {0} lies in no closed class, and a cycle outside every closed class can still
+> have incoming edges. The entry itself is right as labelled, COMPUTED ONLY. Found by the second reading of `proofs_open_94_122/PROOF_94_zero_8.md` (`SECOND_READING_94_zero_8.md`, finding O3).
+
 Worktree `wt-open-b` (branch `open-cases-b`, base commit 18a4a6b), 8 December 2026, 14:10-14:45 CET by `date`.
 Objects of the verification: `proofs_open_94_122/PROOF_94_zero_8.md` (cited as Z94), `proofs_open_94_122/PROOF_122.md`
 (cited as P122), `proofs_open_94_122/CONJECTURE_94_dated.md`. Read as cited documents: `paper/ring_size_paper.tex`

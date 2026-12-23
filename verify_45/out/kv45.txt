@@ -1,0 +1,53 @@
+n=3: cycles 5, gamma_min 4 (m-1 = 4), selected cycles 5, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+n=4: cycles 1, gamma_min 0 (m-1 = 0), selected cycles 1, uniform cycle selected 1; k_v (000..111) = 0 1 1 1 1 1 1 0; k* = 1
+n=5: cycles 2, gamma_min 1 (m-1 = 1), selected cycles 2, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+n=6: cycles 6, gamma_min 5 (m-1 = 5), selected cycles 5, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+n=7: cycles 2, gamma_min 1 (m-1 = 1), selected cycles 2, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+n=8: cycles 7, gamma_min 6 (m-1 = 6), selected cycles 1, uniform cycle selected 1; k_v (000..111) = 0 1 1 1 1 1 1 0; k* = 1
+n=9: cycles 6, gamma_min 5 (m-1 = 5), selected cycles 6, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+n=10: cycles 9, gamma_min 8 (m-1 = 8), selected cycles 9, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+n=11: cycles 16, gamma_min 15 (m-1 = 15), selected cycles 16, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+n=12: cycles 33, gamma_min 32 (m-1 = 32), selected cycles 33, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+n=13: cycles 24, gamma_min 23 (m-1 = 23), selected cycles 24, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+n=14: cycles 16, gamma_min 15 (m-1 = 15), selected cycles 16, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+n=15: cycles 54, gamma_min 53 (m-1 = 53), selected cycles 54, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+n=16: cycles 42, gamma_min 41 (m-1 = 41), selected cycles 42, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 101: n=3: cycles 5, gamma_min 4 (m-1 = 4), selected cycles 5, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 101: n=4: cycles 1, gamma_min 0 (m-1 = 0), selected cycles 1, uniform cycle selected 1; k_v (000..111) = 0 1 1 1 1 1 1 0; k* = 1
+rule 101: n=5: cycles 2, gamma_min 1 (m-1 = 1), selected cycles 2, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 101: n=6: cycles 6, gamma_min 5 (m-1 = 5), selected cycles 5, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 101: n=7: cycles 2, gamma_min 1 (m-1 = 1), selected cycles 2, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 101: n=8: cycles 7, gamma_min 6 (m-1 = 6), selected cycles 1, uniform cycle selected 1; k_v (000..111) = 0 1 1 1 1 1 1 0; k* = 1
+rule 101: n=9: cycles 6, gamma_min 5 (m-1 = 5), selected cycles 6, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 101: n=10: cycles 9, gamma_min 8 (m-1 = 8), selected cycles 9, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 101: n=11: cycles 16, gamma_min 15 (m-1 = 15), selected cycles 16, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 75: n=3: cycles 5, gamma_min 4 (m-1 = 4), selected cycles 5, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 75: n=4: cycles 1, gamma_min 0 (m-1 = 0), selected cycles 1, uniform cycle selected 1; k_v (000..111) = 0 1 1 1 1 1 1 0; k* = 1
+rule 75: n=5: cycles 2, gamma_min 1 (m-1 = 1), selected cycles 2, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 75: n=6: cycles 6, gamma_min 5 (m-1 = 5), selected cycles 5, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 75: n=7: cycles 2, gamma_min 1 (m-1 = 1), selected cycles 2, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 75: n=8: cycles 7, gamma_min 6 (m-1 = 6), selected cycles 1, uniform cycle selected 1; k_v (000..111) = 0 1 1 1 1 1 1 0; k* = 1
+rule 75: n=9: cycles 6, gamma_min 5 (m-1 = 5), selected cycles 6, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 75: n=10: cycles 9, gamma_min 8 (m-1 = 8), selected cycles 9, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 75: n=11: cycles 16, gamma_min 15 (m-1 = 15), selected cycles 16, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 89: n=3: cycles 5, gamma_min 4 (m-1 = 4), selected cycles 5, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 89: n=4: cycles 1, gamma_min 0 (m-1 = 0), selected cycles 1, uniform cycle selected 1; k_v (000..111) = 0 1 1 1 1 1 1 0; k* = 1
+rule 89: n=5: cycles 2, gamma_min 1 (m-1 = 1), selected cycles 2, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 89: n=6: cycles 6, gamma_min 5 (m-1 = 5), selected cycles 5, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 89: n=7: cycles 2, gamma_min 1 (m-1 = 1), selected cycles 2, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 89: n=8: cycles 7, gamma_min 6 (m-1 = 6), selected cycles 1, uniform cycle selected 1; k_v (000..111) = 0 1 1 1 1 1 1 0; k* = 1
+rule 89: n=9: cycles 6, gamma_min 5 (m-1 = 5), selected cycles 6, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 89: n=10: cycles 9, gamma_min 8 (m-1 = 8), selected cycles 9, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+rule 89: n=11: cycles 16, gamma_min 15 (m-1 = 15), selected cycles 16, uniform cycle selected 1; k_v (000..111) = 0 0 0 0 0 0 0 0; k* = 0
+(1) n=3: V, R from the full matrix agree with kv45 (5 cycles), gamma by exhaustive search over the in-trees
+(1) n=4: V, R from the full matrix agree with kv45 (1 cycles), gamma by exhaustive search over the in-trees
+(1) n=5: V, R from the full matrix agree with kv45 (2 cycles), gamma by exhaustive search over the in-trees
+(1) n=6: V, R from the full matrix agree with kv45 (6 cycles), gamma by exhaustive search over the in-trees
+(1) n=7: V, R from the full matrix agree with kv45 (2 cycles), gamma by exhaustive search over the in-trees
+(2) n=3: exponents of nu_v from the stationary law: -0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 -0.0000  = k_v
+(2) n=4: exponents of nu_v from the stationary law: -0.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 -0.0000  = k_v
+(2) n=5: exponents of nu_v from the stationary law: 0.0000 0.0000 -0.0000 -0.0000 0.0000 0.0000 -0.0000 0.0000  = k_v
+(2) n=6: exponents of nu_v from the stationary law: -0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 -0.0000  = k_v
+(2) n=7: exponents of nu_v from the stationary law: 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000  = k_v
+(2) n=8: exponents of nu_v from the stationary law: -0.0007 0.9993 0.9993 0.9993 0.9993 0.9993 0.9993 -0.0007  = k_v
+(2) n=9: exponents of nu_v from the stationary law: 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000  = k_v

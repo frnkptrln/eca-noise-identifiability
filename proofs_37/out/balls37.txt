@@ -1,0 +1,14 @@
+n = 3: all states, 15 steps of pictures; at the end (number of balls, kind): 2 not quiet: 6
+n = 4: all states, 30 steps of pictures; at the end (number of balls, kind): 0 quiet: 14
+n = 5: all states, 110 steps of pictures; at the end (number of balls, kind): 0 quiet: 30
+n = 6: all states, 281 steps of pictures; at the end (number of balls, kind): 0 quiet: 8, 2 not quiet: 30, 2 quiet: 6, 4 not quiet: 6, 4 quiet: 12
+n = 7: all states, 826 steps of pictures; at the end (number of balls, kind): 0 quiet: 42, 2 quiet: 56, 4 not quiet: 14, 4 quiet: 14
+n = 8: all states, 998 steps of pictures; at the end (number of balls, kind): 0 quiet: 110, 2 quiet: 112, 4 quiet: 32
+n = 9: all states, 2850 steps of pictures; at the end (number of balls, kind): 0 quiet: 225, 2 quiet: 234, 4 quiet: 36, 6 not quiet: 6, 6 quiet: 9
+n = 10: all states, 7892 steps of pictures; at the end (number of balls, kind): 0 quiet: 92, 2 quiet: 840, 4 quiet: 80, 6 quiet: 10
+n = 11: all states, 48686 steps of pictures; at the end (number of balls, kind): 0 quiet: 110, 2 quiet: 1496, 4 not quiet: 264, 4 quiet: 154, 6 quiet: 22
+n = 12: all states, 40821 steps of pictures; at the end (number of balls, kind): 0 quiet: 224, 2 quiet: 1500, 4 not quiet: 2070, 4 quiet: 246, 6 quiet: 36, 8 not quiet: 6, 8 quiet: 12
+n = 13: all states, 72475 steps of pictures; at the end (number of balls, kind): 0 quiet: 364, 2 quiet: 3211, 4 quiet: 4108, 6 quiet: 455, 8 quiet: 52
+n = 14: all states, 150572 steps of pictures; at the end (number of balls, kind): 0 quiet: 338, 2 quiet: 5586, 4 quiet: 9072, 6 quiet: 1190, 8 not quiet: 42, 8 quiet: 154
+n = 15: all states, 318785 steps of pictures; at the end (number of balls, kind): 0 quiet: 495, 2 quiet: 10980, 4 quiet: 18300, 6 quiet: 2610, 8 quiet: 345, 10 not quiet: 6, 10 quiet: 30
+n = 16: all states, 934838 steps of pictures; at the end (number of balls, kind): 0 quiet: 990, 2 quiet: 11408, 4 quiet: 44640, 6 not quiet: 1888, 6 quiet: 5760, 8 quiet: 784, 10 quiet: 64

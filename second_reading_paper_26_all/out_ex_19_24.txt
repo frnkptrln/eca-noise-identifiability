@@ -1,0 +1,6 @@
+n=19 cycles=390 with111=5 W=0 edge111=0 edge111_all_p0=0 bad=0 0 0 0 0 0 0 0 0 0 0 0 kinds (a0,l5,p4)
+n=20 cycles=2816 with111=4 W=1 edge111=1 edge111_all_p0=1 bad=0 0 0 0 0 0 0 0 0 0 0 0 kinds (a0,l6,p2)(a0,l4,p8)
+n=21 cycles=1115 with111=4 W=0 edge111=0 edge111_all_p0=0 bad=0 0 0 0 0 0 0 0 0 0 0 0 kinds (a0,l5,p6)
+n=22 cycles=3695 with111=13 W=1 edge111=1 edge111_all_p0=1 bad=0 0 0 0 0 0 0 0 0 0 0 0 kinds (a0,l6,p4)(a1,l4,p2)
+n=23 cycles=3142 with111=5 W=1 edge111=1 edge111_all_p0=1 bad=0 0 0 0 0 0 0 0 0 0 0 0 kinds (a0,l7,p2)(a0,l5,p8)
+n=24 cycles=33606 with111=12 W=0 edge111=0 edge111_all_p0=0 bad=0 0 0 0 0 0 0 0 0 0 0 0 kinds (a1,l4,p4)(a0,l6,p6)

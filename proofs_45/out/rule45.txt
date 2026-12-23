@@ -1,0 +1,38 @@
+(1), (2): all states, n = 3..14
+Lemma 2 for all n: closed paths in the graphs of the words without a code
+  code 000, words of length 7: 001 011
+  code 001, words of length 7: 0 1 01 011
+  code 010, words of length 7: 0 1 011
+  code 011, words of length 7: 0 1 01 001 0001
+  code 100, words of length 7: 0 1 01 011
+  code 101, words of length 7: 0 1 001
+  code 110, words of length 7: 0 1 01 001 0001
+  code 111, words of length 9: 001 011
+n = 3: 5 cycles, 5 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 0 without a preimage
+n = 4: 1 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 4 without a preimage
+n = 5: 2 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 0 without a preimage
+n = 6: 6 cycles, 5 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 8 without a preimage
+n = 7: 2 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 0 without a preimage
+n = 8: 7 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 16 without a preimage
+n = 9: 6 cycles, 5 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 0 without a preimage
+n = 10: 9 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 32 without a preimage
+n = 11: 16 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 0 without a preimage
+n = 12: 33 cycles, 5 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 64 without a preimage
+n = 13: 24 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 0 without a preimage
+n = 14: 16 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 128 without a preimage
+n = 15: 54 cycles, 5 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 0 without a preimage
+n = 16: 42 cycles, 1 of them lack a code (those of Lemma 2); Lemma 3(a) and preimages: all states, 256 without a preimage
+n = 17: 22 cycles, 1 of them lack a code (those of Lemma 2)
+n = 18: 201 cycles, 5 of them lack a code (those of Lemma 2)
+Lemma 3(b), p(x + e_j) = n: n = 6, 9, ..., 60
+one-flip graph, n = 4: 1 cycles; closed classes with 1 cycles; with a cycle that has all codes: no
+one-flip graph, n = 5: 2 cycles; closed classes with 2 cycles; with a cycle that has all codes: yes
+one-flip graph, n = 6: 6 cycles; closed classes with 5 cycles; with a cycle that has all codes: yes
+one-flip graph, n = 7: 2 cycles; closed classes with 2 cycles; with a cycle that has all codes: yes
+one-flip graph, n = 8: 7 cycles; closed classes with 1 cycles; with a cycle that has all codes: no
+one-flip graph, n = 9: 6 cycles; closed classes with 6 cycles; with a cycle that has all codes: yes
+one-flip graph, n = 10: 9 cycles; closed classes with 9 cycles; with a cycle that has all codes: yes
+one-flip graph, n = 11: 16 cycles; closed classes with 16 cycles; with a cycle that has all codes: yes
+one-flip graph, n = 12: 33 cycles; closed classes with 33 cycles; with a cycle that has all codes: yes
+one-flip graph, n = 13: 24 cycles; closed classes with 24 cycles; with a cycle that has all codes: yes
+one-flip graph, n = 14: 16 cycles; closed classes with 16 cycles; with a cycle that has all codes: yes

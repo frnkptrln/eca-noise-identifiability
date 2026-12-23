@@ -1,0 +1,8 @@
+n=4 e0: 2 steps, cycle length 2, constant
+n=4 1+e0: 4 steps, cycle length 2, constant
+n=8 e0: 14 steps, cycle length 2, constant
+n=8 1+e0: 18 steps, cycle length 2, constant
+n=16 e0: 81 steps, cycle length 976, not constant
+n=16 1+e0: 469 steps, cycle length 976, not constant
+n=32 e0: 2205592 steps, cycle length 26636800, not constant
+n=32 1+e0: 865183 steps, cycle length 26636800, not constant

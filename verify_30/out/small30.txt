@@ -1,0 +1,4 @@
+(1) n = 10: 6 cycles, 2 with all eight codes, lengths [15, 15]; flips of (11100)^2 at the cells 0..4 end on ['full cycle 2', 'Q', 'full cycle 2', 'full cycle 1', 'Q']
+    the second full cycle is the first one moved by j cells for j = [1, 3, 5, 7, 9] ; the first one is its own image for j = [0, 2, 4, 6, 8]
+(2) n = 3..24: p(x + e_j) = n for all 191132 flips of states with p(x) < n
+(3) n = 4..16: 234 states of period n become constant within 400 steps, all of them through a state of period 3 and then 1

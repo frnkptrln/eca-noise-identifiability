@@ -1,0 +1,39 @@
+n=4 block words 0
+m=1 (E|O 1, domain 0, with111 0=0) edges=0 reach0=1 fromzero=1 with111 in it=0 codes=01 types outside=0
+every cycle reaches {0}: 1; K contains all cycles without 111: 1; kstar(non-pow2)=-
+n=2^k: V=2 cycles 0 (with 111: 0); gamma=m: 0, with 111: 0 of 0; domain cycles not gamma=m: 0; k111=2
+n=4 lemma tests failed: 0
+n=6 block words 3
+m=7 (E|O 4, domain 3, with111 0=0) edges=33 reach0=7 fromzero=7 with111 in it=0 codes=7f types outside=0
+every cycle reaches {0}: 1; K contains all cycles without 111: 1; kstar(non-pow2)=1 or more
+n=6 lemma tests failed: 0
+n=8 block words 8
+m=10 (E|O 1, domain 8, with111 1=1) edges=73 reach0=10 fromzero=1 with111 in it=0 codes=01 types outside=6
+every cycle reaches {0}: 1; K contains all cycles without 111: 0; kstar(non-pow2)=-
+n=2^k: V=2 cycles 8 (with 111: 0); gamma=m: 10, with 111: 1 of 1; domain cycles not gamma=m: 0; k111=1
+n=8 lemma tests failed: 0
+n=10 block words 5
+m=19 (E|O 6, domain 12, with111 1=1) edges=259 reach0=19 fromzero=18 with111 in it=0 codes=7f types outside=4
+every cycle reaches {0}: 1; K contains all cycles without 111: 1; kstar(non-pow2)=1 or more
+n=10 lemma tests failed: 0
+n=12 block words 3
+m=64 (E|O 10, domain 54, with111 0=0) edges=1665 reach0=64 fromzero=64 with111 in it=0 codes=7f types outside=0
+every cycle reaches {0}: 1; K contains all cycles without 111: 1; kstar(non-pow2)=1 or more
+n=12 lemma tests failed: 0
+n=14 block words 14
+m=76 (E|O 10, domain 64, with111 2=2) edges=2493 reach0=76 fromzero=76 with111 in it=2 codes=ff types outside=0
+every cycle reaches {0}: 1; K contains all cycles without 111: 1; kstar(non-pow2)=0
+n=14 lemma tests failed: 0
+n=16 block words 24
+m=552 (E|O 1, domain 548, with111 3=3) edges=32240 reach0=552 fromzero=1 with111 in it=0 codes=01 types outside=6
+every cycle reaches {0}: 1; K contains all cycles without 111: 0; kstar(non-pow2)=-
+n=2^k: V=2 cycles 88 (with 111: 0); gamma=m: 549, with 111: 0 of 3; domain cycles not gamma=m: 0; k111=2
+n=16 lemma tests failed: 0
+n=18 block words 21
+m=567 (E|O 40, domain 526, with111 1=1) edges=33364 reach0=567 fromzero=566 with111 in it=0 codes=7f types outside=4
+every cycle reaches {0}: 1; K contains all cycles without 111: 1; kstar(non-pow2)=1 or more
+n=18 lemma tests failed: 0
+n=20 block words 25
+m=2816 (E|O 46, domain 2766, with111 4=4) edges=191625 reach0=2816 fromzero=2815 with111 in it=3 codes=ff types outside=4
+every cycle reaches {0}: 1; K contains all cycles without 111: 1; kstar(non-pow2)=0
+n=20 lemma tests failed: 0

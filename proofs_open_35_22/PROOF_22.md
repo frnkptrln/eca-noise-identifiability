@@ -5,11 +5,16 @@ Date: 2026-12-08. Branch `open-cases-a`. Second target, reached after `PROOF_35.
 Independent verification (2026-12-08): `VERIFICATION_open_35_22.md` in the repository root, with its own
 code and outputs in `verify_open_35_22/`.
 
+Note of 23 December 2026, added by Claude: R(n) has since been computed for n = 3..30, see
+`proofs_open_c/COMPUTED_22_37_45_73.md` of 15 December 2026 (`k* = 0` at n = 26..29; at n = 30 the zero state is
+selected alone and `k* = 1`); for n >= 31 it is open. The entries "n = 3..25", "**OPEN** for n >= 26" and "rest on
+this computation alone" below describe the state of 8 December 2026.
+
 **Summary.** The paper reports as computed: `k* >= 1` at n = 8, 14, 15, 16 in the range 8..22, where the
 zero state is selected alone; and the report proves, for `4 | n`, that no single flip leaves the zero
 state iff n is a power of two (Proposition R22). This file does **not** turn the pattern into a theorem
 for all n. It proves the part of the mechanism that concerns the single flip `e_0` on three infinite
-families of n, reduces everything else to one statement about the one-flip graph, `R(n)`, and computes
+families of n, reduces a part of the rest to one statement about the one-flip graph, `R(n)`, and computes
 that statement for n = 3..25. `R(n)` for all n is **OPEN**, and so is the full set of n at which the
 single flip dies.
 
@@ -54,15 +59,16 @@ rule-90 orbit of `e_0`. `R_t` is supported on the cells of the parity of t (on a
 | 22.6 | for `n ≡ 0 (mod 4)`, n not a power of two: `C_seed` contains all eight codes | PROVED |
 | 22.7 | (a) zero selected alone implies the seed returns; (b) for `n ≡ 0 (mod 4)`, n not a power of two, the zero state is not selected alone; (c) for n in the families of 22.4, `{0}` is a closed class of G1 | PROVED |
 | 22.8 | if the zero state is selected alone and n >= 7: `k_000 = 0`, `k_v = 1` for the other seven codes, `k* = 1` | PROVED (n = 4, 5, 6: the same values, COMPUTED; n = 3: `k* = 2`, COMPUTED) |
-| 22.9 | if R(n) holds: G1 has a unique closed class K, `Sel = K`, `gamma_min = m - 1`, `{0}` is selected; zero is selected alone iff the seed returns; for `n ≡ 0 (mod 4)`: `k* = 1` if n is a power of two (n >= 8) and `k* = 0` otherwise | PROVED conditional on R(n) |
+| 22.9 | if R(n) holds: G1 has a unique closed class K, `Sel = K`, `gamma_min = m - 1`, `{0}` is selected; zero is selected alone iff the seed returns; for `n ≡ 0 (mod 4)`, `n >= 8`: `k* = 1` if n is a power of two and `k* = 0` otherwise | PROVED conditional on R(n) |
 | R(n) | every cycle reaches `{0}` in G1 | COMPUTED for n = 3..25 (always within two edges); **OPEN** for n >= 26 |
 | 22.10 | for 3 <= n <= 25: zero is selected alone iff the seed returns iff n in {3, 4, 5, 6, 7, 8, 14, 15, 16}; `k* >= 1` exactly at these n | COMPUTED, exhaustive, n = 3..25 (the one-flip graph and the codes on K), combined with 22.1, 22.8, 22.9 and Theorem A; no argument beyond n = 25 |
 | — | the set of all n at which the seed returns | **OPEN**. It contains the families of 22.4 and no multiple of 4 other than powers of two; computed members outside the families: 5, 61 (here, n <= 64), and 121, 125, 241, 253 (repository, `seed_orbits.csv` and the report) |
-| — | `k*` for n >= 26 | **OPEN** unless R(n) is known; then 22.9 |
+| — | `k*` for n >= 26 | **OPEN**. If R(n) is known, 22.9 gives it when the seed returns and when `n ≡ 0 (mod 4)`; for the other n one also needs the codes on the cycles of K |
 
 What the paper's sentence on class 22 becomes: "`k* >= 1` where the zero state is selected alone" is
 22.8 (proved, with the value `k* = 1`); "the zero state is selected alone at n = 8, 14, 15, 16 and at no
-other n of 8..22" is recomputed here and extended to 3..25 (22.10); for all n it depends on R(n).
+other n of 8..22" is recomputed here and extended to 3..25 (22.10); for all n it depends on R(n) and on the
+set of n at which the seed returns.
 
 ---
 
@@ -203,7 +209,7 @@ and `k* = 1`.
 (i) G1 has a unique closed class K, K is the set of cycles that can be reached from `{0}` in G1,
 `Sel = K`, `gamma_min = m - 1`, and `{0}` is selected.
 (ii) The zero state is selected alone iff the seed returns. In that case `k* = 1` if `n >= 7`.
-(iii) If `4 | n`: `k* = 1` if n is a power of two (`n >= 8`), and `k* = 0` otherwise.
+(iii) If `4 | n` and `n >= 8`: `k* = 1` if n is a power of two, and `k* = 0` otherwise.
 (iv) If n is in one of the families of Proposition 22.4 and `n >= 7`: `Sel = {{0}}` and `k* = 1`.
 
 *Proof.* (i) As in `PROOF_35.md`, Part 3: every closed class contains `{0}`, so it is unique and equal
@@ -235,13 +241,13 @@ rule 151 with `0^n` replaced by `1^n` and every code by its complement. Not chec
 | 22.2 | simulation on a ring too large to wrap | t <= 1024 | `out/check22_seed.txt` (a) |
 | 22.3 | ring against line | n = 3..200, all t with 2t + 1 <= n | (b) |
 | 22.4 | simulation: the seed dies at time exactly `2^{k-1}` | k <= 13, i.e. n <= 8192, all three families | (c) |
-| 22.4, 22.5 against the repository | `data/ring_size/seed_orbits.csv`, n = 4..256 | 19 family members; no multiple of 4 other than a power of two | (g) |
+| 22.4, 22.5 against the repository | `data/ring_size/seed_orbits.csv`, n = 4..256 | 19 family members; no multiple of 4 other than a power of two (n = 188, 196, 212, 220, 236, 244 are undetermined in that file) | (g) |
 | 22.5 | seed orbit = `R_t` / `R_t + R_{t-1}` for t <= 4n; cycle of the seed found (Brent) and without 0 | n ≡ 0 (mod 4), n <= 160 (no n left undecided) | (d) |
 | 22.6 | `C_seed` enumerated: all eight codes, contains `e_p + e_{p+D}` | n ≡ 0 (mod 4), n not a power of two, n <= 160 | (e) |
 | return set | simulation | n = 3..64: returns at 3, 4, 5, 6, 7, 8, 14, 15, 16, 30, 31, 32, 61, 62, 63, 64 | (f) |
 | 22.1, 22.9(i),(ii), R(n), 22.10 | all cycles and G1 from `lem:edge` | n = 3..25 | `out/check22_graph.txt` |
 | agreement with `mechanisms.csv` (cycles, n_selected, cover, `k* >= 1`, gamma_min) | | n = 8..22 | `out/check22_graph.txt` |
-| 22.1, 22.7(a), 22.8, 22.9, 22.10 from the definitions (no Theorem A): `gamma`, Sel, `k_v`, radius of 0 | direct | n = 3..12 | `out/check22_direct.txt` |
+| 22.1, 22.7(a), 22.8 (the `k_v` are asserted for n >= 8; for n = 7 the same values are printed, not asserted), 22.9 (`gamma_min = m - 1`, (ii), (iii); Sel is not compared with the closed class), 22.10 (asserted: zero is selected alone iff the seed returns; `k* >= 1` there; `k* = 0` at n = 12. The list of the n, and `k* = 0` at n = 9, 10, 11, are printed, not asserted), all from the definitions (no Theorem A): `gamma`, Sel, `k_v`, radius of 0 | direct | n = 3..12 | `out/check22_direct.txt` |
 
 n = 23, 24, 25 are beyond the range of the repository's `mechanisms.csv` (8..22); there the values
 (`k* = 0`, closed class of 49, 155, 107 cycles out of 95, 163, 132) rest on this computation alone.
@@ -265,5 +271,25 @@ n = 23, 24, 25 are beyond the range of the repository's `mechanisms.csv` (8..22)
 4. Proposition 22.5 is the report's Proposition R22; its proof was re-read and restated here, not
    only cited.
 5. The transfer to rule 151 is by the general conjugation argument only.
+
+## 5. After the second reading (23 December 2026)
+
+A session of Claude Opus 5.6 read this document a second time, in full, before it opened
+`VERIFICATION_open_35_22.md`, and tested it with programs of its own: `SECOND_READING_22.md` in the repository root, with its programs and outputs in
+`second_reading_22/`. It found no wrong statement among those tagged PROVED and no gap in a proof. Its five findings
+concern wording, a range that a later document has overtaken, and the table of checks:
+
+| finding | place | change |
+|---|---|---|
+| O1 (wording that claimed more than is proved) | Summary; Section 1, last row of the table and the paragraph after it; `README.md` of this folder | "reduces everything else to ... R(n)": given R(n), Theorem 22.9 determines `k*` only when the seed returns or 4 divides n; the set of n at which the seed returns is a second open question. Now "a part of the rest"; the row and the paragraph name what else is needed |
+| O2 (ambiguous wording) | Section 1, row 22.9; Theorem 22.9(iii) | "If 4 divides n: `k* = 1` if n is a power of two (n >= 8), and `k* = 0` otherwise" could be read to include n = 4, where `k* = 1` (computed). Now "If 4 divides n and n >= 8: ..."; the same change in Proposition `22:prop:cond`(iii) of the paper |
+| O3 (a range that was overtaken) | header of this file and of `README.md` | R(n) is given here as computed for n = 3..25 and OPEN for n >= 26; `proofs_open_c/COMPUTED_22_37_45_73.md` has n = 3..30. The entries are unchanged; a dated note is added |
+| O4 (range of a check) | Section 3, row "22.4, 22.5 against the repository" | six multiples of 4 are undetermined in `seed_orbits.csv`; the row now names them |
+| O5 (the description of a check) | Section 3, last row | the row named more than `scripts/check22_direct.py` asserts; it now says what is asserted. The script and its output are unchanged |
+
+The report also has a supplement of its reader to O1 (if R(n) holds and n >= 7, then `k* <= 1`; a computation of the
+seed for n = 3..300). No other session has read it, and it is not taken over here.
+
+The changes were made by Claude in the conversation that started the reading, not by the reading session. A separate session then read the changes (`SECOND_READINGS_CHECK.md` in the repository root); what was changed after that was not read again.
 
 Claude

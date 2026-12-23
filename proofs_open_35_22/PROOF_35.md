@@ -91,7 +91,8 @@ for rules 59 and 115 the code with `k_v = 1` at `3 | n`, `n >= 6`, is 010.
 Status: Theorem 35 and Corollary 35 are **PROVED** for all n >= 3 (Sections 2–4). In addition the lemmas
 were checked exhaustively for n = 3..18, with three shorter ranges: the run map of Lemma 1 with
 positions for n <= 14, the computation of Theorem 35.3–4 from the definitions (without Theorem A) for
-n <= 13, and Corollary 35 from the definitions for n <= 11 (table in Section 5).
+n <= 13, and Corollary 35 from the definitions for n <= 11 (table in Section 5). Two parts of lemmas are
+not evaluated on all states by these scripts: the equality clause of Lemma 4 and Lemma 6(d).
 
 The mechanism in one paragraph: rule 35 conserves the number kappa of runs of ones. A cycle is fixed by
 kappa up to a rearrangement that single flips can perform, and it contains 101 exactly when it is
@@ -337,7 +338,8 @@ Hence `K = L`. By Theorem A, `Sel = K` and `gamma_min = m - 1`. A cycle is outsi
 W-states with `c >= a0 + 3` has `3 kappa - n > a0`.
 
 **Part 4.** *The codes other than 101, n >= 4.* The state `e_0 = 1 0^{n-1}` is in S and has one run,
-so its cycle is selected. It contains 010 (cell 0), 100 (cell 1), 001 (cell n - 1) and, as `n >= 4`,
+so its cycle is selected (the flip `0^n + e_0` gives an edge of G1 from `C_0` to it, by `lem:edge`; `C_0` is in
+K, no edge leaves K, and `Sel = K`). It contains 010 (cell 0), 100 (cell 1), 001 (cell n - 1) and, as `n >= 4`,
 000 (cell 2). By Lemma 1, `F e_0` has its ones at the cells `2, ..., n - 1`; it contains 011 (cell 2)
 and 110 (cell n - 1), as `n >= 4`. The state `1^n` of the selected cycle `C_0` contains 111. By
 `lem:kzero`, `k_v = 0` for the seven codes `v != 101`.
@@ -378,7 +380,7 @@ check.
 
 | lemma / statement | check | range | output |
 |---|---|---|---|
-| (0.1), Lemmas 1 (number of runs), 2, 3, 4, 5, 6, 7 | all `2^n` states | n = 3..18 | `out/check35_lemmas.txt` |
+| (0.1), Lemmas 1 (number of runs), 2, 3, 4 (without the equality clause), 5, 6(a) to (c), 7 | all `2^n` states | n = 3..18 | `out/check35_lemmas.txt` |
 | Lemma 1, full run map (2.1) with positions | all non-constant states | n = 3..14 | `out/check35_lemmas.txt` |
 | Lemmas 8, 9, 10, 12 | whole one-flip graph, recomputed from `lem:edge` | n = 3..18 | `out/check35_graph.txt` |
 | Lemma 11 (hop) | every W-state with c >= 1, every block `100` | n = 3..18 | `out/check35_graph.txt` |
@@ -389,7 +391,7 @@ check.
 | same file, n = 19..22: number of unselected cycles = necklace count of Theorem 35.3; kstar; cover | formula against the CSV only, nothing enumerated here | n = 19..22 | `out/check35_graph.txt` |
 | `data/ring_size/rule35_blocks.csv`, one row per cycle: pattern periodic and of the type of Lemma 5; `selected` = [kappa <= ceil(n/3)]; `has_code5` = [3 kappa > n]; `a` = 3 kappa - n; codes | every row (9 to 5407 rows per n), the `selected` flag being the repository solver's | n = 8..22 | `out/check35_blocks_csv.txt` |
 | the repository's own verifier (`code/ring_size/verify_mech.py`, `independent`) against `scripts/direct.py` | rules 35 and 22 | n = 4..9 | `out/crosscheck_repo.txt` |
-| Lemmas 1, 4, 6(d), 11 beyond the exhaustive range | 300 random states and up to 300 random hops per n (sampled, evidence only) | n = 19, 20, 21, 24, 25, 27, 30, 33, 40, 64, 99, 128 | `out/check35_random.txt` |
+| Lemmas 1 (number of runs), 4 (only that c does not increase), 6(d), 11 beyond the exhaustive range | 300 random states and up to 300 random hops per n (sampled, evidence only) | n = 19, 20, 21, 24, 25, 27, 30, 33, 40, 64, 99, 128 | `out/check35_random.txt` |
 
 A stored test that such checks can fail is in the independent verification: `verify_open_35_22/mutation_test.py`
 with output `verify_open_35_22/out_mutation_test.txt` substitutes the rules 43, 49, 34, 33 for rule 35 in
@@ -426,11 +428,11 @@ larger than 1.
 
 1. **Lemma 11 (hop), the index bookkeeping.** The proof follows two kinds of pair sequences under the
    map (2.1) while the index shifts by one per step; an off-by-one there would be invisible in the
-   prose. It matters only for Theorem 35.3 at `n ≡ 1 (mod 3)`, where the top level has several cycles
-   (two blocks `10`), i.e. for the statement that *all* of them are selected. Parts 1, 2 and 4 of the
-   theorem (in particular `k*`) do not use Lemmas 11 and 12: Part 4 needs only that the top level
-   contains one selected cycle, which Lemma 9 gives. Check: exhaustive for n <= 18 (every W-state,
-   every block), sampled up to n = 128.
+   prose. It matters only for Theorem 35.3 at `n ≡ 1 (mod 3)`, `n >= 10`, where the top level has several
+   cycles (two blocks `10`), i.e. for the statement that *all* of them are selected. Parts 1, 2 and 4 of the
+   theorem (in particular `k*`) do not use Lemmas 11 and 12: of the inclusion `L ⊂ K`, Part 4 needs only
+   that the cycle of `e_0` and one cycle of the top level are selected; `lem:edge` and Lemma 9 give both.
+   Check: exhaustive for n <= 18 (every W-state, every block), sampled up to n = 128.
 2. **Lemma 5, the induction Claim(d).** It applies the induction hypothesis to `Fy` and `F^2 y` at the
    shifted indices `j - 1` and `j - 2`, and relies on the numbering of the runs of Fy fixed in Lemma 1.
    Everything in Theorem 35 depends on this lemma. Check: the set of periodic states was compared with
@@ -440,5 +442,20 @@ larger than 1.
 4. The exhaustive checks stop at n = 18 (direct computation at n = 13). For larger n the theorem rests
    on the written argument alone, apart from the sampled check and the agreement, cycle by cycle, with
    the repository's tables at n = 19..22 (`rule35_blocks.csv`, `mechanisms.csv`).
+
+## 8. After the second reading (23 December 2026)
+
+A session of Claude Opus 5.6 read this document a second time, statement by statement and with programs of its own
+(two of the three written before it opened `VERIFICATION_open_35_22.md` and the scripts of this folder):
+`SECOND_READING_35.md` in the repository root, with its programs and outputs in `second_reading_35/`. It found no wrong
+statement and no gap in a proof. Its three findings concern remarks about the proof and the description of the checks:
+
+| finding | place | change |
+|---|---|---|
+| O1 (a remark that did not agree with the proof) | Section 4, Part 4, first paragraph; Section 7, item 1 | Part 4 uses that the cycle of `e_0` is selected. As written this came from `K = L`, whose proof uses Lemma 12, although Section 7 says that Part 4 does not use Lemmas 11 and 12. Part 4 now gives the direct reason (an edge of G1 from `C_0`), and Section 7 names both facts that Part 4 takes from the inclusion `L ⊂ K` |
+| O2 (a remark that was false at two ring sizes) | Section 7, item 1 | "the top level has several cycles" at `n ≡ 1 (mod 3)` holds only for `n >= 10`; at n = 4 and n = 7 it has one cycle. "`n >= 10`" added |
+| O3 (the description of the checks) | Section 1, paragraph "Status"; Section 5, first and last row of the table | the table named more than the scripts evaluate: `check35_lemmas.py` does not evaluate the equality clause of Lemma 4 and Lemma 6(d), and `check35_random.py` tests of Lemma 1 only that kappa is conserved and of Lemma 4 only that c does not increase. The two rows and the paragraph now say so; the scripts are unchanged. The restriction for Lemma 4 in the last row is not in the report; it is from the text of the script. The reading session evaluated these two parts on all states for n = 3..14 (`second_reading_35/lem.cpp`), without a failure |
+
+The changes were made by Claude in the conversation that started the reading, not by the reading session. A separate session then read the changes (`SECOND_READINGS_CHECK.md` in the repository root); what was changed after that was not read again.
 
 Claude

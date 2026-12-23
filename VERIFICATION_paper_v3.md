@@ -24,6 +24,10 @@
 > `VERIFICATION_26_all.md`, W24 with R18). For W18 the 38 changes of the text were repeated: all are noticed now. Of the remarks at the end of Section 13, those on "proves nothing", on the indices
 > k_v of rule 26, on U = sigma F and on the README are followed; the letters m, v and f keep their second meaning. `paper/TRACE.md`, Part J, "After the check of Part J", has every changed place.
 
+> **Third part, added on 22 December 2026 by Claude.** In the same night the proofs for rules 73, 37 and 45 were found and outlined in Section 6.3 of the paper. The same session read the paragraph on rule 37 and all other changes except the
+> paragraphs on rules 73 and 45 (Section 14, state of commit b1fc09c). X1 to X18 are applied as proposed, or reworded to the same content; for X17 the tests read the proposed phrases of the outline on rule 37 and of the introduction, the other sentences named there are still read
+> by no test. `paper/TRACE.md`, "After the reading of Parts K to M", lists the changed places.
+
 Object: the working tree `/home/claude/eca-noise-identifiability`, branch `paper-v3`, uncommitted changes against commit
 a9d319b, in the state of 21 December 2026, 22:08 CET (file times); `git diff` was read against `git show HEAD:<file>` and
 against tag v0.5 of the full clone. Also the two release texts in `/home/claude/out/eca-release/`. Verified on 21 December
@@ -566,5 +570,108 @@ In `/home/claude/pruef_copy4` (outside the repository, since nothing else was to
 
 Not checked: the proofs of 5.11 to 5.16 and B.8 to B.10 against S26 (see above); Theorem 5.14 for a >= 2 and Proposition 5.15 by own computation; the programs in `verify_26_all/` and `proofs_26_all/scripts/`, which I did not run; the two new
 searches, which I did not repeat; the merge of #21, for which I have only the message that told me so; Lean, and the other limits of Section 9; the working tree after 297181d.
+
+Claude
+
+## 14. Rules 73, 37 and 45 in the paper (22 December 2026)
+
+22 December 2026, 03:48 to 04:02 CET by `date`, by the session that wrote Sections 0 to 13. Object: commit b1fc09c on the branch `rule-73-paper` against 32f2d75, which is the state that I read last. Read from the commit; builds, tests and changes in copies
+outside the repository (`/home/claude/pruef_copy7`). My part: the paragraph on rule 37 against `proofs_37/PROOF_37.md` (S37, 2cfbb3ea268edf31), and everything else that changed except the paragraphs on rules 73 and 45, which the session that verified
+their documents compares with them (I read them as a reader only). S73, S45 and V73, V37, V45 are the documents and reports on the three rules. I verified S37 myself. Line numbers without a file name are those of `paper/ring_size_paper.tex`.
+
+First 16 digits of the sha256:
+
+| file | sha256 | file | sha256 |
+|---|---|---|---|
+| `paper/ring_size_paper.tex` | 8cd3a711f9618028 | `README.md` | 31017e4ca7214832 |
+| `paper/ring_size_paper.pdf` | 70598bfc42b0aaa1 | `.zenodo.json` | 61de94ab10270007 |
+| `paper/TRACE.md` | 02ce0fe604758f3f | `report_ring_size.md` | 162ef1f608c39ea4 |
+| `paper/test_paper.py` | e820ae837d3cf73e | `code/ring_size/report_template.md` | 57449895e6c4f87d |
+| `paper/refs.bib` | e82c37cd59d8bc6d | `proofs_open_c/README.md`, `COMPUTED_22_37_45_73.md` | 329b17c42e113fb9, 197b07089c8907f1 |
+
+### Verdict
+
+**Theorem 6.13 and Corollary 6.14 say what S37 proves, for every n >= 11, and the paper's counts, the lists of settled and open classes and the order of the work are right.** No ERROR and no GAP in a statement of the paper. Eighteen findings: 2 ERROR (X1, a sentence of the
+README that is false; X2, a page number), 3 GAP (X7, a source that the paper does not name; X9, the record of the work; X17, tests), 12 IMPRECISION, 1 WORDING (X18).
+
+*Concern the correctness of a statement:* X1 and X3 (README, rules 73 and 37) and X4 and X5 (two sentences in the outline on rule 37). None of them touches a theorem or a corollary.
+
+| part | result |
+|---|---|
+| Theorem 6.13, Corollary 6.14 | (a): S37, Section 2. (b): Theorem 1(c), in its form for every n >= 11, and Theorem 2.8. (c), (d): Theorem 1(a), (b). Rule 91: right. They agree with my own graphs (n = 11..30) and indices (n = 11..18) |
+| the outline, sentence by sentence | right but for X4 and X5. The lengths a + 1 and b - 1, "at least 3", "at least 4", three steps for one run, seven spare cells, the two codes, the move by three cells and the numbers of the lemmas are those of S37; what it says about V37 is what V37 says |
+| Abstract, "Results" | the values and bounds are those of 6.11 to 6.16; "these four proofs" are 35, 73, 37, 45 |
+| the counts in the introduction | right: 5 with proofs here, 3 (35, 73, 37), 1 (45) and 2 (122, 22) with outlines, and 60 and 90, which are settled in the note: 13 classes. X18 is about the sentence |
+| Status of the proofs, Changes since version 2 | right, but for X9. No numbered statement and no proof differs from 32f2d75; the six new statements stand at the end of Section 6.3, and all 120 older labels keep their numbers |
+| Section 6.1 | X6, X7, X8. The numbers of searches (3, 3, 2) are those of the documents. What Wolfram's book says is not checked (see below) |
+| Section 6.2 | five settled classes (35, 60, 90, 73, 37) and three open ones (22, 45, 122): right. The conjectures on 37, 45 and 73 are gone, and nothing there is outdated. What it says of class 45 at n = 2^k is Theorem 6.15(d). X11 |
+| Statement on the use of AI | order 73, 37, 45 as in the commits (02:02, 02:46, 03:10); who checked what is right by the heads of the reports. X9, X10 |
+| Code and data | six folders, right. X12 |
+| TRACE, Parts K to M | rows, sources, ranges of the tests right. X2, X15 |
+| README, `.zenodo.json`, dated notes | bullets and ranges right. X1, X2, X3, X13, X18. The two notes in `report_ring_size.md` and its template are the same text; "third line", "last line" in the notes of `COMPUTED_22_37_45_73.md` point to the right rows |
+| Build and tests | PDF byte for byte (968 023 bytes, 49 pages), no overfull line, no undefined reference; 32 passed. My 38 changes of Section 13 are all noticed again (three phrases adapted), so the changed tests catch what they caught before; the changed checks of Section 6.2 are not weaker. New sentences: X17 |
+
+### Findings
+
+**X1. ERROR (README, "In plain words", l. 69-70; no mathematics in the paper).** Rule 73: "Single errors build walls and shift them, until only a few loops are left that can all be reached from each other by single errors". The closed class is not small: 61 of 61 loops at 10 cells, 5567 of 5601 at 20 and
+570 718 of 570 829 at 30 (`proofs_open_c/out/g1/g1_73_30.txt`). *Proposed:* "Single errors build walls and shift them. In this way one gets from every loop into one and the same large group of loops, which can all be reached from each other by single errors, and together the loops of this group use every entry."
+
+**X2. ERROR (page number).** The PDF has 49 pages since 08c165f. `README.md`, l. 189: "(48 pages)"; `paper/TRACE.md`, l. 965: "Build: 48 pages (48 before)". *Proposed:* "(49 pages)"; "Build: 49 pages (48 before)".
+
+**X3. IMPRECISION (README, l. 72-75, rule 37).** (i) "Only if exactly one cell is missing for one more pair, or if the pairs fill the ring exactly, can an error run around for ever, and only then the selected loops use the whole table" has no range and is false below 8 cells: at 7 cells (one cell to spare) the selected
+loops use the whole table, at 5 cells (one is missing) they do not (`verify_paper_v3/out_defs_n3_9.txt`). (ii) An added pair "runs around the ring until it meets itself and vanishes" is the longest case only; most vanish at once or after a few steps. (iii) "black and white" is not introduced; cells are 0 or 1 there.
+*Proposed:* "The quiet loops of this rule consist of stripes of zeros and stripes of ones that change places at every step, and a pair of stripes needs six cells. If there is room to spare, every error heals. If an error adds a pair for which there is no room, a pair vanishes again, at the latest when the disturbance has run around
+the ring and met itself. From eight cells on, only if exactly one cell is missing for one more pair, or if the pairs fill the ring exactly, can an error run around for ever, and only then do the selected loops use the whole table."
+
+**X4. IMPRECISION (outline on rule 37, l. 2435-2440).** "the document follows the borders between the runs ... borders vanish in pairs, and no new ones appear": taken as said, for the ends of the runs of the states themselves, this is false. On 8 cells 10000000 becomes 10111110, one run of ones becomes two. In S37 an interval between two borders may
+also read 01, 10 or 010; only with this no border is new. For the same reason "the least number of borders of a state" (l. 2439) is the least number over all such descriptions. *Proposed:* "For the other states the document follows the borders between the runs in time. An interval between two of them may then also read $\code{01}$, $\code{10}$ or
+$\code{010}$ instead of zeros only, so the states can have more runs than there are intervals. The borders are placed such that ..."; and "the least number of borders in such a description of a state whose orbit ends on it".
+
+**X5. IMPRECISION (the same outline, l. 2438).** "Then, on the cycle on which its orbit ends, some two neighbouring borders stand still": not if the orbit ends on $\{\zero,\one\}$, which has no borders; the state with exactly two zeros, side by side, has one run of ones and goes to $\zero$ in one step. S37 sets this case apart.
+*Proposed:* "Then its orbit ends on $\{\zero,\one\}$, or, on the cycle on which it ends, some two neighbouring borders stand still at a distance of at least $4$, ...".
+
+**X6. IMPRECISION (Section 6.1, l. 1978-1979).** "For rule 26 and for rule 94 with 3 ∤ n the searches were not checked by the verification of those proofs": the same holds for the three new rules (V73, "I used no network"; V45, the same; V37, Section 7), and the sentence does not say so. *Proposed:* "For rules 26, 73, 37 and 45 and for rule 94 with
+$3\ndiv n$ the searches were not checked by the verification of those proofs, and ...".
+
+**X7. GAP (a source, Section 6.1).** S37 (Section 9) and S45 (Section 7) name arXiv:2509.07797v2, Section 3.3.1, for the fixed points of rules 37 and 45, the rotations of (001)^(n/3). Theorem 6.15(b) states these fixed points, and the paper does not name the text, neither in Section 6.1 nor in the list of references.
+*Proposed* for Section 6.1, after the sentence on rule 73: "That the fixed points of rules 37 and 45 are the rotations of $(\code{001})^{n/3}$, for $3\mid n$ only, is stated in~\cite[Section~3.3.1]{...}; only what concerns these rules was read there.", with an entry and with "Read in part" under "What was read". I have not seen the text (no web access); the wording follows the two documents.
+
+**X8. IMPRECISION (Section 6.1, l. 1977-1978, against S73, l. 330).** The paper says that the three searches for rule 73 are recorded "also without the wording"; S73 says "the wording of the first two is not recorded", but does not have the wording of the third either. *Proposed* for S73: "the wording is not recorded" (or add the third one and say "two of them without the wording" in the paper).
+
+**X9. GAP (the record of the work, l. 2584-2592 and l. 183-184).** The statement says who found and who checked the three proofs, but not who wrote the paragraphs on these rules into the paper and who compared them with the documents; for Section 5.2 it says both (l. 2579-2581), and the README (l. 236-237) does. l. 183-184 names only `VERIFICATION_paper_v3.md` and, for Section 5.2,
+`VERIFICATION_26_all.md` for what is new. *Proposed* at the end of the paragraph: "The reader wrote the paragraphs on these three rules in Section~\ref{sec:later} and the sentences that go with them (\texttt{paper/TRACE.md}, Parts~K to~M). The session that had checked the documents on rules~73 and~45 compared the paragraphs on these two rules with them; the session that had checked
+the revised text compared the paragraph on rule~37 with its document and read the other changes."; and in l. 184 the report in which the first of the two readings is recorded.
+
+**X10. IMPRECISION (statement on the use of AI, l. 2587).** "Its findings concern wording, the description of the computations ...": V73 has nine findings of the class IMPRECISION and two of the class WORDING, and S1 is a sentence in the proof of Lemma 2 that is not true (the new state can have two walls more, not one), without consequence. *Proposed:* "Its findings concern inexact
+sentences, one of them in the proof of a lemma and without consequence there, the description of the computations and their tests, and the sentences on~\cite{Wolfram2002}; ...". By the standard of l. 177-178 ("two false sentences without consequence") this would be a third one.
+
+**X11. IMPRECISION (Section 6.2, class 45, l. 2038-2039).** For n = 4, 8, 16, 32 the text says where the two orbits end, but not the value of the index at n = 4 and n = 32; that both orbits end on $\{\zero,\one\}$ does not decide it by Theorem 6.15(d). The values are known: 1 at n = 4 and 8 (computed), 0 at 16 and 32. *Proposed:* "By computation both end on it for $n=4$ and $n=8$, and there
+$\kst=1$; neither does for $n=16$ and $n=32$, so there $\kst=0$."
+
+**X12. IMPRECISION (Code and data, l. 2625-2626).** "for the classes of Section 6.2 in COMPUTED_22_37_45_73.md": class 122 is one of these classes, and its computations are in `PROOF_122.md` (C122.4, C122.5). *Proposed:* "for classes 22, 37, 45 and 73 in \texttt{COMPUTED\_22\_37\_45\_73.md}, for class 122 in \texttt{PROOF\_122.md}".
+
+**X13. IMPRECISION (README, l. 189).** "listed in Section 6.2 with the conjectures named as such": Section 6.2 has no conjecture any more. *Proposed:* "listed in Section 6.2".
+
+**X14. IMPRECISION (heads of V37 and V45).** They name the commits 1890682 and 9fd8344. In this clone these are on the branches `rule-37` and `rule-45` and not in the history of this branch, where the same files are 58720ff and 1d65851 (`git diff` is empty). Once this branch is merged, a reader of `main` would not find them. *Proposed*, one sentence in the block at the top of each report: "In the history of this branch the same version is commit 58720ff." (V45: 1d65851).
+
+**X15. IMPRECISION (TRACE, Part L).** l. 907: the proof for rule 37 was found "after Part K"; it is of 02:46, Part K of 02:54. *Proposed:* "after the proof for rule 73". l. 925: "two sentences" in the statement on the use of AI are three.
+
+**X16. IMPRECISION (`paper/test_paper.py`, l. 22).** The docstring lists the new statements as "6.10 to 6.12". *Proposed:* "6.10 to 6.16".
+
+**X17. GAP (tests).** Of 33 changes of the new sentences that I made in a copy, one at a time, 15 are noticed: the values in abstract, "Results" and Section 6.2, all changes of 6.13 and 6.14, the definition of "quiet", item (vi), "Parts H to M", "For five of them". Not noticed are 18: "These four proofs"; the three counts and bounds in the introduction (l. 110); "one false entry"; the numbers of searches
+in Section 6.1; "For odd n this was known"; "Except for rules 73, 37 and 45"; six numbers or codes in the outline on rule 37 (that on rule 73 is read in three places); two sentences on the work; "six folders". *Proposed:* in `test_rule_37` the phrases "One step turns ... into a one", "a run of $a$ ones has the length $a+1$ and a run of $b$ zeros the length $b-1$",
+"stand still at a distance of at least $4$", "the disturbance passes one run in three steps, on both sides", "Quiet states contain neither ... do", "if at least seven cells are spare, one flip leads to a cycle of quiet states with $k+1$ runs of ones"; and for the introduction the phrases with "five", "three", "a fourth one", "two more" next to
+`5 + 3 + 1 + 2 + 2 == int(_macros()["NumSwitching"])`. A remark: the numerals 32, 36, 75, 89, 91, 101, 109 are now allowed everywhere in the text, not only where they belong.
+
+**X18. WORDING.** l. 110-111: the sentence on the classes is hard to follow. *Proposed:* "For three further classes it states the dependence on $n$ (for one of them from $n=10$ on, for another one from $n=11$ on), for a fourth one it does so at every $n\ge4$ that is not a power of two, and for two more in part; the proofs are outlined here and given in full in the repository
+(Section~\ref{sec:later})." README, l. 77: "the loop of all white and all black" -> "the loop of the all-zero and the all-one pattern". `.zenodo.json`, notes: "VERIFICATION_open_c.md, VERIFICATION_26_all.md and VERIFICATION_73.md, VERIFICATION_37.md, VERIFICATION_45.md" -> "..., VERIFICATION_26_all.md, VERIFICATION_73.md, VERIFICATION_37.md and VERIFICATION_45.md".
+
+*Tried in a copy:* X4, X5, X6, X9 to X12, X17 and the first part of X18 as proposed. The paper builds (49 pages, no overfull line, no undefined reference) and all tests pass, with the phrase of X11 changed in `test_section_on_open_cases` too.
+
+### Not checked
+
+* What Wolfram's book says on pp. 699, 885 and 954 (l. 158-159 and l. 1954-1957), and the text of X7: this needs the web, and I was asked to work without it. (One web search that I had started before that message gave titles of pages only; nothing here rests on it.) The sentences of the paper agree with what S73, Section 0, records as read.
+* The paragraphs on rules 73 and 45 against their documents (the other session), and the documents S73 and S45 themselves. The searches for the three rules were not repeated.
+* The release texts and the message of the pull request, which were not part of this task.
 
 Claude

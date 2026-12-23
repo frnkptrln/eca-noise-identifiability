@@ -1,0 +1,16 @@
+n=3 cycles=4 nontight=0 tight=3 T=3 closed=1 |K|=4 codes=233 T_in_K=1 uniform_in_K=1 uniform_outdeg=3
+n=4 cycles=7 nontight=2 tight=4 T=4 closed=1 |K|=7 codes=223 T_in_K=1 uniform_in_K=1 uniform_outdeg=2
+n=5 cycles=6 nontight=0 tight=5 T=5 closed=1 |K|=6 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=5
+n=6 cycles=4 nontight=0 tight=3 T=3 closed=1 |K|=1 codes=129 T_in_K=0 uniform_in_K=1 uniform_outdeg=0
+n=7 cycles=22 nontight=14 tight=7 T=7 closed=1 |K|=22 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=7
+n=8 cycles=35 nontight=22 tight=12 T=8 closed=1 |K|=31 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=12
+n=9 cycles=40 nontight=27 tight=12 T=3 closed=1 |K|=21 codes=127 T_in_K=1 uniform_in_K=0 uniform_outdeg=18
+n=10 cycles=61 nontight=40 tight=20 T=10 closed=1 |K|=61 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=10
+n=11 cycles=122 nontight=99 tight=22 T=11 closed=1 |K|=122 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=22
+n=12 cycles=162 nontight=130 tight=31 T=3 closed=1 |K|=158 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=2
+n=13 cycles=209 nontight=156 tight=52 T=13 closed=1 |K|=209 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=13
+n=14 cycles=327 nontight=263 tight=63 T=14 closed=1 |K|=299 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=14
+n=15 cycles=559 nontight=475 tight=83 T=3 closed=1 |K|=549 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=30
+n=16 cycles=971 nontight=854 tight=116 T=16 closed=1 |K|=967 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=24
+n=17 cycles=1361 nontight=1190 tight=170 T=17 closed=1 |K|=1361 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=34
+n=18 cycles=2119 nontight=1881 tight=237 T=3 closed=1 |K|=2119 codes=255 T_in_K=1 uniform_in_K=1 uniform_outdeg=18

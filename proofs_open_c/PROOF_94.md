@@ -10,6 +10,8 @@ Status words: **PROVED** (complete argument below, every step justified), **COMP
 
 Citations: results of the paper are named by their LaTeX labels, with the number in brackets that they carry in the paper update of the open pull request (branch `paper-open-cases-update`, commit a2a248e, `paper/ring_size_paper.pdf` built 14 December 2026 from its `ring_size_paper.tex`), e.g. Lemma `lem:edge` [2.3]. The labels of Subsection `sec:later` [6.3] (`22:prop:*`, `94:thm:zero`, `94:thm:emptyK`, `122:*`) exist only in that version, not yet on `main`.
 
+Note of 23 December 2026, added by Claude: in version 3 of the paper the results of this file are Propositions `94:prop:three` [3.45] and `94:prop:four` [3.46], Corollary `94:cor:all` [3.47] and Theorem `94:thm:emptyK` [6.6](c), (d). The paragraph "Rule 94" of Subsection `sec:open` [6.2] that is quoted above and in Sections 0, 2 and 5 is no longer in the paper; Remark `94:rem:small` [3.44] now points to the two propositions, and the counts quoted at the end of Section 2 stand in Subsection `sec:later` [6.3], after Theorem `94:thm:emptyK`. The other numbers in brackets are the same in version 3.
+
 ## 0. Result in brief
 
 | # | statement | status |
@@ -256,7 +258,7 @@ Scripts in `scripts/`, outputs in `out/r94/`. All checks passed; no statement ha
 | Theorem R, by the dynamics alone | Z iterated under rule 94 until a state repeats; C_Z = the states from the first repeated one on; for every i in Z_n the test sigma^i y0 in C_Z gives Stab; C_Z has no 101 | every n = 6k + 2 <= 200 whose cycle has at most 3 * 10^6 states: 27 ring sizes (n = 98, 122, 134, 158, 188, 194 not followed); Stab = {0, n/2} at each non-power of two, Stab = Z_n and C_Z = {0} at n = 8, 32, 128 | `out/r94/check94_rotations.txt` (D) |
 | Theorem R, the algebra of Steps 2, 4, 5 | A1: gcd(v1, Phi^(2^e)) = 1; A2: the order of x mod Phi^(2^e) is h; A3: e = 0: (1+x)^N = 1 mod Phi, e >= 1: (y + y^-1)^N = y^q mod Phi(y)^2 and (x + x^-1)^(2^(e-1) N) = x^(h/2) mod Phi(x)^(2^e), with N the (odd) exponent lcm(2^(ord_d 2) - 1 : d \| q, d > 1) of S^* | all 162 n = 6k + 2 <= 1000 that are not powers of two | `out/r94/check94_rotations.txt` (A) |
 | Corollary R against the whole one-flip graph | `scripts/g1ring` (own C code, all 2^n states, G1 by Lemma `lem:edge` [2.3]): cycles without 101 in the closed class | n = 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29: in K 1, 0, 0, 0, 7, 0, 0, 0, 10, 0, 0, 0, 13, 0, 0 (n = 8: the cycle {0}); all as predicted | `out/r94/g1_count_doubled_in_K.txt` |
-| Propositions S3, S4 without Theorem A | `scripts/direct.py`: V by a 0-1 search over all paths, gamma by Edmonds' algorithm on every root, k_v by `eq:kv` [(1)] | n = 3, 4 (and, as a test of the script, n = 5..8 of rule 94 and n = 6, 7 of rule 35: k* = 0, 1, 0, 0 and 1, 0, the known values) | `out/r94/direct94_n3_4.txt` |
+| Propositions S3, S4 without Theorem A | `scripts/direct.py`: V by a 0-1 search over all paths, gamma by Edmonds' algorithm on every root, k_v by `eq:kv` [(1)] | n = 3, 4 (and, as a test of the script, n = 5..8 of rule 94 and n = 6, 7 of rule 35: k* = 0, 1, 0, 0 and 1, 0, the known values; the outputs of these test runs had not been stored, and the runs were repeated on 23 December 2026) | `out/r94/direct94_n3_4.txt`; test runs: `out/r94/direct94_n5_8.txt`, `out/r94/direct35_n6_7.txt` |
 
 The direct computation at n = 3 gives V({000}, A) = 2 and V(A, {000}) = 1 for the three fixed points A,
 gamma = 3, 4, 4, 4, and k_v = 0, 1, 1, 1, 1, 1, 1, 1 (codes 000 to 111); at n = 4 it gives gamma = 3, 2, 2 for
@@ -287,5 +289,21 @@ period and the transient of C_Z (computed values in `out/r94/check94_rotations.t
    of live windows in the paper (`94:lem:live` [3.35]); see Section 6 of `PROOF_94_zero_8.md`. Theorem R itself does not.
 4. Propositions S3 and S4 are finite case checks by hand; they were recomputed from the definitions (without Theorem A
    and without G1) by `scripts/direct.py`.
+
+## 7. After the second reading (23 December 2026)
+
+A session of Claude Opus 5.6 read this document a second time, with the steps of Theorem R re-derived by hand and with
+programs of its own: `SECOND_READING_open_c_94.md` in the repository root, with its programs and outputs in
+`second_reading_open_c_94/`. It read the lines of `VERIFICATION_open_c.md` on this document after that work. It found no
+wrong statement and no gap. Its three findings concern the record of a check and sentences that the later state of the
+repository has overtaken:
+
+| finding | place | change |
+|---|---|---|
+| O1 (a test without stored output) | Section 4, last row of the table; `scripts/run_all.sh` | the row names test runs of `scripts/direct.py` (rule 94 at n = 5..8, rule 35 at n = 6, 7) whose output was not stored and which `run_all.sh` did not make. The runs were repeated on 23 December 2026 with the same result (k* = 0, 1, 0, 0 and 1, 0); the outputs are stored, the two calls are in `run_all.sh`, and the row names the files |
+| O2 (references to a paragraph that the paper no longer has) | header | the paragraph "Rule 94" of Subsection `sec:open` that this file quotes is not in version 3 of the paper, where the results of this file have numbers of their own. The quoted sentences are unchanged; a dated note in the header gives the present places |
+| O3 (the companion document) | `proofs_open_94_122/PROOF_94_zero_8.md` | that file lists as COMPUTED ONLY and OPEN what Theorem R and Propositions S3, S4 prove; a dated note in its header and in the `README.md` of its folder now points here |
+
+The changes were made by Claude in the conversation that started the reading, not by the reading session. A separate session then read the changes (`SECOND_READINGS_CHECK.md` in the repository root); what was changed after that was not read again.
 
 Claude

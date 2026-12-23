@@ -1,0 +1,10 @@
+Lemma 3 on rings n=10..17, all tight words and phases: 286 cases
+Lemma 6, period exactly 3: n=8..312
+6.1: odd n=5..299
+(7), Lemma 7, D_1: all odd states n=4..18
+Lemma 8, words of D_3, D_6: N=2..27 (n=4..54)
+6.6, local steps on all chains z6..z9, M=4..12: {'two': 366, 'A': 3576, 'B': 3576, 'Bs': 524}
+symmetric, n=12: depths [1, 1, 1, 1, 4, 2, 6]
+symmetric, n=36: depths [1, 2, 1, 2, 17, 2, 16, 10]
+symmetric, n=60: depths [1, 12, 1, 5, 77, 2, 42, 50]
+symmetric, n=84: depths [1, 65, 1, 13, 354, 2, 110, 252]

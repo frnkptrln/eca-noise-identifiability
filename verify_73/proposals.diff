@@ -1,0 +1,42 @@
+--- a/proofs_73/scripts/rule73.py
++++ b/proofs_73/scripts/rule73.py
+@@ -131,7 +131,8 @@
+     ('000 11 00', 5, '0001000'), ('00 11 000', 3, '0001000'), ('0 11 0 11 0', 4, '0001000'),                                     # (d)
+     ('0001000', 5, '000 11 00'), ('0001000', 3, '00 11 000'), ('0100010', 3, '0 11 0 11 0'),
+     ('010 11 000', 4, '000 11 000'), ('000 11 010', 5, '000 11 000'), ('000 11 000', 4, '0 11 01000'),                           # (e)
+-    ('0 11 01000', 6, '0 11 0 11 00')]
++    ('0 11 01000', 6, '0 11 0 11 00'),
++    ('00 11 00', 4, '0 11 000'), ('0100010', 5, '0 11 0 11 0'), ('000 11 000', 5, '00010 11 0'), ('00010 11 0', 3, '00 11 0 11 0')]
+ 
+ 
+ def check_moves():
+--- a/proofs_73/scripts/uniform73.py
++++ b/proofs_73/scripts/uniform73.py
+@@ -136,6 +136,8 @@
+     for x in odd_states(N):
+         assert is_odd_state(x, n)
+         y = step(x, n)
++        c, e = [x >> i & 1 for i in range(n)], [y >> i & 1 for i in range(n)]
++        assert all(e[2 * j] == (not c[2 * j] or c[2 * j - 1] != c[2 * j + 1]) and e[2 * j + 1] == (not c[2 * j] and not c[(2 * j + 2) % n]) for j in range(N))   # (8)
+         assert y != full and (y == 0) == (cyclic(gap_word(x, N)[1]) == ' '.join(['1'] * N))
+         assert y == 0 or is_odd_state(y, n) and all(i % 2 == 0 for i in range(n) if y >> i & 1 and not y >> (i - 1) % n & 1)   # the same class
+         pre.setdefault(y, set()).add(x)
+--- a/proofs_73/test_73.py
++++ b/proofs_73/test_73.py
+@@ -30,9 +30,14 @@
+ 
+ def test_the_table_of_lemma_3_is_the_one_in_the_document():
+     text = read('PROOF_73.md')
+-    rows = re.findall(r'^\| (?:\([a-e]\))? ?\| ([01]+), (\d) \| ([01, ]+) \|', text, flags=re.M)
++    rows = re.findall(r'^\| (?:\([a-e]\))? ?\| ([01]+), (\d) \| ([01, ]+) \| (.+) \|$', text, flags=re.M)
+     assert len(rows) == 11
+-    for z, j, orbit in rows:
++    for z, j, orbit, last in rows:
++        c = rule73.end(rule73.word(orbit.split(', ')[-1]))
++        if last[0] == '{':
++            assert {rule73.word(w) for w in last[1:-1].split(', ')} == set(c)
++        else:
++            assert last == 'windows (%s)' % ','.join(str(len(w)) for w in rule73.windows((1, 1) + c[0]))
+         y = rule73.flip(rule73.word(z), int(j) - 1)
+         for w in orbit.split(', '):
+             assert y == rule73.word(w), (z, j)

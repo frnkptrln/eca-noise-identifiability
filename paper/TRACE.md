@@ -866,4 +866,253 @@ R15 to R17 concern S26 (its Section 12). Of the remarks in Section 13 of the rep
 
 Build: 45 pages (39 in the state of Part I), no overfull line, no undefined reference. `test_paper.py`: 29 passed.
 
+## Part K. Rule 73 (22 December 2026)
+
+Written by Claude, the reader outside the sessions, who also found the proof (in the night to 22 December 2026, after Part J). Source: S73 =
+`proofs_73/PROOF_73.md`, in the form that it has after its verification. Verification: V73 = `VERIFICATION_73.md`, by a separate session that had not written the proof.
+
+**Numbers of the statements.** No statement moved. New are 6.11 and 6.12 at the end of Section 6.3. (In Part I these two numbers belonged to statements on rule 26 that
+Part J replaced; they are in no archived version.)
+
+| no. | label | source | tag | verification | changes |
+|---|---|---|---|---|---|
+| Theorem 6.11 | `73:thm:main` | S73, formula (4) for (a), Theorem 1 for (b) | PROVED | V73 | "wall" is defined before the theorem; (b) adds S = K and gamma_min = m - 1 from Theorem 2.8 |
+| Corollary 6.12 | `73:cor:class` | S73, the sentence after Theorem 1 | PROVED | V73 | as a corollary |
+
+Sentences that are not numbered statements:
+
+* Abstract: rule 73 in the sentence on rule 35; "this proof is" -> "these two proofs are".
+* Introduction: "a sixth class" -> "two further classes", "for one of them from n = 10 on"; one sentence in "Results"; one clause in "What was known" (Wolfram's book, pp. 699, 954); the
+  report V73 in "Status of the proofs"; "Parts H to K".
+* Section 6.1: what Wolfram's book says about rule 73 (p. 699 and the notes on pp. 885 and 954, read on the web pages of the book on 22 December 2026; the note on p. 954 is among those read
+  before, see Part B); item (vi) of "What was not found"; the three searches for rule 73.
+* Section 6.2: class 73 moved from the open classes to the settled ones ("three" -> "four"); the conjecture is gone.
+* Section 6.3, opening: rule 73; "Except for rule 73, they record no search of the literature".
+* Section 6.3, the outline: S73, Section 2 (formulas (1a) to (4)), Lemmas 2 to 4, Proposition 5 with 6.1 to 6.6, Section 7. The numbers of steps are those of S73: "at most two" is Lemma 8(a), "at most
+  five" Lemma 8(b) for odd M, "at most eight" the end of 6.6, "n/2 steps or more" formula (10).
+* Statement on the use of AI: one paragraph; "Code and data"; the note of the entry `Wolfram2002` in `refs.bib`.
+
+Numbers. No new macro; `KposSeventyThree` is now used for the range of the study.
+
+`test_paper.py`: one new test, `test_rule_73`: the words of 6.11 and 6.12; walls on all states, one closed class with all codes that contains every cycle with at most one window of more than one cell, and an
+edge from {**0**, **1**}, all n = 10..13 (walls n = 3..13); the verified graphs, n = 10..30; the numbers of steps in the outline on all states for n = 8, 10, 14, 16, 18, and for n = 36, 60, 84, 108, 132
+from the output of S73. Changed: the lists of the settled and the open classes, the claims of the abstract and the introduction, the words of Section 6.2.
+
+Dated notes were added to `proofs_open_c/README.md`, `proofs_open_c/COMPUTED_22_37_45_73.md` and `report_ring_size.md` (with its template).
+
+Build: 46 pages (45 before), no overfull line, no undefined reference.
+
+## Part L. Rule 37 (22 December 2026)
+
+Written by Claude, the reader outside the sessions, who also found the proof (in the night to 22 December 2026, after the proof for rule 73). Source: S37 = `proofs_37/PROOF_37.md`, in the
+form that it has after its verification. Verification: V37 = `VERIFICATION_37.md`, by a separate session that had not written the proof (the one that wrote `VERIFICATION_paper_v3.md`).
+
+**Numbers of the statements.** No statement moved. New are 6.13 and 6.14 at the end of Section 6.3.
+
+| no. | label | source | tag | verification | changes |
+|---|---|---|---|---|---|
+| Theorem 6.13 | `37:thm:main` | S37, Section 2 for (a), Theorem 1(c) for (b), Theorem 1(a), (b), (c) for (c) and (d) | PROVED | V37 | "quiet" is defined before the theorem; n >= 11 throughout; (b) adds gamma_min = m - 1 from Theorem 2.8 |
+| Corollary 6.14 | `37:cor:class` | S37, the sentence after Theorem 1 | PROVED | V37 | as a corollary |
+
+Sentences that are not numbered statements:
+
+* Abstract: rule 37 in the sentence on rules 35 and 73; "these two proofs are" -> "These three proofs are".
+* Introduction: "two further classes" -> "three further classes", "for two of them from n = 10 and n = 11 on"; one sentence in "Results"; the report V37 in "Status of the proofs"; "Parts H to L".
+* Section 6.1: item (vi) of "What was not found"; the three searches for rule 37, which S37 records with their wording.
+* Section 6.2: class 37 moved from the open classes to the settled ones ("four" -> "five"), with the computed values for n = 8, 9, 10; the conjecture is gone.
+* Section 6.3, opening: rule 37; "Except for rules 73 and 37, they record no search of the literature".
+* Section 6.3, the outline: S37, Section 2 (formula (1)), Section 3 (Lemmas 2 and 3), Lemma 4, Proposition 5 with Lemmas 6 to 8, Proposition 9, Section 7. "Borders" are the balls of S37; "in the longest case the disturbance passes one run in three steps" is Lemma 7.
+* Statement on the use of AI: three sentences; "Code and data".
+
+Numbers. No new macro; `KzeroThirtySeven` is now used among the settled classes.
+
+`test_paper.py`: one new test, `test_rule_37`: the words of 6.13 and 6.14; part (a) and the first sentence of the outline on all states, n = 3..14; one closed class, its codes, the quiet states in it, n = 11..14; the verified graphs, n = 11..30. Changed: the lists of the settled and
+the open classes, the claims of the abstract and the introduction, the words of Section 6.2.
+
+Dated notes were added to `proofs_open_c/README.md`, `proofs_open_c/COMPUTED_22_37_45_73.md` and `report_ring_size.md` (with its template).
+
+Build: 48 pages (46 before), no overfull line, no undefined reference.
+
+## Part M. Rule 45 (22 December 2026)
+
+Written by Claude, the reader outside the sessions, who also found the proof (in the night to 22 December 2026, after the proofs for rules 73 and 37). Source: S45 =
+`proofs_45/PROOF_45.md`, in the form that it has after its verification. Verification: V45 = `VERIFICATION_45.md`, by a separate session that had not written the proof (the one that wrote V73).
+
+**Numbers of the statements.** No statement moved. New are 6.15 and 6.16 at the end of Section 6.3.
+
+| no. | label | source | tag | verification | changes |
+|---|---|---|---|---|---|
+| Theorem 6.15 | `45:thm:main` | S45, Lemma 3(a) for (a), Lemmas 2 and 3(b) for (b), Theorem 1 for (c) and (d) | PROVED | V45 | n >= 4 throughout; "period" is defined before the theorem; the sets A and B of S45 are written out |
+| Corollary 6.16 | `45:cor:class` | S45, the sentence after Theorem 1 | PROVED | V45 | as a corollary, for (c) and (d) |
+
+Sentences that are not numbered statements:
+
+* Abstract: rule 45 in the sentence on rules 35, 73 and 37; "These three proofs are" -> "These four proofs are".
+* Introduction: "for a fourth one for all n >= 4 except the powers of two"; one sentence in "Results"; the report V45 in "Status of the proofs"; "Parts H to M".
+* Section 6.1: item (vi) of "What was not found"; the two searches for rule 45, which S45 records with their wording.
+* Section 6.2, class 45: rewritten. The conjecture for even n is gone; what is said on n = 2^k is Theorem 6.15(d) and the table in Section 5 of S45 (n = 4, 8, 16, 32). It stays among the open classes because of n = 2^k >= 64.
+* Section 6.3, opening: rule 45; "Except for rules 73, 37 and 45, they record no search of the literature".
+* Section 6.3, the outline: S45, Section 3 for (a), Section 2 for (b), Section 4 for (c) and (d).
+* Statement on the use of AI: three sentences; "Code and data".
+
+Numbers. No new macro.
+
+`test_paper.py`: one new test, `test_rule_45`: the words of 6.15 and 6.16; (a) and (b) on all states and cycles, n = 4..14; the closed classes, n = 4..13, and the verified graphs, n = 8..30 where they exist; the orbits of e_0 and **1** + e_0 for n = 4, 8, 16, and for n = 32 from the output of S45. Changed: the claims of the abstract and the
+introduction, the words of Section 6.2.
+
+Dated notes were added to `proofs_open_c/README.md`, `proofs_open_c/COMPUTED_22_37_45_73.md` and `report_ring_size.md` (with its template).
+
+Build: 49 pages (48 before), no overfull line, no undefined reference.
+
+Added on the morning of 22 December 2026, after all readings: in Section 6.2, class 45, the value at n = 64 (k* = 0, because the orbit of **1** + e_0 does not end on {**0**, **1**}), and "For $n=2^k\ge128$" instead of "For $n=2^k\ge64$"; one sentence at the end of the statement on the use of AI. Source: S45, Section 5 and Section 10, with the
+programs and outputs in `proofs_45/`. `VERIFICATION_45.md`, Section 10, checks it (findings Z1 to Z5, all worked in; S45, Section 10). `test_paper.py`, `test_rule_45` and `test_section_on_open_cases`, read the new words and the output of the recomputation.
+
+### After the reading of Parts K to M
+
+The text of Parts K to M (commit b1fc09c) was read by the two sessions that had verified the documents: the paragraphs on rules 73 and 45 in `VERIFICATION_45.md`, Section 9 (findings P1 to P10), the paragraph on rule 37 and all other changes in
+`VERIFICATION_paper_v3.md`, Section 14 (X1 to X18). No theorem and no corollary had to be changed. Changed places in the paper:
+
+* 6.11, outline: "one with the mirror symmetry of e_0" -> "one that is fixed by the reflection i -> -i and whose runs of ones begin and end on even cells, like the states on the orbit of e_0" (P1; the old sentence was false); the cycles in question have walls (P2, twice); the
+  states are described by the distances and by which neighbouring ones have a one between them (P3); "single flips" -> "paths of G1" (P4).
+* 6.13, outline: an interval between two borders may also read 01, 10 or 010 (X4, twice); the case that the orbit ends on {**0**, **1**} (X5).
+* 6.15, outline: one sentence on the second case of (d) (P9).
+* Introduction: the sentence on the numbers of classes (X18); "Status of the proofs" names V45 for the paragraphs on rules 73 and 45 (P8).
+* Section 6.1: the searches for rules 73, 37 and 45 were not checked either (P5, X6); a sentence on the fixed points of rules 37 and 45 with a new reference, `DonosoLeiva2025` (X7).
+* Section 6.2, class 45: n = 29 was computed in the verification (P6); the values of k* at n = 4, 8, 16, 32 (X11).
+* Statement on the use of AI: what V73 found (P7, X10); who wrote the paragraphs and who compared them (X9). "Code and data": where the computations for class 122 are (X12).
+
+Other files: `README.md` (X1, X2, X3, X13, X18), `.zenodo.json` (X18), `proofs_73/PROOF_73.md`, Section 9 (X8), this file (X2, X15), the heads of `VERIFICATION_37.md` and `VERIFICATION_45.md` (X14). `test_paper.py`: the docstrings (P10, X16); the new words of the outlines for rules
+73 and 37 and of the introduction (X17); an example on 36 cells that shows that the condition of P1 is needed; the line for n = 29 in `verify_45/out/graph45.txt`. The session that had written V73 and V45 read these changes afterwards (`VERIFICATION_30.md`, Section 9); see Part N.
+
+Build: 49 pages, no overfull line, no undefined reference.
+
+## Part N. Rule 30 (22 December 2026)
+
+Written by Claude, the reader outside the sessions, who also found the proof (in the night to 22 December 2026, after Part M). Source: S30 = `proofs_30/PROOF_30.md`, in the form that it has after its verification. Verification: V30 =
+`VERIFICATION_30.md`, by a separate session that had not written the proof (the one that wrote V73 and V45).
+
+**Numbers of the statements.** No statement moved. New are 6.17 and 6.18 at the end of Section 6.3.
+
+| no. | label | source | tag | verification | changes |
+|---|---|---|---|---|---|
+| Theorem 6.17 | `30:thm:main` | S30, Lemma 3(a) for (a), Lemmas 2 and 3(b) for (b), Theorem 1(a) for (c) | PROVED | V30 | n >= 4 throughout; "checkerboard state" for the alternating states of S30; the cycle Q and the rotations of w are written out |
+| Corollary 6.18 | `30:cor:class` | S30, the sentence after Theorem 1 | PROVED | V30 | as a corollary, for (c) |
+
+The paragraph after the corollary, on the ring sizes that (c) leaves out, is S30, Theorem 1(b), (c) (PROVED) with the values of (d) (COMPUTED: orbits for n = 10, 12, 20, 24, 40, 48; the definitions for n = 3, 5, 6).
+
+Sentences that are not numbered statements:
+
+* Abstract: rule 30 in the sentence on rules 35, 73, 37 and 45; "These four proofs are" -> "These five proofs are".
+* Introduction: one sentence in "Results"; the report V30 in "Status of the proofs"; "Parts H to N". Rule 30 is not among the classes whose index changes with n in the range of the study, so the counts of classes do not change.
+* Section 6.1: item (vi) of "What was not found"; the three searches for rule 30, which S30 records with their wording.
+* Section 6.2: a paragraph "Rule 30" at the end; class 122: the sentence on the ring sizes 4 and 2^k +- 2 (a pattern of the computed values up to n = 30, not a statement on all n).
+* Introduction and Section 6.2: "changes with n" -> "it depends on n whether k* = 0"; the old words were not exact, because k* also changes, between 1 and 2, for classes 18 and 146 (`data/fw_sweep.csv`); Section 6.2 names these two classes now. Found by the reader on 22 December 2026.
+* Section 6.3, opening: rule 30; "Except for rules 73, 37, 45 and 30, they record no search of the literature".
+* Section 6.3, the outline: S30, Section 3 for (a), Section 2 for (b), Section 4 for (c).
+* Statement on the use of AI: two sentences on rule 30, and the last sentences of the paragraph for four rules instead of three; "Code and data".
+
+Numbers. No new macro.
+
+`test_paper.py`: one new test, `test_rule_30`: the words of 6.17 and 6.18; (a) and (b) on all states and cycles, n = 4..14; the closed classes, n = 4..13; from the outputs of S30 the graphs for n = 7..24, the orbits for n = 40 and 48, and k* at n = 3, 5, 6. Changed: the claims of the abstract and the introduction; the 13 classes and classes 18 and 146, from `data/fw_sweep.csv`; the sentence on class 122 in Section 6.2.
+
+The session that wrote V30 compared the paragraph on rule 30 with S30 and read all changes since the reading of Parts K to M (V30, Section 9, findings Y1 to Y9; no theorem and no corollary had to be changed). Changed after that, and read by no separate session: the range in the sentence on the 13 classes of the study (Y1); "not one of
+the classes of the study" in the statement on the use of AI (Y2); what the reports V45 and V30 decided by computation, in the last sentences on rules 45 and 30 (Y3); a sentence on two notes of Wolfram's book on rule 30 in Section 6.1 (Y4); who read what, in "Status of the proofs" and in the statement on the use of AI (Y5); the heads of V30,
+V37 and V45 (Y6); one more phrase in `test_rule_37` (Y7); two places in S30 (Y2, Y8) and the docstring of its tests (Y9).
+
+Build: 50 pages (49 before), no overfull line, no undefined reference.
+
+## Part O. After the second readings (23 December 2026)
+
+On 23 December 2026 five sessions of Claude Opus 5.6 read the five proof documents of 21 and 22 December a second time, one document each: `SECOND_READING_26_all.md`, `SECOND_READING_73.md`, `SECOND_READING_37.md`,
+`SECOND_READING_45.md`, `SECOND_READING_30.md`, with their programs and outputs in `second_reading_26_all/`, `second_reading_73/`, `second_reading_37/`, `second_reading_45/`, `second_reading_30/`. Each read its document before it opened
+the report of the verification, and compared the paragraphs of the paper on its rule with the document. None found a false statement in a theorem, proposition or lemma, or a gap in a proof; one sentence of the paper was false as it was written (rule 37, O1). They have eight findings, all minor; the heads of the five reports say how each was handled.
+
+On the same day five further sessions of Claude Opus 5.6 read a second time six older proof documents, on which Section 6.3 and Propositions 3.45 and 3.46 rest: `SECOND_READING_35.md`
+(`proofs_open_35_22/PROOF_35.md`), `SECOND_READING_22.md` (`proofs_open_35_22/PROOF_22.md`), `SECOND_READING_94_zero_8.md` (`proofs_open_94_122/PROOF_94_zero_8.md`), `SECOND_READING_open_c_94.md`
+(`proofs_open_c/PROOF_94.md`) and `SECOND_READING_122.md` (`proofs_open_94_122/PROOF_122.md`, `proofs_open_c/PROOF_122.md` and Lemmas R1 to R4 in Section 7.1 of `verify_ring_size/part2_154/PROOF_154.md`),
+with their programs and outputs in `second_reading_35/`, `second_reading_22/`, `second_reading_94_zero_8/`, `second_reading_open_c_94/`, `second_reading_122/`. Each compared the statements of the paper
+on its subject with the documents; the reports say in which order the documents, the earlier reports and the programs were read. They have 22 findings (3, 5, 5, 3 and 6 in the order above). One is a
+wrong statement: the last sentence of Corollary R5 of `PROOF_154.md`, which the paper and the documents on rule 122 do not use, claimed one direction of an equivalence that is not proved. One is a line
+that was missing in the proof of Theorem C of `proofs_open_94_122/PROOF_122.md` (Theorem 6.7 of the paper), which the reading supplied. One is on the wording of a numbered statement of the paper,
+Proposition 6.4(iii). The others concern remarks, summaries and status entries of the documents, pointers to an earlier form of the paper, a quotation, one sentence of `VERIFICATION_open_94_122.md`, and
+the description of tests and scripts. The heads of the five reports say how each finding was handled; two arguments that readers added of their own (a supplement on rule 22, a proof for rule 94 at
+n = 6) were not taken over.
+
+Claude, in the conversation in which the readings were started, made the changes for the first set, and a copy of that conversation those for the second. One numbered statement of the paper was changed, Proposition 6.4(iii), in its wording (row below); no other. Changed places of the paper:
+
+| finding | place | before | now |
+|---|---|---|---|
+| rule 37, O1 | Section 6.2, "Class 37" | "Computed up to n = 30, k* = 0 at n = ..." (no lower end; k* = 0 at n = 6 and 7 as well) | "Computed for 8 <= n <= 30, k* = 0 at n = ..." |
+| rule 73, O2 | Section 6.3, the outline for rule 73 | "The cells between two consecutive walls, a window" | "(all cells outside the wall, if there is only one)" added, as in S73, Section 2 |
+| rule 30, O1 | Section 6.3, the paragraph after Corollary 6.18 | "For the ring sizes that (c) leaves out" | "For the ring sizes n >= 10 that (c) leaves out": S30 has no such reduction for n = 5 and 6, which the next sentence gives as computed |
+| class 22, O2 | Proposition 6.4(iii) | "If 4 \| n: k* = 1 if n is a power of two (n >= 8), and k* = 0 otherwise." Read literally, "otherwise" includes n = 4, where R(4) holds and k* = 1 (computed) | "If 4 \| n and n >= 8: k* = 1 if n is a power of two, and k* = 0 otherwise.", as Theorem 22.9(iii) of `PROOF_22.md` now has it. Part H, the row of Proposition 6.4, is unchanged |
+| - | statement on the use of AI | "what was changed after that no one has read again" | "what was changed after that was read by no session before the second readings described below"; one new paragraph on the second readings of both sets of documents |
+| - | title; introduction, "Changes since version 2" | "Version 3, 22 December 2026"; "Parts H to N" | "Version 3, 23 December 2026"; "Parts H to O" |
+
+Changed in the documents, where their last sections list it: S26, proof of Lemma 7 (rule 26, O1); S73, proof of Lemma 4(a) and the table of Section 0 (rule 73, O1 and O2); S37, "Starting point" (rule 37, O2); S45, Section 5 (rule 45, O1 and O2).
+Changed in the older documents: `proofs_open_35_22/PROOF_35.md` (Sections 1, 4, 5 and 7; class 35, O1 to O3) and `PROOF_22.md` (a dated note, the summary, Sections 1, 2 and 3; class 22, O1 to O5), with the `README.md` of
+their folder; `proofs_open_94_122/PROOF_94_zero_8.md` (a dated note, Section 6; rule 94, O1, O2, O5 of its reading and O3 of the reading of `proofs_open_c/PROOF_94.md`) and `PROOF_122.md` (a dated note, Sections 0, 2
+and 4a; rule 122, O2, O3, O5), with the `README.md` of their folder and the docstring of `scripts/07_doubled_cycles_in_K.py` (rule 94, O4); `proofs_open_c/PROOF_94.md` (a dated note, Section 4; O1, O2), with two
+stored outputs in `out/r94/` and two calls in `scripts/run_all.sh`, and `proofs_open_c/PROOF_122.md` (Section 0; rule 122, O4); `verify_ring_size/part2_154/PROOF_154.md`, Section 7.1 (Corollary R5 and a dated note; rule 122,
+O1, O5, O6). Each of the six proof documents has a last section that lists its changes; `PROOF_154.md` has the note only. `VERIFICATION_open_94_122.md` has a dated note under its title (rule 94, O3); its text is unchanged.
+Rule 45, O2: all 2621 stretches of the orbit at n = 64 were recomputed once more (23 December 2026, 03:20 to 05:21 CET; no stretch differs, the link is verified again), with `proofs_45/scripts/verify64r.c` (new: `verify64.c` with a record of the
+finished stretches). New or changed for this: `proofs_45/out/n64/verify.txt` (run 3 appended), `proofs_45/out/n64/record3.txt` (new), `proofs_45/PROOF_45.md` (Sections 5, 6 and 11), `proofs_45/test_45.py` (one new test, on the record and the final lines of
+run 3), `SECOND_READING_45.md` (head), and `second_reading_45/verify64r_check/` (new: the report and the programs of a further session of Claude Opus 5.6, which read `verify64r.c` against `verify64.c` before the run had ended).
+Other files: `paper/build.sh` (see "Build" below); `README.md` and `.zenodo.json` (the second readings of both sets; the date of version 3; "25 November to 23 December 2026"); `CITATION.cff` (`date-released`, which was the date of version 3 of the paper and is so again; the release itself is not made, and the date has to be looked at when it is).
+
+Numbers. No new macro.
+
+`test_paper.py`: the dates of the text (23 December 2026 twice, 22 December 2026 once now) and the phrase "Parts H to O". One new test, `test_sentences_changed_after_the_second_readings`: the new words of the four changed sentences (class 37, Proposition 6.4(iii), the outline for rule 73, the paragraph after Corollary 6.18), that the old words are gone, and from `data/fw_sweep.csv` the two values that made two of the old sentences false as written (k* = 0 for rule 37 at n = 6 and 7; k* = 1 for rule 22 at n = 4). The reading of the changes had found that no test read these sentences. The two new paragraphs of the statement on the use of AI are read by no test but for their dates.
+
+A separate session of Claude Opus 5.6 that had made none of the changes then read all of them, finding by finding (`SECOND_READINGS_CHECK.md`; 23 December 2026, 02:22 to 02:32 CET by its own record). It found no wrong mathematics in a changed place,
+28 of the 30 findings handled as the heads of the reports said, and twelve points of its own (C1 to C12) on the record, on unfinished places and on wording. The head of its report says how each was handled. What was changed after
+it was read by no separate session: these twelve points, the texts on the run at n = 64 (the program of that run was read by a further session, see "Rule 45, O2" above), the two new tests, the change of `build.sh`, and this paragraph. Last of all, "line by line" became "statement by statement" in the new paragraph of the statement on the use of AI and in the last sections of S73, S37 and S45:
+the reports on rules 26 and 30 say of themselves that they read line by line; the three others give a verdict for each statement and do not use these words.
+
+Later on 23 December 2026, after the commit of all this (57aeb00), two further sessions of Claude Opus 5.6 read a second time two parts of the paper that are proved in its own text and are not formalized in Lean: Section 3.3 with
+Appendix A (rule 94; `SECOND_READING_paper_94.md`, programs and outputs in `second_reading_paper_94/`), and Section 5.1 with Lemmas B.1 to B.7 of Appendix B (rule 26 on even rings; `SECOND_READING_paper_26_even.md`,
+`second_reading_paper_26_even/`). The third such part, Section 5.2 with Lemmas B.8 to B.10 and the other proofs of Appendix B, had been read in its proof document (`SECOND_READING_26_all.md`). Each gave a verdict for every
+numbered statement of its part (for rule 94: Lemma 3.29 to Theorem 3.43, Remark 3.44 and Proposition A.1; of Propositions 3.45 to 3.47 it read the statements only), tested the lemmas on all states of small rings with programs of its own, and compared the sentences on its rule in the abstract, the
+introduction and Section 4 with what is proved. Neither found a false statement or a gap in a proof; the proof of Lemma 3.36 left two steps to the reader. They have six findings (4 and 2), all on wording or minor. No numbered
+statement was changed but Definition 5.1, in its wording. Changed places of the paper:
+
+| finding | place | before | now |
+|---|---|---|---|
+| rule 26, O1 | Section 4, after the list | "By Lemma 2.3 the moves of (3) are edges of G_1": Lemma 2.3 needs two different cycles, and a flip of a free cell of a domain state can stay on its cycle (n = 10, x = 1001000000: F^10 x = x + e_7) | "a flip of (3) that leads to another cycle gives an edge of G_1, in both directions when both states are periodic; a flip that leaves the quantity unchanged can also stay on its cycle. Swap and split of rule 94 consist of two such flips each, through a cycle of period 2." (the second sentence and "flip" for "move": point E3 of the reading of the changes) |
+| rule 94, O2 | Section 4, the same paragraph | "so that it is selected by Theorem 2.8" | "(for rule 94, where it is the set of the block words with a = 0 and consists of three closed classes, together with Lemma 2.4)" added, as in Step 5 of the proof of Theorem 3.43 (the words on the block words: point E4) |
+| rule 94, O1 | caption of Table 2 | the number a of short blocks was not named as a second quantity | one clause added: on the block words a second number takes over, the number a of short blocks, and for 3 \| n, n >= 6, the set that no single flip leaves consists of the block words with a = 0 |
+| rule 94, O4 | Section 3.3, paragraph "Idea" | no range; two of its sentences are false at n = 3 | begins with "Let n >= 5." |
+| rule 94, O3 | Appendix A, proof of Lemma 3.36 | two steps left to the reader | two clauses in brackets: why periodicity under the composed map is periodicity under 1 + tau, and why a state that is doubled for both p is constant |
+| rule 26, O2 | Definition 5.1 | "the number of cyclically consecutive pairs of ones whose cells have different parity": for exactly two ones this could be read as 1 | "the number of ones of x whose next one in cyclic order lies on a cell of the other parity", with the case of exactly two ones named |
+| point E1 of the reading of the changes | Table 2, row of rule 154 | "inside M every flip joins two cycles in both directions": such a flip can stay on its cycle (n = 4: 1100 and 1110), as Lemma 3.8(a) says | "inside M a flip stays on its cycle or joins two cycles in both directions" |
+| - | statement on the use of AI | - | the sentences on these two readings, after the paragraph on the second readings of the documents |
+
+Other files for this: `README.md` (an entry in the list of version 0.7, and a sentence in its statement on the use of AI), `.zenodo.json` (one clause), and `test_paper.py`: `test_sentences_changed_after_the_second_readings`
+now also reads the new words at five of these places, that the old words are gone at four of them, and computes the examples at n = 10 (rule 26) and n = 4 (rule 154). Claude made the changes in the conversation that started the readings. A separate session of Claude Opus 5.6 then read these changes (`SECOND_READINGS_CHECK_paper.md`, programs in `second_readings_check_paper/`):
+every changed place is right as mathematics, and the six findings are handled as the heads of the two reports say. It has seven points of its own: the entry of Table 2 for rule 154, which had the fault of the sentence of Section 4 that
+had just been corrected (E1, row above); a sentence of the record that forgot Section 5.2 (E2); two on the wording of Section 4 (E3, E4); and three on the record (E5 to E7). The head of its report says how each was handled. What was
+changed after it was read by no separate session.
+
+Last on that day, after the commit of these changes (177d1fb), two further sessions of Claude Opus 5.6 read further parts of the paper in its own words, most of which had so far been read a second time in the documents. One read Section 5.2 with
+the second part of Appendix B, that is, rule 26 for every ring size (`SECOND_READING_paper_26_all.md`, `second_reading_paper_26_all/`): every numbered statement from Definition 5.10 to Theorem 5.16 and Lemmas B.8 to B.10 is
+right for its range, and every printed proof is complete. The other read Remark 3.44, Propositions 3.45 and 3.46 with their proofs, Corollary 3.47, Section 6.2 and the statements and outlines of Section 6.3
+(`SECOND_READING_paper_rest.md`, `second_reading_paper_rest/`): the two proofs are complete, the corollary leaves out no n, every numbered statement of Section 6.3 is a statement that its document proves, with the same range
+and the same hypotheses, and the computed values of Section 6.2 that it compared agree with the data (not compared: the value at n = 64; the report lists what else it did not check). They have three findings, all minor. Changed places of the paper:
+
+| finding | place | before | now |
+|---|---|---|---|
+| Section 5.2, O1 | the remark after Theorem 5.14 | "a = 0, l = 2, p = 6 satisfy them at n = 12, where no cycle contains 111", without a reason | "are the only values that satisfy them at n = 12, but (7) also gives p 2^a <= l (2^a + 1), which they violate; so no cycle contains 111 there" (S26, in brackets after its formula (6)) |
+| the rest, O1 | Section 6.3, outline for Theorem 6.13(b) | "So there is a cycle that can be reached from every cycle ...": the steps before it cover only the n that 6 does not divide | the two cases are separated; for n = 6m the two flips through the cycle of the explicit state, in each direction, as in the proof of Theorem 1(c) of S37 (computed again at n = 12, 18, 24). With points G2 and G3 of the reading of these changes: the flip of the zero state, "every quiet state with m runs", "a rotation of the explicit state", "a suitable quiet state with m - 1 runs" |
+| the rest, O2 | Section 6.2, "Class 45" | no place named for the orbits at n = 4, 8, 16, 32, 64 | one bracket: the orbits are in `proofs_45/out/`; at n = 64 the orbit was followed until a state that is not constant recurred up to a rotation ("that is not constant": point G8) |
+| - | statement on the use of AI | - | the sentences on these two readings |
+
+No numbered statement was changed. Other files for this: `README.md` (the entry in the list of version 0.7 and the sentence in its statement on the use of AI), `.zenodo.json` (one clause), and `test_paper.py`
+(`test_sentences_changed_after_the_second_readings` reads the new words of the three places, that the old words of the first two are gone, and computes the bound at n = 12). A separate session of Claude Opus 5.6 then read these changes (`SECOND_READINGS_CHECK_paper.md`, second part;
+programs in `second_readings_check_paper/part2/`): the three changed places are right as mathematics, and the three findings are handled as the heads of the two reports say. It has eight points: a wrong sentence in the head of a
+report (G1); two on the new sentences of the outline for Theorem 6.13(b) (G2, G3, row above); three on what the record says of these readings (G4 to G6); the docstring of the test and the build (G7); and the words "that is
+not constant" (G8). The head of that part says how each was handled. What was changed after it was read by no separate session.
+
+Build: 51 pages (50 before; the changes after the second readings of the paper's own text add the page), no overfull line, no undefined reference. `build.sh` now runs LaTeX once more as long as LaTeX asks for another run, at most three more times, and fails if it still asks: with the new text its three
+passes left one page reference behind (point C11 of the reading of the changes). The PDF in `paper/` is from this build.
+
 Claude

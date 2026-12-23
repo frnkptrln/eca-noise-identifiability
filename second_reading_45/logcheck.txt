@@ -1,0 +1,13 @@
+chain 0 marks 2544 last step 5716012816779
+chain 1 marks 2620 last step 5719437230788
+chain 2 marks 1818 last step 3961950917942
+chain 3 marks 1843 last step 3961287914745
+chain 4 marks 1862 last step 3998620202353
+chain 5 marks 1857 last step 3999475218700
+chain 6 marks 1757 last step 3998239310598
+chain 7 marks 1101 last step 2221982642895
+chain 8 marks 834 last step 1773330575952
+chain 9 marks 1 last step 0
+link chain 1: step 5720088039685 to chain 1 step 113385433744 rotation [26] constant False
+recorded states 16237 coincidences of images up to rotation besides the links: 0
+expected number of such states on 5.72e12 random states: 2664

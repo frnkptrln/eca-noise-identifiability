@@ -2,8 +2,9 @@
 which the orbits of the n rotations of Z = 1^6 00 (1111 00)^(k-1) end. This script counts them (COMPUTED ONLY; no
 formula is claimed). One process.
 
-Usage: python 07_doubled_cycles_in_K.py [N ...]   (default: 14 20 26 38 44 56 62 68; n = 50 and 74 have cycles of
-                                                    length > 200000 and are skipped by the step cap)
+Usage: python 07_doubled_cycles_in_K.py [N ...]   (default: 14 20 26 38 44 56 62 68; n = 50 and n = 74 are not in
+                                                    the default list: the cycle of Z has period 2046 and 174762
+                                                    there, below the step cap)
 Writes out/07_doubled_cycles_in_K.json.
 For n <= 22 the same number is obtained from the full one-flip graph by 01_reproduce_repo.py (column
 cycles_without_101_in_K) and agrees (n = 14: 7, n = 20: 10).

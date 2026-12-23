@@ -331,7 +331,7 @@ For even n it holds iff n - 2 is a positive multiple of f (f - 1) for some Ferma
 *Proof.* a = 0, p = 2: n = 2 + 3M with M >= 1; this is (W1). Let a >= 1 and b = a + 1 >= 2, B = 2^b (2^b + 1). p = 2: M is a positive multiple of 2^(a+1), n = 2 + M (2^b + 1);
 this is (W2). p = 1: M = 2^a q with q odd, n = 1 + q B/2; this is (W3).
 Let n be even. The numbers in (W3) are odd. So n lies in W iff 2^b (2^b + 1) divides n - 2 > 0 for some b >= 1 (b = 1 is (W1) for even n). Write b = 2^e o with o odd. As
-o is odd, 2^(2^e) + 1 divides 2^b + 1; and 2^(2^e) divides 2^b. So f (f - 1) with f = 2^(2^e) + 1 divides 2^b (2^b + 1), which gives the last sentence.
+o is odd, 2^(2^e) + 1 divides 2^b + 1; and 2^(2^e) divides 2^b. So f (f - 1) with f = 2^(2^e) + 1 divides 2^b (2^b + 1); and conversely f (f - 1) is itself the number 2^b (2^b + 1) with b = 2^e. This gives the last sentence.
 Let n = 2^k, k >= 2. For k = 2, n - 2 = 2 is smaller than 6, the least of the numbers 2^b (2^b + 1). For k >= 3, n - 2 = 2 (2^(k-1) - 1) is not divisible by 4, so only b = 1 is possible, and 6
 divides n - 2 iff 3 divides 2^(k-1) - 1 iff k - 1 is even. []
 
@@ -445,5 +445,16 @@ Witnesses at ring sizes where nothing was known (cell 0 first; the flip of the c
 The same session then read this changed version (Section 9 of the report) and found no error and no gap in it. Its points R15 to R17 are applied: the paper has changed
 since, so that the open questions and the sentence on n = 16 are those of commit 51bddf2; the sentence on earlier jumps stands at the end of Step 2, after its reason;
 three places in Section 9 say more exactly what is tested.
+
+## 13. After the second reading (23 December 2026)
+
+A session of Claude Opus 5.6 read this document a second time, line by line, before it opened `VERIFICATION_26_all.md`, and tested it with programs of its own: `SECOND_READING_26_all.md`, with its programs and outputs in
+`second_reading_26_all/`. It found no wrong statement and no gap in a proof. It has one finding, which is minor:
+
+| finding | place | change |
+|---|---|---|
+| O1 (one direction not said) | Lemma 7, proof | the converse is said: f (f - 1) is itself the number 2^b (2^b + 1) with b = 2^e |
+
+The changes were made by Claude in the conversation that started the reading, not by the reading session. A separate session then read the changes (`SECOND_READINGS_CHECK.md` in the repository root); what was changed after that was not read again.
 
 Claude

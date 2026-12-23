@@ -1,0 +1,26 @@
+Section 2 (runs, walls): all states, n = 3..14
+Lemma 2: n = 5, 6 cycles, 0 of them with an edge to more walls
+Lemma 2: n = 6, 4 cycles, 0 of them with an edge to more walls
+Lemma 2: n = 7, 22 cycles, 14 of them with an edge to more walls
+Lemma 2: n = 8, 35 cycles, 22 of them with an edge to more walls
+Lemma 2: n = 9, 40 cycles, 27 of them with an edge to more walls
+Lemma 2: n = 10, 61 cycles, 40 of them with an edge to more walls
+Lemma 2: n = 11, 122 cycles, 99 of them with an edge to more walls
+Lemma 2: n = 12, 162 cycles, 130 of them with an edge to more walls
+Lemma 2: n = 13, 209 cycles, 156 of them with an edge to more walls
+Lemma 2: n = 14, 327 cycles, 263 of them with an edge to more walls
+Lemma 2: n = 15, 559 cycles, 475 of them with an edge to more walls
+Lemma 2: n = 16, 971 cycles, 854 of them with an edge to more walls
+Lemma 3: 25 flips between two walls, each also on three rings
+one-flip graph: n = 3, 4 cycles, one closed class with 4; codes missing on it: 001 010 100
+one-flip graph: n = 4, 7 cycles, one closed class with 7; codes missing on it: 101
+one-flip graph: n = 5, 6 cycles, one closed class with 6; codes missing on it: none
+one-flip graph: n = 6, 4 cycles, one closed class with 1; codes missing on it: 001 010 011 100 101 110
+one-flip graph: n = 7, 22 cycles, one closed class with 22; codes missing on it: none
+one-flip graph: n = 8, 35 cycles, one closed class with 31; codes missing on it: none
+one-flip graph: n = 9, 40 cycles, one closed class with 21; codes missing on it: 111
+one-flip graph: n = 10, 61 cycles, one closed class with 61; codes missing on it: none
+one-flip graph: n = 11, 122 cycles, one closed class with 122; codes missing on it: none
+one-flip graph: n = 12, 162 cycles, one closed class with 158; codes missing on it: none
+one-flip graph: n = 13, 209 cycles, one closed class with 209; codes missing on it: none
+one-flip graph: n = 14, 327 cycles, one closed class with 299; codes missing on it: none

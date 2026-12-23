@@ -1,0 +1,15 @@
+6.1: n odd, 5..401: a wall at time (n - 3)/2
+6.2: n = 8, 16, ..., 400: the formula for all t <= n/2 - 3, and period 3 from then on
+6.3, 6.4: n = 4: odd states by depth: [1, 2]
+6.3, 6.4: n = 6: odd states by depth: [1, 3, 3, 3, 6]
+6.3, 6.4: n = 8: odd states by depth: [1, 2]
+6.3, 6.4: n = 10: odd states by depth: [1, 5]
+6.3, 6.4: n = 12: odd states by depth: [1, 5, 3, 9, 18, 12, 36, 30, 18, 6, 12, 6]
+6.3, 6.4: n = 14: odd states by depth: [1, 7]
+6.3, 6.4: n = 16: odd states by depth: [1, 10]
+6.3, 6.4: n = 18: odd states by depth: [1, 12, 3, 12, 33]
+6.3, 6.4: n = 20: odd states by depth: [1, 17]
+6.3, 6.4: n = 22: odd states by depth: [1, 22]
+6.3, 6.4: n = 24: odd states by depth: [1, 29, 3, 21, 66, 12, 120, 174, 102, 450, 360, 414, 1488, 1140, 288, 420, 744, 312, 240, 156, 228, 336, 204, 444, 132, 24, 24]
+6.2, 6.5, 6.6: n even, 8..60: the orbit of the seed named in the proof does not end on {0, 1}
+ends on {0, 1}, n = 3..60: e_0 at n = [3, 6, 7] , 1 + e_0 at n = [4, 5, 6, 12, 13]

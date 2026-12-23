@@ -1,0 +1,45 @@
+part 1, all states, n = 3..16; states whose largest d is 0, 1, 2, 3, 4:
+  v = 000: 28760 7834 951 0 29
+  v = 001: 5743 0 0 0 14
+  v = 010: 18163 594 0 0 15
+  v = 011: 5743 0 0 0 14
+  v = 100: 5743 0 0 0 14
+  v = 101: 13712 3504 1229 270 57
+  v = 110: 5743 0 0 0 14
+  v = 111: 29951 5909 1700 0 14
+part 2: 271452 sequences of blocks
+  000, S_0: form of the blocks: put to the test 37574 times, false 0
+  011, S_0: form of the blocks: put to the test 5757 times, false 0
+  101, S_0: form of the blocks: put to the test 18772 times, false 0
+  101, S_d: (4), an odd b needs (b-1)/2 > d, an even a needs a/2 > d: put to the test 18772 times, false 0
+  110, S_0: form of the blocks: put to the test 5757 times, false 0
+  111, S_0: form of the blocks: put to the test 37574 times, false 0
+  000, S_1: (3), five blocks: put to the test 8814 times, false 0
+  001, S_0: form of the blocks: put to the test 5757 times, false 0
+  010, S_0: form of the blocks: put to the test 18772 times, false 0
+  100, S_0: form of the blocks: put to the test 5757 times, false 0
+  111, S_1: no b = 2; b >= 3 is not followed by 1 0^c, c >= 3: put to the test 7623 times, false 0
+  010, S_1: all b = 2: put to the test 609 times, false 0
+  000, S_3: all 11100, or all b = 1: put to the test 29 times, false 0
+  000, S_4: all 11100, or all 10: put to the test 29 times, false 0
+  001, S_1: all blocks 10: put to the test 14 times, false 0
+  011, S_1: all blocks 10: put to the test 14 times, false 0
+  100, S_1: all blocks 10: put to the test 14 times, false 0
+  110, S_1: all blocks 10: put to the test 14 times, false 0
+  111, S_2: no 110: put to the test 1714 times, false 0
+  111, S_3: all blocks 10: put to the test 14 times, false 0
+  101, S_1: no a = 2, no b = 3: put to the test 5060 times, false 0
+  000, S_2: no 100; after two zeros 110 or 11100: put to the test 635 times, false 0
+  010, S_2: all blocks 11100: put to the test 15 times, false 0
+  (5) for F x, x with (4): put to the test 4776 times, false 0
+  no U: put to the test 2067 times, false 0
+  after R comes R or S: put to the test 5097 times, false 0
+  (6): length 3 after R, 5 after P: put to the test 7413 times, false 0
+  after R comes 11100: put to the test 15 times, false 0
+  end: all 11100, or 111110000 and 100 in turn: put to the test 9 times, false 0
+  after S comes P, then R or S: put to the test 2316 times, false 0
+  S with b >= 6 gives a U in F x: put to the test 1005 times, false 0
+  all S have b = 4 (F x has no U): put to the test 84 times, false 0
+  all S are 111110000: put to the test 28 times, false 0
+  R or S with a >= 5: a = 5 and a P before it: put to the test 6 times, false 0
+no statement false

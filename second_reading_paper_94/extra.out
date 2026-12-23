@@ -1,0 +1,15 @@
+witness z: ok for n=7,10..23, every appended block word
+n=8 orbit ['01111110', '11000011', '01100110', '11111111', '00000000']
+3 cycles with a window: 0 each has a freezing flip to a periodic state
+4 cycles with a window: 0 each has a freezing flip to a periodic state
+5 cycles with a window: 5 each has a freezing flip to a periodic state
+6 cycles with a window: 0 each has a freezing flip to a periodic state
+7 cycles with a window: 14 each has a freezing flip to a periodic state
+8 cycles with a window: 16 each has a freezing flip to a periodic state
+9 cycles with a window: 18 each has a freezing flip to a periodic state
+10 cycles with a window: 50 each has a freezing flip to a periodic state
+11 cycles with a window: 55 each has a freezing flip to a periodic state
+12 cycles with a window: 108 each has a freezing flip to a periodic state
+13 cycles with a window: 169 each has a freezing flip to a periodic state
+14 cycles with a window: 259 each has a freezing flip to a periodic state
+15 cycles with a window: 440 each has a freezing flip to a periodic state

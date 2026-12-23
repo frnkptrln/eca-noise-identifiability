@@ -1,0 +1,19 @@
+n=3: states 8, blocks 6, period halved 0, F x = 1 for 3 states, fixed points 1, largest number of preimages 3, flips of the special states 0, failures 0
+n=4: states 16, blocks 16, period halved 0, F x = 1 for 0 states, fixed points 3, largest number of preimages 2, flips of the special states 12, failures 0
+n=5: states 32, blocks 40, period halved 0, F x = 1 for 0 states, fixed points 1, largest number of preimages 2, flips of the special states 5, failures 0
+n=6: states 64, blocks 96, period halved 6, F x = 1 for 3 states, fixed points 3, largest number of preimages 3, flips of the special states 18, failures 0
+n=7: states 128, blocks 224, period halved 0, F x = 1 for 0 states, fixed points 1, largest number of preimages 2, flips of the special states 7, failures 0
+n=8: states 256, blocks 512, period halved 8, F x = 1 for 0 states, fixed points 3, largest number of preimages 2, flips of the special states 24, failures 0
+n=9: states 512, blocks 1152, period halved 0, F x = 1 for 3 states, fixed points 1, largest number of preimages 3, flips of the special states 9, failures 0
+n=10: states 1024, blocks 2560, period halved 10, F x = 1 for 0 states, fixed points 3, largest number of preimages 2, flips of the special states 80, failures 0
+n=11: states 2048, blocks 5632, period halved 0, F x = 1 for 0 states, fixed points 1, largest number of preimages 2, flips of the special states 11, failures 0
+   w and its rotations differ in 4 6 8 of 12 cells
+n=12: states 4096, blocks 12288, period halved 30, F x = 1 for 3 states, fixed points 3, largest number of preimages 3, flips of the special states 180, failures 0
+n=13: states 8192, blocks 26624, period halved 0, F x = 1 for 0 states, fixed points 1, largest number of preimages 2, flips of the special states 13, failures 0
+n=14: states 16384, blocks 57344, period halved 42, F x = 1 for 0 states, fixed points 3, largest number of preimages 2, flips of the special states 42, failures 0
+n=15: states 32768, blocks 122880, period halved 0, F x = 1 for 3 states, fixed points 1, largest number of preimages 3, flips of the special states 90, failures 0
+n=16: states 65536, blocks 262144, period halved 72, F x = 1 for 0 states, fixed points 3, largest number of preimages 2, flips of the special states 48, failures 0
+n=17: states 131072, blocks 557056, period halved 0, F x = 1 for 0 states, fixed points 1, largest number of preimages 2, flips of the special states 17, failures 0
+n=18: states 262144, blocks 1179648, period halved 114, F x = 1 for 3 states, fixed points 3, largest number of preimages 3, flips of the special states 54, failures 0
+n=19: states 524288, blocks 2490368, period halved 0, F x = 1 for 0 states, fixed points 1, largest number of preimages 2, flips of the special states 19, failures 0
+n=20: states 1048576, blocks 5242880, period halved 210, F x = 1 for 0 states, fixed points 3, largest number of preimages 2, flips of the special states 160, failures 0

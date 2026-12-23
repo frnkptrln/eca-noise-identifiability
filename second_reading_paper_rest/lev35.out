@@ -1,0 +1,13 @@
+3 cycles 2 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+4 cycles 3 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+5 cycles 4 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+6 cycles 5 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+7 cycles 6 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+8 cycles 9 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+9 cycles 12 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+10 cycles 19 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+11 cycles 26 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+12 cycles 42 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+13 cycles 63 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+14 cycles 102 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True
+15 cycles 164 same kappa joined both ways True | 3k<n edge up True | 3k>=n no edge up True | path down True

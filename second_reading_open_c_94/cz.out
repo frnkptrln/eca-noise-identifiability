@@ -1,0 +1,33 @@
+n=8 C_Z={0}
+n=14 s=7 i=7 stab(y0)=<14> Stab=<7> n/2=7 OK
+n=20 s=6 i=10 stab(y0)=<20> Stab=<10> n/2=10 OK
+n=26 s=63 i=13 stab(y0)=<26> Stab=<13> n/2=13 OK
+n=32 C_Z={0}
+n=38 s=511 i=19 stab(y0)=<38> Stab=<19> n/2=19 OK
+n=44 s=62 i=22 stab(y0)=<44> Stab=<22> n/2=22 OK
+n=50 s=1023 i=25 stab(y0)=<50> Stab=<25> n/2=25 OK
+n=56 s=28 i=28 stab(y0)=<56> Stab=<28> n/2=28 OK
+n=62 s=31 i=31 stab(y0)=<62> Stab=<31> n/2=31 OK
+n=68 s=30 i=34 stab(y0)=<68> Stab=<34> n/2=34 OK
+n=74 s=87381 i=37 stab(y0)=<74> Stab=<37> n/2=37 OK
+n=80 s=24 i=40 stab(y0)=<80> Stab=<40> n/2=40 OK
+n=86 s=127 i=43 stab(y0)=<86> Stab=<43> n/2=43 OK
+n=92 s=4094 i=46 stab(y0)=<92> Stab=<46> n/2=46 OK
+n=98 s=2097151 i=49 stab(y0)=<98> Stab=<49> n/2=49 OK
+n=104 s=252 i=52 stab(y0)=<104> Stab=<52> n/2=52 OK
+n=110 s=1048575 i=55 stab(y0)=<110> Stab=<55> n/2=55 OK
+n=116 s=32766 i=58 stab(y0)=<116> Stab=<58> n/2=58 OK
+n=122 no return in 40000000 steps
+n=128 C_Z={0}
+n=134 no return in 40000000 steps
+n=140 s=8190 i=70 stab(y0)=<140> Stab=<70> n/2=70 OK
+n=146 s=511 i=73 stab(y0)=<146> Stab=<73> n/2=73 OK
+n=152 s=2044 i=76 stab(y0)=<152> Stab=<76> n/2=76 OK
+n=158 no return in 40000000 steps
+n=164 s=2046 i=82 stab(y0)=<164> Stab=<82> n/2=82 OK
+n=170 s=255 i=85 stab(y0)=<170> Stab=<85> n/2=85 OK
+n=176 s=248 i=88 stab(y0)=<176> Stab=<88> n/2=88 OK
+n=182 s=4095 i=91 stab(y0)=<182> Stab=<91> n/2=91 OK
+n=188 s=16777214 i=94 stab(y0)=<188> Stab=<94> n/2=94 OK
+n=194 s=16777215 i=97 stab(y0)=<194> Stab=<97> n/2=97 OK
+n=200 s=4092 i=100 stab(y0)=<200> Stab=<100> n/2=100 OK

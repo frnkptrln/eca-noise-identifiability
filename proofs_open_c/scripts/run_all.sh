@@ -24,6 +24,8 @@ python3 make_summary.py $O $REPO                                    # -> out/sum
 python3 check94_rotations.py 200 3000000 1000 > $O/r94/check94_rotations.txt
 python3 count94_doubled.py $SCR 8 10 11 13 14 16 17 19 20 22 23 25 26 28 29 > $O/r94/g1_count_doubled_in_K.txt
 python3 direct.py 94 3 4 > $O/r94/direct94_n3_4.txt
+python3 direct.py 94 5 6 7 8 > $O/r94/direct94_n5_8.txt             # the two test runs of direct.py named in Section 4 of PROOF_94.md
+python3 direct.py 35 6 7 > $O/r94/direct35_n6_7.txt
 
 # rule 26 (PROOF_26.md)
 for n in 6 8 10 12 14 16 18 20 22 24 26 28 30; do

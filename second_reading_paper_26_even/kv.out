@@ -1,0 +1,7 @@
+n=4 m=1 gmin=0 k_v=0 1 1 2 1 1 2 2  k*=2 selected=1 (with 111: 0) gamma=m: 0 (with 111: 0) zero selected=1; V(0,C)>=2 for 0 of 0; gamma(0)=0 max gamma=0
+n=6 m=7 gmin=6 k_v=0 0 0 0 0 0 0 1  k*=1 selected=7 (with 111: 0) gamma=m: 0 (with 111: 0) zero selected=1; V(0,C)>=2 for 3 of 6; gamma(0)=6 max gamma=6
+n=8 m=10 gmin=9 k_v=0 1 1 1 1 1 1 1  k*=1 selected=1 (with 111: 0) gamma=m: 9 (with 111: 1) zero selected=1; V(0,C)>=2 for 9 of 9; gamma(0)=9 max gamma=10
+n=10 m=19 gmin=18 k_v=0 0 0 0 0 0 0 1  k*=1 selected=18 (with 111: 0) gamma=m: 1 (with 111: 1) zero selected=1; V(0,C)>=2 for 13 of 18; gamma(0)=18 max gamma=19
+n=12 m=64 gmin=63 k_v=0 0 0 0 0 0 0 1  k*=1 selected=64 (with 111: 0) gamma=m: 0 (with 111: 0) zero selected=1; V(0,C)>=2 for 57 of 63; gamma(0)=63 max gamma=63
+n=14 m=76 gmin=75 k_v=0 0 0 0 0 0 0 0  k*=0 selected=76 (with 111: 2) gamma=m: 0 (with 111: 0) zero selected=1; V(0,C)>=2 for 68 of 75; gamma(0)=75 max gamma=75
+n=16 m=552 gmin=551 k_v=0 1 1 1 1 1 1 2  k*=2 selected=1 (with 111: 0) gamma=m: 548 (with 111: 0) zero selected=1; V(0,C)>=2 for 551 of 551; gamma(0)=551 max gamma=553

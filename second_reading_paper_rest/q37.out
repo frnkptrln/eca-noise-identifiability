@@ -1,0 +1,5 @@
+n 11 m 1 spare at k=m-1: 11 edges (k runs -> type of cycle): flips {(1, ('not quiet',)): 110, (1, ('quiet', 1)): 605}
+n 12 m 2 spare at k=m-1: 6 edges (k runs -> type of cycle): flips {(1, ('not quiet',)): 504, (1, ('quiet', 1)): 492, (2, ('not quiet',)): 72}
+n 17 m 2 spare at k=m-1: 11 edges (k runs -> type of cycle): flips {(1, ('quiet', 1)): 1037, (1, ('quiet', 2)): 2414, (2, ('not quiet',)): 544, (2, ('quiet', 2)): 7293}
+n 18 m 3 spare at k=m-1: 6 edges (k runs -> type of cycle): flips {(2, ('not quiet',)): 3060, (2, ('quiet', 2)): 10170, (3, ('not quiet',)): 108}
+n 24 m 4 spare at k=m-1: 6 edges (k runs -> type of cycle): flips {(3, ('not quiet',)): 10416, (3, ('quiet', 3)): 75264, (4, ('not quiet',)): 144}

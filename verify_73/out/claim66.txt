@@ -1,0 +1,11 @@
+type 2-4, N=18 (n=36, k=1): z_7 8, z_8 5, z_9 0; violations of the statements that need z_8 only: {'two zeros between ones': 0, 's(a_0)=0': 0, 's(b_k)=0': 0, "s'(m_0)=0": 0, 'x_1=1 or x_2=1 in a_0': 0}
+type 2-4, N=30 (n=60, k=2): z_7 21, z_8 25, z_9 0; violations of the statements that need z_8 only: {'two zeros between ones': 0, 's(a_0)=0': 0, 's(b_k)=0': 0, "s'(m_0)=0": 0, 'x_1=1 or x_2=1 in a_0': 0}
+type 2-4, N=42 (n=84, k=3): z_7 55, z_8 126, z_9 0; violations of the statements that need z_8 only: {'two zeros between ones': 0, 's(a_0)=0': 0, 's(b_k)=0': 0, "s'(m_0)=0": 0, 'x_1=1 or x_2=1 in a_0': 0}
+type 2-4, N=54 (n=108, k=4): z_7 144, z_8 634, z_9 0; violations of the statements that need z_8 only: {'two zeros between ones': 0, 's(a_0)=0': 0, 's(b_k)=0': 0, "s'(m_0)=0": 0, 'x_1=1 or x_2=1 in a_0': 0}
+type 2-4, N=66 (n=132, k=5): z_7 377, z_8 3186, z_9 0; violations of the statements that need z_8 only: {'two zeros between ones': 0, 's(a_0)=0': 0, 's(b_k)=0': 0, "s'(m_0)=0": 0, 'x_1=1 or x_2=1 in a_0': 0}
+type 2-2, N=12 (n=24): z_7 5, z_8 4, z_9 8; z_8 with a symmetric z_9: 4; the four statements tested at 4 gaps a_i (m'_i empty in 3): violations {'s(a_i)=0': 0, "s'(m_i)=0": 0, "s'(m'_i)=0": 0, "J before m'_i": 0}
+type 2-2, N=24 (n=48): z_7 13, z_8 22, z_9 24; z_8 with a symmetric z_9: 10; the four statements tested at 20 gaps a_i (m'_i empty in 16): violations {'s(a_i)=0': 0, "s'(m_i)=0": 0, "s'(m'_i)=0": 0, "J before m'_i": 0}
+type 2-2, N=36 (n=72): z_7 34, z_8 109, z_9 72; z_8 with a symmetric z_9: 24; the four statements tested at 72 gaps a_i (m'_i empty in 59): violations {'s(a_i)=0': 0, "s'(m_i)=0": 0, "s'(m'_i)=0": 0, "J before m'_i": 0}
+type 2-2, N=48 (n=96): z_7 89, z_8 548, z_9 216; z_8 with a symmetric z_9: 58; the four statements tested at 232 gaps a_i (m'_i empty in 192): violations {'s(a_i)=0': 0, "s'(m_i)=0": 0, "s'(m'_i)=0": 0, "J before m'_i": 0}
+control without symmetry, N=12: tested at 16 gaps, violations {'s(a_i)=0': 2, "s'(m_i)=0": 2, "s'(m'_i)=0": 2, "J before m'_i": 2}
+control without symmetry, N=24: tested at 144 gaps, violations {'s(a_i)=0': 4, "s'(m_i)=0": 4, "s'(m'_i)=0": 4, "J before m'_i": 4}

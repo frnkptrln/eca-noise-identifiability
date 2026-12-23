@@ -1,0 +1,5 @@
+bit step = table step, n=3..520, 300 steps: ok
+Lemmas 22.2, 22.3: orbit = R_t / R_t+R_(t-1) with R_t from binomials mod 2, non-zero, for 2t+1<=n, n=3..520: ok
+Prop 22.4: 23 family members n<=520 die at time exactly 2^(k-1): ok
+Prop 22.5: ring identity for t<6n, all n=0 mod 4, n<=520: ok
+Lemma 22.6: z,z1,z3 contain all 8 codes for all 122 n: ok; seed orbit visits some e_p+e_(p+D) within 200000 steps: yes 122, not seen 0

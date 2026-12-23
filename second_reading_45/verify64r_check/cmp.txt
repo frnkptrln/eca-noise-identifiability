@@ -1,0 +1,4 @@
+record lines 132 different stretches 132 not of the form ok 0 not fitting the log 0 ends with newline True
+shortest recorded stretch 6664658307 steps; stretch 0 recorded: False
+own stretches 78 of these already in the record 0
+recorded = the longest ones, up to 2 in work: True

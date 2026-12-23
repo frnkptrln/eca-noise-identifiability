@@ -1,0 +1,24 @@
+unchanged: 11 passed
+document: a word in the case v = 111: noticed by test_the_words_in_the_proof_of_lemma_2
+document: table of T_1: noticed by test_the_table_of_T
+document: the values of T_1 T_0: noticed by test_the_table_of_T
+document: steps of an orbit, n = 16: noticed by test_the_orbits_of_section_5
+document, n = 32: the true statement 'its rotation by one cell' instead of 'the same cycle': noticed by test_the_orbits_of_section_5
+document: rules 101, 75 and 90: noticed by test_the_class
+document, Lemma 2: 'two states of A': NOT NOTICED
+document, Section 5: the condition for halving without '1 +': NOT NOTICED
+document, Section 7: 4408 of 4411: NOT NOTICED
+rule45.py: rule 75: noticed by test_lemma_2, test_lemma_3, test_one_step, test_the_class, test_the_table_of_T, test_when_the_period_is_halved
+rule45.py: rule 61 (100 -> 1): noticed by test_lemma_2, test_lemma_3, test_one_step, test_the_class, test_the_table_of_T, test_theorem_1, test_when_the_period_is_halved
+Lemma 2 without B: noticed by test_lemma_2
+Lemma 2 for all n: words of length 7 for 111: noticed by test_lemma_2
+Lemma 3(a): the period never changes: noticed by test_lemma_3
+Lemma 3: two preimages of 1: noticed by test_lemma_3
+Lemma 3(b): two preimages: noticed by test_lemma_3
+Theorem 1: also for powers of two: noticed by test_theorem_1
+orbit45.c: another formula for F: noticed by test_the_orbits_of_section_5
+orbit45.c: steps counted from 1: noticed by test_the_orbits_of_section_5
+test: halving at a quarter of the period: noticed by test_when_the_period_is_halved
+test: halving without the alternating states (they satisfy the other condition, so this is the same statement): NOT NOTICED
+output: another length, n = 32: noticed by test_the_orbits_of_section_5
+unchanged again: 11 passed ; 22 mutations, 18 noticed, 4 not noticed

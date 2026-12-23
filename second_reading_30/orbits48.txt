@@ -1,0 +1,13 @@
+n=48 0 flip 0: start period 48, cycle length 3035918676, period 48, codes 255
+n=48 111110000100 flip 0: start period 48, cycle length 3035918676, period 48, codes 255
+n=48 111110000100 flip 1: start period 48, cycle length 3035918676, period 48, codes 255
+n=48 111110000100 flip 2: start period 48, cycle length 3035918676, period 48, codes 255
+n=48 111110000100 flip 3: start period 48, cycle length 3035918676, period 48, codes 255
+n=48 111110000100 flip 4: start period 48, cycle length 185040, period 24, codes 255
+n=48 111110000100 flip 5: start period 48, cycle length 3035918676, period 48, codes 255
+n=48 111110000100 flip 6: start period 48, cycle length 3035918676, period 48, codes 255
+n=48 111110000100 flip 7: start period 48, cycle length 3035918676, period 48, codes 255
+n=48 111110000100 flip 8: start period 48, cycle length 3035918676, period 48, codes 255
+n=48 111110000100 flip 9: start period 48, cycle length 3035918676, period 48, codes 255
+n=48 111110000100 flip 10: start period 48, cycle length 185040, period 24, codes 255
+n=48 111110000100 flip 11: start period 48, cycle length 3035918676, period 48, codes 255

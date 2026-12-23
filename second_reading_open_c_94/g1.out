@@ -1,0 +1,12 @@
+n 3 m 4 closed 1 sizes [1] codes in union [0] no-101 cycles excl {0}: 0 no-101 in K: 1 {0} in K: True edge into {0}: True
+n 4 m 3 closed 1 sizes [2] codes in union [2, 5] no-101 cycles excl {0}: 0 no-101 in K: 0 {0} in K: False edge into {0}: False
+n 5 m 11 closed 1 sizes [11] codes in union [0, 1, 2, 3, 4, 5, 6, 7] no-101 cycles excl {0}: 0 no-101 in K: 1 {0} in K: True edge into {0}: True
+n 6 m 9 closed 3 sizes [1, 1, 1] codes in union [3, 5, 6] no-101 cycles excl {0}: 3 no-101 in K: 0 {0} in K: False edge into {0}: False
+n 7 m 22 closed 1 sizes [22] codes in union [0, 1, 2, 3, 4, 5, 6, 7] no-101 cycles excl {0}: 0 no-101 in K: 1 {0} in K: True edge into {0}: True
+n 8 m 27 closed 1 sizes [27] codes in union [0, 1, 2, 3, 4, 5, 6, 7] no-101 cycles excl {0}: 0 no-101 in K: 1 {0} in K: True edge into {0}: True
+n 9 m 31 closed 3 sizes [1, 1, 1] codes in union [3, 5, 6] no-101 cycles excl {0}: 0 no-101 in K: 0 {0} in K: False edge into {0}: False
+n 10 m 73 closed 1 sizes [67] codes in union [0, 1, 2, 3, 4, 5, 6, 7] no-101 cycles excl {0}: 5 no-101 in K: 0 {0} in K: False edge into {0}: False
+n 11 m 78 closed 1 sizes [77] codes in union [0, 1, 2, 3, 4, 5, 6, 7] no-101 cycles excl {0}: 0 no-101 in K: 0 {0} in K: False edge into {0}: False
+n 12 m 147 closed 3 sizes [1, 1, 1] codes in union [3, 5, 6] no-101 cycles excl {0}: 9 no-101 in K: 0 {0} in K: False edge into {0}: False
+n 13 m 209 closed 1 sizes [208] codes in union [0, 1, 2, 3, 4, 5, 6, 7] no-101 cycles excl {0}: 0 no-101 in K: 0 {0} in K: False edge into {0}: False
+n 14 m 320 closed 1 sizes [317] codes in union [0, 1, 2, 3, 4, 5, 6, 7] no-101 cycles excl {0}: 9 no-101 in K: 7 {0} in K: False edge into {0}: False

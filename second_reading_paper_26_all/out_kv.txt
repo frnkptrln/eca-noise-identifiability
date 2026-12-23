@@ -1,0 +1,13 @@
+n=3 cycles=2 gamma_min=1 selected=2 zero_selected=1 k=0-0-0-0-0-0-0-1 kstar=1
+n=4 cycles=1 gamma_min=0 selected=1 zero_selected=1 k=0-1-1-2-1-1-2-2 kstar=2
+n=5 cycles=3 gamma_min=2 selected=3 zero_selected=1 k=0-0-0-0-0-0-0-0 kstar=0
+n=6 cycles=7 gamma_min=6 selected=7 zero_selected=1 k=0-0-0-0-0-0-0-1 kstar=1
+n=7 cycles=3 gamma_min=2 selected=3 zero_selected=1 k=0-0-0-0-0-0-0-1 kstar=1
+n=8 cycles=10 gamma_min=9 selected=1 zero_selected=1 k=0-1-1-1-1-1-1-1 kstar=1
+n=9 cycles=5 gamma_min=4 selected=5 zero_selected=1 k=0-0-0-0-0-0-0-1 kstar=1
+n=10 cycles=19 gamma_min=18 selected=18 zero_selected=1 k=0-0-0-0-0-0-0-1 kstar=1
+n=11 cycles=12 gamma_min=11 selected=12 zero_selected=1 k=0-0-0-0-0-0-0-0 kstar=0
+n=12 cycles=64 gamma_min=63 selected=64 zero_selected=1 k=0-0-0-0-0-0-0-1 kstar=1
+n=13 cycles=27 gamma_min=26 selected=25 zero_selected=1 k=0-0-0-0-0-0-0-1 kstar=1
+n=14 cycles=76 gamma_min=75 selected=76 zero_selected=1 k=0-0-0-0-0-0-0-0 kstar=0
+n=15 cycles=68 gamma_min=67 selected=67 zero_selected=1 k=0-0-0-0-0-0-0-1 kstar=1

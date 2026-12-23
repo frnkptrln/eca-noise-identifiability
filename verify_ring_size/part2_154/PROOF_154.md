@@ -298,6 +298,20 @@ the sample and rest on this code alone; statements about S and k* for them use T
 
 ### 7.1 Rule 122 on even rings: the checkerboard
 
+Note of 23 December 2026, added by Claude. (1) The last sentence of Corollary R5 below was corrected on this date. It read:
+"... and it is exactly { {0}, CB } (codes 0, 2, 5; k* >= 1) iff this closed class has minimum gamma — in particular if it
+is the only closed class". If the class has minimum gamma, Theorem A gives only that both cycles are selected; a second
+closed class of the same gamma would make the selected set larger, so this direction was not proved (no such n is known:
+at n = 6, 14 and 30 the class is the only closed class). Neither the paper nor the two documents on rule 122
+(`proofs_open_94_122/PROOF_122.md`, `proofs_open_c/PROOF_122.md`) use the removed direction. (2) "open for n = 30, 62, ..."
+in the paragraph after Corollary R5 and "computed for n = 6, 14" in the row on n = 2^k - 2 of Section 8 describe the state
+when this file was written: n = 30 has since been computed (`proofs_open_c/PROOF_122.md` of 15 December 2026, C122.4: one
+closed class, { {0}, CB }, and k* = 1). (3) Lemmas R1 to R4 were read by a separate session on this date and found
+complete. Before that, the record has them read by the lead of the verification in which they were written
+(`VERIFICATION_ring_size.md`, D4), and only R1 re-derived by a separate session (`VERIFICATION_open_c.md`). All three
+points are from that reading: `SECOND_READING_122.md` in the repository root (findings O1, O5, O6), with its programs
+in `second_reading_122/`.
+
 Rule 122: f(a,b,c) = 1 iff (a or c) and not (a and b and c); it is reflection symmetric. Let n be even, n >= 4,
 c_odd = 1_O, c_even = 1_E; CB = {c_odd, c_even} is a 2-cycle (code 010 -> 0, code 101 -> 1).
 D_n := c_odd + e_0 (a checkerboard state with one zero set to one) and Omega_n := the cycle reached from D_n.
@@ -363,8 +377,9 @@ is Lemmas R1 and R2. ∎
 
 **Corollary R5 [proved, using Theorem A].** For every even n >= 4: if {0} is selected then CB is selected, and if
 CB is selected then all rotations of Omega_n are selected. For n = 2^k - 2 (k >= 3) the selected set either
-contains both {0} and CB or neither, and it is exactly { {0}, CB } (codes 0, 2, 5; k* >= 1) iff this closed class
-has minimum gamma — in particular if it is the only closed class.
+contains both {0} and CB or neither; it contains both iff this closed class has minimum gamma, and it is exactly
+{ {0}, CB } (codes 0, 2, 5; k* >= 1) iff this is the only closed class of minimum gamma — in particular if it is the
+only closed class. (Last sentence corrected on 23 December 2026; see the note at the head of this subsection.)
 
 **[attempted (gap: uniqueness of the closed class)]** For n = 2^k - 2 the closed class { {0}, CB } is proved, but
 not that every other cycle has a G1 path into it. This is computed for n = 6 and 14 (one closed class, of size 2,

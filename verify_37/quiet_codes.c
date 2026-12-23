@@ -1,0 +1,3 @@
+/* A cycle is quiet iff its states contain neither 010 nor 101 (finding U6: used for n = 8, 9, 10): all cycles, n = 3..24 */
+#include "rule37.h"
+int main(void){ selftest(); for(int k=3;k<=24;k++){ setn(k); unsigned char*st=calloc(M+1,1); long q=0,no=0,bad=0; for(u64 s=0;s<=M;s++){ if(st[s]) continue; u64 x=s; while(!st[x]){ st[x]=1; x=F(x); } if(st[x]==1){ int c=0,qq=1; u64 y=x; do{ c|=codes(y); if(!quiet(y)) qq=0; y=F(y); }while(y!=x); int none=!(c&(1<<2))&&!(c&(1<<5)); q+=qq; no+=none; if(qq!=none) bad++; } x=s; while(st[x]==1){ st[x]=2; x=F(x); } } printf("n=%d: cycles without 010 and 101: %ld, quiet cycles: %ld, differences %ld\n",k,no,q,bad); free(st); } }

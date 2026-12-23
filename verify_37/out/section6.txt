@@ -1,0 +1,4 @@
+(1) w: n = 11..400, right
+(2) the path: from every quiet state with a run of ones, n = 11..30 (17335 states up to rotation, at most {11: 6, 12: 7, 17: 34, 18: 39, 23: 118, 24: 131, 29: 294, 30: 319} flips), and from 200 random ones, n = 31..120: right
+(3) from {0,1}: n = 7..400, right (the state is quiet for n >= 7)
+(4) the six codes on every quiet cycle that is not constant, and the flip that gives 101 and 010: n = 7..29, 6 not dividing n, 18904 states up to rotation: right

@@ -1,0 +1,6 @@
+n=4: free flips on the same cycle 0, to another cycle 0; first example (cells 0..n-1, flipped cell, t with F^t x = x+e_j, period) None; definitions disagree: 0
+n=6: free flips on the same cycle 0, to another cycle 24; first example (cells 0..n-1, flipped cell, t with F^t x = x+e_j, period) None; definitions disagree: 0
+n=8: free flips on the same cycle 0, to another cycle 192; first example (cells 0..n-1, flipped cell, t with F^t x = x+e_j, period) None; definitions disagree: 0
+n=10: free flips on the same cycle 160, to another cycle 800; first example (cells 0..n-1, flipped cell, t with F^t x = x+e_j, period) ('1001000000', 7, 10, 20); definitions disagree: 0
+n=12: free flips on the same cycle 384, to another cycle 3648; first example (cells 0..n-1, flipped cell, t with F^t x = x+e_j, period) ('100100000000', 11, 12, 24); definitions disagree: 0
+Prop. exist with a=0, p=2 gives the word of Prop. indices (c), k=3,5,7,9

@@ -1,0 +1,28 @@
+n=8: random states 1857, period halved before closing 0.557; model with rotation, integral of 2 exp(-2t - n t^2): 0.438; mean steps in units of 2^(3n/4): 0.226 (model 0.219)
+n=12: random states 4900, period halved before closing 0.667; model with rotation, integral of 2 exp(-2t - n t^2): 0.380; mean steps in units of 2^(3n/4): 0.152 (model 0.190)
+n=16: random states 19912, period halved before closing 0.603; model with rotation, integral of 2 exp(-2t - n t^2): 0.341; mean steps in units of 2^(3n/4): 0.163 (model 0.171)
+n=20: random states 19971, period halved before closing 0.198; model with rotation, integral of 2 exp(-2t - n t^2): 0.313; mean steps in units of 2^(3n/4): 0.180 (model 0.157)
+n=24: random states 4999, period halved before closing 0.398; model with rotation, integral of 2 exp(-2t - n t^2): 0.292; mean steps in units of 2^(3n/4): 0.108 (model 0.146)
+n=28: random states 2000, period halved before closing 0.098; model with rotation, integral of 2 exp(-2t - n t^2): 0.274; mean steps in units of 2^(3n/4): 0.117 (model 0.137)
+n=4 e_0: halvings 2, closed up to rotation (or constant) after 3 steps = 0.750 * 2^(3n/4)/sqrt(n), distinguished states 2
+n=4 1+e_0: halvings 2, closed up to rotation (or constant) after 5 steps = 1.250 * 2^(3n/4)/sqrt(n), distinguished states 2
+n=8 e_0: halvings 3, closed up to rotation (or constant) after 15 steps = 0.663 * 2^(3n/4)/sqrt(n), distinguished states 4
+n=8 1+e_0: halvings 3, closed up to rotation (or constant) after 19 steps = 0.840 * 2^(3n/4)/sqrt(n), distinguished states 4
+n=12 e_0: halvings 1, closed up to rotation (or constant) after 84 steps = 0.568 * 2^(3n/4)/sqrt(n), distinguished states 6
+n=12 1+e_0: halvings 1, closed up to rotation (or constant) after 172 steps = 1.164 * 2^(3n/4)/sqrt(n), distinguished states 6
+n=16 e_0: halvings 0, closed up to rotation (or constant) after 154 steps = 0.150 * 2^(3n/4)/sqrt(n), distinguished states 6
+n=16 1+e_0: halvings 0, closed up to rotation (or constant) after 542 steps = 0.529 * 2^(3n/4)/sqrt(n), distinguished states 6
+n=20 e_0: halvings 0, closed up to rotation (or constant) after 8223 steps = 1.122 * 2^(3n/4)/sqrt(n), distinguished states 15
+n=20 1+e_0: halvings 0, closed up to rotation (or constant) after 10020 steps = 1.368 * 2^(3n/4)/sqrt(n), distinguished states 13
+n=24 e_0: halvings 0, closed up to rotation (or constant) after 53093 steps = 0.992 * 2^(3n/4)/sqrt(n), distinguished states 20
+n=24 1+e_0: halvings 2, closed up to rotation (or constant) after 38243 steps = 0.715 * 2^(3n/4)/sqrt(n), distinguished states 20
+n=28 e_0: halvings 0, closed up to rotation (or constant) after 240186 steps = 0.606 * 2^(3n/4)/sqrt(n), distinguished states 40
+n=28 1+e_0: halvings 0, closed up to rotation (or constant) after 89232 steps = 0.225 * 2^(3n/4)/sqrt(n), distinguished states 13
+n=32 e_0: halvings 0, closed up to rotation (or constant) after 3978644 steps = 1.341 * 2^(3n/4)/sqrt(n), distinguished states 100
+n=32 1+e_0: halvings 0, closed up to rotation (or constant) after 2638235 steps = 0.890 * 2^(3n/4)/sqrt(n), distinguished states 60
+n=36 e_0: halvings 0, closed up to rotation (or constant) after 11747849 steps = 0.525 * 2^(3n/4)/sqrt(n), distinguished states 101
+n=36 1+e_0: halvings 0, closed up to rotation (or constant) after 12349090 steps = 0.552 * 2^(3n/4)/sqrt(n), distinguished states 110
+n=40 e_0: halvings 0, closed up to rotation (or constant) after 237776436 steps = 1.401 * 2^(3n/4)/sqrt(n), distinguished states 462
+n=40 1+e_0: halvings 0, closed up to rotation (or constant) after 122895367 steps = 0.724 * 2^(3n/4)/sqrt(n), distinguished states 245
+n=44 e_0: halvings 1, closed up to rotation (or constant) after 18786508 steps = 0.015 * 2^(3n/4)/sqrt(n), distinguished states 35
+n=44 1+e_0: halvings 0, closed up to rotation (or constant) after 847231815 steps = 0.654 * 2^(3n/4)/sqrt(n), distinguished states 388

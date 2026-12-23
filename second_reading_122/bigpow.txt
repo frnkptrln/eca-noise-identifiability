@@ -1,0 +1,12 @@
+k 2 Prop S True R4 None
+k 3 Prop S True R4 True
+k 4 Prop S True R4 True
+k 5 Prop S True R4 True
+k 6 Prop S True R4 True
+k 7 Prop S True R4 True
+k 8 Prop S True R4 True
+k 9 Prop S True R4 True
+k 10 Prop S True R4 True
+k 11 Prop S True R4 True
+k 12 Prop S True R4 True
+even n=4..300: e_0 first is a checkerboard state at time n/2-1: True

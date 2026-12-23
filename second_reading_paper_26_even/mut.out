@@ -1,0 +1,16 @@
+mutation 1, n=10:
+  FAIL domain (a) state 3
+  FAIL domain (c) periodic, no 111 state 3
+  FAIL domain (b) sources state 7
+  FAIL domain (b) values state 7
+  FAIL kinds trichotomy state e7
+  FAIL codes of domain cycles state e7
+n=10 lemma tests failed: 2606
+mutation 2, n=10:
+  FAIL frame formula state 7
+  FAIL carrier F^2=sigma state e7
+n=10 lemma tests failed: 1285
+mutation 3, n=10:
+  FAIL parity: nilpotent state 1
+  FAIL 011,110 on each nonzero cycle, n=2^k state 202
+n=10 lemma tests failed: 65

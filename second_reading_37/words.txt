@@ -1,0 +1,21 @@
+Lemma 6 n 4 states 0
+Lemma 6 n 5 states 0
+Lemma 6 n 6 states 0
+Lemma 6 n 7 states 0
+Lemma 6 n 8 states 1
+Lemma 6 n 9 states 2
+Lemma 6 n 10 states 2
+Lemma 6 n 11 states 2
+Lemma 6 n 12 states 3
+Lemma 6 n 13 states 8
+Lemma 6 n 14 states 17
+Lemma 6 n 15 states 29
+Lemma 6 n 16 states 45
+Lemma 6 n 17 states 70
+Lemma 6 n 18 states 113
+table: flips checked 2976 {'Z12': [2, 3, 4, 5, 6], 'Z13': [2, 3, 4, 5], 'Z22': [2, 3, 4, 5], 'O11': [4, 5, 6, 7], 'Z14': [2, 3, 4], 'Z23': [2, 3, 4], 'O12': [4, 5, 6], 'Z15': [2, 3], 'Z24': [2, 3], 'Z33': [2, 3], 'O13': [4, 5], 'O22': [4, 5], 'Z16': [2], 'Z25': [2], 'Z34': [2], 'O14': [4], 'O23': [4]}
+Lemma 7 cases 12150
+Lemma 8 cases 266
+w: n=11..120 ok
+ways up and round trip: n=8..89 ok
+Prop 5 flips n=13..40 124994

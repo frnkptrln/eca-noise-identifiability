@@ -1,0 +1,18 @@
+1001 not live n=8:   swap=8 merge=8 split=8 cut=1232 FAILURES=0
+1001 not live n=10:   swap=20 merge=10 split=10 cut=11080 FAILURES=20
+1001 not live n=12:   swap=36 merge=24 split=12 cut=91776 FAILURES=96
+alpha flip cell 1 instead of 2 n=8:   swap=8 merge=8 split=8 cut=1232 FAILURES=8
+alpha flip cell 1 instead of 2 n=10:   swap=20 merge=10 split=10 cut=11080 FAILURES=10
+alpha flip cell 1 instead of 2 n=12:   swap=36 merge=24 split=12 cut=91776 FAILURES=12
+merge flips p+2 n=8:   swap=8 merge=8 split=8 cut=1232 FAILURES=8
+merge flips p+2 n=10:   swap=20 merge=10 split=10 cut=11080 FAILURES=10
+merge flips p+2 n=12:   swap=36 merge=24 split=12 cut=91776 FAILURES=24
+split flips p+5 n=8:   swap=8 merge=8 split=8 cut=1232 FAILURES=8
+split flips p+5 n=10:   swap=20 merge=10 split=10 cut=11080 FAILURES=10
+split flips p+5 n=12:   swap=36 merge=24 split=12 cut=91776 FAILURES=12
+cut window up to n-2 n=8:   swap=8 merge=8 split=8 cut=1232 FAILURES=0
+cut window up to n-2 n=10:   swap=20 merge=10 split=10 cut=11080 FAILURES=0
+cut window up to n-2 n=12:   swap=36 merge=24 split=12 cut=91776 FAILURES=0
+P_h count off n=8:   swap=8 merge=8 split=8 cut=1232 FAILURES=1
+P_h count off n=10:   swap=20 merge=10 split=10 cut=11080 FAILURES=1
+P_h count off n=12:   swap=36 merge=24 split=12 cut=91776 FAILURES=1

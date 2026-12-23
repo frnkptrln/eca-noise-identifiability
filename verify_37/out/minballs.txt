@@ -1,0 +1,1 @@
+least number of balls of every state, n = 3..13: the enumeration of all pictures and the parse in graph37.c agree (16354 states)

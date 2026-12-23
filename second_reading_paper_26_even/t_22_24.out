@@ -1,0 +1,8 @@
+n=22 block words 55
+m=3695 (E|O 34, domain 3648, with111 13=13) edges=292094 reach0=3695 fromzero=3684 with111 in it=2 codes=ff types outside=4
+every cycle reaches {0}: 1; K contains all cycles without 111: 1; kstar(non-pow2)=0
+n=22 lemma tests failed: 0
+n=24 block words 83
+m=33606 (E|O 70, domain 33524, with111 12=12) edges=3387675 reach0=33606 fromzero=33594 with111 in it=0 codes=7f types outside=4
+every cycle reaches {0}: 1; K contains all cycles without 111: 1; kstar(non-pow2)=1 or more
+n=24 lemma tests failed: 0

@@ -1,0 +1,28 @@
+unchanged: 13 passed
+document, table row (c): a wrong word in the orbit: noticed by test_the_table_of_lemma_3_is_the_one_in_the_document
+document, table row (a): the wrong cell: noticed by test_the_table_of_lemma_3_is_the_one_in_the_document
+document, table row (c): wrong windows in the last column: NOT NOTICED
+document, table row (b): a wrong cycle in the last column: NOT NOTICED
+document, opposite phases: a wrong word: noticed by test_the_table_of_lemma_3_is_the_one_in_the_document
+document, table H: one entry: noticed by test_the_table_H_is_the_one_in_the_document
+document, 6.6: orbit for n = 12: noticed by test_the_orbit_at_12
+document, Lemma 8(b): another word of D_6: NOT NOTICED
+document, Section 8: other seeds that end on the uniform cycle: NOT NOTICED
+rule73.py: rule 109: noticed by test_lemma_2, test_lemma_3, test_one_step, test_the_orbit_at_12, test_the_table_of_lemma_3_is_the_one_in_the_document, test_theorem_1_and_lemma_4
+rule73.py: rule 201 (111 -> 1): noticed by test_lemma_3, test_one_step, test_the_orbit_at_12, test_the_table_of_lemma_3_is_the_one_in_the_document, test_theorem_1_and_lemma_4
+uniform73.py: rule 109: noticed by test_odd_n_and_multiples_of_8, test_odd_states, test_the_seed_does_not_return
+Lemma 2: windows of length 3 instead of 4 excluded: noticed by test_lemma_2
+Lemma 3(c): the fourth cell instead of the third: noticed by test_lemma_3
+Lemma 4: the number of T-cycles: noticed by test_theorem_1_and_lemma_4
+6.1: the other seed: noticed by test_odd_n_and_multiples_of_8
+Lemma 6: up to t = 4K (true: the formula holds up to t = 4K): NOT NOTICED
+Lemma 6: up to t = 4K + 1 (false): noticed by test_odd_n_and_multiples_of_8
+Lemma 7 without (R1): noticed by test_odd_states
+Lemma 7 without (R2): noticed by test_odd_states
+Lemma 7 without (R3): noticed by test_odd_states
+Lemma 8(a): D_2 empty for 3 not dividing N: noticed by test_odd_states
+Lemma 8(b): D_5 empty for odd M: noticed by test_odd_states
+6.6: tree73.cpp without the condition 'odd state' (true for the largest depth at n = 12, 36, 60; only the counts change): NOT NOTICED
+6.6: tree73.cpp with rule 109: noticed by test_symmetric_states
+output: another largest depth: noticed by test_output_files
+unchanged again: 13 passed ; 26 mutations, 20 noticed, 6 not noticed

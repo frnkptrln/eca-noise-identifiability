@@ -1,0 +1,66 @@
+--- a/proofs_45/PROOF_45.md
++++ b/proofs_45/PROOF_45.md
+@@ -129,7 +129,7 @@
+ | 4 | ends on {**0**, **1**} | ends on {**0**, **1**} | 1: it is the only cycle |
+ | 8 | ends on {**0**, **1**} after 14 steps | ends on {**0**, **1**} after 18 steps | 1 (`data/ring_size/mechanisms.csv`) |
+ | 16 | reaches a cycle of length 976 after 81 steps | the same cycle after 469 steps | 0 |
+-| 32 | reaches a cycle of length 26 636 800 after 2 205 592 steps | the same cycle after 865 183 steps | 0 |
++| 32 | reaches a cycle of length 26 636 800 after 2 205 592 steps | reaches this cycle, moved by one cell, after 865 183 steps | 0 |
+ 
+ For n = 64 the orbits were not computed: for n = 32 and 36 they have between 10^7 and 2 * 10^8 states, and the lengths grow quickly with n.
+ 
+--- a/proofs_45/scripts/orbit45.c
++++ b/proofs_45/scripts/orbit45.c
+@@ -1,4 +1,4 @@
+-/* Orbits of e_0 and 1 + e_0 under rule 45 on n <= 64 cells: steps before the cycle, length and least spatial period of the cycle (Brent).
++/* Orbits of e_0 and 1 + e_0 under rule 45 on n <= 64 cells: steps before the cycle, length and least spatial period of the cycle (Brent); and whether the two cycles are the same, or rotations of each other.
+    Usage: orbit45 n [n ...]        cell i = bit i; the rule enters by its number */
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -15,6 +15,7 @@
+   for (int k = 1; k < argc; k++) {
+     n = atoi(argv[k]); full = n == 64 ? ~0ull : (1ull << n) - 1;
+     u r = 88172645463325252ull; for (int i = 0; i < 100000; i++) { r ^= r << 13; r ^= r >> 7; r ^= r << 17; if (F(r & full) != slow(r & full)) return 1; }
++    u first = 0, flen = 0;
+     for (int one = 0; one < 2; one++) {
+       u s = one ? full ^ 1 : 1, power = 1, len = 1, a = s, b = F(s), before = 0;
+       while (a != b) { if (power == len) { a = b; power *= 2; len = 0; } b = F(b); len++; }
+@@ -22,6 +23,13 @@
+       while (a != b) { a = F(a); b = F(b); before++; }
+       printf("n = %d, orbit of %s: cycle of length %llu after %llu steps, period of its states %d%s\n", n, one ? "1 + e_0" : "e_0", (unsigned long long)len,
+              (unsigned long long)before, period(a), a == 0 || a == full ? ", the cycle {0, 1}" : ""); fflush(stdout);
++      if (!one) { first = a; flen = len; continue; }
++      int j = n;                                                                   /* the least j such that the first cycle, moved by j cells, is the second one */
++      if (len == flen) for (u i = 0; i < len && j; i++, a = F(a)) for (int m = 0; m < j; m++) if (a == ((m ? first << m | first >> (n - m) : first) & full)) j = m;
++      if (j == n) printf("n = %d, the two cycles are different, also up to rotation\n", n);
++      else if (j) printf("n = %d, the second cycle is the first one moved by %d cell%s, and not the same\n", n, j, j > 1 ? "s" : "");
++      else printf("n = %d, the two cycles are the same\n", n);
++      fflush(stdout);
+     }
+   }
+   return 0;
+--- a/proofs_45/scripts/rule45.py
++++ b/proofs_45/scripts/rule45.py
+@@ -221,7 +221,7 @@
+             y = z = x * m
+             for _ in range(6):
+                 z = F(z)
+-            assert (z == y) == (w in ('0', '1', '001', '011'))
++            assert z == y if w in ('0', '1', '001', '011') else len(set(z)) == 1          # the others become constant, so they never return
+         lines.append('code %d%d%d, words of length %d: %s' % (v >> 2, v >> 1 & 1, v & 1, length, ' '.join(found)))
+     return lines
+ 
+--- a/proofs_45/test_45.py
++++ b/proofs_45/test_45.py
+@@ -134,7 +134,10 @@
+     for n in (16, 32):
+         a, b = got[n, 'e_0'], got[n, '1 + e_0']
+         spell = lambda v: '{:,}'.format(v).replace(',', ' ')
+-        assert '| %d | reaches a cycle of length %s after %s steps | the same cycle after %s steps | 0 |' % (n, spell(a[0]), spell(a[1]), spell(b[1])) in clean
++        text, line = {16: ('the same cycle after %s steps', 'the two cycles are the same'),
++                      32: ('reaches this cycle, moved by one cell, after %s steps', 'the second cycle is the first one moved by 1 cell, and not the same')}[n]
++        assert '| %d | reaches a cycle of length %s after %s steps | %s | 0 |' % (n, spell(a[0]), spell(a[1]), text % spell(b[1])) in clean
++        assert 'n = %d, %s\n' % (n, line) in out
+         assert a[2] == b[2] == n and a[0] == b[0]
+     assert all(10 ** 7 < got[n, s][0] + got[n, s][1] < 2 * 10 ** 8 for n in (32, 36) for s in ('e_0', '1 + e_0'))
+ 

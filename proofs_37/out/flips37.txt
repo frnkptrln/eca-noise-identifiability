@@ -1,0 +1,27 @@
+table of Section 5: 9250 words (excesses 0..4 of four neighbouring runs)
+n = 8: 24 flips of quiet states with 1 runs of ones; at most 5 steps until there are at most that many
+n = 9: 36 flips of quiet states with 1 runs of ones; at most 8 steps until there are at most that many
+n = 10: 50 flips of quiet states with 1 runs of ones; at most 8 steps until there are at most that many
+n = 13: 52 flips of quiet states with 2 runs of ones; at most 5 steps until there are at most that many
+n = 14: 140 flips of quiet states with 2 runs of ones; at most 5 steps until there are at most that many
+n = 15: 300 flips of quiet states with 2 runs of ones; at most 11 steps until there are at most that many
+n = 16: 560 flips of quiet states with 2 runs of ones; at most 11 steps until there are at most that many
+n = 19: 114 flips of quiet states with 3 runs of ones; at most 5 steps until there are at most that many
+n = 20: 420 flips of quiet states with 3 runs of ones; at most 5 steps until there are at most that many
+n = 21: 1176 flips of quiet states with 3 runs of ones; at most 14 steps until there are at most that many
+n = 22: 2772 flips of quiet states with 3 runs of ones; at most 14 steps until there are at most that many
+n = 25: 200 flips of quiet states with 4 runs of ones; at most 5 steps until there are at most that many
+n = 26: 936 flips of quiet states with 4 runs of ones; at most 5 steps until there are at most that many
+n = 27: 3240 flips of quiet states with 4 runs of ones; at most 17 steps until there are at most that many
+n = 28: 9240 flips of quiet states with 4 runs of ones; at most 17 steps until there are at most that many
+n = 31: 310 flips of quiet states with 5 runs of ones; at most 5 steps until there are at most that many
+n = 32: 1760 flips of quiet states with 5 runs of ones; at most 5 steps until there are at most that many
+n = 33: 7260 flips of quiet states with 5 runs of ones; at most 20 steps until there are at most that many
+n = 34: 24310 flips of quiet states with 5 runs of ones; at most 20 steps until there are at most that many
+n = 37: 444 flips of quiet states with 6 runs of ones; at most 5 steps until there are at most that many
+n = 38: 2964 flips of quiet states with 6 runs of ones; at most 5 steps until there are at most that many
+n = 39: 14196 flips of quiet states with 6 runs of ones; at most 23 steps until there are at most that many
+n = 40: 54600 flips of quiet states with 6 runs of ones; at most 23 steps until there are at most that many
+Lemma 8: m = 2..20, every place of the run with excess 1
+Section 6: the states w on 6k (k = 2..29) and 6k + 5 (k = 1..29) cells
+Section 6: the way up, n = 11..100; excess left: [(0, 6), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5)]
