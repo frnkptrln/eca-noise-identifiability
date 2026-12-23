@@ -535,10 +535,11 @@ QUOTED_PHRASES = {
 # The dates up to 24 November 2026 are those of version 2 (git log, headers of the reports, literature_addendum.md).
 # For the later ones: a document that carries the date, and the words with which it does.
 DATES = {
-    "22 December 2026": (2, "paper/TRACE.md", "Part I. Version 3 (22 December 2026)"),            # this version; the searches for rules 73, 37 and 45
+    "23 December 2026": (2, "paper/TRACE.md", "Part O. After the second readings (23 December 2026)"),  # this version; the second readings
     "24 November 2026": (3, "literature_addendum.md", "## Update of 24 November 2026"),
     "20 November 2026": (3, "literature_addendum.md", "## Update of 20 November 2026"),
     "21 December 2026": (2, "VERIFICATION_paper_v3.md", "in the state of 21 December 2026, 22:08 CET"),
+    "22 December 2026": (1, "paper/TRACE.md", "Part I. Version 3 (22 December 2026)"),            # the searches for rules 73, 37, 45 and 30
     "13 and 14 November 2026": (1, "VERIFICATION_ring_size.md", "8d68e54 (2026-11-13 23:19:23)"),
     "14 November 2026": (1, "VERIFICATION_ring_size.md", "Date: 2026-11-14."),
     "17 November 2026": (1, None, None),                                                         # git log, c5dd793
@@ -601,7 +602,7 @@ def test_dates_of_the_text():
         assert n == DATES[date][0], (date, n)
         if DATES[date][1]:
             assert DATES[date][2] in _source(DATES[date][1]), date
-    assert r"\date{Version 3, 22 December 2026\\" in text
+    assert r"\date{Version 3, 23 December 2026\\" in text
     # the two sets of proof documents of 8 December and their verification on the same day
     for rel, words in (("proofs_open_35_22/PROOF_35.md", "Date: 2026-12-08."),
                        ("proofs_open_35_22/PROOF_22.md", "Date: 2026-12-08."),
@@ -1138,7 +1139,7 @@ def test_rule_26_in_words():
             r"For the other $n$ every cycle that does not contain $\code{111}$ is noise-selected, and $\kst=0$ iff some cycle that contains "
             r"$\code{111}$ is noise-selected as well",
             r"long domains that all have the same length $2^b+1$, and the short domains move through the long ones",
-            r"version~2 had it for $n=2^k$ with $k=2$, $k=4$ and odd $k$", r"Parts~H to~N of \texttt{paper/TRACE.md}",
+            r"version~2 had it for $n=2^k$ with $k=2$, $k=4$ and odd $k$", r"Parts~H to~O of \texttt{paper/TRACE.md}",
             r"the question which of the cycles that contain $\code{111}$ belong to it",
             # Section 4
             r"is entered by one flip from a cycle that does not contain it has one or two short domains",
@@ -1667,3 +1668,20 @@ def test_pdf_builds(tmp_path):
     committed = os.path.join(HERE, "ring_size_paper.pdf")
     if os.path.exists(committed):
         assert len(PdfReader(committed).pages) == len(PdfReader(str(pdf)).pages), "paper/ring_size_paper.pdf is stale"
+
+
+def test_sentences_changed_after_the_second_readings():
+    """The four sentences of the text that were changed on 23 December 2026 (paper/TRACE.md, Part O), and the two values of
+    data/fw_sweep.csv that made two of the old sentences false as they were written."""
+    text = " ".join(re.sub(r"(?<!\\)%.*", "", _read("ring_size_paper.tex")).split())
+    for new in (r"Computed for $8\le n\le\ExtNmax$, $\kst=0$ at $n={}$\KzeroThirtySeven.",
+                r"\item If $4\mid n$ and $n\ge8$: $\kst=1$ if $n$ is a power of two, and $\kst=0$ otherwise.",
+                r"The cells between two consecutive walls (all cells outside the wall, if there is only one), a \emph{window},",
+                r"For the ring sizes $n\ge10$ that (c) leaves out, the document reduces"):
+        assert new in text, new
+    for old in (r"Computed up to $n=\ExtNmax$, $\kst=0$", r"($n\ge8$), and $\kst=0$ otherwise",
+                r"The cells between two consecutive walls, a \emph{window}", r"For the ring sizes that (c) leaves out"):
+        assert old not in text, old
+    sweep = {(int(r["rule"]), int(r["n"])): int(r["kstar"]) for r in _csv("data/fw_sweep.csv")}
+    assert sweep[37, 6] == 0 and sweep[37, 7] == 0      # class 37: k* = 0 below n = 8 as well, so the sentence needs its lower end
+    assert sweep[22, 4] == 1                            # rule 22: k* = 1 at n = 4, so part (iii) of Proposition 22:prop:cond starts at n = 8

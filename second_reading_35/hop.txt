@@ -1,0 +1,2 @@
+exhaustive n<=14: cases 150 max t 3 all as in the proof
+sampled kappa<=40: cases 2554 max t 34 all as in the proof

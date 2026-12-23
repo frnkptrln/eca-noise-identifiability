@@ -1021,4 +1021,55 @@ V37 and V45 (Y6); one more phrase in `test_rule_37` (Y7); two places in S30 (Y2,
 
 Build: 50 pages (49 before), no overfull line, no undefined reference.
 
+## Part O. After the second readings (23 December 2026)
+
+On 23 December 2026 five sessions of Claude Opus 5.6 read the five proof documents of 21 and 22 December a second time, one document each: `SECOND_READING_26_all.md`, `SECOND_READING_73.md`, `SECOND_READING_37.md`,
+`SECOND_READING_45.md`, `SECOND_READING_30.md`, with their programs and outputs in `second_reading_26_all/`, `second_reading_73/`, `second_reading_37/`, `second_reading_45/`, `second_reading_30/`. Each read its document before it opened
+the report of the verification, and compared the paragraphs of the paper on its rule with the document. None found a false statement in a theorem, proposition or lemma, or a gap in a proof; one sentence of the paper was false as it was written (rule 37, O1). They have eight findings, all minor; the heads of the five reports say how each was handled.
+
+On the same day five further sessions of Claude Opus 5.6 read a second time six older proof documents, on which Section 6.3 and Propositions 3.45 and 3.46 rest: `SECOND_READING_35.md`
+(`proofs_open_35_22/PROOF_35.md`), `SECOND_READING_22.md` (`proofs_open_35_22/PROOF_22.md`), `SECOND_READING_94_zero_8.md` (`proofs_open_94_122/PROOF_94_zero_8.md`), `SECOND_READING_open_c_94.md`
+(`proofs_open_c/PROOF_94.md`) and `SECOND_READING_122.md` (`proofs_open_94_122/PROOF_122.md`, `proofs_open_c/PROOF_122.md` and Lemmas R1 to R4 in Section 7.1 of `verify_ring_size/part2_154/PROOF_154.md`),
+with their programs and outputs in `second_reading_35/`, `second_reading_22/`, `second_reading_94_zero_8/`, `second_reading_open_c_94/`, `second_reading_122/`. Each compared the statements of the paper
+on its subject with the documents; the reports say in which order the documents, the earlier reports and the programs were read. They have 22 findings (3, 5, 5, 3 and 6 in the order above). One is a
+wrong statement: the last sentence of Corollary R5 of `PROOF_154.md`, which the paper and the documents on rule 122 do not use, claimed one direction of an equivalence that is not proved. One is a line
+that was missing in the proof of Theorem C of `proofs_open_94_122/PROOF_122.md` (Theorem 6.7 of the paper), which the reading supplied. One is on the wording of a numbered statement of the paper,
+Proposition 6.4(iii). The others concern remarks, summaries and status entries of the documents, pointers to an earlier form of the paper, a quotation, one sentence of `VERIFICATION_open_94_122.md`, and
+the description of tests and scripts. The heads of the five reports say how each finding was handled; two arguments that readers added of their own (a supplement on rule 22, a proof for rule 94 at
+n = 6) were not taken over.
+
+Claude, in the conversation in which the readings were started, made the changes for the first set, and a copy of that conversation those for the second. One numbered statement of the paper was changed, Proposition 6.4(iii), in its wording (row below); no other. Changed places of the paper:
+
+| finding | place | before | now |
+|---|---|---|---|
+| rule 37, O1 | Section 6.2, "Class 37" | "Computed up to n = 30, k* = 0 at n = ..." (no lower end; k* = 0 at n = 6 and 7 as well) | "Computed for 8 <= n <= 30, k* = 0 at n = ..." |
+| rule 73, O2 | Section 6.3, the outline for rule 73 | "The cells between two consecutive walls, a window" | "(all cells outside the wall, if there is only one)" added, as in S73, Section 2 |
+| rule 30, O1 | Section 6.3, the paragraph after Corollary 6.18 | "For the ring sizes that (c) leaves out" | "For the ring sizes n >= 10 that (c) leaves out": S30 has no such reduction for n = 5 and 6, which the next sentence gives as computed |
+| class 22, O2 | Proposition 6.4(iii) | "If 4 \| n: k* = 1 if n is a power of two (n >= 8), and k* = 0 otherwise." Read literally, "otherwise" includes n = 4, where R(4) holds and k* = 1 (computed) | "If 4 \| n and n >= 8: k* = 1 if n is a power of two, and k* = 0 otherwise.", as Theorem 22.9(iii) of `PROOF_22.md` now has it. Part H, the row of Proposition 6.4, is unchanged |
+| - | statement on the use of AI | "what was changed after that no one has read again" | "what was changed after that was read by no session before the second readings described below"; one new paragraph on the second readings of both sets of documents |
+| - | title; introduction, "Changes since version 2" | "Version 3, 22 December 2026"; "Parts H to N" | "Version 3, 23 December 2026"; "Parts H to O" |
+
+Changed in the documents, where their last sections list it: S26, proof of Lemma 7 (rule 26, O1); S73, proof of Lemma 4(a) and the table of Section 0 (rule 73, O1 and O2); S37, "Starting point" (rule 37, O2); S45, Section 5 (rule 45, O1 and O2).
+Changed in the older documents: `proofs_open_35_22/PROOF_35.md` (Sections 1, 4, 5 and 7; class 35, O1 to O3) and `PROOF_22.md` (a dated note, the summary, Sections 1, 2 and 3; class 22, O1 to O5), with the `README.md` of
+their folder; `proofs_open_94_122/PROOF_94_zero_8.md` (a dated note, Section 6; rule 94, O1, O2, O5 of its reading and O3 of the reading of `proofs_open_c/PROOF_94.md`) and `PROOF_122.md` (a dated note, Sections 0, 2
+and 4a; rule 122, O2, O3, O5), with the `README.md` of their folder and the docstring of `scripts/07_doubled_cycles_in_K.py` (rule 94, O4); `proofs_open_c/PROOF_94.md` (a dated note, Section 4; O1, O2), with two
+stored outputs in `out/r94/` and two calls in `scripts/run_all.sh`, and `proofs_open_c/PROOF_122.md` (Section 0; rule 122, O4); `verify_ring_size/part2_154/PROOF_154.md`, Section 7.1 (Corollary R5 and a dated note; rule 122,
+O1, O5, O6). Each of the six proof documents has a last section that lists its changes; `PROOF_154.md` has the note only. `VERIFICATION_open_94_122.md` has a dated note under its title (rule 94, O3); its text is unchanged.
+Rule 45, O2: all 2621 stretches of the orbit at n = 64 were recomputed once more (23 December 2026, 03:20 to 05:21 CET; no stretch differs, the link is verified again), with `proofs_45/scripts/verify64r.c` (new: `verify64.c` with a record of the
+finished stretches). New or changed for this: `proofs_45/out/n64/verify.txt` (run 3 appended), `proofs_45/out/n64/record3.txt` (new), `proofs_45/PROOF_45.md` (Sections 5, 6 and 11), `proofs_45/test_45.py` (one new test, on the record and the final lines of
+run 3), `SECOND_READING_45.md` (head), and `second_reading_45/verify64r_check/` (new: the report and the programs of a further session of Claude Opus 5.6, which read `verify64r.c` against `verify64.c` before the run had ended).
+Other files: `paper/build.sh` (see "Build" below); `README.md` and `.zenodo.json` (the second readings of both sets; the date of version 3; "25 November to 23 December 2026"); `CITATION.cff` (`date-released`, which was the date of version 3 of the paper and is so again; the release itself is not made, and the date has to be looked at when it is).
+
+Numbers. No new macro.
+
+`test_paper.py`: the dates of the text (23 December 2026 twice, 22 December 2026 once now) and the phrase "Parts H to O". One new test, `test_sentences_changed_after_the_second_readings`: the new words of the four changed sentences (class 37, Proposition 6.4(iii), the outline for rule 73, the paragraph after Corollary 6.18), that the old words are gone, and from `data/fw_sweep.csv` the two values that made two of the old sentences false as written (k* = 0 for rule 37 at n = 6 and 7; k* = 1 for rule 22 at n = 4). The reading of the changes had found that no test read these sentences. The two new paragraphs of the statement on the use of AI are read by no test but for their dates.
+
+A separate session of Claude Opus 5.6 that had made none of the changes then read all of them, finding by finding (`SECOND_READINGS_CHECK.md`; 23 December 2026, 02:22 to 02:32 CET by its own record). It found no wrong mathematics in a changed place,
+28 of the 30 findings handled as the heads of the reports said, and twelve points of its own (C1 to C12) on the record, on unfinished places and on wording. The head of its report says how each was handled. What was changed after
+it was read by no separate session: these twelve points, the texts on the run at n = 64 (the program of that run was read by a further session, see "Rule 45, O2" above), the two new tests, the change of `build.sh`, and this paragraph. Last of all, "line by line" became "statement by statement" in the new paragraph of the statement on the use of AI and in the last sections of S73, S37 and S45:
+the reports on rules 26 and 30 say of themselves that they read line by line; the three others give a verdict for each statement and do not use these words.
+
+Build: 50 pages (as before), no overfull line, no undefined reference. `build.sh` now runs LaTeX once more as long as LaTeX asks for another run, at most three more times, and fails if it still asks: with the new text its three
+passes left one page reference behind (point C11 of the reading of the changes). The PDF in `paper/` is from this build.
+
 Claude

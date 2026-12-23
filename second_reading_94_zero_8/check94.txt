@@ -1,0 +1,30 @@
+n=5: cycles with an edge into {0}: 5
+n=6: cycles with an edge into {0}: 0
+n=7: cycles with an edge into {0}: 7
+n=8: cycles 27, without 101 1, of these in K 1, entry pairs 32, pairs into 0 32, 0 in K True
+n=9: cycles 31, without 101 1, entry pairs 0, pairs into 0 0
+n=10: cycles 73, without 101 6, of these in K 0, entry pairs 0, pairs into 0 0, 0 in K False
+n=11: cycles 78, without 101 1, of these in K 0, entry pairs 0, pairs into 0 0, 0 in K False
+n=12: cycles 147, without 101 10, entry pairs 0, pairs into 0 0
+n=13: cycles 209, without 101 1, of these in K 0, entry pairs 0, pairs into 0 0, 0 in K False
+n=14: cycles 320, without 101 10, of these in K 7, entry pairs 56, pairs into 0 0, 0 in K False
+brute force part: failures 0
+n=64 is 4 mod 6: 4
+n=8: orbit of Z reaches 0 after 4 steps
+n=32: orbit of Z reaches 0 after 16 steps
+n=128: orbit of Z reaches 0 after 64 steps
+n=512: orbit of Z reaches 0 after 256 steps
+n=2048: orbit of Z reaches 0 after 1024 steps
+n=8192: orbit of Z reaches 0 after 4096 steps
+n=8: transient 4, period 1, stabiliser size 8
+n=14: transient 1, period 14, stabiliser size 2
+n=20: transient 2, period 12, stabiliser size 2
+n=26: transient 1, period 126, stabiliser size 2
+n=32: transient 16, period 1, stabiliser size 32
+n=38: transient 1, period 1022, stabiliser size 2
+n=44: transient 2, period 124, stabiliser size 2
+n=50: transient 1, period 2046, stabiliser size 2
+n=56: transient 4, period 56, stabiliser size 2
+n=62: transient 1, period 62, stabiliser size 2
+n=68: transient 2, period 60, stabiliser size 2
+ALL OK

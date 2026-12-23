@@ -55,7 +55,7 @@
 \author{Frank Peterlein\thanks{Independent researcher, Berlin. ORCID
 \href{https://orcid.org/0009-0002-1886-1303}{0009-0002-1886-1303}. Contact: \texttt{frnkptrln} on GitHub. See the
 statement on the use of AI at the end of the paper.}}
-\date{Version 3, 22 December 2026\\[4pt]\normalsize\href{https://doi.org/10.5281/zenodo.24482169}{doi:10.5281/zenodo.24482169} (all versions)}
+\date{Version 3, 23 December 2026\\[4pt]\normalsize\href{https://doi.org/10.5281/zenodo.24482169}{doi:10.5281/zenodo.24482169} (all versions)}
 
 \begin{document}
 \maketitle
@@ -222,7 +222,7 @@ $\kst$ is known for rule 26 at every $n\ge3$; version~2 had it for $n=2^k$ with 
 Theorem~\ref{thm:main}, the computed values for $n>\OpenNmax$, and the paragraph on Lean.
 Section~\ref{sec:open} is rewritten. No proof of version~2 is changed, none of its statements is withdrawn, and they
 keep their numbers. A first form of Section~\ref{sec:later} was already in the repository, in a text that still carried
-the date of version~2. Parts~H to~N of \texttt{paper/TRACE.md} list all changes.
+the date of version~2. Parts~H to~O of \texttt{paper/TRACE.md} list all changes.
 
 \section{Setting}\label{sec:setting}
 
@@ -2023,7 +2023,7 @@ state is left for $n=2^j$ is an inference recorded in the study, not a statement
 Class 73: $\kst=0$ for every $n\ge10$ (Theorem~\ref{73:thm:main} and Corollary~\ref{73:cor:class}); in the range of the study,
 $\kst\ge1$ at $n=\KposSeventyThree$ only.
 Class 37: $\kst=0$ if $n\equiv0$ or $n\equiv5\pmod6$, and $\kst=1$ otherwise, for every $n\ge8$; this is Theorem~\ref{37:thm:main} with
-Corollary~\ref{37:cor:class} for $n\ge11$ and a computed value at the smaller $n$. Computed up to $n=\ExtNmax$, $\kst=0$ at $n={}$\KzeroThirtySeven.
+Corollary~\ref{37:cor:class} for $n\ge11$ and a computed value at the smaller $n$. Computed for $8\le n\le\ExtNmax$, $\kst=0$ at $n={}$\KzeroThirtySeven.
 
 The others are open, wholly or in part. For $\OpenNmin\le n\le\OpenNmax$ the computed values below are also those of the
 study; all of them, up to $n=\ExtNmax$, were computed from the one-flip graph on all $2^n$ states (output files in
@@ -2164,7 +2164,7 @@ Let $n\ge3$ and suppose that $R(n)$ holds. Then:
 \item $\Gone$ has a unique closed class $K$; it is the set of cycles that can be reached from $\{\zero\}$ in
 $\Gone$; $\Sel=K$, $\gmin=m-1$, and $\{\zero\}$ is noise-selected.
 \item $\Sel=\{\{\zero\}\}$ iff the seed returns; in that case $\kst=1$ if $n\ge7$.
-\item If $4\mid n$: $\kst=1$ if $n$ is a power of two ($n\ge8$), and $\kst=0$ otherwise.
+\item If $4\mid n$ and $n\ge8$: $\kst=1$ if $n$ is a power of two, and $\kst=0$ otherwise.
 \item If $n$ is one of the ring sizes of Proposition~\ref{22:prop:seed}(b) and $n\ge7$: $\Sel=\{\{\zero\}\}$ and
 $\kst=1$.
 \end{enumerate}
@@ -2390,7 +2390,7 @@ Let $x$ be non-constant. In $Fx$ the end cells of a run of zeros of $x$ and the 
 ones carry $1$, and the inner cells of every run carry the opposite symbol. This gives (a). It also gives that $Fx\ne\one$, and that a
 run of $k\ge3$ cells leaves, on its inner cells, a run of $k-2$ cells of the other symbol.
 
-The cells between two consecutive walls, a \emph{window}, begin and end with $0$ at all times and develop without influence from outside. A
+The cells between two consecutive walls (all cells outside the wall, if there is only one), a \emph{window}, begin and end with $0$ at all times and develop without influence from outside. A
 cycle other than $\{\zero,\one\}$ that has no wall, or a window of more than three cells, has a state with a run of at least three ones or
 with an isolated one next to at least two zeros on one side; there one flip makes a new wall and removes none. So from every cycle other than
 $\{\zero,\one\}$ a path of $\Gone$ leads to a cycle that has walls and whose windows all have one, two or three cells. On such cycles a path of $\Gone$ can
@@ -2524,7 +2524,7 @@ rotations of $(\code{11100})^{n/5}$; and if $12\mid n$, the four cycles of the r
 Part (c) of Theorem~\ref{30:thm:main} holds for rules 86, 135 and 149 as well.
 \end{corollary}
 
-For the ring sizes that (c) leaves out, the document reduces $\kst=0$ to one or two orbits that must not end on an exceptional cycle. They were computed: $\kst=0$ for $n=10$, $20$, $40$ and for $n=12$, $24$, $48$. On the
+For the ring sizes $n\ge10$ that (c) leaves out, the document reduces $\kst=0$ to one or two orbits that must not end on an exceptional cycle. They were computed: $\kst=0$ for $n=10$, $20$, $40$ and for $n=12$, $24$, $48$. On the
 smallest rings $\kst=2$ for $n=3$ and $\kst=1$ for $n=5$ and $n=6$, computed from the definitions. For the larger ring sizes of these two forms, from $n=80$ on, the value is open.
 
 \noindent\emph{Outline of the proof.}
@@ -2647,8 +2647,25 @@ After that it applied the method for rule~45 to rule~30, which is not one of the
 in the same way (\texttt{VERIFICATION\_30.md}). It found no error and no gap, and six inexact places in the document and its tests, which the reader corrected.
 The reader wrote the paragraphs on these four rules in Section~\ref{sec:later} and the sentences that go with them (\texttt{paper/TRACE.md}, Parts~K to~N). The session that had checked the documents on rules~73, 45 and~30
 compared the paragraphs on these three rules with them; the session that had checked the revised text compared the paragraph on rule~37 with its document and read the other changes. They found one false sentence in the outline for rule~73, one in the
-\texttt{README.md}, and inexact ones in the outlines and in the other changes. The reader worked these findings in, and the first of the two sessions read the changed places again (\texttt{VERIFICATION\_30.md}, Section~9); what was changed after that no one has read again. The value at $n=64$ in Section~\ref{sec:open} was computed
+\texttt{README.md}, and inexact ones in the outlines and in the other changes. The reader worked these findings in, and the first of the two sessions read the changed places again (\texttt{VERIFICATION\_30.md}, Section~9); what was changed after that was read by no session before the second readings described below. The value at $n=64$ in Section~\ref{sec:open} was computed
 afterwards; the session that had verified the document on rule~45 checked it (\texttt{VERIFICATION\_45.md}, Section~10).
+
+On 23 December 2026 each of the five proof documents described in the last two paragraphs was read a second time by a further session, which ran on the model Claude Opus (its report names the version):
+statement by statement, before it opened the report of the verification, and with programs of its own (\texttt{SECOND\_READING\_26\_all.md}, \texttt{SECOND\_READING\_73.md}, \texttt{SECOND\_READING\_37.md},
+\texttt{SECOND\_READING\_45.md}, \texttt{SECOND\_READING\_30.md}). Each also compared the paragraphs of this paper on its rule with the document. None of the five found a false statement in a theorem, proposition or lemma, or a gap in a proof.
+Their eight findings are minor: one direction of an equivalence that the document on rule~26 did not state, inexact wording in the documents on rules~73, 37 and~45 and in three sentences of this
+paper, one of them false as it was written, and the record of the recomputation at $n=64$, of which the first run had used a version of the program that was not kept; all stretches were therefore recomputed once more that night, with a program that is kept, and again without a difference.
+On the same day five further sessions on the same model read a second time, with programs of their own, six older proof documents: those on the classes of rules~35 and~22
+(\texttt{SECOND\_READING\_35.md}, \texttt{SECOND\_READING\_22.md}), the two on rule~94 (\texttt{SECOND\_READING\_94\_zero\_8.md}, \texttt{SECOND\_READING\_open\_c\_94.md}) and the two on rule~122 with
+Lemmas R1 to R4 of \texttt{verify\_ring\_size/\allowbreak part2\_154/\allowbreak PROOF\_154.md}, of which a separate session had so far re-derived only the first (\texttt{SECOND\_READING\_122.md}).
+Each compared the statements of this paper on its subject with the documents; the reports say in which order the documents and the earlier reports were read. Three of their twenty-two findings concern
+a statement or a step that was missing in a proof. Proposition~\ref{22:prop:cond}(iii) could be read to include $n=4$, where it would be false; it now requires $n\ge8$. In the document's proof of Theorem~\ref{122:thm:checker} one line was
+missing, that certain cells are different, and the reading supplied it. A corollary of \texttt{PROOF\_154.md}, which nothing in this paper or in the documents on rule~122 uses, claimed one direction of an
+equivalence that is not proved; it is corrected. The other findings concern remarks and summaries of the documents that were inexact or claimed more than is proved, entries that later documents had
+overtaken, references to an earlier form of this paper, a quotation with a wrong source, a reason given in the report of a first verification, and the record of tests, scripts, dependencies and earlier checks.
+Claude, in the conversation in which these readings were started and in a copy of it, worked the findings of both sets in; two arguments that readers added of their own were not taken over, as the heads of their reports say
+(\texttt{paper/TRACE.md}, Part~O). A separate session on the same model then read every changed place (\texttt{SECOND\_READINGS\_CHECK.md}): it found no error in the mathematics of the changes, and twelve points on the record and on
+wording, which are handled as the head of its report says; what was changed after that no one has read again.
 
 The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
 changes of wording and notation. Nothing in this paper has been through peer review. The author selected the question,

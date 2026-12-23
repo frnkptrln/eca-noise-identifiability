@@ -23,8 +23,9 @@ Citations: results of the paper are named by their LaTeX labels, with the number
 | - | even n: at which n is CB selected? | **OPEN** |
 
 At n = 30 = 2^5 - 2 the computation settles a case that `verify_ring_size/part2_154/PROOF_154.md`, Section 7.1, left
-open: there the pair {{0}, CB} is proved to be a closed class (Lemma R4), and "that this closed class is the only
-one ... is computed (n = 6, 14) and open from n = 30". At n = 30 it is the only one (computed).
+open: there the pair {{0}, CB} is proved to be a closed class (Lemma R4), and, in the words of `report_ring_size.md`,
+Section 5.8, "that this closed class is the only one ... is computed (n = 6, 14) and open from n = 30". At n = 30 it is
+the only one (computed).
 
 ## 1. Setting and what is used
 
@@ -173,5 +174,22 @@ and 244). n = 27..30 are new. For n <= 22 the same code reproduces `data/ring_si
    tested for every odd n = 3..601; here the conclusion used (all eight codes in the orbit of e_0) is tested for every
    odd n = 3..401.
 3. The theorem does not decide the selection of CB for even n; it only bounds k*.
+
+## 7. After the second reading (23 December 2026)
+
+A session of Claude Opus 5.6 read this document a second time, together with `proofs_open_94_122/PROOF_122.md` and
+Section 7.1 of `verify_ring_size/part2_154/PROOF_154.md`, before it opened the reports of
+the two verifications, and tested them with programs of its own: `SECOND_READING_122.md` in the repository root, with its programs and outputs in
+`second_reading_122/`. In this document it found no wrong statement and no gap in a proof. One finding concerns it:
+
+| finding | place | change |
+|---|---|---|
+| O4 (a quotation with the wrong source) | Section 0, last paragraph | the words in quotation marks were attributed to `PROOF_154.md`, Section 7.1; they are in `report_ring_size.md`, Section 5.8. The report is now named |
+
+The same reading found that one direction in the last sentence of Corollary R5 of `PROOF_154.md` is not proved (O1); it
+is corrected there, see the note at the head of its Section 7.1. This document cites Lemma R1 of that file and does not
+use R5.
+
+The changes were made by Claude in the conversation that started the reading, not by the reading session. A separate session then read the changes (`SECOND_READINGS_CHECK.md` in the repository root); what was changed after that was not read again.
 
 Claude

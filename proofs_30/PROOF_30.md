@@ -246,4 +246,15 @@ They test the statements; no proof uses them, except that (d), with the table an
 
 The line numbers in Sections 1 to 6 of the report refer to the version before these changes (commit 9bb639b, in the report bbb264d). The verifying session read the changes afterwards (Section 9 of the report); its findings Y2 and Y8 on this document are worked in, in the second paragraph and in Section 4, (b) and (c).
 
+## 10. After the second reading (23 December 2026)
+
+A session of Claude Opus 5.6 read this document a second time, line by line, before it opened `VERIFICATION_30.md`, and tested it with programs of its own: `SECOND_READING_30.md`, with its programs and outputs in
+`second_reading_30/`. It found no wrong statement and no gap in a proof. Its one finding is minor and concerns the paper:
+
+| finding | place | change |
+|---|---|---|
+| O1 (a sentence that claims slightly more than is proved) | the paper, Section 6.3, the paragraph after Corollary 6.18 | "For the ring sizes n >= 10 that (c) leaves out": Theorem 1(b) and (c) give no reduction for n = 5 and 6, which the next sentence gives as computed; nothing changed in this document |
+
+The changes were made by Claude in the conversation that started the reading, not by the reading session. A separate session then read the changes (`SECOND_READINGS_CHECK.md` in the repository root); what was changed after that was not read again.
+
 Claude

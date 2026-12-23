@@ -1,0 +1,209 @@
+
+=== 0 original program, short log
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+segments: 0 wrong of 12. Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+VERIFIED: F^14993198(x0) is the rotation by 0 cells of F^8778030(x0), and not constant; so the orbit of x0 never becomes constant.
+exit 0
+
+=== 1 fresh run, short log
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record t/r1: 0 of 12 segments (0.0 % of the steps) finished in earlier starts and not computed again
+segments: 0 wrong of 12 (12 computed in this start, 0 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+VERIFIED: F^14993198(x0) is the rotation by 0 cells of F^8778030(x0), and not constant; so the orbit of x0 never becomes constant.
+exit 0
+ok 2 1147121 3869363 dc74dc74dc74dc74
+ok 4 4640938 7366778 50a350a350a350a3
+ok 10 12585664 14990601 fb05fb05fb05fb05
+ok 5 7366778 8761615 6625662566256625
+ok 7 8778029 11123361 371d371d371d371d
+ok 0 0 1104239 da47da47da47da47
+ok 9 11414875 12585664 9f349f349f349f34
+ok 8 11123361 11414875 b285b285b285b285
+ok 1 1104239 1147121 6a126a126a126a12
+ok 3 3869363 4640938 7fd37fd37fd37fd3
+ok 6 8761615 8778029 6da76da76da76da7
+ok 11 14990601 14993197 6da76da76da76da7
+
+=== 1b same record again, nothing left to compute
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record t/r1: 12 of 12 segments (100.0 % of the steps) finished in earlier starts and not computed again
+segments: 0 wrong of 12 (0 computed in this start, 12 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+VERIFIED: F^14993198(x0) is the rotation by 0 cells of F^8778030(x0), and not constant; so the orbit of x0 never becomes constant.
+exit 0
+12
+
+=== 2 long log, killed three times (SIGKILL), then continued
+record t/r2: 0 of 300 segments (0.0 % of the steps) finished in earlier starts and not computed again
+lines in the record after the kill: 21
+record t/r2: 21 of 300 segments (12.0 % of the steps) finished in earlier starts and not computed again
+lines in the record after the kill: 59
+record t/r2: 59 of 300 segments (31.5 % of the steps) finished in earlier starts and not computed again
+lines in the record after the kill: 84
+chain 1: start 3daee8c53daee8c5, 300 logged states after the start (7 of them marked), link at step 1372149539 to mark 150 of chain 1; 1372149539 steps to recompute
+record t/r2: 84 of 300 segments (43.1 % of the steps) finished in earlier starts and not computed again
+segments: 0 wrong of 300 (216 computed in this start, 84 in earlier starts, by the record). Link: image of the state at step 1372149539 = image of the state at step 686621779 (mark 150), rotated by 0 cells; that image is not constant.
+VERIFIED: F^1372149540(x0) is the rotation by 0 cells of F^686621780(x0), and not constant; so the orbit of x0 never becomes constant.
+exit 0
+lines 300, different segments 300, not ok 0
+
+=== 3 ok line with a wrong end state
+ok 2 1147121 3869363 dc74dc74dc74dc74
+ok 4 4640938 7366778 50a350a350a350f0
+ok 10 12585664 14990601 fb05fb05fb05fb05
+ok 5 7366778 8761615 6625662566256625
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record line does not fit the log: ok 4 4640938 7366778 50a350a350a350f0
+exit 1
+
+=== 3b honest WRONG line in the record, right log
+ok 2 1147121 3869363 dc74dc74dc74dc74
+ok 4 4640938 7366778 50a350a350a350a3
+ok 10 12585664 14990601 fb05fb05fb05fb05
+WRONG 5 7366778 8761615 6625662566256620
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record t/r3b: 3 of 12 segments (52.4 % of the steps) finished in earlier starts and not computed again
+segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+VERIFIED: F^14993198(x0) is the rotation by 0 cells of F^8778030(x0), and not constant; so the orbit of x0 never becomes constant.
+exit 0
+
+=== 3c ok and WRONG for the same segment
+ok 5 7366778 8761615 6625662566256625
+WRONG 5 7366778 8761615 6625662566256620
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record t/r3c: 4 of 12 segments (61.7 % of the steps) finished in earlier starts and not computed again
+segments: 0 wrong of 12 (8 computed in this start, 4 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+VERIFIED: F^14993198(x0) is the rotation by 0 cells of F^8778030(x0), and not constant; so the orbit of x0 never becomes constant.
+exit 0
+
+=== 4 last line truncated, every length
+line: ok 5 7366778 8761615 6625662566256625
+0 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (0 computed in this start, 12 in earlier starts, by the record)
+1 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+2 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+3 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+4 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+5 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+6 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+7 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+8 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+9 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+10 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+11 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+12 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+13 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+14 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+15 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+16 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+17 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+18 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+19 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+20 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+21 chars: first start: segments: 0 wrong of 12 (9 computed in this start, 3 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+22 chars: first start: record line does not fit ; next start: record line does not fit
+23 chars: first start: record line does not fit ; next start: record line does not fit
+24 chars: first start: record line does not fit ; next start: record line does not fit
+25 chars: first start: record line does not fit ; next start: record line does not fit
+26 chars: first start: record line does not fit ; next start: record line does not fit
+27 chars: first start: record line does not fit ; next start: record line does not fit
+28 chars: first start: record line does not fit ; next start: record line does not fit
+29 chars: first start: record line does not fit ; next start: record line does not fit
+30 chars: first start: record line does not fit ; next start: record line does not fit
+31 chars: first start: record line does not fit ; next start: record line does not fit
+32 chars: first start: record line does not fit ; next start: record line does not fit
+33 chars: first start: record line does not fit ; next start: record line does not fit
+34 chars: first start: record line does not fit ; next start: record line does not fit
+35 chars: first start: record line does not fit ; next start: record line does not fit
+36 chars: first start: record line does not fit ; next start: record line does not fit
+37 chars: first start: segments: 0 wrong of 12 (8 computed in this start, 4 in earlier starts, by the record) ; next start: segments: 0 wrong of 12 (1 computed in this start, 11 in earlier starts, by the record)
+
+=== 5 log with one wrong state (mark 4)
+5c5
+< m 1 4640938 7fd37fd37fd37fd3
+---
+> m 1 4640938 7fd37fd37fd37fd0
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record t/r5: 0 of 12 segments (0.0 % of the steps) finished in earlier starts and not computed again
+WRONG segment 4: step 4640938 to 7366778
+WRONG segment 3: step 3869363 to 4640938
+segments: 2 wrong of 12 (12 computed in this start, 0 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+exit 1
+WRONG 4 4640938 7366778 0fc73a061f365847
+ok 2 1147121 3869363 dc74dc74dc74dc74
+ok 10 12585664 14990601 fb05fb05fb05fb05
+ok 7 8778029 11123361 371d371d371d371d
+ok 5 7366778 8761615 6625662566256625
+ok 9 11414875 12585664 9f349f349f349f34
+ok 0 0 1104239 da47da47da47da47
+WRONG 3 3869363 4640938 7fd37fd37fd37fd3
+ok 8 11123361 11414875 b285b285b285b285
+ok 1 1104239 1147121 6a126a126a126a12
+ok 6 8761615 8778029 6da76da76da76da7
+ok 11 14990601 14993197 6da76da76da76da7
+
+=== 5b the same again with its record
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record t/r5: 10 of 12 segments (76.7 % of the steps) finished in earlier starts and not computed again
+WRONG segment 4: step 4640938 to 7366778
+WRONG segment 3: step 3869363 to 4640938
+segments: 2 wrong of 12 (2 computed in this start, 10 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+exit 1
+
+=== 5c right log with the record of the wrong log
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record t/r5: 10 of 12 segments (76.7 % of the steps) finished in earlier starts and not computed again
+segments: 0 wrong of 12 (2 computed in this start, 10 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+VERIFIED: F^14993198(x0) is the rotation by 0 cells of F^8778030(x0), and not constant; so the orbit of x0 never becomes constant.
+exit 0
+
+=== 5d wrong log with the full record of the right log
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record line does not fit the log: ok 3 3869363 4640938 7fd37fd37fd37fd3
+exit 1
+
+=== 6 record of another log
+chain 1: start 1e802ed61e802ed6, 12 logged states after the start (0 of them marked), link at step 11034711 to mark 6 of chain 1; 11034711 steps to recompute
+record line does not fit the log: ok 2 1147121 3869363 dc74dc74dc74dc74
+exit 1
+
+=== 6b log with a wrong START state, full record of the right log
+1c1
+< s 1 4cee9faf4cee9faf
+---
+> s 1 123456789abcdef1
+chain 1: start 123456789abcdef1, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record t/r1: 12 of 12 segments (100.0 % of the steps) finished in earlier starts and not computed again
+segments: 0 wrong of 12 (0 computed in this start, 12 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+VERIFIED: F^14993198(x0) is the rotation by 0 cells of F^8778030(x0), and not constant; so the orbit of x0 never becomes constant.
+exit 0
+
+=== 6c the same log, fresh
+chain 1: start 123456789abcdef1, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record t/r6c: 0 of 12 segments (0.0 % of the steps) finished in earlier starts and not computed again
+WRONG segment 0: step 0 to 1104239
+segments: 1 wrong of 12 (12 computed in this start, 0 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+exit 1
+
+=== 6d same states under another chain number, record of chain 1
+chain 2: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 2; 14993197 steps to recompute
+record t/r1: 12 of 12 segments (100.0 % of the steps) finished in earlier starts and not computed again
+segments: 0 wrong of 12 (0 computed in this start, 12 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+VERIFIED: F^14993198(x0) is the rotation by 0 cells of F^8778030(x0), and not constant; so the orbit of x0 never becomes constant.
+exit 0
+
+=== 7 wrong log with a record WRITTEN FROM THE LOG by awk, no computation
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record t/r7: 12 of 12 segments (100.0 % of the steps) finished in earlier starts and not computed again
+segments: 0 wrong of 12 (0 computed in this start, 12 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+VERIFIED: F^14993198(x0) is the rotation by 0 cells of F^8778030(x0), and not constant; so the orbit of x0 never becomes constant.
+exit 0
+
+=== 8 every line of a half record twice
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+record t/r8: 5 of 12 segments (77.3 % of the steps) finished in earlier starts and not computed again
+segments: 0 wrong of 12 (7 computed in this start, 5 in earlier starts, by the record). Link: image of the state at step 14993197 = image of the state at step 8778029 (mark 6), rotated by 0 cells; that image is not constant.
+VERIFIED: F^14993198(x0) is the rotation by 0 cells of F^8778030(x0), and not constant; so the orbit of x0 never becomes constant.
+exit 0
+
+=== 9 record not writable (/dev/full)
+chain 1: start 4cee9faf4cee9faf, 12 logged states after the start (0 of them marked), link at step 14993197 to mark 6 of chain 1; 14993197 steps to recompute
+exit 124

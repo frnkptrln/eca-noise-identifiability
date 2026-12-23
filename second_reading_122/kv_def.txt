@@ -1,0 +1,8 @@
+3 m 1 gmin 0 |Sel| 1 {0} sel True k_v [0, 1, 1, 1, 1, 1, 1, 1] k* 1
+4 m 4 gmin 3 |Sel| 4 {0} sel True k_v [0, 1, 0, 0, 1, 0, 0, 0] k* 1
+5 m 6 gmin 5 |Sel| 6 {0} sel True k_v [0, 0, 1, 0, 0, 0, 0, 0] k* 1
+6 m 5 gmin 4 |Sel| 2 {0} sel True k_v [0, 1, 0, 1, 1, 0, 1, 1] k* 1
+7 m 1 gmin 0 |Sel| 1 {0} sel True k_v [0, 1, 1, 1, 1, 1, 1, 1] k* 1
+8 m 8 gmin 7 |Sel| 8 {0} sel True k_v [0, 0, 0, 0, 0, 0, 0, 0] k* 0
+9 m 19 gmin 18 |Sel| 19 {0} sel True k_v [0, 0, 1, 0, 0, 0, 0, 0] k* 1
+10 m 27 gmin 26 |Sel| 25 {0} sel False k_v [0, 0, 1, 0, 0, 0, 0, 0] k* 1

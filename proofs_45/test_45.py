@@ -198,6 +198,41 @@ def test_n_64():
     assert '| 64 | not decided; followed for 5.7 * 10^12 steps | becomes periodic up to rotation and is never constant (see below) | 0 |' in DOC
 
 
+def test_the_third_run_at_n_64():
+    """Section 5: the third run at n = 64 (23 December 2026, scripts/verify64r.c).  The record out/n64/record3.txt has one line "ok" for each of the 2621 stretches of the orbit of 1 + e_0, with the steps and the end
+    state that out/n64/log.txt has for it; the output says that all of them were computed in one start; and the map, the loop of a stretch and the comparison are the same lines in verify64r.c and verify64.c.
+    The record shows which stretches were finished, not that they were computed: its lines hold nothing that is not in the log."""
+    pts, link = [], None
+    for line in read('out', 'n64', 'log.txt').splitlines():
+        p = line.split()
+        if p[0] == 's' and p[1] == '1':
+            pts.append((0, int(p[2], 16)))
+        if p[0] == 'm' and p[1] == '1' and (int(p[2]), int(p[3], 16)) != pts[-1]:
+            pts.append((int(p[2]), int(p[3], 16)))
+        if p[0] == 'l' and p[1] == '1':
+            link = (int(p[2]), int(p[3], 16))
+    pts.append(link)
+    assert len(pts) == 2622 and all(a[0] < b[0] for a, b in zip(pts, pts[1:]))
+    rec = [line.split() for line in read('out', 'n64', 'record3.txt').splitlines()]
+    assert len(rec) == 2621 and all(len(r) == 5 and r[0] == 'ok' for r in rec)
+    assert sorted(int(r[1]) for r in rec) == list(range(2621))                      # every stretch once
+    for r in rec:
+        q = int(r[1])
+        assert (int(r[2]), int(r[3]), int(r[4], 16)) == (pts[q][0], pts[q + 1][0], pts[q + 1][1])
+    v = read('out', 'n64', 'verify.txt')
+    run3 = v[v.index('# Run 3'):]
+    assert 'WRONG' not in v
+    assert '\nsegments: 0 wrong of 2621 (2621 computed in this start, 0 in earlier starts, by the record). Link:' in run3
+    assert '\nVERIFIED: F^5720088039686(x0) is the rotation by 26 cells of F^113385433745(x0), and not constant' in run3
+    old, new = read('scripts', 'verify64.c'), read('scripts', 'verify64r.c')
+    for piece in ('static inline u G(u x){ return (x<<1|x>>63)^(x|~(x>>1|x<<63)); }\n',
+                  '    u x=X[q],n=S[q+1]-S[q]; for(u t=0;t<n;t++){ x=G(x); }\n',
+                  'if(x!=X[q+1]){ bad++; printf("WRONG segment %ld: step %llu to %llu\\n",q,(unsigned long long)S[q],(unsigned long long)S[q+1]); } done++; stepsdone+=n;',
+                  'if(G(r)!=slow(r)){ printf("formula wrong\\n"); return 1; }'):
+        assert old.count(piece) == 1 and new.count(piece) == 1
+    assert 'in one start of `scripts/verify64r.c`' in DOC and 'Again no stretch differs' in DOC
+
+
 def test_output_files():
     a = read('out', 'rule45.txt')
     assert [int(n) for n in re.findall(r'^n = (\d+): \d+ cycles, \d+ of them lack a code \(those of Lemma 2\)', a, flags=re.M)] == list(range(3, 19))

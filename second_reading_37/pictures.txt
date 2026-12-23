@@ -1,0 +1,14 @@
+n=3 pictures=12 with n>3N=0 cycles=4 not quiet=3 fails=0
+n=4 pictures=34 with n>3N=0 cycles=1 not quiet=0 fails=0
+n=5 pictures=92 with n>3N=0 cycles=1 not quiet=0 fails=0
+n=6 pictures=234 with n>3N=0 cycles=10 not quiet=6 fails=0
+n=7 pictures=636 with n>3N=20 cycles=10 not quiet=2 fails=0
+n=8 pictures=1674 with n>3N=22 cycles=13 not quiet=0 fails=0
+n=9 pictures=4466 with n>3N=24 cycles=22 not quiet=3 fails=0
+n=10 pictures=11872 with n>3N=26 cycles=26 not quiet=0 fails=0
+n=11 pictures=31576 with n>3N=28 cycles=36 not quiet=2 fails=0
+n=12 pictures=84010 with n>3N=30 cycles=58 not quiet=12 fails=0
+n=13 pictures=223450 with n>3N=1564 cycles=66 not quiet=0 fails=0
+n=14 pictures=594430 with n>3N=1898 cycles=103 not quiet=4 fails=0
+n=15 pictures=1581224 with n>3N=2272 cycles=154 not quiet=3 fails=0
+n=16 pictures=4206246 with n>3N=2688 cycles=231 not quiet=2 fails=0

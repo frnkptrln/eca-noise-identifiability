@@ -133,7 +133,7 @@ For n = 2^k the first question is whether the orbits of e_0 and of **1** + e_0 b
 | 64 | not decided; followed for 5.7 * 10^12 steps | becomes periodic up to rotation and is never constant (see below) | 0 |
 
 For n = 64 the whole orbits are too long to follow. They are not needed, as the verifying session remarked: if an orbit meets a rotation of an earlier state that is not constant, it never becomes constant. By the next paragraph two different
-states can have the same image only if both vanish on all cells of one parity, so an orbit can run into a rotation of itself, or of another orbit, only at the image of such a state or at its start. e_0 is such a state and is recorded at the step 0, the other orbits start at such states, and **1** + e_0 has no
+states can have the same image only if each of them vanishes on all cells of one parity, so an orbit can run into a rotation of itself, or of another orbit, only at the image of such a state or at its start. e_0 is such a state and is recorded at the step 0, the other orbits start at such states, and **1** + e_0 has no
 preimage for even n: the map of the pairs once around the ring exchanges 00 and 01 and sends the two others to 01. The program `scripts/ketten64.c` follows the orbits of e_0 and
 **1** + e_0 and six to eight further orbits from random states of this kind, four orbits at a time in the registers of each of two threads, and records every state of this kind with its step. Once the image of such a state is a rotation of the image of a recorded one,
 the orbit continues as the recorded one does from there. The first 1.76 * 10^12 steps of the two orbits were computed before by `scripts/bahn64.c` (one orbit at a time) and taken over. Result (`out/n64/run.txt`, `out/n64/log.txt`): after 2621 such states, at the step
@@ -142,8 +142,11 @@ the orbit continues as the recorded one does from there. The first 1.76 * 10^12 
 
 This is **COMPUTED**. `scripts/verify64.c` checks it separately: it reads the 2620 recorded states of the orbit of **1** + e_0 and the state at the link, recomputes each of the 2621 stretches between consecutive ones, from the start to the state at the link,
 with plain 64-bit operations (formula (1), compared with the rule number on a million random states), and checks the rotation at the link. All 5.72 * 10^12 steps were recomputed, with no difference, in 65 minutes on two cores (`out/n64/verify.txt`). The first version of the program
-took the partner of the link from the wrong place (finding Z1 of the report); the link was checked again with the corrected version, which is the one in `scripts/`, and the output file says which run gave which part. Both programs and both computations are Claude's;
-the session that verified this document checked the link and 17 of the 2621 stretches (0.7 % of the steps, among them the first, the last and the one where `bahn64.c` ends) with a program of its own and found them right (`VERIFICATION_45.md`, Section 10).
+took the partner of the link from the wrong place (finding Z1 of the report); the link was checked again with the corrected version, which is the one in `scripts/`, and the output file says which run gave which part. That first version is not kept. On 23 December 2026, after the second reading (Section 11), all 2621 stretches were therefore recomputed once more,
+in one start of `scripts/verify64r.c`: a version of `verify64.c` that differs only in keeping a record of the finished stretches (`out/n64/record3.txt`), so that an interrupted run can be continued; the map, the steps,
+the comparison with the recorded state and the check of the link are the same lines. Again no stretch differs, and the link is as before (run 3 in `out/n64/verify.txt`). All these programs and computations are Claude's;
+the session that verified this document checked the link and 17 of the 2621 stretches (0.7 % of the steps, among them the first, the last and the one where `bahn64.c` ends) with a program of its own and found them right (`VERIFICATION_45.md`, Section 10). A further session read `verify64r.c` against `verify64.c`, tested it on short orbits, and recomputed the 78 shortest of the 2621 stretches with a program of its own;
+their end states are the recorded ones (`second_reading_45/verify64r_check/REPORT.md`).
 
 What would have to happen can be said exactly. Rule 45 is the mirror image of rule 154 followed by the complement. So by Lemma `154:lem:collisions` [3.6] of the paper two different states have the same image only if n is even and either both vanish on all cells of one parity and differ in all cells of the other, or they are the two alternating states; and by (1) such states do have the same image. Therefore **PROVED** (given Lemma 3.6): p(F x) = p(x)/2 holds iff p(x) is even, x vanishes on all cells of one parity
 and x_(i+p(x)/2) = 1 + x_i on the cells of the other (for p(x) = 2 these are the two alternating states). For n = 2^k the orbit of e_0 ends on {**0**, **1**} iff it meets such a state k times. This document gives no reason why the two orbits should not both do so for some larger power of two; for a heuristic count see finding Q6 of the report.
@@ -162,7 +165,7 @@ They test the statements; no proof uses them, except that the table of Section 5
 | Theorem 1(a): the whole one-flip graph | n = 4..14 | `rule45.txt` |
 | Theorem 1 against the one-flip graphs of 15 December 2026 | n = 8..30 without 29 | `test_45.py`, `proofs_open_c/out/g1/` |
 | the orbits of Section 5, and whether the two cycles are the same | n = 4, 8, 16, 32 | `orbit45.txt` |
-| the orbit of **1** + e_0 at n = 64, up to rotation (`ketten64.c`, the first part with `bahn64.c`), and its recomputation (`verify64.c`); not in `run_all.sh`, because it takes hours | n = 64 | `n64/` |
+| the orbit of **1** + e_0 at n = 64, up to rotation (`ketten64.c`, the first part with `bahn64.c`), and its recomputation (`verify64.c`; on 23 December 2026 once more with `verify64r.c`); not in `run_all.sh`, because it takes hours | n = 64 | `n64/` |
 | when the period is halved (Section 5), all states | n = 4..14 | `test_45.py` |
 
 ## 7. What this does not say
@@ -202,5 +205,17 @@ The line numbers in the report refer to the version before these changes. The ch
 The computation for n = 64 in Section 5 was made after the verification and is not in `VERIFICATION_45.md`, Sections 1 to 9. Section 10 of the report checks it: the conclusion is right; it found one error in the check of the link in `verify64.c` (Z1), one in the count of
 the stretches in Section 5 (Z2), and three smaller points (Z3 to Z5). All are worked in: the program is corrected and the link checked again, the count is corrected, the starts of the orbits are named in Section 5, the paper is built again, and the record says
 who checked the value at n = 64. The changes after the report were not read again.
+
+## 11. After the second reading (23 December 2026)
+
+A session of Claude Opus 5.6 read this document a second time, statement by statement and with programs of its own, before it opened `VERIFICATION_45.md`: `SECOND_READING_45.md`, with its programs and outputs in
+`second_reading_45/`. It found no wrong statement and no gap in a proof. Its two findings are minor:
+
+| finding | place | change |
+|---|---|---|
+| O1 (inexact wording that no proof uses) | Section 5, on n = 64 | "only if each of them vanishes on all cells of one parity" instead of "only if both vanish": the two alternating states vanish on different cells |
+| O2 (record of the recomputation) | Section 5; `out/n64/verify.txt` | the first version of `verify64.c`, which made the only full recomputation, is not kept, and Section 5 says so now. All 2621 stretches were recomputed once more, in one start of `scripts/verify64r.c` (`verify64.c` with a record of the finished stretches, `out/n64/record3.txt`): no stretch differs, and the link is verified again. Run 3 in `out/n64/verify.txt`; one more test in `test_45.py` |
+
+The changes were made by Claude in the conversation that started the reading, not by the reading session. A separate session then read the changes (`SECOND_READINGS_CHECK.md` in the repository root). The third run at n = 64 came after that; a further session read its program (`second_reading_45/verify64r_check/REPORT.md`), before the run had ended. The sentences on that run, here and in Section 5, and the new test were read by no separate session.
 
 Claude

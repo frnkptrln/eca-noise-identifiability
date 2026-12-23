@@ -1,0 +1,4 @@
+n=21 ok: cycles 60, lacking 1; full-period states 2097018, of them to zero 0; preimages 0/1/2/3+: 32721/2031711/32719/1; closed classes 1 [size 50, a cycle with all codes: yes, union of codes 255]
+n=22 ok: cycles 24, lacking 3; full-period states 4192254, of them to zero 0; preimages 0/1/2/3+: 55485/4083334/55485/0; closed classes 1 [size 19, a cycle with all codes: yes, union of codes 255]
+n=23 ok: cycles 4, lacking 1; full-period states 8388606, of them to zero 0; preimages 0/1/2/3+: 94094/8200420/94094/0; closed classes 1 [size 2, a cycle with all codes: yes, union of codes 255]
+n=24 ok: cycles 49, lacking 7; full-period states 16772880, of them to zero 5136; preimages 0/1/2/3+: 159536/16458145/159534/1; closed classes 1 [size 42, a cycle with all codes: yes, union of codes 255]

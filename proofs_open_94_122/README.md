@@ -9,6 +9,11 @@ no error; its points V1 to V6 (wording, labels, one missing sentence in Lemma 4)
 in two table labels of `scripts/08_make_tables.py`. n = 64 (rule 94) was not independently recomputed (the verifier's
 run was killed for memory) and rests on the proof.
 
+Note of 23 December 2026, added by Claude: since 15 December 2026 the number of rotations of C_Z for rule 94 (n/2 when
+n = 2 (mod 6) is not a power of two) and the rings n = 3, 4 are proved in `proofs_open_c/PROOF_94.md` (Theorem R;
+Propositions S3, S4). "the count n/2 is COMPUTED ONLY" below describes the state of 8 December 2026 (second readings
+`SECOND_READING_94_zero_8.md`, O1, and `SECOND_READING_open_c_94.md`, O3, in the repository root).
+
 ## What is here
 
 | file | content |

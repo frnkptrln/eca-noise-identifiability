@@ -1,0 +1,18 @@
+Proposition 5: 326 cases n < 700 (M = 1: 1); Lemma 7 for n < 700, 2^k for k < 40; failures: 0
+W up to 130, not 2 mod 3: [22, 31, 37, 42, 51, 82, 91, 102, 109, 111]
+n=3 cycles 2 in K 2, with 111 0 (in K 0), k*=1 ok=True
+n=4 cycles 1, only closed class {0}: True, C1 cycles 0, gamma=m cycles 0, one contains 111: False ok=True
+n=5 cycles 3 in K 3, with 111 1 (in K 1), k*=0 ok=True
+n=6 cycles 7 in K 7, with 111 0 (in K 0), k*=1 ok=True
+n=7 cycles 3 in K 3, with 111 0 (in K 0), k*=1 ok=True
+n=8 cycles 10, only closed class {0}: True, C1 cycles 8, gamma=m cycles 9, one contains 111: True ok=True
+n=9 cycles 5 in K 5, with 111 0 (in K 0), k*=1 ok=True
+n=10 cycles 19 in K 18, with 111 1 (in K 0), k*=1 ok=True
+n=11 cycles 12 in K 12, with 111 3 (in K 3), k*=0 ok=True
+   a=0 cycles with 111: 2, through a carrier word: 1
+n=12 cycles 64 in K 64, with 111 0 (in K 0), k*=1 ok=True
+n=13 cycles 27 in K 25, with 111 2 (in K 0), k*=1 ok=True
+n=14 cycles 76 in K 76, with 111 2 (in K 2), k*=0 ok=True
+n=15 cycles 68 in K 67, with 111 1 (in K 0), k*=1 ok=True
+n=16 cycles 552, only closed class {0}: True, C1 cycles 88, gamma=m cycles 548, one contains 111: False ok=True
+   a=0 cycles with 111: 3, through a carrier word: 2

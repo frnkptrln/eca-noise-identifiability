@@ -1,0 +1,10 @@
+control 1: Lemma 3 with n>=3N instead of n>3N (must fail)
+FAIL lemma3 n=12: 0O 1B 3O 7e
+FAIL lemma3 n=12: 0O 1B 3O 8e
+FAIL lemma3 n=12: 0O 1B 3O 9e
+n=12 pictures=84010 with n>3N=1268 cycles=58 not quiet=12 fails=492
+control 2: condition (2) dropped (must fail)
+FAIL step n=4: 0O 1e 1O 2e
+n=4 pictures=94 with n>3N=0 cycles=1 not quiet=0 fails=44
+n=5 pictures=272 with n>3N=0 cycles=1 not quiet=0 fails=156
+n=6 pictures=932 with n>3N=0 cycles=10 not quiet=6 fails=594

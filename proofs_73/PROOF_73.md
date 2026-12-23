@@ -18,7 +18,7 @@ The same holds for rule 109, the complement of rule 73: x -> x + **1** takes one
 | # | statement | status |
 |---|---|---|
 | (1) to (4) | what one step does to a run; two neighbouring ones between zeros, a *wall*, stay for ever | **PROVED** |
-| Lemma 2 | from a cycle other than {**0**, **1**} that has no wall, or two consecutive walls with more than three cells between them, one flip leads to a cycle with more walls | **PROVED** |
+| Lemma 2 | from a cycle other than {**0**, **1**} that has no wall, or more than three cells between a wall and the next one (which may be the same wall), one flip leads to a cycle with more walls | **PROVED** |
 | Lemma 3 | five moves by which one flip or two rearrange close walls | **PROVED** |
 | Lemma 4 | with these moves all cycles with close walls lead to the same ones, for n >= 10 | **PROVED** |
 | Proposition 5 | the cycle {**0**, **1**} has an edge to another cycle, for every n >= 7 | **PROVED** |
@@ -116,8 +116,8 @@ exist for every such n, and a T-cycle is determined by its walls.
 
 **Lemma 4. PROVED.** Let n >= 10. (a) Every tight cycle is a T-cycle or has a path to one. (b) For any two T-cycles there is a path from the first to the second.
 
-*Proof.* (a) A tight cycle has at least two walls, as each window with the wall after it has at most 5 cells. Suppose that two windows have a length other than 1. With (a) and (b) of Lemma 3 we move one of them past windows of length 1 until the
-two are neighbours. Then (c), (d) or (e) applies: (2,2) -> (3,1), (2,3) or (3,2) -> (1,1,1), (3,3) -> (1,1,2). Each of these lowers the number of windows whose length is not 1. After finitely many steps at most one is left.
+*Proof.* (a) A tight cycle has at least two walls, as each window with the wall after it has at most 5 cells. Suppose that at least two windows have a length other than 1. Take two of them with only windows of length 1 between them, or none. With (a) and (b) of Lemma 3 we move one of them past
+these windows of length 1 until the two are neighbours. Then (c), (d) or (e) applies: (2,2) -> (3,1), (2,3) or (3,2) -> (1,1,1), (3,3) -> (1,1,2). Each of these lowers the number of windows whose length is not 1. After finitely many steps at most one is left.
 
 (b) *n = 3q + 1 or 3q + 2.* Then q >= 3, and a T-cycle is given by the place of its window of length 2 or 3. Moving this window past the window of length 1 on its right (Lemma 3(a), (b)) shifts its place by 3 cells: 00 11 0 becomes 0 11 00, and
 000 11 0 becomes 0 11 000. As 3 and n have no common divisor, every place is reached from every other.
@@ -351,5 +351,17 @@ The orbit of e_0 ends on the uniform cycle at n = 3, 6, 7 and that of **1** + e_
 | Section 5 of the report | two statements that no test had read (the words of D_6, the list of seeds in Section 8) are read by a test |
 
 The line numbers in the report refer to the version before these changes. The changes themselves were not checked again, except by the tests.
+
+## 12. After the second reading (23 December 2026)
+
+A session of Claude Opus 5.6 read this document a second time, statement by statement, before it opened `VERIFICATION_73.md`, and tested it with programs of its own: `SECOND_READING_73.md`, with its programs and outputs in
+`second_reading_73/`. It found no wrong statement and no gap in a proof. Its two findings are minor:
+
+| finding | place | change |
+|---|---|---|
+| O1 (wording inside a proof) | Lemma 4(a), proof | the two windows that are brought together are chosen with only windows of length 1 between them, or none |
+| O2 (wording of a summary) | Section 0, the row on Lemma 2; the outline in the paper | "more than three cells between a wall and the next one (which may be the same wall)"; in the paper "(all cells outside the wall, if there is only one)" |
+
+The changes were made by Claude in the conversation that started the reading, not by the reading session. A separate session then read the changes (`SECOND_READINGS_CHECK.md` in the repository root); what was changed after that was not read again.
 
 Claude

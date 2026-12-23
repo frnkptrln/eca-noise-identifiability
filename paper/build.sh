@@ -2,7 +2,8 @@
 # Build ring_size_paper.pdf.
 #   1. make_numbers.py   numbers.tex, table_kstar.tex, numbers.json from the data files of the repository
 #   2. make_figures.py   figures/*.pdf by simulation
-#   3. pdflatex, BibTeX (style plain), pdflatex, pdflatex in a temporary folder; only the PDF is copied back
+#   3. pdflatex, BibTeX (style plain), pdflatex, pdflatex, and pdflatex again as long as LaTeX asks for another run, in a temporary folder;
+#      only the PDF is copied back
 #
 # Usage: ./build.sh [OUTDIR]        (default OUTDIR: this folder; test_paper.py passes a temporary folder)
 # Environment: PYTHON (default python3), PDFLATEX (default pdflatex).
@@ -43,6 +44,13 @@ else
 fi
 run_tex
 run_tex
+for _ in 1 2 3; do            # once more as long as LaTeX asks for it: a label that moved to another page in the last pass
+  grep -a -q "Rerun to get cross-references right" ring_size_paper.log || break
+  run_tex
+done
+if grep -a -q "Rerun to get cross-references right" ring_size_paper.log; then
+  echo "build.sh: LaTeX still asks for another run" >&2; exit 1
+fi
 if grep -a -q "LaTeX Warning: There were undefined references\|LaTeX Warning: Citation .* undefined" ring_size_paper.log; then
   grep -a "undefined" ring_size_paper.log >&2; exit 1
 fi

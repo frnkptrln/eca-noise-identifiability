@@ -19,6 +19,13 @@ run was killed for memory; that case, in `PROOF_94_zero_8.md`, rests on the proo
 The sentence "no reader other than the author has checked the proof" in Section 5 describes the state before that
 verification.
 
+Note of 23 December 2026, added by Claude: some entries below describe the state of 8 December 2026 and have since been
+overtaken by `proofs_open_c/PROOF_122.md` of 15 December 2026. (1) "k* <= 1 is not proved for odd n" and "COMPUTED ONLY
+(odd n = 9..21)" (Sections 0, 4a and 5): Theorem 122.3 there proves k_v <= 1 for every code and every n >= 3, and
+k* = 1 for every odd n >= 3. (2) The selection of CB at even n and the uniqueness of the closed class are given here up
+to n = 26 and n = 22; that file has both up to n = 30 (CB is selected at every even n <= 30 except n = 10 and 18; one
+closed class at every n = 23..30). For general even n the selection of CB is still open.
+
 Status tags: **PROVED**, **PROVED FOR n IN ...**, **COMPUTED ONLY** (range stated), **OPEN**. Numbers are from
 `out/06_check_122.json`; Section 6 is a verbatim copy of `out/tables_122.md`.
 
@@ -33,7 +40,7 @@ Status tags: **PROVED**, **PROVED FOR n IN ...**, **COMPUTED ONLY** (range state
 | Proposition S | for n = 2^k - 1, k >= 2: F^(n-1)(e_j) = 1^n and F^n(e_j) = 0 for every j; hence no G1 edge leaves {0}, and {0} is a closed class of G1 | **PROVED** (the report records the return of the seed at 2^k - 1 as "[observed], not a result") |
 | converse of Proposition S | the orbit of e_0 does not return to 0 at the other n: for even n it ends on the checkerboard cycle (Lemma R1 of `PROOF_154.md`, proved there); for odd n not of the form 2^k - 1, F^(n-1)(e_0) is not 1^n (Lemma S), but what happens afterwards is not described | even n: proved in `PROOF_154.md`; odd n: **OPEN** (the report lists 13 undecided n <= 256) |
 | {0} the only closed class at n = 2^k - 1 | holds trivially at n = 3 (k = 2), where {0} is the only cycle; true at n = 7, 15 | n = 3: trivial (see Section 4a, remark (ii)); **COMPUTED ONLY** (n = 7, 15; Table 3); **OPEN** for n = 31, 63, ... |
-| k* = 1 exactly at odd n | k* = 1 at n = 9, 11, ..., 21 (`data/ring_size/mechanisms.csv`) | **COMPUTED ONLY** (odd n = 9..21); k* <= 1 is not proved for odd n |
+| k* = 1 at every odd n | k* = 1 at n = 9, 11, ..., 21 (`data/ring_size/mechanisms.csv`) | **COMPUTED ONLY** (odd n = 9..21); k* <= 1 is not proved for odd n |
 | even n: is CB selected? | selected at n = 4, 6, 8, 12, 14, 16, 20, 22, 24, 26, not at n = 10, 18 (`PROOF_154.md`, table of Section 7.1; n <= 22 recomputed here, Table 3) | **COMPUTED ONLY** (even n = 4..26); **OPEN** for general even n |
 | even n: CB selected implies k* = 0? | false in general: at n = 4, 6, 14 CB is in the closed class and codes other than 010 are missing on it | **COMPUTED ONLY** (n = 6, 14: Table 3; n = 4: table of `PROOF_154.md`, Section 7.1) |
 
@@ -85,7 +92,10 @@ other statement is the mirror image (I5, or (I1)). []
 
 For a chain A of y let ch(A) be the set of the cells of I(F y) of the form j - 1 or j + 1 with j in A (the *children*).
 By (c) the candidates are j0 - 1, j0 + 1, ..., j1 + 1; the m - 1 inner ones j + 1 (j and j + 2 in A) are children, because
-y_(j+3) = 0 is a neighbour of the isolated one j + 2; j0 - 1 is a child iff l(A) = 1, and j1 + 1 iff r(A) = 1. So
+y_(j+3) = 0 is a neighbour of the isolated one j + 2; j0 - 1 is a child iff l(A) = 1, and j1 + 1 iff r(A) = 1.
+The m + 1 candidates are different cells: two of them coincide only if 2s = 0 (mod n) for some 1 <= s <= m. For odd n
+this needs s >= n, but m <= (n - 1)/2, because the cell j0 + 2 (n - 1)/2 = j0 - 1 is a zero and so is not in A. For even n
+it needs m >= n/2; then all cells of one parity are isolated ones and y is a checkerboard, which is excluded. So
 
     |ch(A)| = m - 1 + l(A) + r(A),   and ch(A) is a set of the form {i0, i0 + 2, ..., i0 + 2(m'-1)}.
 
@@ -211,7 +221,7 @@ of e_j ends on C != {0}. []
 Remarks. (i) For odd n that is not of the form 2^k - 1, Lemma S(2) shows F^(n-1)(e_0) != 1^n (row t0 of Pascal's
 triangle mod 2 contains a zero unless t0 = 2^j - 1, by Lucas' theorem; this standard fact is used here only and is
 tested in S3); whether the orbit reaches 0 later is not decided here. (ii) With Theorem A (as given):
-at n = 2^k - 1 the set of noise-selected cycles is a union of closed classes, one of which is {0}; that it is the only
+at n = 2^k - 1 the set of noise-selected cycles is a union of closed classes, and {0} is a closed class; that it is the only
 one holds trivially at n = 3 (there {0} is the only cycle: the non-zero states are e_j, F(e_j) and 1^3 = F^2(e_j), which
 all end in 0 by Proposition S; Table 2 lists one periodic state), is computed at n = 7 and 15 (Table 3), and is open
 beyond (verification report, point V6). (iii) k* >= 1 at these n does not need this: it is
@@ -353,3 +363,22 @@ Scripts: `scripts/06_check_122.py` (own code; the comparison TD uses the reposit
 ### Table 5. The orbit of a single one on odd rings (`scripts/09_seed_122_odd.py` -> `out/09_seed_122_odd.json`)
 
 Odd ring sizes tested: 304 (all odd n = 3..601 and 1023, 2047, 4095, 8191). Ring sizes where the explicit form of Lemma S fails at some step: S1 none, S2 none. Ring sizes with F^(n-1)(e_0) = 1^n: 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095, 8191 (test S3, "exactly the n = 2^k - 1, and then F^n(e_0) = 0": violations none). All single flips of 0 followed to their cycle at n = 3, 7, 15: all end in 0: True.
+
+## 7. After the second reading (23 December 2026)
+
+A session of Claude Opus 5.6 read this document a second time, together with `proofs_open_c/PROOF_122.md` and Section 7.1
+of `verify_ring_size/part2_154/PROOF_154.md`, before it opened the reports of the two
+verifications, and tested them with programs of its own: `SECOND_READING_122.md` in the repository root, with its programs and outputs in `second_reading_122/`.
+In this document it found no wrong statement; in the count of the children of a chain one line was missing (O3). Its
+findings on this document:
+
+| finding | place | change |
+|---|---|---|
+| O2 (wording that claimed more than is proved) | Section 4a, remark (ii) | "a union of closed classes, one of which is {0}" could be read as: {0} is selected at every n = 2^k - 1. That is proved at n = 3, computed at n = 7 and 15 and open beyond, as the rest of the remark says. Now "a union of closed classes, and {0} is a closed class" |
+| O3 (a missing line in a proof) | Section 2, the paragraph on children before Lemma C2 | the formula for the number of children, which Step 2 of the proof of Theorem C uses, needs that the m + 1 candidates of one chain are different cells; no reason was given. The reader's reason is added. The count is tested on all states for n = 3..14 in `second_reading_122/brute.py` |
+| O5 (entries that were overtaken; a title) | header; Section 0, row "k* = 1 exactly at odd n" | the statuses for odd n, for the selection of CB and for the number of closed classes are those of 8 December 2026: they are unchanged, and a dated note in the header says what is proved or computed since. The title of the row could be read as "at odd n and only there" (k* = 1 also at n = 4, 6, 10, 14, 18, 30); it is now "k* = 1 at every odd n" |
+
+O1, O4 and O6 of that report concern the two other documents: see the note at the head of Section 7.1 of `PROOF_154.md`
+and Section 7 of `proofs_open_c/PROOF_122.md`.
+
+The changes were made by Claude in the conversation that started the reading, not by the reading session. A separate session then read the changes (`SECOND_READINGS_CHECK.md` in the repository root); what was changed after that was not read again.

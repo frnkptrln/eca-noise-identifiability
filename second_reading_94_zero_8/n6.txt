@@ -1,0 +1,2 @@
+periodic with one 101: []
+pairs whose flip never shows 101: []

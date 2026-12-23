@@ -2,7 +2,7 @@
 
 Written on 22 December 2026 by Claude. Branch `rule-37`. Checked line by line by a separate session that had not written it: `VERIFICATION_37.md`; how its findings were handled is in Section 11.
 
-Starting point: Section 6.2 of `paper/ring_size_paper.tex`, "Class 37": for 8 <= n <= 30 the computed value is k* = 0 iff n = 0 or 5 (mod 6), and the conjecture is that this holds for every n >= 8.
+Starting point: Section 6.2 of `paper/ring_size_paper.tex`, "Class 37", as it stood before this proof: for 8 <= n <= 30 the computed value is k* = 0 iff n = 0 or 5 (mod 6), and the conjecture is that this holds for every n >= 8.
 This document proves the conjecture for n >= 11 and determines k* where it is not 0. The rings of 8, 9 and 10 cells are computed.
 
 Status words: **PROVED** (by hand, no computation is used), **COMPUTED** (range stated).
@@ -334,5 +334,17 @@ Computed, not proved (n = 8..30, `verify_37/out/graph37.txt`): with m = floor(n/
 | A1, remark 2 | Theorem 1(c) and its proof are in Sections 0 and 7, in the stronger form of remark 2 (K contains the quiet cycles with floor(n/6) runs of ones for every n >= 11); Section 1 |
 
 The line numbers in the report refer to the version before these changes, except in its Section 8: there the same session read the changed text, too, with no new finding.
+
+## 12. After the second reading (23 December 2026)
+
+A session of Claude Opus 5.6 read this document a second time, statement by statement, before it opened `VERIFICATION_37.md`, and tested it with programs of its own: `SECOND_READING_37.md`, with its programs and outputs in
+`second_reading_37/`. It found no wrong statement and no gap in a proof. Its two findings are minor:
+
+| finding | place | change |
+|---|---|---|
+| O1 (a range without its lower end) | the paper, Section 6.2, "Class 37" | "Computed for 8 <= n <= 30" instead of "Computed up to n = 30"; nothing changed in this document |
+| O2 (a reference out of date) | "Starting point" | Section 6.2 of the paper "as it stood before this proof" |
+
+The changes were made by Claude in the conversation that started the reading, not by the reading session. A separate session then read the changes (`SECOND_READINGS_CHECK.md` in the repository root); what was changed after that was not read again.
 
 Claude

@@ -1,0 +1,12 @@
+rule 58 in place of 26:
+n=11 violations L1 2816 cor 374 L2 0 L3 0 T4 0 steps 81 L8 1 L9 0 | cycles with 111: 3, equality cases 1364, (
+rule 90 in place of 26:
+n=11 violations L1 2816 cor 363 L2 3245 L3 1474 T4 1631 steps 2 L8 737 L9 0 | cycles with 111: 2, equality cas
+rule 18 in place of 26:
+n=11 violations L1 2816 cor 593 L2 66 L3 0 T4 2 steps 136 L8 0 L9 0 | cycles with 111: 1, equality cases 638, 
+jump interval r+2 in place of r+1:
+n=11 violations L1 0 cor 0 L2 0 L3 0 T4 0 steps 208 L8 0 L9 0 | cycles with 111: 3, equality cases 1199, (4) c
+W with 1 mod 3:
+n=11 violations L1 0 cor 0 L2 0 L3 0 T4 0 steps 0 L8 0 L9 0 | cycles with 111: 3, equality cases 1199, (4) cas
+the same at n=14 (n = 11 lies in W by (W3) too):
+n=14 violations L1 0 cor 0 L2 0 L3 0 T4 0 steps 0 L8 1 L9 0 | cycles with 111: 2, equality cases 8043, (4) cas

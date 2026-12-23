@@ -1,0 +1,32 @@
+rule 35 n=3 m=2 gmin=1 Sel=2 Sel={kappa<=top} k_v(000..111)=00010110 k*=1 as claimed
+rule 35 n=4 m=3 gmin=2 Sel=3 Sel={kappa<=top} k_v(000..111)=00000000 k*=0 as claimed
+rule 35 n=5 m=4 gmin=3 Sel=4 Sel={kappa<=top} k_v(000..111)=00000000 k*=0 as claimed
+rule 35 n=6 m=5 gmin=4 Sel=4 Sel={kappa<=top} k_v(000..111)=00000100 k*=1 as claimed
+rule 35 n=7 m=6 gmin=5 Sel=6 Sel={kappa<=top} k_v(000..111)=00000000 k*=0 as claimed
+rule 35 n=8 m=9 gmin=8 Sel=8 Sel={kappa<=top} k_v(000..111)=00000000 k*=0 as claimed
+rule 35 n=9 m=12 gmin=11 Sel=11 Sel={kappa<=top} k_v(000..111)=00000100 k*=1 as claimed
+rule 35 n=10 m=19 gmin=18 Sel=18 Sel={kappa<=top} k_v(000..111)=00000000 k*=0 as claimed
+rule 49 n=3 m=2 gmin=1 Sel=2 k_v(000..111)=00010110 k*=1 as claimed
+rule 49 n=4 m=3 gmin=2 Sel=3 k_v(000..111)=00000000 k*=0 as claimed
+rule 49 n=5 m=4 gmin=3 Sel=4 k_v(000..111)=00000000 k*=0 as claimed
+rule 49 n=6 m=5 gmin=4 Sel=4 k_v(000..111)=00000100 k*=1 as claimed
+rule 49 n=7 m=6 gmin=5 Sel=6 k_v(000..111)=00000000 k*=0 as claimed
+rule 49 n=8 m=9 gmin=8 Sel=8 k_v(000..111)=00000000 k*=0 as claimed
+rule 49 n=9 m=12 gmin=11 Sel=11 k_v(000..111)=00000100 k*=1 as claimed
+rule 49 n=10 m=19 gmin=18 Sel=18 k_v(000..111)=00000000 k*=0 as claimed
+rule 59 n=3 m=2 gmin=1 Sel=2 k_v(000..111)=01101000 k*=1 as claimed
+rule 59 n=4 m=3 gmin=2 Sel=3 k_v(000..111)=00000000 k*=0 as claimed
+rule 59 n=5 m=4 gmin=3 Sel=4 k_v(000..111)=00000000 k*=0 as claimed
+rule 59 n=6 m=5 gmin=4 Sel=4 k_v(000..111)=00100000 k*=1 as claimed
+rule 59 n=7 m=6 gmin=5 Sel=6 k_v(000..111)=00000000 k*=0 as claimed
+rule 59 n=8 m=9 gmin=8 Sel=8 k_v(000..111)=00000000 k*=0 as claimed
+rule 59 n=9 m=12 gmin=11 Sel=11 k_v(000..111)=00100000 k*=1 as claimed
+rule 59 n=10 m=19 gmin=18 Sel=18 k_v(000..111)=00000000 k*=0 as claimed
+rule 115 n=3 m=2 gmin=1 Sel=2 k_v(000..111)=01101000 k*=1 as claimed
+rule 115 n=4 m=3 gmin=2 Sel=3 k_v(000..111)=00000000 k*=0 as claimed
+rule 115 n=5 m=4 gmin=3 Sel=4 k_v(000..111)=00000000 k*=0 as claimed
+rule 115 n=6 m=5 gmin=4 Sel=4 k_v(000..111)=00100000 k*=1 as claimed
+rule 115 n=7 m=6 gmin=5 Sel=6 k_v(000..111)=00000000 k*=0 as claimed
+rule 115 n=8 m=9 gmin=8 Sel=8 k_v(000..111)=00000000 k*=0 as claimed
+rule 115 n=9 m=12 gmin=11 Sel=11 k_v(000..111)=00100000 k*=1 as claimed
+rule 115 n=10 m=19 gmin=18 Sel=18 k_v(000..111)=00000000 k*=0 as claimed

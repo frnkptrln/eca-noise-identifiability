@@ -11,6 +11,15 @@ in this file. Not independently recomputed: n = 64 (the verifier's backward sear
 edge into {0} at n = 64" rests on the proof. The sentence "no reader other than the author has checked the proofs" in
 Section 6 describes the state before that verification.
 
+Note of 23 December 2026, added by Claude: three places in this file describe the state of 8 December 2026 and have since
+been overtaken. (1) The number of rotations of C_Z ("COMPUTED ONLY" in Sections 0 and 6) is proved: it is n/2 for every
+n = 6k + 2 >= 8 that is not a power of two (`proofs_open_c/PROOF_94.md` of 15 December 2026, Theorem R). (2) The rings
+n = 3 and n = 4 ("OPEN / not attempted") are treated in the same file (Propositions S3, S4). (3) The paragraph "Rule 94"
+of Subsection `sec:open`, lines 1682-1690, to which the first lines and Section 0 point, is that of the paper as it stood
+on 8 December 2026 (commit b458abc, which added this file). The present paper has no such paragraph; it states the
+results of this file as Theorems `94:thm:zero` and `94:thm:emptyK`(a), (b), and those of (1) and (2) as
+`94:thm:emptyK`(c), (d) and Propositions `94:prop:three`, `94:prop:four`.
+
 Status tags used below: **PROVED** (the argument covers every n in the stated range and uses no computation; it may use
 results of the paper, which are named), **PROVED FOR n IN ...**, **COMPUTED ONLY** (range stated), **OPEN**.
 All numbers are taken from files written by the scripts of this folder; Section 8 is a verbatim copy of
@@ -333,7 +342,7 @@ given and is not needed for the theorems above.
 | Lemma 6 | PROVED (n = 6k + 2, k >= 1) | Lemma 5 |
 | Theorem Z(a), (c), precise form | PROVED (n >= 8) | Lemmas 2, 4, 6; `lem:edge`, `94:lem:freeze`, `94:lem:empty` |
 | Theorem Z(b) | PROVED (n >= 8, 3 not dividing n) | (a) and `94:thm:main`(ii) |
-| Theorem D | PROVED (n >= 8, 3 not dividing n) | Lemmas 2, 4, 6; `94:lem:growth`, `94:lem:empty`, `94:thm:main`(ii) |
+| Theorem D | PROVED (n >= 8, 3 not dividing n) | Lemmas 2, 4, 6; `lem:edge`, `94:lem:freeze`, `94:lem:growth`, `94:lem:empty`, `94:thm:main`(ii) |
 | number of rotations of C_Z equals n/2 | COMPUTED ONLY (n = 14, 20, 26, 38, 44, 56, 62, 68) | - |
 | no edge into {0} at n = 6 | COMPUTED ONLY | Table 2 |
 | n = 3, 4 | OPEN (not attempted) | - |
@@ -550,3 +559,22 @@ Part B (flips of periodic doubled words; cells 0 and 1, both phases):
 | 56 | 28 | 33554430 | 28 | 4 | 56 |
 | 62 | 31 | 2147483646 | 31 | 1 | 62 |
 | 68 | 34 | 8589934590 | 34 | 2 | 60 |
+
+## 9. After the second reading (23 December 2026)
+
+A session of Claude Opus 5.6 read this document a second time, statement by statement and with programs of its own,
+before it opened `VERIFICATION_open_94_122.md`: `SECOND_READING_94_zero_8.md` in the repository root, with its programs
+and outputs in `second_reading_94_zero_8/`. It found no wrong statement, no gap in a proof and no computed fact used
+inside a proof. Its five findings, and one of the second reading of `proofs_open_c/PROOF_94.md`
+(`SECOND_READING_open_c_94.md`, O3), concern entries that later work has overtaken, a pointer, one sentence of the
+first verification, a script comment and the table of dependencies:
+
+| finding | place | change |
+|---|---|---|
+| O1, and O3 of the other reading (entries that were overtaken) | header; Sections 0 and 6; `README.md` of this folder | the number of rotations of C_Z ("COMPUTED ONLY") and n = 3, 4 ("OPEN") are proved in `proofs_open_c/PROOF_94.md`. The entries are unchanged; a dated note is added in the header and in the README |
+| O2 (a pointer) | header; Section 0 | "`sec:open`, paragraph "Rule 94" (lines 1682-1690)" is a place in the paper of 8 December 2026; the present paper has no such paragraph. The lines are unchanged; the same note says so and names the present statements |
+| O3 (n = 6) | Sections 0 and 6; `VERIFICATION_open_94_122.md` | "no edge into {0} at n = 6" stays COMPUTED ONLY. The report gives an argument that would make it PROVED; no other session has read that argument, and it is not taken over. The reason that the first verification gives for this entry ("it also follows from `94:thm:main`(i)") does not hold; a dated note under the title of that report says so, and its text is unchanged |
+| O4 (a false comment) | `scripts/07_doubled_cycles_in_K.py`, docstring | "n = 50 and 74 have cycles of length > 200000 and are skipped by the step cap": the cycle of Z has period 2046 at n = 50 and 174762 at n = 74, below the cap. The comment now says that the two ring sizes are not in the default list. No number of this file is affected |
+| O5 (table of dependencies) | Section 6, row "Theorem D" | `lem:edge` and `94:lem:freeze`, which the proof uses, added |
+
+The changes were made by Claude in the conversation that started the readings, not by the reading sessions. A separate session then read the changes (`SECOND_READINGS_CHECK.md` in the repository root); what was changed after that was not read again.

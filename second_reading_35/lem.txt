@@ -1,0 +1,221 @@
+n= 3 m=2 outside K=0 codes on K=97 codes as in Thm 4 | no failure
+    L1 run map with positions          cases=6 bad=0
+    L10 normal form at s_1             cases=3 bad=0
+    L10/L12 level connected            cases=2 bad=0
+    L2                                 cases=3 bad=0
+    L3                                 cases=3 bad=0
+    L4                                 cases=6 bad=0
+    L5                                 cases=8 bad=0
+    L6a                                cases=3 bad=0
+    L6b                                cases=3 bad=0
+    L6c                                cases=5 bad=0
+    L6d                                cases=8 bad=0
+    L7                                 cases=24 bad=0
+    L8 down                            cases=2 bad=0
+    L9 up                              cases=1 bad=0
+    Thm3 K=L                           cases=2 bad=0
+n= 4 m=3 outside K=0 codes on K=ff codes as in Thm 4 | no failure
+    L1 run map with positions          cases=14 bad=0
+    L10 moves                          cases=4 bad=0
+    L10 normal form at s_1             cases=8 bad=0
+    L10/L12 level connected            cases=3 bad=0
+    L2                                 cases=8 bad=0
+    L3                                 cases=2 bad=0
+    L4                                 cases=14 bad=0
+    L5                                 cases=16 bad=0
+    L6a                                cases=8 bad=0
+    L6b                                cases=2 bad=0
+    L6c                                cases=12 bad=0
+    L6d                                cases=16 bad=0
+    L7                                 cases=64 bad=0
+    L8 down                            cases=3 bad=0
+    L9 up                              cases=2 bad=0
+    Thm3 K=L                           cases=3 bad=0
+n= 5 m=4 outside K=0 codes on K=ff codes as in Thm 4 | no failure
+    L1 run map with positions          cases=30 bad=0
+    L10 moves                          cases=15 bad=0
+    L10 normal form at s_1             cases=15 bad=0
+    L10/L12 level connected            cases=4 bad=0
+    L11 hop, at time 2t+1              cases=5 bad=0
+    L11 not in W before step 2t+1      cases=5 bad=0
+    L2                                 cases=15 bad=0
+    L3                                 cases=5 bad=0
+    L4                                 cases=30 bad=0
+    L5                                 cases=32 bad=0
+    L6a                                cases=15 bad=0
+    L6b                                cases=5 bad=0
+    L6c                                cases=22 bad=0
+    L6d                                cases=32 bad=0
+    L7                                 cases=160 bad=0
+    L8 down                            cases=4 bad=0
+    L9 up                              cases=3 bad=0
+    Thm3 K=L                           cases=4 bad=0
+n= 6 m=5 outside K=1 codes on K=df codes as in Thm 4 | no failure
+    L1 run map with positions          cases=62 bad=0
+    L10 moves                          cases=36 bad=0
+    L10 normal form at s_1             cases=27 bad=0
+    L10/L12 level connected            cases=5 bad=0
+    L2                                 cases=27 bad=0
+    L3                                 cases=5 bad=0
+    L4                                 cases=62 bad=0
+    L5                                 cases=64 bad=0
+    L6a                                cases=27 bad=0
+    L6b                                cases=5 bad=0
+    L6c                                cases=31 bad=0
+    L6d                                cases=64 bad=0
+    L7                                 cases=384 bad=0
+    L8 down                            cases=5 bad=0
+    L9 up                              cases=3 bad=0
+    Thm3 K=L                           cases=5 bad=0
+n= 7 m=6 outside K=0 codes on K=ff codes as in Thm 4 | no failure
+    L1 run map with positions          cases=126 bad=0
+    L10 moves                          cases=89 bad=0
+    L10 normal form at s_1             cases=49 bad=0
+    L10/L12 level connected            cases=6 bad=0
+    L11 hop, at time 2t+1              cases=7 bad=0
+    L11 not in W before step 2t+1      cases=7 bad=0
+    L2                                 cases=49 bad=0
+    L3                                 cases=7 bad=0
+    L4                                 cases=126 bad=0
+    L5                                 cases=128 bad=0
+    L6a                                cases=49 bad=0
+    L6b                                cases=7 bad=0
+    L6c                                cases=58 bad=0
+    L6d                                cases=128 bad=0
+    L7                                 cases=896 bad=0
+    L8 down                            cases=6 bad=0
+    L9 up                              cases=5 bad=0
+    Thm3 K=L                           cases=6 bad=0
+n= 8 m=9 outside K=1 codes on K=ff codes as in Thm 4 | no failure
+    L1 run map with positions          cases=254 bad=0
+    L10 moves                          cases=228 bad=0
+    L10 normal form at s_1             cases=88 bad=0
+    L10/L12 level connected            cases=9 bad=0
+    L11 hop, at time 2t+1              cases=16 bad=0
+    L11 not in W before step 2t+1      cases=32 bad=0
+    L2                                 cases=88 bad=0
+    L3                                 cases=10 bad=0
+    L4                                 cases=254 bad=0
+    L5                                 cases=256 bad=0
+    L6a                                cases=88 bad=0
+    L6b                                cases=10 bad=0
+    L6c                                cases=100 bad=0
+    L6d                                cases=256 bad=0
+    L7                                 cases=2048 bad=0
+    L8 down                            cases=9 bad=0
+    L9 up                              cases=7 bad=0
+    Thm3 K=L                           cases=9 bad=0
+n= 9 m=12 outside K=1 codes on K=df codes as in Thm 4 | no failure
+    L1 run map with positions          cases=510 bad=0
+    L10 moves                          cases=552 bad=0
+    L10 normal form at s_1             cases=156 bad=0
+    L10/L12 level connected            cases=12 bad=0
+    L11 hop, at time 2t+1              cases=9 bad=0
+    L11 not in W before step 2t+1      cases=9 bad=0
+    L2                                 cases=156 bad=0
+    L3                                 cases=12 bad=0
+    L4                                 cases=510 bad=0
+    L5                                 cases=512 bad=0
+    L6a                                cases=156 bad=0
+    L6b                                cases=12 bad=0
+    L6c                                cases=167 bad=0
+    L6d                                cases=512 bad=0
+    L7                                 cases=4608 bad=0
+    L8 down                            cases=12 bad=0
+    L9 up                              cases=10 bad=0
+    Thm3 K=L                           cases=12 bad=0
+n=10 m=19 outside K=1 codes on K=ff codes as in Thm 4 | no failure
+    L1 run map with positions          cases=1022 bad=0
+    L10 moves                          cases=1264 bad=0
+    L10 normal form at s_1             cases=275 bad=0
+    L10/L12 level connected            cases=19 bad=0
+    L11 hop, at time 2t+1              cases=30 bad=0
+    L11 not in W before step 2t+1      cases=50 bad=0
+    L2                                 cases=275 bad=0
+    L3                                 cases=17 bad=0
+    L4                                 cases=1022 bad=0
+    L5                                 cases=1024 bad=0
+    L6a                                cases=275 bad=0
+    L6b                                cases=17 bad=0
+    L6c                                cases=294 bad=0
+    L6d                                cases=1024 bad=0
+    L7                                 cases=10240 bad=0
+    L8 down                            cases=19 bad=0
+    L9 up                              cases=16 bad=0
+    Thm3 K=L                           cases=19 bad=0
+n=11 m=26 outside K=1 codes on K=ff codes as in Thm 4 | no failure
+    L1 run map with positions          cases=2046 bad=0
+    L10 moves                          cases=2807 bad=0
+    L10 normal form at s_1             cases=484 bad=0
+    L10/L12 level connected            cases=26 bad=0
+    L11 hop, at time 2t+1              cases=44 bad=0
+    L11 not in W before step 2t+1      cases=110 bad=0
+    L2                                 cases=484 bad=0
+    L3                                 cases=22 bad=0
+    L4                                 cases=2046 bad=0
+    L5                                 cases=2048 bad=0
+    L6a                                cases=484 bad=0
+    L6b                                cases=22 bad=0
+    L6c                                cases=508 bad=0
+    L6d                                cases=2048 bad=0
+    L7                                 cases=22528 bad=0
+    L8 down                            cases=26 bad=0
+    L9 up                              cases=24 bad=0
+    Thm3 K=L                           cases=26 bad=0
+n=12 m=42 outside K=3 codes on K=df codes as in Thm 4 | no failure
+    L1 run map with positions          cases=4094 bad=0
+    L10 moves                          cases=6108 bad=0
+    L10 normal form at s_1             cases=851 bad=0
+    L10/L12 level connected            cases=42 bad=0
+    L11 hop, at time 2t+1              cases=48 bad=0
+    L11 not in W before step 2t+1      cases=72 bad=0
+    L2                                 cases=851 bad=0
+    L3                                 cases=29 bad=0
+    L4                                 cases=4094 bad=0
+    L5                                 cases=4096 bad=0
+    L6a                                cases=851 bad=0
+    L6b                                cases=29 bad=0
+    L6c                                cases=879 bad=0
+    L6d                                cases=4096 bad=0
+    L7                                 cases=49152 bad=0
+    L8 down                            cases=42 bad=0
+    L9 up                              cases=38 bad=0
+    Thm3 K=L                           cases=42 bad=0
+n=13 m=63 outside K=1 codes on K=ff codes as in Thm 4 | no failure
+    L1 run map with positions          cases=8190 bad=0
+    L10 moves                          cases=13046 bad=0
+    L10 normal form at s_1             cases=1495 bad=0
+    L10/L12 level connected            cases=63 bad=0
+    L11 hop, at time 2t+1              cases=91 bad=0
+    L11 not in W before step 2t+1      cases=195 bad=0
+    L2                                 cases=1495 bad=0
+    L3                                 cases=39 bad=0
+    L4                                 cases=8190 bad=0
+    L5                                 cases=8192 bad=0
+    L6a                                cases=1495 bad=0
+    L6b                                cases=39 bad=0
+    L6c                                cases=1536 bad=0
+    L6d                                cases=8192 bad=0
+    L7                                 cases=106496 bad=0
+    L8 down                            cases=63 bad=0
+    L9 up                              cases=60 bad=0
+    Thm3 K=L                           cases=63 bad=0
+n=14 m=102 outside K=4 codes on K=ff codes as in Thm 4 | no failure
+    L1 run map with positions          cases=16382 bad=0
+    L10 moves                          cases=27402 bad=0
+    L10 normal form at s_1             cases=2625 bad=0
+    L10/L12 level connected            cases=102 bad=0
+    L11 hop, at time 2t+1              cases=126 bad=0
+    L11 not in W before step 2t+1      cases=322 bad=0
+    L2                                 cases=2625 bad=0
+    L3                                 cases=51 bad=0
+    L4                                 cases=16382 bad=0
+    L5                                 cases=16384 bad=0
+    L6a                                cases=2625 bad=0
+    L6b                                cases=51 bad=0
+    L6c                                cases=2678 bad=0
+    L6d                                cases=16384 bad=0
+    L7                                 cases=229376 bad=0
+    L8 down                            cases=102 bad=0
+    L9 up                              cases=97 bad=0
+    Thm3 K=L                           cases=102 bad=0

@@ -1,0 +1,2 @@
+50 period 2046 stabiliser [0, 25]
+74 period 174762 stabiliser [0, 37]
