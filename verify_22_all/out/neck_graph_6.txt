@@ -1,0 +1,2 @@
+n=6 necklaces=14 classes=2 cycles=3 periodic_states=3 class_edges=1 R=1 max_distance_to_zero=1 K_classes=1 K_cycles=1 codes_on_K_mask=1 flips=12
+poor n=6 word=01 cycles=2 len=1 lacks=000,001,011,100,110,111, dist=1 inK=0

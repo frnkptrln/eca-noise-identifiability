@@ -1,0 +1,4 @@
+n=7 cycles=3 periodic_states=15 rich=0 poor_nonzero=2 max_transient=6 zero_basin=114 zero_depth=6
+seed n=7 ends_on_zero=1 dist=4 cycle_len=1 mask=1
+poor n=7 len=7 lacks=111, max_preimages=1 tree_height=0 basin=7 words=0001101
+poor n=7 len=7 lacks=111, max_preimages=1 tree_height=0 basin=7 words=0001011

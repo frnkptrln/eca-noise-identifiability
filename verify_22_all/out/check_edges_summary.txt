@@ -1,0 +1,5 @@
+ring sizes: 3 to 39 (37 files of classes and 37 files of edges)
+class lines checked: 851 with a deviation: 0
+edge lines checked: 9266 with a deviation: 0
+every class has a path of checked edges to the class of {0}, at every n: True
+largest distance by n: {3: 0, 4: 1, 5: 0, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 2, 12: 1, 13: 1, 14: 1, 15: 1, 16: 2, 17: 1, 18: 2, 19: 2, 20: 2, 21: 2, 22: 2, 23: 2, 24: 2, 25: 1, 26: 1, 27: 1, 28: 2, 29: 1, 30: 1, 31: 1, 32: 1, 33: 2, 34: 2, 35: 2, 36: 2, 37: 2, 38: 2, 39: 2}

@@ -1,0 +1,52 @@
+n=7 rule=18 classes_other_than_zero=0
+n=7 rule=146 classes_other_than_zero=0
+n=8 rule=18 classes_other_than_zero=2
+  kinks=2 classes=1 with_edge_to_zero=1 with_edge_to_fewer_kinks=1
+  kinks=4 classes=1 with_edge_to_zero=0 with_edge_to_fewer_kinks=1
+  no_edge_to_zero: length=2 kinks=4 gaps=0-2-0-2
+n=8 rule=146 classes_other_than_zero=2
+  kinks=2 classes=1 with_edge_to_zero=1 with_edge_to_fewer_kinks=1
+  kinks=4 classes=1 with_edge_to_zero=0 with_edge_to_fewer_kinks=1
+  no_edge_to_zero: length=2 kinks=4 gaps=0-2-0-2
+n=15 rule=18 classes_other_than_zero=4
+  kinks=3 classes=4 with_edge_to_zero=4 with_edge_to_fewer_kinks=4
+n=15 rule=146 classes_other_than_zero=4
+  kinks=3 classes=4 with_edge_to_zero=4 with_edge_to_fewer_kinks=4
+n=16 rule=18 classes_other_than_zero=9
+  kinks=2 classes=7 with_edge_to_zero=7 with_edge_to_fewer_kinks=7
+  kinks=4 classes=1 with_edge_to_zero=1 with_edge_to_fewer_kinks=1
+  kinks=8 classes=1 with_edge_to_zero=0 with_edge_to_fewer_kinks=1
+  no_edge_to_zero: length=2 kinks=8 gaps=0-2-0-2-0-2-0-2
+n=16 rule=146 classes_other_than_zero=9
+  kinks=2 classes=7 with_edge_to_zero=7 with_edge_to_fewer_kinks=7
+  kinks=4 classes=1 with_edge_to_zero=1 with_edge_to_fewer_kinks=1
+  kinks=8 classes=1 with_edge_to_zero=0 with_edge_to_fewer_kinks=1
+  no_edge_to_zero: length=2 kinks=8 gaps=0-2-0-2-0-2-0-2
+n=31 rule=18 classes_other_than_zero=289
+  kinks=3 classes=156 with_edge_to_zero=156 with_edge_to_fewer_kinks=156
+  kinks=5 classes=107 with_edge_to_zero=107 with_edge_to_fewer_kinks=107
+  kinks=11 classes=26 with_edge_to_zero=26 with_edge_to_fewer_kinks=26
+n=31 rule=146 classes_other_than_zero=289
+  kinks=3 classes=156 with_edge_to_zero=156 with_edge_to_fewer_kinks=156
+  kinks=5 classes=107 with_edge_to_zero=107 with_edge_to_fewer_kinks=107
+  kinks=11 classes=26 with_edge_to_zero=26 with_edge_to_fewer_kinks=26
+n=32 rule=18 classes_other_than_zero=769
+  kinks=2 classes=464 with_edge_to_zero=464 with_edge_to_fewer_kinks=464
+  kinks=4 classes=230 with_edge_to_zero=228 with_edge_to_fewer_kinks=229
+  kinks=8 classes=1 with_edge_to_zero=1 with_edge_to_fewer_kinks=1
+  kinks=10 classes=73 with_edge_to_zero=72 with_edge_to_fewer_kinks=73
+  kinks=16 classes=1 with_edge_to_zero=0 with_edge_to_fewer_kinks=1
+  no_edge_to_zero: length=2 kinks=4 gaps=0-3-0-3-1-3-0-3-1-3-0-3
+  no_edge_to_zero: length=2 kinks=4 gaps=0-3-1-2-1-3-0-3-1-2-1-3
+  no_edge_to_zero: length=2 kinks=10 gaps=0-2-0-3-0-2-1-2-0-2-1-2-0-3
+  no_edge_to_zero: length=2 kinks=16 gaps=0-2-0-2-0-2-0-2-0-2-0-2-0-2-0-2
+n=32 rule=146 classes_other_than_zero=769
+  kinks=2 classes=464 with_edge_to_zero=464 with_edge_to_fewer_kinks=464
+  kinks=4 classes=230 with_edge_to_zero=228 with_edge_to_fewer_kinks=229
+  kinks=8 classes=1 with_edge_to_zero=1 with_edge_to_fewer_kinks=1
+  kinks=10 classes=73 with_edge_to_zero=72 with_edge_to_fewer_kinks=73
+  kinks=16 classes=1 with_edge_to_zero=0 with_edge_to_fewer_kinks=1
+  no_edge_to_zero: length=2 kinks=4 gaps=0-3-0-3-1-3-0-3-1-3-0-3
+  no_edge_to_zero: length=2 kinks=4 gaps=0-3-1-2-1-3-0-3-1-2-1-3
+  no_edge_to_zero: length=2 kinks=10 gaps=0-2-0-3-0-2-1-2-0-2-1-2-0-3
+  no_edge_to_zero: length=2 kinks=16 gaps=0-2-0-2-0-2-0-2-0-2-0-2-0-2-0-2

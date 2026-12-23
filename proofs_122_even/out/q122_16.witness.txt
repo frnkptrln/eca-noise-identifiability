@@ -1,0 +1,10 @@
+0 cb 0 0 16
+2 zero 8cd9 1 62
+2 cb 7000 13 2
+3 zero b0e1 2 88
+4 zero e1cf 0 80
+5 zero fce1 0 80
+6 zero bfbf 0 24
+7 zero ef79 0 12
+8 zero ef39 3 8
+9 zero ee79 0 18

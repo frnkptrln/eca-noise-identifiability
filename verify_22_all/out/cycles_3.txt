@@ -1,0 +1,2 @@
+n=3 cycles=1 periodic_states=1 rich=0 poor_nonzero=0 max_transient=2 zero_basin=8 zero_depth=2
+seed n=3 ends_on_zero=1 dist=2 cycle_len=1 mask=1

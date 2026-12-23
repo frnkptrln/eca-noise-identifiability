@@ -1,0 +1,13 @@
+rule=122
+n=20
+truncated=0
+basin_states=5832
+basin_of_zero=3786
+basin_of_cb=2046
+max_depth=9
+single_flips_tested=116640
+periodicity_tests=7040
+periodic_states_outside_P_next_to_basin=120
+witness_b=000000000000000000000000000fffff
+witness_j=0
+pair_is_source=0

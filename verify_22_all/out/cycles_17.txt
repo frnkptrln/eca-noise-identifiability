@@ -1,0 +1,2 @@
+n=17 cycles=52 periodic_states=715 rich=51 poor_nonzero=0 max_transient=53 zero_basin=36637 zero_depth=53
+seed n=17 ends_on_zero=0 dist=9 cycle_len=12 mask=255

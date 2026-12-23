@@ -1,0 +1,38 @@
+rule=122
+n=6
+cycles=5
+periodic_states=9
+CHECK F(c_odd)=c_even,CB 2-cycle   ok 
+CHECK Lemma1(a)                    ok 
+CHECK Lemma1(b)                    ok 
+CHECK Lemma1(c)                    ok 
+CHECK Lemma1(d)                    ok 
+CHECK Prop4(a)                     ok states ending on CB=14, 2^(m+1)-2=14
+CHECK Lemma11                      ok states without 010: 29
+CHECK Theorem2 (t<=8n)             ok 
+CHECK Cor3(a)                      ok 
+CHECK Cor3(b)                      ok reaches 0: 1, first time 3, m=3
+CHECK Cor3(c)                      ok a=3 threshold=3
+CHECK Cor3(d)                      ok 
+CHECK Lemma8                       ok 
+CHECK Lemma8 periodic (m odd)      ok 
+CHECK Prop9                        ok 
+edges=5
+sccs=4
+closed_classes=1
+closed_class: size=2 codes=025 zero_in=1 cb_in=1
+in_degree_of_zero=4
+cycles_with_path_to_zero=5
+in_degree_of_cb=1
+out_degree_of_zero=1
+out_degree_of_cb=1
+zero_in_closed=1 cb_in_closed=1
+rotation_classes_of_cycles=3
+CHECK Prop4(b)                     ok rotations of Omega: 1, out-degree of CB: 1
+CHECK Prop4(c)                     ok in-degree of CB: 1
+Z(n)=0
+cycles_by_kappa: 0:3
+CHECK Cor13 (kappa constant; n+kappa not 2^j) ok 
+kinks:  0: 0/12  2: 15/0
+basin_of_zero_states=38
+FAILS=0

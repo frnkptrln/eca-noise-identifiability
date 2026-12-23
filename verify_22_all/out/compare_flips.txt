@@ -1,0 +1,2 @@
+stored flips with kind Z or R: 182 ({'poor22.txt': 127, 'poor22_165_256.txt': 54, 'poor22_more.txt': 1}); confirmed Z (orbit reaches the zero state): 21; confirmed R (cycle with all eight codes): 161; deviations: []
+least number of rotations of a state of an end cycle of kind R: 16; R flips with the same number of steps as stored: 161 of 161

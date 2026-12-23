@@ -1,0 +1,36 @@
+# self tests: the periodicity test (both modes) and the preimage search against brute force on all states
+basin.c, 64-bit: selftest n=4: periodic states (0 excluded) 6, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 3 exit=0
+basin.c, 64-bit: selftest n=6: periodic states (0 excluded) 8, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 7 exit=0
+basin.c, 64-bit: selftest n=8: periodic states (0 excluded) 30, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 13 exit=0
+basin.c, 64-bit: selftest n=10: periodic states (0 excluded) 82, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 13 exit=0
+basin.c, 64-bit: selftest n=12: periodic states (0 excluded) 192, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 99 exit=0
+basin.c, 64-bit: selftest n=14: periodic states (0 excluded) 198, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 31 exit=0
+basin.c, 64-bit: selftest n=16: periodic states (0 excluded) 558, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 45 exit=0
+basin.c, 64-bit: selftest n=18: periodic states (0 excluded) 1232, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 45 exit=0
+basin.c, 64-bit: selftest n=20: periodic states (0 excluded) 2986, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 125 exit=0
+basin.c, 128-bit: selftest n=12: periodic states (0 excluded) 192, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 99 exit=0
+basin.c, 128-bit: selftest n=14: periodic states (0 excluded) 198, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 31 exit=0
+basin_nf.c, 64-bit: selftest n=4: periodic states (0 excluded) 6, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 3 exit=0
+basin_nf.c, 64-bit: selftest n=6: periodic states (0 excluded) 8, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 5 exit=0
+basin_nf.c, 64-bit: selftest n=8: periodic states (0 excluded) 30, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 13 exit=0
+basin_nf.c, 64-bit: selftest n=10: periodic states (0 excluded) 82, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 9 exit=0
+basin_nf.c, 64-bit: selftest n=12: periodic states (0 excluded) 192, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 99 exit=0
+basin_nf.c, 64-bit: selftest n=14: periodic states (0 excluded) 198, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 9 exit=0
+basin_nf.c, 64-bit: selftest n=16: periodic states (0 excluded) 558, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 29 exit=0
+basin_nf.c, 64-bit: selftest n=18: periodic states (0 excluded) 1232, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 27 exit=0
+basin_nf.c, 64-bit: selftest n=20: periodic states (0 excluded) 2986, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 125 exit=0
+basin_nf.c, 128-bit: selftest n=12: periodic states (0 excluded) 192, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 99 exit=0
+basin_nf.c, 128-bit: selftest n=14: periodic states (0 excluded) 198, disagreements of periodic() 0, disagreements of preimages() 0, max orbit steps 9 exit=0
+# basin.c: the 64-bit and the 128-bit build on the same input (complete runs, even n = 4..26)
+n=4: both builds give the stored output out/basin_4.txt
+n=6: both builds give the stored output out/basin_6.txt
+n=8: both builds give the stored output out/basin_8.txt
+n=10: both builds give the stored output out/basin_10.txt
+n=12: both builds give the stored output out/basin_12.txt
+n=14: both builds give the stored output out/basin_14.txt
+n=16: both builds give the stored output out/basin_16.txt
+n=18: both builds give the stored output out/basin_18.txt
+n=20: both builds give the stored output out/basin_20.txt
+n=22: both builds give the stored output out/basin_22.txt
+n=24: both builds give the stored output out/basin_24.txt
+n=26: both builds give the stored output out/basin_26.txt

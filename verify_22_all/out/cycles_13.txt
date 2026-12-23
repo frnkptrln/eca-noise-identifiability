@@ -1,0 +1,2 @@
+n=13 cycles=14 periodic_states=66 rich=13 poor_nonzero=0 max_transient=20 zero_basin=5540 zero_depth=20
+seed n=13 ends_on_zero=0 dist=4 cycle_len=5 mask=255

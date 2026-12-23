@@ -1,0 +1,37 @@
+| n | cycles of rule 18 | rotation classes | every cycle has a path to {0} (18, 146) | edge leaves {0} | cycles reached from {0} (18, 146) | codes on them | k_000-...-k_111 | k* |
+|---|---|---|---|---|---|---|---|---|
+| 4 | 3 | 2 | yes, yes | no | 1, 1 | 0 | 0-1-1-1-1-1-1-2 | 2 |
+| 5 | 6 | 2 | yes, yes | yes | 6, 6 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 6 | 4 | 2 | yes, yes | yes | 4, 4 | 01245 | 0-0-0-1-0-0-1-1 | 1 |
+| 7 | 1 | 1 | yes, yes | no | 1, 1 | 0 | 0-1-1-1-1-1-1-2 | 2 |
+| 8 | 7 | 3 | yes, yes | no | 1, 1 | 0 | 0-1-1-1-1-1-1-2 | 2 |
+| 9 | 19 | 3 | yes, yes | yes | 10, 10 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 10 | 26 | 5 | yes, yes | yes | 26, 16 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 11 | 25 | 5 | yes, yes | yes | 25, 25 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 12 | 20 | 7 | yes, yes | yes | 18, 18 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 13 | 29 | 5 | yes, yes | yes | 16, 16 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 14 | 45 | 7 | yes, yes | yes | 10, 10 | 01245 | 0-0-0-1-0-0-1-1 | 1 |
+| 15 | 51 | 5 | yes, yes | no | 1, 1 | 0 | 0-1-1-1-1-1-1-2 | 2 |
+| 16 | 79 | 10 | yes, yes | no | 1, 1 | 0 | 0-1-1-1-1-1-1-2 | 2 |
+| 17 | 120 | 8 | yes, yes | yes | 103, 103 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 18 | 166 | 16 | yes, yes | yes | 103, 103 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 19 | 229 | 13 | yes, yes | yes | 96, 96 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 20 | 288 | 24 | yes, yes | yes | 286, 116 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 21 | 379 | 19 | yes, yes | yes | 358, 232 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 22 | 465 | 31 | yes, yes | yes | 364, 320 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 23 | 509 | 25 | yes, yes | yes | 231, 231 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 24 | 640 | 43 | yes, yes | yes | 130, 130 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 25 | 899 | 55 | yes, yes | yes | 244, 244 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 26 | 1505 | 95 | yes, yes | yes | 1362, 842 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 27 | 2332 | 106 | yes, yes | yes | 1837, 1567 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 28 | 3681 | 206 | yes, yes | yes | 2496, 2426 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 29 | 4564 | 168 | yes, yes | yes | 2447, 2447 | 0123456 | 0-0-0-0-0-0-0-1 | 1 |
+| 30 | 5197 | 261 | yes, yes | yes | 1112, 1112 | 01245 | 0-0-0-1-0-0-1-1 | 1 |
+| 31 | 8540 | 290 | yes, yes | no | 1, 1 | 0 | 0-1-1-1-1-1-1-2 | 2 |
+| 32 | 17185 | 770 | yes, yes | no | 1, 1 | 0 | 0-1-1-1-1-1-1-2 | 2 |
+
+fw_sweep.csv: 34 rows (rules 18 and 146, n = 4..20) compared: cycles, rotation classes, selected cycles, codes on them, k_c, kstar, gamma_min = cycles - 1, zero selected alone iff no edge leaves it
+g1ring.c: 52 runs (rules 18 and 146, n = 4..29) compared: cycles, periodic states, one closed class, its size, its codes
+n = 4..32, both rules: every cycle has a path to {0}; k = 0-1-1-1-1-1-1-2 iff n is 2^k or 2^k - 1; k = 0-0-0-1-0-0-1-1 iff n = 2^k - 2; k = 0-0-0-0-0-0-0-1 otherwise: yes
+states without 111 on the ring of n cells: n = 32: 294294531 (the number of states that big18 walks, and so for every n from 4 to 32: yes); n = 63: 47088509027166911; n = 64: 86609270976450563
+all_comparisons_agree 1

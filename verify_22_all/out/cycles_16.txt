@@ -1,0 +1,14 @@
+n=16 cycles=45 periodic_states=447 rich=32 poor_nonzero=12 max_transient=41 zero_basin=25818 zero_depth=41
+seed n=16 ends_on_zero=1 dist=8 cycle_len=1 mask=1
+poor n=16 len=6 lacks=101, max_preimages=11 tree_height=4 basin=58 words=00000011|00001001|00111111
+poor n=16 len=4 lacks=111, max_preimages=7 tree_height=2 basin=22 words=00000101|00011011
+poor n=16 len=6 lacks=101, max_preimages=11 tree_height=4 basin=58 words=00000011|00001001|00111111
+poor n=16 len=4 lacks=111, max_preimages=7 tree_height=2 basin=22 words=00000101|00011011
+poor n=16 len=6 lacks=101, max_preimages=11 tree_height=4 basin=58 words=00000011|00001001|00111111
+poor n=16 len=4 lacks=111, max_preimages=7 tree_height=2 basin=22 words=00000101|00011011
+poor n=16 len=6 lacks=101, max_preimages=11 tree_height=4 basin=58 words=00000011|00001001|00111111
+poor n=16 len=4 lacks=111, max_preimages=7 tree_height=2 basin=22 words=00000101|00011011
+poor n=16 len=2 lacks=000,010,101,111, max_preimages=1 tree_height=0 basin=2 words=0011
+poor n=16 len=1 lacks=000,001,011,100,110,111, max_preimages=1 tree_height=0 basin=1 words=01
+poor n=16 len=2 lacks=000,010,101,111, max_preimages=1 tree_height=0 basin=2 words=0011
+poor n=16 len=1 lacks=000,001,011,100,110,111, max_preimages=1 tree_height=0 basin=1 words=01

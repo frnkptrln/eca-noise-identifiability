@@ -1,0 +1,122 @@
+== table of Section 7.2 (13 columns) against the author's q122_N.txt and against this folder
+n=4: document = author's output: yes; this folder: same (all 2^n states)
+n=6: document = author's output: yes; this folder: same (all 2^n states)
+n=8: document = author's output: yes; this folder: same (all 2^n states)
+n=10: document = author's output: yes; this folder: same (all 2^n states)
+n=12: document = author's output: yes; this folder: same (all 2^n states)
+n=14: document = author's output: yes; this folder: same (all 2^n states)
+n=16: document = author's output: yes; this folder: same (all 2^n states)
+n=18: document = author's output: yes; this folder: same (all 2^n states)
+n=20: document = author's output: yes; this folder: same (all 2^n states)
+n=22: document = author's output: yes; this folder: same (all 2^n states)
+n=24: document = author's output: yes; this folder: same (all 2^n states)
+n=26: document = author's output: yes; this folder: same (all 2^n states)
+n=28: document = author's output: yes; this folder: same (own graph program); census complete=1, forward = backward edges: 1
+n=30: document = author's output: yes; this folder: same (own graph program); census complete=1, forward = backward edges: 1
+n=32: document = author's output: yes; this folder: same (own graph program); census complete=1, forward = backward edges: 1
+n=34: document = author's output: yes; this folder: same (own graph program); census complete=1, forward = backward edges: 1
+n=36: document = author's output: yes; this folder: same (own graph program); census complete=1, forward = backward edges: 1
+n=38: document = author's output: yes; this folder: same (own graph program)
+n=40: document = author's output: yes; this folder: same (own graph program)
+n=42: document = author's output: yes; this folder: same (own graph program)
+n=44: document = author's output: yes; this folder: same (own graph program)
+== table of Section 7.3 against the author's basinz122_N.txt and against basin_N.txt of this folder
+n=4: document = author's output: yes; this folder: verdict same
+n=6: document = author's output: yes; this folder: verdict same
+n=8: document = author's output: yes; this folder: verdict same
+n=10: document = author's output: yes; this folder: verdict same; classes and states same
+n=12: document = author's output: yes; this folder: verdict same
+n=14: document = author's output: yes; this folder: verdict same
+n=16: document = author's output: yes; this folder: verdict same
+n=18: document = author's output: yes; this folder: verdict same; classes and states same
+n=20: document = author's output: yes; this folder: verdict same
+n=22: document = author's output: yes; this folder: verdict same
+n=24: document = author's output: yes; this folder: verdict same
+n=26: document = author's output: yes; this folder: verdict same
+n=28: document = author's output: yes; this folder: verdict same
+n=30: document = author's output: yes; this folder: verdict same
+n=32: document = author's output: yes; this folder: verdict same
+n=34: document = author's output: yes; this folder: verdict same; classes and states same
+n=36: document = author's output: yes; this folder: verdict same
+n=38: document = author's output: yes; this folder: verdict same
+n=40: document = author's output: yes; this folder: verdict same
+n=42: document = author's output: yes; this folder: verdict same; classes and states same
+n=44: document = author's output: yes; this folder: verdict same
+n=46: document = author's output: yes; this folder: verdict same
+n=48: document = author's output: yes; this folder: verdict same
+n=50: document = author's output: yes; this folder: verdict same; classes and states same
+n=52: document = author's output: yes; this folder: verdict same
+n=54: document = author's output: yes; this folder: verdict same
+n=56: document = author's output: yes; this folder: verdict same
+n=58: document = author's output: yes; this folder: verdict same
+n=60: document = author's output: yes; this folder: verdict same
+n=62: document = author's output: yes; this folder: verdict same
+n=66: document = author's output: yes; this folder: verdict same; classes and states same
+n=74: no finished run of the author (document: not decided (time limit))
+== cycles by number of odd runs (Section 9, first column) against full_N.txt, n <= 26
+n=4: same
+n=6: same
+n=8: same
+n=10: same
+n=12: same
+n=14: same
+n=16: same
+n=18: same
+n=20: same
+n=22: same
+n=24: same
+n=26: same
+== states without 010 by odd runs, dead/alive (Section 9) against full_N.txt, n = 4..18
+n=4: same
+n=6: same
+n=8: same
+n=10: same
+n=12: same
+n=14: same
+n=16: same
+n=18: same
+== both columns of the table "cycles by kappa" (Section 9) against chkclasses.txt (from the author's class files, own code), n = 4..44
+n=4: same
+n=6: same
+n=8: same
+n=10: same
+n=12: same
+n=14: same
+n=16: same
+n=18: same
+n=20: same
+n=22: same
+n=24: same
+n=26: same
+n=28: same
+n=30: same
+n=32: same
+n=34: same
+n=36: same
+n=38: same
+n=40: same
+n=42: same
+n=44: same
+== consequences of Propositions 4, 5 and Theorems 6, 7, Corollary 10 in the own graphs g1own_N.txt (selection by Theorem A, one closed class)
+n=4: ok (H(n))
+n=6: ok (H(n))
+n=8: ok (H(n))
+n=10: ok (Z(n))
+n=12: ok (H(n))
+n=14: ok (H(n))
+n=16: ok (H(n))
+n=18: ok (Z(n))
+n=20: ok (H(n))
+n=22: ok (H(n))
+n=24: ok (H(n))
+n=26: ok (H(n))
+n=28: ok (H(n))
+n=30: ok (H(n))
+n=32: ok (H(n))
+n=34: ok (Z(n))
+n=36: ok (H(n))
+n=38: ok (H(n))
+n=40: ok (H(n))
+n=42: ok (Z(n))
+n=44: ok (H(n))
+differences: 0

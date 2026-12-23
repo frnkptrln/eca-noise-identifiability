@@ -1,0 +1,10 @@
+rule=18
+n=5
+cycles=6
+periodic_states=11
+edges=30
+sccs=1
+closed_classes=1
+closed_class_0: scc=0 size=6 codes=0123456
+special_zero: periodic=1 cycle=0 len=1 closed=1
+special_ones: periodic=0 cycle=0 len=1 closed=1

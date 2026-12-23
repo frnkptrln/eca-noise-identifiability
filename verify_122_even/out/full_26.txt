@@ -1,0 +1,44 @@
+rule=122
+n=26
+cycles=1506
+periodic_states=31307
+CHECK F(c_odd)=c_even,CB 2-cycle   ok 
+CHECK Lemma1(a)                    ok 
+CHECK Lemma1(b)                    ok 
+CHECK Lemma1(c)                    ok 
+CHECK Lemma1(d)                    ok 
+CHECK Prop4(a)                     ok states ending on CB=16382, 2^(m+1)-2=16382
+CHECK Lemma11                      ok states without 010: 2240877 (kappa test skipped, n>22)
+CHECK Theorem2 (t<=8n)             ok 
+CHECK Cor3(a)                      ok 
+CHECK Cor3(b)                      ok reaches 0: 0, first time -1, m=13
+CHECK Cor3(c)                      ok a=2 threshold=1
+CHECK Cor3(d)                      ok 
+CHECK Lemma8                       ok 
+CHECK Lemma8 periodic (m odd)      ok 
+edges=169733
+sccs=2
+closed_classes=1
+closed_class: size=1363 codes=01234567 zero_in=1 cb_in=1
+in_degree_of_zero=338
+cycles_with_path_to_zero=1506
+in_degree_of_cb=1
+out_degree_of_zero=1
+out_degree_of_cb=13
+zero_in_closed=1 cb_in_closed=1
+rotation_classes_of_cycles=96
+CHECK Prop4(b)                     ok rotations of Omega: 13, out-degree of CB: 13
+CHECK Prop4(c)                     ok in-degree of CB: 1
+CHECK Prop5                        ok 
+CHECK Thm7(b)                      ok 
+CHECK Thm7(c) via Thm A            ok unique closed class: kstar=0 cb_selected=1 zero_selected=1
+CHECK Thm6 via Thm A               ok unique closed class: kstar=0 cb_selected=1 zero_selected=1
+kstar_by_theorem_A=0
+CHECK Thm7(e)                      ok hypothesis holds
+CHECK Dichotomy (conjectured)      ok first case: every cycle has a path to {0}
+CHECK Cor10                        ok Z(n) fails
+Z(n)=0
+cycles_by_kappa: 0:65 2:486 4:810 10:143
+CHECK Cor13 (kappa constant; n+kappa not 2^j) ok 
+basin_of_zero_states=214242
+FAILS=0

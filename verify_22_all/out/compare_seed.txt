@@ -1,0 +1,9 @@
+ring sizes 3..320 in both tables: 318; decided in both: 296; disagreements (return, time, transient, period, codes): []
+undecided in mine (cap 2*10^8, and 1.5*10^9 for n = 1 mod 4): [210, 211, 212, 234, 235, 236, 242, 243, 244, 266, 267, 268, 282, 283, 284, 305, 306, 307, 308, 314, 315, 316]
+undecided in the author's (after the larger budgets): [210, 211, 212, 234, 235, 236, 242, 243, 244, 266, 267, 268, 282, 283, 284, 305, 306, 307, 308, 314, 315, 316]
+returns in my table, n <= 320: [3, 4, 5, 6, 7, 8, 14, 15, 16, 30, 31, 32, 61, 62, 63, 64, 121, 125, 126, 127, 128, 241, 253, 254, 255, 256]
+equal to the list of 9.2: True
+return times at n = 1 (mod 4): {5: 5, 61: 78, 121: 4437, 125: 142, 241: 1303564, 253: 270}
+Theorem 1 on the decided n not 1 (mod 4) of my table: no deviation (218 ring sizes)
+q = 2..80 with all three rings decided in my table: 72; identical outcome, transient and period: 72; different: []
+non-returning decided n whose seed cycle is not rich (Lemma 4 says none): []

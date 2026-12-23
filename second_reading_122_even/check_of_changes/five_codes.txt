@@ -1,0 +1,10 @@
+6 classes other than {0},CB: 1 without all of 001,011,100,110,111: 0
+10 classes other than {0},CB: 4 without all of 001,011,100,110,111: 0
+14 classes other than {0},CB: 6 without all of 001,011,100,110,111: 0
+18 classes other than {0},CB: 15 without all of 001,011,100,110,111: 0
+22 classes other than {0},CB: 30 without all of 001,011,100,110,111: 0
+26 classes other than {0},CB: 94 without all of 001,011,100,110,111: 0
+30 classes other than {0},CB: 260 without all of 001,011,100,110,111: 0
+34 classes other than {0},CB: 1081 without all of 001,011,100,110,111: 0
+38 classes other than {0},CB: 1436 without all of 001,011,100,110,111: 0
+42 classes other than {0},CB: 3589 without all of 001,011,100,110,111: 0

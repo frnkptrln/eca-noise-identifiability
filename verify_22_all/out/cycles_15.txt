@@ -1,0 +1,2 @@
+n=15 cycles=7 periodic_states=121 rich=6 poor_nonzero=0 max_transient=32 zero_basin=25928 zero_depth=32
+seed n=15 ends_on_zero=1 dist=8 cycle_len=1 mask=1

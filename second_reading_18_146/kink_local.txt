@@ -1,0 +1,4 @@
+n=15 lemma8 32767 prop9 6828 claimA(j) 83850 swap 4890 bad 0
+n=16 lemma8 65535 prop9 12386 claimA(j) 160432 swap 9616 bad 0
+n=17 lemma8 131071 prop9 22219 claimA(j) 321504 swap 18768 bad 0
+n=18 lemma8 262143 prop9 40166 claimA(j) 616932 swap 36576 bad 0

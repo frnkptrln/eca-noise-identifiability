@@ -1,0 +1,21 @@
+rule=122
+n=32
+cycles=17186
+periodic_states=417999
+edges=3549035
+sccs=8
+closed_classes=1
+closed_class_0: size=14892 codes=01234567
+special_zero: periodic=1 len=1 closed=1
+special_cb: periodic=1 len=2 closed=1
+cycles_with_path_to_zero=17186
+in_degree_of_zero=17110
+cycles_with_path_to_cb=17186
+in_degree_of_cb=17
+out_degree_of_zero=1
+out_degree_of_cb=16
+out_neighbour_of_cb: class=2 period=30 orbit=16 codes=0134567 closed=1
+rotation_classes_of_cycles=771
+start_states=2045525
+distinct_images=20499
+max_brent_length=3488

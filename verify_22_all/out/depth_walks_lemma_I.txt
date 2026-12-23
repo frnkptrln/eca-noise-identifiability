@@ -1,0 +1,22 @@
+word=01 p=2 D=0  t'= rotation of t by 0 cells: 01
+edges=8
+remaining_edges=2 remaining_nodes=2 differ_at_centre=0 differ_at_any_of_three=0
+RESULT D=0 word=01: every two-sided walk has F^D(w) = t'
+word=0011 p=4 D=0  t'= rotation of t by 2 cells: 1100
+edges=16
+remaining_edges=4 remaining_nodes=4 differ_at_centre=0 differ_at_any_of_three=0
+RESULT D=0 word=0011: every two-sided walk has F^D(w) = t'
+word=0001011 p=7 D=0  t'= rotation of t by 3 cells: 0110001
+edges=29
+remaining_edges=7 remaining_nodes=7 differ_at_centre=0 differ_at_any_of_three=0
+RESULT D=0 word=0001011: every two-sided walk has F^D(w) = t'
+word=0001101 p=7 D=0  t'= rotation of t by 4 cells: 1101000
+edges=29
+remaining_edges=7 remaining_nodes=7 differ_at_centre=0 differ_at_any_of_three=0
+RESULT D=0 word=0001101: every two-sided walk has F^D(w) = t'
+no rotation of t maps to t
+no rotation of t maps to t
+word=00001001111 p=11 D=0  t'= rotation of t by 4 cells: 11110000100
+edges=45
+remaining_edges=22 remaining_nodes=22 differ_at_centre=8 differ_at_any_of_three=11
+RESULT D=0 word=00001001111: some remaining edge differs from t'

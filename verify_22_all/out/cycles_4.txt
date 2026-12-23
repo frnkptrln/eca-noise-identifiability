@@ -1,0 +1,6 @@
+n=4 cycles=5 periodic_states=7 rich=0 poor_nonzero=4 max_transient=2 zero_basin=10 zero_depth=2
+seed n=4 ends_on_zero=1 dist=2 cycle_len=1 mask=1
+poor n=4 len=2 lacks=000,010,101,111, max_preimages=1 tree_height=0 basin=2 words=0011
+poor n=4 len=1 lacks=000,001,011,100,110,111, max_preimages=1 tree_height=0 basin=1 words=01
+poor n=4 len=2 lacks=000,010,101,111, max_preimages=1 tree_height=0 basin=2 words=0011
+poor n=4 len=1 lacks=000,001,011,100,110,111, max_preimages=1 tree_height=0 basin=1 words=01

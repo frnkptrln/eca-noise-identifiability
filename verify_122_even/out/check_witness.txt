@@ -1,0 +1,22 @@
+n=4: witness lines 3 (into {0}: 1, into CB: 2), wrong: 0
+n=6: witness lines 3 (into {0}: 2, into CB: 1), wrong: 0
+n=8: witness lines 3 (into {0}: 1, into CB: 2), wrong: 0
+n=10: witness lines 1 (into {0}: 0, into CB: 1), wrong: 0
+n=12: witness lines 6 (into {0}: 4, into CB: 2), wrong: 0
+n=14: witness lines 8 (into {0}: 7, into CB: 1), wrong: 0
+n=16: witness lines 10 (into {0}: 8, into CB: 2), wrong: 0
+n=18: witness lines 1 (into {0}: 0, into CB: 1), wrong: 0
+n=20: witness lines 3 (into {0}: 1, into CB: 2), wrong: 0
+n=22: witness lines 2 (into {0}: 1, into CB: 1), wrong: 0
+n=24: witness lines 3 (into {0}: 1, into CB: 2), wrong: 0
+n=26: witness lines 20 (into {0}: 19, into CB: 1), wrong: 0
+n=28: witness lines 179 (into {0}: 177, into CB: 2), wrong: 0
+n=30: witness lines 262 (into {0}: 261, into CB: 1), wrong: 0
+n=32: witness lines 766 (into {0}: 764, into CB: 2), wrong: 0
+n=34: witness lines 1 (into {0}: 0, into CB: 1), wrong: 0
+n=36: witness lines 3 (into {0}: 1, into CB: 2), wrong: 0
+n=38: witness lines 2 (into {0}: 1, into CB: 1), wrong: 0
+n=40: witness lines 3 (into {0}: 1, into CB: 2), wrong: 0
+n=42: witness lines 1 (into {0}: 0, into CB: 1), wrong: 0
+n=44: witness lines 3 (into {0}: 1, into CB: 2), wrong: 0
+witness lines in all: 1283; wrong lines in all: 0

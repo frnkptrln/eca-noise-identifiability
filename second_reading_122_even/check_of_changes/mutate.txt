@@ -1,0 +1,19 @@
+read | 546 | sample classes, sentence | (116, 218 and 7 classes) -> (117, 218 and 7 classes) | all pass
+read | 546 | largest period, sentence | 13454 -> 13455 | all pass
+read | 546 | 1623 in the sample paragraph | 1623 -> 1632 | all pass
+read | 41 | 1623 in row (a) of Section 0 | 1623 -> 1632 | all pass
+read | 546 | 341 classes, both places of line 546 | 341 -> 342 | all pass
+read | 35 | k*=1 list of row C1 | 30, 34, 42, and -> 30, 34, 44, and | ['test_lists_in_prose']
+read | 429 | Z(n) list of 7.3 | 50, 66. With -> 50, 58. With | ['test_lists_in_prose']
+read | 542 | ttest list | 116, 120) -> 116, 118) | ['test_lists_in_prose']
+read | 542 | 56 of 60 | (56 of -> (57 of | ['test_numbers_of_the_document']
+read | 425 | new row n=64 of 7.3 | | 64 | 0 | 2 | 2 | -> | 64 | 0 | 3 | 2 | | ['test_tables_of_the_document']
+read | 362 | row n=38 of 7.2 | 21997 -> 21979 | ['test_tables_of_the_document']
+read | 377 | states at n=42 | 36694794 -> 36694749 | ['test_prose_numbers_at_42']
+read | 431 | flips at n=50 | 5967962700 -> 5967962007 | ['test_prose_numbers_at_50']
+unread | 459 | fails at 26 and 58 (7.5) | at n = 58; these -> at n = 54; these | all pass
+unread | 476 | k* list of 7.6 | 30, 34, 42 and k* -> 30, 34, 44 and k* | all pass
+unread | 36 | row C2 list of Section 0 | At n = 10, 18, 34, 42, 50, 66 no -> At n = 10, 18, 34, 42, 50, 58 no | all pass
+unread | 636 | direct preimages (Section 9) | 10 and 36 -> 10 and 38 | all pass
+unread | 436 | run time | seven minutes -> nine minutes | all pass
+unread | 367 | list under the table of 7.2 | 34, 42 (even -> 34, 44 (even | all pass

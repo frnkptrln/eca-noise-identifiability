@@ -1,0 +1,24 @@
+code 111 depth d=1 window m=5: allowed words 21, components with an edge 1, all of them circuits: False
+   components that are not circuits (nodes, edges): [(13, 21)] 
+code 111 depth d=2 window m=7: allowed words 52, components with an edge 1, all of them circuits: False
+   components that are not circuits (nodes, edges): [(33, 50)] 
+code 111 depth d=3 window m=9: allowed words 108, components with an edge 3, all of them circuits: False
+   components that are not circuits (nodes, edges): [(57, 79)] 
+code 111 depth d=4 window m=11: allowed words 180, components with an edge 4, all of them circuits: False
+   components that are not circuits (nodes, edges): [(81, 105)] 
+code 111 depth d=5 window m=13: allowed words 256, components with an edge 7, all of them circuits: False
+   components that are not circuits (nodes, edges): [(64, 76)] 
+code 111 depth d=6 window m=15: allowed words 313, components with an edge 9, all of them circuits: False
+   components that are not circuits (nodes, edges): [(30, 35)] 
+code 111 depth d=7 window m=17: allowed words 337, components with an edge 11, all of them circuits: True
+   circuit of length 1: unit 0: periodic, cycle of length 1, no state contains the code
+   circuit of length 2: unit 01: periodic, cycle of length 1, no state contains the code
+   circuit of length 3: unit 011: not periodic (the orbit ends on the cycle of 000)
+   circuit of length 4: unit 0011: periodic, cycle of length 2, no state contains the code
+   circuit of length 6: unit 000101: not periodic (the orbit ends on the cycle of 000000)
+   circuit of length 7: unit 0001011: periodic, cycle of length 7, no state contains the code
+   circuit of length 7: unit 0001101: periodic, cycle of length 7, no state contains the code
+   circuit of length 8: unit 00000101: periodic, cycle of length 4, no state contains the code
+   circuit of length 8: unit 00011011: periodic, cycle of length 4, no state contains the code
+   circuit of length 12: unit 000001010101: not periodic (the orbit ends on the cycle of 000000000000)
+   circuit of length 12: unit 000110101011: not periodic (the orbit ends on the cycle of 000000000000)

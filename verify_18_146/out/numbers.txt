@@ -1,0 +1,6 @@
+numbers of at least three digits in the document (rule numbers and codes left out): 77
+in a stored output file: 74
+in no stored output file (number: lines of the document):
+  1100: lines [191]
+  20000: lines [198]
+  2000000: lines [327]

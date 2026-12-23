@@ -1,0 +1,2 @@
+cycles and periodic states, n = 3..24, against the author's g1neck22_N.txt, and cycles against fw_sweep.csv (n = 4..20); seed returns iff zero alone: deviations: none
+ring sizes n <= 24 with a cycle other than {0} that lacks a code: [4, 6, 7, 8, 10, 11, 12, 14, 16, 18, 20, 21, 22, 24]

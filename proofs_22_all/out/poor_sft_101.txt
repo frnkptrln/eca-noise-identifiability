@@ -1,0 +1,55 @@
+code 101 depth d=1 window m=5: allowed words 20, components with an edge 1, all of them circuits: False
+   components that are not circuits (nodes, edges): [(12, 20)] 
+code 101 depth d=2 window m=7: allowed words 53, components with an edge 1, all of them circuits: False
+   components that are not circuits (nodes, edges): [(31, 49)] 
+code 101 depth d=3 window m=9: allowed words 131, components with an edge 1, all of them circuits: False
+   components that are not circuits (nodes, edges): [(74, 113)] 
+code 101 depth d=4 window m=11: allowed words 302, components with an edge 1, all of them circuits: False
+   components that are not circuits (nodes, edges): [(159, 236)] 
+code 101 depth d=5 window m=13: allowed words 645, components with an edge 1, all of them circuits: False
+   components that are not circuits (nodes, edges): [(308, 439)] 
+code 101 depth d=6 window m=15: allowed words 1273, components with an edge 2, all of them circuits: False
+   components that are not circuits (nodes, edges): [(532, 732)] 
+code 101 depth d=7 window m=17: allowed words 2306, components with an edge 3, all of them circuits: False
+   components that are not circuits (nodes, edges): [(807, 1077)] 
+code 101 depth d=8 window m=19: allowed words 3823, components with an edge 4, all of them circuits: False
+   components that are not circuits (nodes, edges): [(1055, 1350)] 
+code 101 depth d=9 window m=21: allowed words 5799, components with an edge 7, all of them circuits: False
+   components that are not circuits (nodes, edges): [(1131, 1392)] 
+code 101 depth d=10 window m=23: allowed words 8010, components with an edge 11, all of them circuits: False
+   components that are not circuits (nodes, edges): [(946, 1116)] 
+code 101 depth d=11 window m=25: allowed words 10089, components with an edge 14, all of them circuits: False
+   components that are not circuits (nodes, edges): [(707, 810)] 
+code 101 depth d=12 window m=27: allowed words 11711, components with an edge 20, all of them circuits: False
+   components that are not circuits (nodes, edges): [(84, 88), (307, 346)] 
+code 101 depth d=13 window m=29: allowed words 12476, components with an edge 26, all of them circuits: False
+   components that are not circuits (nodes, edges): [(84, 88)] 
+code 101 depth d=14 window m=31: allowed words 12285, components with an edge 28, all of them circuits: True
+   circuit of length 1: unit 0: periodic, cycle of length 1, no state contains the code
+   circuit of length 1: unit 1: not periodic (the orbit ends on the cycle of 000)
+   circuit of length 3: unit 001: not periodic (the orbit ends on the cycle of 000)
+   circuit of length 4: unit 0011: periodic, cycle of length 2, no state contains the code
+   circuit of length 6: unit 000011: not periodic (the orbit ends on the cycle of 000000)
+   circuit of length 6: unit 001111: not periodic (the orbit ends on the cycle of 000000)
+   circuit of length 8: unit 00000011: periodic, cycle of length 6, no state contains the code
+   circuit of length 8: unit 00001001: periodic, cycle of length 6, no state contains the code
+   circuit of length 8: unit 00001111: not periodic (the orbit ends on the cycle of 10010000)
+   circuit of length 8: unit 00111111: periodic, cycle of length 6, no state contains the code
+   circuit of length 10: unit 0000000011: not periodic (the orbit ends on the cycle of 1000000100)
+   circuit of length 10: unit 0000001001: periodic, cycle of length 4, no state contains the code
+   circuit of length 10: unit 0000110011: not periodic (the orbit ends on the cycle of 0000010010)
+   circuit of length 10: unit 0000111111: periodic, cycle of length 4, no state contains the code
+   circuit of length 10: unit 0010010011: not periodic (the orbit ends on the cycle of 1000000100)
+   circuit of length 10: unit 0011001111: not periodic (the orbit ends on the cycle of 0100100000)
+   circuit of length 10: unit 0011111111: not periodic (the orbit ends on the cycle of 0010000001)
+   circuit of length 11: unit 00000010011: not periodic (the orbit ends on the cycle of 10000111100)
+   circuit of length 11: unit 00000011001: not periodic (the orbit ends on the cycle of 10000100111)
+   circuit of length 11: unit 00001001111: periodic, cycle of length 11, no state contains the code
+   circuit of length 11: unit 00001111001: periodic, cycle of length 11, no state contains the code
+   circuit of length 12: unit 000000110011: not periodic (the orbit ends on the cycle of 000000000000)
+   circuit of length 12: unit 000010011001: not periodic (the orbit ends on the cycle of 000000000000)
+   circuit of length 12: unit 001100111111: not periodic (the orbit ends on the cycle of 000000000000)
+   circuit of length 16: unit 0000001001111001: not periodic (the orbit ends on the cycle of 0100100001001000)
+   circuit of length 32: unit 00000000110010000111111000010011: not periodic (the orbit ends on the cycle of 00100100001001000010010000100100)
+   circuit of length 32: unit 00000010010000001100111111110011: not periodic (the orbit ends on the cycle of 01000010010000100100001001000010)
+   circuit of length 32: unit 00001111110011001001001100111111: not periodic (the orbit ends on the cycle of 10010000100100001001000010010000)

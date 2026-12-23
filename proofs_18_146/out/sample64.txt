@@ -1,0 +1,92 @@
+n=63 rule=18 mode=0 count=50000 seed=20261223
+  samples_ending_on_zero=37494
+  samples_over_the_step_limit=0
+  samples_on_a_class_seen_before=485
+  classes_searched=12021
+  of_length_2=0
+  of_other_length_up_to_n=11699
+  longer=322
+  longest=13230
+  depth_1=12021
+  no_path_found=0
+n=63 rule=18 mode=1 count=50000 seed=20261223
+  samples_ending_on_zero=0
+  samples_over_the_step_limit=0
+  samples_on_a_class_seen_before=4614
+  classes_searched=45386
+  of_length_2=45386
+  of_other_length_up_to_n=0
+  longer=0
+  longest=2
+  depth_1=45366
+  depth_2=20
+  no_path_found=0
+n=63 rule=146 mode=0 count=50000 seed=20261223
+  samples_ending_on_zero=35113
+  samples_over_the_step_limit=0
+  samples_on_a_class_seen_before=33
+  classes_searched=14854
+  of_length_2=0
+  of_other_length_up_to_n=14429
+  longer=425
+  longest=13230
+  depth_1=14854
+  no_path_found=0
+n=63 rule=146 mode=1 count=50000 seed=20261223
+  samples_ending_on_zero=0
+  samples_over_the_step_limit=0
+  samples_on_a_class_seen_before=4614
+  classes_searched=45386
+  of_length_2=45386
+  of_other_length_up_to_n=0
+  longer=0
+  longest=2
+  depth_1=45366
+  depth_2=20
+  no_path_found=0
+n=64 rule=18 mode=0 count=50000 seed=20261223
+  samples_ending_on_zero=15732
+  samples_over_the_step_limit=0
+  samples_on_a_class_seen_before=4584
+  classes_searched=29684
+  of_length_2=0
+  of_other_length_up_to_n=29115
+  longer=569
+  longest=13888
+  depth_1=29684
+  no_path_found=0
+n=64 rule=18 mode=1 count=50000 seed=20261223
+  samples_ending_on_zero=0
+  samples_over_the_step_limit=0
+  samples_on_a_class_seen_before=3465
+  classes_searched=46535
+  of_length_2=46535
+  of_other_length_up_to_n=0
+  longer=0
+  longest=2
+  depth_1=46528
+  depth_2=7
+  no_path_found=0
+n=64 rule=146 mode=0 count=50000 seed=20261223
+  samples_ending_on_zero=14405
+  samples_over_the_step_limit=0
+  samples_on_a_class_seen_before=280
+  classes_searched=35315
+  of_length_2=0
+  of_other_length_up_to_n=34614
+  longer=701
+  longest=13888
+  depth_1=35315
+  no_path_found=0
+n=64 rule=146 mode=1 count=50000 seed=20261223
+  samples_ending_on_zero=0
+  samples_over_the_step_limit=0
+  samples_on_a_class_seen_before=3465
+  classes_searched=46535
+  of_length_2=46535
+  of_other_length_up_to_n=0
+  longer=0
+  longest=2
+  depth_1=46528
+  depth_2=7
+  no_path_found=0

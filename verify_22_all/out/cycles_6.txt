@@ -1,0 +1,4 @@
+n=6 cycles=3 periodic_states=3 rich=0 poor_nonzero=2 max_transient=5 zero_basin=62 zero_depth=5
+seed n=6 ends_on_zero=1 dist=4 cycle_len=1 mask=1
+poor n=6 len=1 lacks=000,001,011,100,110,111, max_preimages=1 tree_height=0 basin=1 words=01
+poor n=6 len=1 lacks=000,001,011,100,110,111, max_preimages=1 tree_height=0 basin=1 words=01

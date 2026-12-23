@@ -1,0 +1,7 @@
+A  Lemma II consequence, n = 44..132 (multiples of 11), all 11 cells j: ok number of differing cells: min 5, max 10; relative positions within [-7, 8]; F^10(s+e_j) is a state of type U11/U11' in 0 cases
+B  Theorem 1 (a),(b),(c), Lemma 2 (F1)-(F4), q = 1..70, t = 0..1500: ok first zero time by q: {1: 2, 2: 4, 4: 8, 8: 16, 16: 32, 32: 64, 64: 128} (expected: 2q exactly where 4q is a power of two)
+C  Proposition 7 (H) (for t+2 <= 125), (a), (b) with s <= 300, even n = 6..240: ok 118 ring sizes
+F  table of types (cycle length, codes lacking, words of the cycle), rings of 1, 2, 3 word lengths: ok 
+D  Theorem 6: a flip of a state of each type that contains each lacking code (rings of >= 7 cells): ok 34 triples (type, n, code)
+E  Lemma I by brute force, n = 4..20: ok 66 states, each with exactly one preimage
+ALL OK

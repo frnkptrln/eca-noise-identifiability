@@ -1,0 +1,15 @@
+DOC 12285->12286 (allowed words; a constant of the tests) [1 line(s)] => 16 passed in 5.29s|
+DOC return size 121->123 in 9.2 (a constant of the tests) [1 line(s)] => 16 passed in 7.50s|
+DOC largest distance at n=33 2->3 (said to be read) [1 line(s)] => 16 passed in 7.33s|
+DOC 47357267->8 (said unread) [1 line(s)] => 16 passed in 7.10s|
+DOC 54->55 of 78 (said unread) [1 line(s)] => 16 passed in 5.70s|
+OUT seed time n=62 [1 line(s)] => FAILED proofs_22_all/test_22_all.py::test_theorem_1_against_stored_seed_table|1 failed, 15 passed in 5.09s|
+OUT seed time n=61 (n=1 mod 4) [1 line(s)] => 16 passed in 5.09s|
+OUT largest distance n=33 2->1 [1 line(s)] => 16 passed in 4.61s|
+OUT largest distance n=33 2->3 [1 line(s)] => FAILED proofs_22_all/test_22_all.py::test_stored_graphs - AssertionError: ass...|1 failed, 15 passed in 3.39s|
+OUT cycles in K n=33 (said unread) [1 line(s)] => 16 passed in 3.85s|
+OUT depth and states of U11 at 22 [1 line(s)] => 16 passed in 3.51s|
+OUT depth of U10 at 20 [1 line(s)] => 16 passed in 3.40s|
+OUT 2403 (said unread) [1 line(s)] => 16 passed in 4.56s|
+OUT check_units (said unread) [2 line(s)] => 16 passed in 3.26s|
+OUT sft_brute xor [3 line(s)] => FAILED proofs_22_all/test_22_all.py::test_search_of_theorem_5 - assert (2, 19...|1 failed, 15 passed in 2.55s|

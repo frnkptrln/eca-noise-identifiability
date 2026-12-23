@@ -1,0 +1,25 @@
+rule=122
+n=16
+cycles=80
+periodic_states=559
+edges=1189
+census_rotation_classes=4116 (necklaces of length n: 4116)
+census_states=65536 (2^n = 65536)
+census_complete=1
+roots_with_wrong_periodic_preimage_count=0
+backward_edges=1189
+forward_and_backward_edge_sets_equal=1
+all_periodic_states_without_010_except_CB=1
+sccs=4
+closed_classes=1
+closed_class: size=38 codes=01234567 zero_in=1 cb_in=1
+in_degree_of_zero=76
+cycles_with_path_to_zero=80
+in_degree_of_cb=9
+out_degree_of_zero=1
+out_degree_of_cb=8
+zero_in_closed=1 cb_in_closed=1
+rotation_classes_of_cycles=11
+start_states=514
+max_brent_steps=29
+max_steps_of_a_single_flip_to_a_stored_state=23

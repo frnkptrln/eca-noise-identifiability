@@ -1,0 +1,48 @@
+n=3 lemma8 7 prop9 3 claimA(j) 12 swap 0 bad 0
+  R18 cycles 1 with path to 0: 1, reached from 0: 1 (on one parity 0, reached 0) codes 0 bad 0
+  R146 cycles 2 with path to 0: 2, reached from 0: 1 (on one parity 0, reached 0) codes 0 bad 0
+n=4 lemma8 15 prop9 10 claimA(j) 12 swap 4 bad 0
+  R18 cycles 3 with path to 0: 3, reached from 0: 1 (on one parity 1, reached 1) codes 0 bad 0
+  R146 cycles 4 with path to 0: 4, reached from 0: 1 (on one parity 1, reached 1) codes 0 bad 0
+n=5 lemma8 31 prop9 15 claimA(j) 60 swap 0 bad 0
+  R18 cycles 6 with path to 0: 6, reached from 0: 6 (on one parity 0, reached 0) codes 0123456 bad 0
+  R146 cycles 7 with path to 0: 7, reached from 0: 6 (on one parity 0, reached 0) codes 0123456 bad 0
+n=6 lemma8 63 prop9 35 claimA(j) 96 swap 12 bad 0
+  R18 cycles 4 with path to 0: 4, reached from 0: 4 (on one parity 4, reached 4) codes 01245 bad 0
+  R146 cycles 5 with path to 0: 5, reached from 0: 4 (on one parity 4, reached 4) codes 01245 bad 0
+n=7 lemma8 127 prop9 56 claimA(j) 294 swap 14 bad 0
+  R18 cycles 1 with path to 0: 1, reached from 0: 1 (on one parity 0, reached 0) codes 0 bad 0
+  R146 cycles 2 with path to 0: 2, reached from 0: 1 (on one parity 0, reached 0) codes 0 bad 0
+n=8 lemma8 255 prop9 114 claimA(j) 504 swap 40 bad 0
+  R18 cycles 7 with path to 0: 7, reached from 0: 1 (on one parity 1, reached 1) codes 0 bad 0
+  R146 cycles 8 with path to 0: 8, reached from 0: 1 (on one parity 1, reached 1) codes 0 bad 0
+n=9 lemma8 511 prop9 192 claimA(j) 1296 swap 72 bad 0
+  R18 cycles 19 with path to 0: 19, reached from 0: 10 (on one parity 0, reached 0) codes 0123456 bad 0
+  R146 cycles 20 with path to 0: 20, reached from 0: 10 (on one parity 0, reached 0) codes 0123456 bad 0
+n=10 lemma8 1023 prop9 367 claimA(j) 2340 swap 160 bad 0
+  R18 cycles 26 with path to 0: 26, reached from 0: 26 (on one parity 6, reached 6) codes 0123456 bad 0
+  R146 cycles 27 with path to 0: 27, reached from 0: 16 (on one parity 6, reached 6) codes 0123456 bad 0
+n=11 lemma8 2047 prop9 638 claimA(j) 5368 swap 308 bad 0
+  R18 cycles 25 with path to 0: 25, reached from 0: 25 (on one parity 0, reached 0) codes 0123456 bad 0
+  R146 cycles 26 with path to 0: 26, reached from 0: 25 (on one parity 0, reached 0) codes 0123456 bad 0
+n=12 lemma8 4095 prop9 1183 claimA(j) 10020 swap 636 bad 0
+  R18 cycles 20 with path to 0: 20, reached from 0: 18 (on one parity 10, reached 10) codes 0123456 bad 0
+  R146 cycles 21 with path to 0: 21, reached from 0: 18 (on one parity 10, reached 10) codes 0123456 bad 0
+n=13 lemma8 8191 prop9 2093 claimA(j) 21476 swap 1248 bad 0
+  R18 cycles 29 with path to 0: 29, reached from 0: 16 (on one parity 0, reached 0) codes 0123456 bad 0
+  R146 cycles 30 with path to 0: 30, reached from 0: 16 (on one parity 0, reached 0) codes 0123456 bad 0
+n=14 lemma8 16383 prop9 3824 claimA(j) 40768 swap 2492 bad 0
+  R18 cycles 45 with path to 0: 45, reached from 0: 10 (on one parity 10, reached 10) codes 01245 bad 0
+  R146 cycles 46 with path to 0: 46, reached from 0: 10 (on one parity 10, reached 10) codes 01245 bad 0
+n=15 lemma8 0 prop9 0 claimA(j) 0 swap 0 bad 0
+  R18 cycles 51 with path to 0: 51, reached from 0: 1 (on one parity 0, reached 0) codes 0 bad 0
+  R146 cycles 52 with path to 0: 52, reached from 0: 1 (on one parity 0, reached 0) codes 0 bad 0
+n=16 lemma8 0 prop9 0 claimA(j) 0 swap 0 bad 0
+  R18 cycles 79 with path to 0: 79, reached from 0: 1 (on one parity 1, reached 1) codes 0 bad 0
+  R146 cycles 80 with path to 0: 80, reached from 0: 1 (on one parity 1, reached 1) codes 0 bad 0
+n=17 lemma8 0 prop9 0 claimA(j) 0 swap 0 bad 0
+  R18 cycles 120 with path to 0: 120, reached from 0: 103 (on one parity 0, reached 0) codes 0123456 bad 0
+  R146 cycles 121 with path to 0: 121, reached from 0: 103 (on one parity 0, reached 0) codes 0123456 bad 0
+n=18 lemma8 0 prop9 0 claimA(j) 0 swap 0 bad 0
+  R18 cycles 166 with path to 0: 166, reached from 0: 103 (on one parity 40, reached 40) codes 0123456 bad 0
+  R146 cycles 167 with path to 0: 167, reached from 0: 103 (on one parity 40, reached 40) codes 0123456 bad 0

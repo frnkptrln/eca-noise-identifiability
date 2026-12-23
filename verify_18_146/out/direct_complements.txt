@@ -1,0 +1,144 @@
+rule 183 n 4
+cycles 3 periodic_states 5 gamma_min 2 m_minus_1 2 selected 1 g1_edges 2
+k 2-1-1-1-1-1-1-0 kstar 2
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 0
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 1 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 128 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 2 contains111_on_selected 1 exists_E_of_Lemma_2c 0
+
+rule 182 n 4
+cycles 4 periodic_states 6 gamma_min 3 m_minus_1 3 selected 1 g1_edges 3
+k 2-1-1-1-1-1-1-0 kstar 2
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 1
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 1 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 128 selected_all_on_one_parity 0 cycles_on_one_parity 1 all_of_them_selected 0
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 1 contains111_on_selected 1 exists_E_of_Lemma_2c 0
+
+rule 183 n 5
+cycles 6 periodic_states 11 gamma_min 5 m_minus_1 5 selected 6 g1_edges 30
+k 1-0-0-0-0-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 0
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 6 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 254 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 60129542157 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+
+rule 182 n 5
+cycles 7 periodic_states 12 gamma_min 6 m_minus_1 6 selected 6 g1_edges 35
+k 1-0-0-0-0-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 5
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 6 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 254 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 2 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+
+rule 183 n 6
+cycles 4 periodic_states 7 gamma_min 3 m_minus_1 3 selected 4 g1_edges 12
+k 1-1-0-0-1-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 0
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 4 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 236 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 8589934593 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+
+rule 182 n 6
+cycles 5 periodic_states 8 gamma_min 4 m_minus_1 4 selected 4 g1_edges 13
+k 1-1-0-0-1-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 1
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 4 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 236 selected_all_on_one_parity 0 cycles_on_one_parity 1 all_of_them_selected 0
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 1 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+
+rule 183 n 7
+cycles 1 periodic_states 1 gamma_min 0 m_minus_1 0 selected 1 g1_edges 0
+k 2-1-1-1-1-1-1-0 kstar 2
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 0
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 1 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 128 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1000 V_zero_to_one 33 contains111_on_selected 1 exists_E_of_Lemma_2c 0
+
+rule 182 n 7
+cycles 2 periodic_states 2 gamma_min 1 m_minus_1 1 selected 1 g1_edges 1
+k 2-1-1-1-1-1-1-0 kstar 2
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 1
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 1 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 128 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 1 contains111_on_selected 1 exists_E_of_Lemma_2c 0
+
+rule 183 n 8
+cycles 7 periodic_states 29 gamma_min 6 m_minus_1 6 selected 1 g1_edges 20
+k 2-1-1-1-1-1-1-0 kstar 2
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 0
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 1 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 128 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 49 contains111_on_selected 1 exists_E_of_Lemma_2c 0
+
+rule 182 n 8
+cycles 8 periodic_states 30 gamma_min 7 m_minus_1 7 selected 1 g1_edges 25
+k 2-1-1-1-1-1-1-0 kstar 2
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 1
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 1 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 128 selected_all_on_one_parity 0 cycles_on_one_parity 1 all_of_them_selected 0
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 1 contains111_on_selected 1 exists_E_of_Lemma_2c 0
+
+rule 183 n 9
+cycles 19 periodic_states 73 gamma_min 18 m_minus_1 18 selected 10 g1_edges 171
+k 1-0-0-0-0-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 3
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 10 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 254 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 459561500858 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+
+rule 182 n 9
+cycles 20 periodic_states 74 gamma_min 19 m_minus_1 19 selected 10 g1_edges 162
+k 1-0-0-0-0-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 9
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 10 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 254 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 2 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+
+rule 183 n 10
+cycles 26 periodic_states 81 gamma_min 25 m_minus_1 25 selected 26 g1_edges 280
+k 1-0-0-0-0-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 3
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 26 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 254 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 2014339662271 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+
+rule 182 n 10
+cycles 27 periodic_states 82 gamma_min 26 m_minus_1 26 selected 16 g1_edges 255
+k 1-0-0-0-0-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 5
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 16 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 254 selected_all_on_one_parity 0 cycles_on_one_parity 1 all_of_them_selected 0
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 2 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+
+rule 183 n 11
+cycles 25 periodic_states 89 gamma_min 24 m_minus_1 24 selected 25 g1_edges 330
+k 1-0-0-0-0-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 4
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 25 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 254 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 6244882449085 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+
+rule 182 n 11
+cycles 26 periodic_states 90 gamma_min 25 m_minus_1 25 selected 25 g1_edges 319
+k 1-0-0-0-0-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 11
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 25 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 254 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 2 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+
+rule 183 n 12
+cycles 20 periodic_states 191 gamma_min 19 m_minus_1 19 selected 18 g1_edges 220
+k 1-0-0-0-0-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 2
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 18 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 254 selected_all_on_one_parity 0 cycles_on_one_parity 0 all_of_them_selected 1
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 2976412338047 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+
+rule 182 n 12
+cycles 21 periodic_states 192 gamma_min 20 m_minus_1 20 selected 18 g1_edges 239
+k 1-0-0-0-0-0-0-0 kstar 1
+zero_selected 0 zero_selected_alone 0 out_edges_of_zero 1
+every_cycle_reaches_zero_in_G1 0 closed_classes 1 cycles_in_closed_classes 18 selected_equals_closed 1 lemma23_mismatches 0
+codes_on_selected_cycles 254 selected_all_on_one_parity 0 cycles_on_one_parity 1 all_of_them_selected 0
+state_one_periodic 1 gamma_one_minus_gamma_min 0 min_V_to_one 1 V_zero_to_one 1 contains111_on_selected 1 exists_E_of_Lemma_2c 1
+

@@ -1,0 +1,23 @@
+n=66 exit=0 seconds=33
+n=42 allflips exit=0 seconds=38
+n=28 stopfirst exit=0 seconds=0
+n=30 stopfirst exit=0 seconds=0
+n=32 stopfirst exit=0 seconds=0
+n=36 stopfirst exit=0 seconds=0
+n=38 stopfirst exit=0 seconds=0
+n=40 stopfirst exit=0 seconds=0
+n=44 stopfirst exit=0 seconds=0
+n=46 stopfirst exit=0 seconds=0
+n=48 stopfirst exit=0 seconds=0
+n=52 stopfirst exit=0 seconds=0
+n=54 stopfirst exit=0 seconds=12
+n=56 stopfirst exit=0 seconds=0
+n=58 stopfirst exit=0 seconds=0
+n=60 stopfirst exit=0 seconds=0
+n=62 stopfirst exit=0 seconds=8
+done
+n=50 allflips exit=143 seconds=282 ended 03:45:51 (g1own 44 was stopped meanwhile)
+n=64 stopfirst exit=0 ended 03:45:51
+n=50 all flips (variant basin_nf): see out/basin_nf_50.txt; the run of basin64 50 0 1 was stopped by hand at 03:45:51 after 282 s and its empty output removed
+n=74 stopfirst exit=124 seconds=1750 ended 04:55:25
+n=74: the run reached its time limit without a hit (a hit would have ended it) and without reaching the end of the basin; its empty output was removed; nothing is decided at n = 74

@@ -1,0 +1,6 @@
+n=22 cycles=108 periodic_states=652 rich=103 poor_nonzero=4 max_transient=97 zero_basin=14775 zero_depth=16
+seed n=22 ends_on_zero=0 dist=4 cycle_len=8 mask=255
+poor n=22 len=11 lacks=101, max_preimages=2 tree_height=9 basin=660 words=00001111001
+poor n=22 len=11 lacks=101, max_preimages=2 tree_height=9 basin=660 words=00001001111
+poor n=22 len=1 lacks=000,001,011,100,110,111, max_preimages=1 tree_height=0 basin=1 words=01
+poor n=22 len=1 lacks=000,001,011,100,110,111, max_preimages=1 tree_height=0 basin=1 words=01

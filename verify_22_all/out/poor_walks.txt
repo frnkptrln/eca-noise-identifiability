@@ -1,0 +1,73 @@
+code 000: L= 3 words on closed walks=      7 edges=     13 components=   1 all simple cycles=False
+code 000: L= 5 words on closed walks=     11 edges=     15 components=   1 all simple cycles=False
+code 000: L= 7 words on closed walks=      6 edges=      6 components=   2 all simple cycles=True
+code 000: stopped at L=7, all components simple cycles: True
+   word             01 (length  2): repetition periodic=True, cycle length=1, codes lacking=000,001,011,100,110,111 -> cycle lacks 000
+   word           0011 (length  4): repetition periodic=True, cycle length=2, codes lacking=000,010,101,111 -> cycle lacks 000
+
+code 111: L= 3 words on closed walks=      7 edges=     13 components=   1 all simple cycles=False
+code 111: L= 5 words on closed walks=     21 edges=     35 components=   1 all simple cycles=False
+code 111: L= 7 words on closed walks=     50 edges=     77 components=   1 all simple cycles=False
+code 111: L= 9 words on closed walks=     84 edges=    120 components=   3 all simple cycles=False
+code 111: L=11 words on closed walks=    113 edges=    145 components=   4 all simple cycles=False
+code 111: L=13 words on closed walks=    104 edges=    118 components=   7 all simple cycles=False
+code 111: L=15 words on closed walks=     83 edges=     88 components=   9 all simple cycles=False
+code 111: L=17 words on closed walks=     70 edges=     70 components=  11 all simple cycles=True
+code 111: stopped at L=17, all components simple cycles: True
+   word              0 (length  1): repetition periodic=True, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> zero state
+   word             01 (length  2): repetition periodic=True, cycle length=1, codes lacking=000,001,011,100,110,111 -> cycle lacks 111
+   word            011 (length  3): repetition periodic=False, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> NOT a cycle that lacks 111
+   word           0011 (length  4): repetition periodic=True, cycle length=2, codes lacking=000,010,101,111 -> cycle lacks 111
+   word         000101 (length  6): repetition periodic=False, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> NOT a cycle that lacks 111
+   word        0001011 (length  7): repetition periodic=True, cycle length=7, codes lacking=111 -> cycle lacks 111
+   word        0001101 (length  7): repetition periodic=True, cycle length=7, codes lacking=111 -> cycle lacks 111
+   word       00000101 (length  8): repetition periodic=True, cycle length=4, codes lacking=111 -> cycle lacks 111
+   word       00011011 (length  8): repetition periodic=True, cycle length=4, codes lacking=111 -> cycle lacks 111
+   word   000001010101 (length 12): repetition periodic=False, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> NOT a cycle that lacks 111
+   word   000110101011 (length 12): repetition periodic=False, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> NOT a cycle that lacks 111
+
+code 101: L= 3 words on closed walks=      7 edges=     12 components=   1 all simple cycles=False
+code 101: L= 5 words on closed walks=     20 edges=     33 components=   1 all simple cycles=False
+code 101: L= 7 words on closed walks=     49 edges=     78 components=   1 all simple cycles=False
+code 101: L= 9 words on closed walks=    113 edges=    175 components=   1 all simple cycles=False
+code 101: L=11 words on closed walks=    236 edges=    353 components=   1 all simple cycles=False
+code 101: L=13 words on closed walks=    439 edges=    638 components=   1 all simple cycles=False
+code 101: L=15 words on closed walks=    733 edges=   1020 components=   2 all simple cycles=False
+code 101: L=17 words on closed walks=   1079 edges=   1454 components=   3 all simple cycles=False
+code 101: L=19 words on closed walks=   1355 edges=   1753 components=   4 all simple cycles=False
+code 101: L=21 words on closed walks=   1425 edges=   1772 components=   7 all simple cycles=False
+code 101: L=23 words on closed walks=   1185 edges=   1394 components=  11 all simple cycles=False
+code 101: L=25 words on closed walks=    915 edges=   1047 components=  14 all simple cycles=False
+code 101: L=27 words on closed walks=    611 edges=    665 components=  20 all simple cycles=False
+code 101: L=29 words on closed walks=    351 edges=    356 components=  26 all simple cycles=False
+code 101: L=31 words on closed walks=    315 edges=    315 components=  28 all simple cycles=True
+code 101: stopped at L=31, all components simple cycles: True
+   word              0 (length  1): repetition periodic=True, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> zero state
+   word              1 (length  1): repetition periodic=False, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> NOT a cycle that lacks 101
+   word            001 (length  3): repetition periodic=False, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> NOT a cycle that lacks 101
+   word           0011 (length  4): repetition periodic=True, cycle length=2, codes lacking=000,010,101,111 -> cycle lacks 101
+   word         000011 (length  6): repetition periodic=False, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> NOT a cycle that lacks 101
+   word         001111 (length  6): repetition periodic=False, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> NOT a cycle that lacks 101
+   word       00000011 (length  8): repetition periodic=True, cycle length=6, codes lacking=101 -> cycle lacks 101
+   word       00001001 (length  8): repetition periodic=True, cycle length=6, codes lacking=101 -> cycle lacks 101
+   word       00001111 (length  8): repetition periodic=False, cycle length=6, codes lacking=101 -> NOT a cycle that lacks 101
+   word       00111111 (length  8): repetition periodic=True, cycle length=6, codes lacking=101 -> cycle lacks 101
+   word     0000000011 (length 10): repetition periodic=False, cycle length=4, codes lacking=101 -> NOT a cycle that lacks 101
+   word     0000001001 (length 10): repetition periodic=True, cycle length=4, codes lacking=101 -> cycle lacks 101
+   word     0000110011 (length 10): repetition periodic=False, cycle length=4, codes lacking=101 -> NOT a cycle that lacks 101
+   word     0000111111 (length 10): repetition periodic=True, cycle length=4, codes lacking=101 -> cycle lacks 101
+   word     0010010011 (length 10): repetition periodic=False, cycle length=4, codes lacking=101 -> NOT a cycle that lacks 101
+   word     0011001111 (length 10): repetition periodic=False, cycle length=4, codes lacking=101 -> NOT a cycle that lacks 101
+   word     0011111111 (length 10): repetition periodic=False, cycle length=4, codes lacking=101 -> NOT a cycle that lacks 101
+   word    00000010011 (length 11): repetition periodic=False, cycle length=11, codes lacking=101 -> NOT a cycle that lacks 101
+   word    00000011001 (length 11): repetition periodic=False, cycle length=11, codes lacking=101 -> NOT a cycle that lacks 101
+   word    00001001111 (length 11): repetition periodic=True, cycle length=11, codes lacking=101 -> cycle lacks 101
+   word    00001111001 (length 11): repetition periodic=True, cycle length=11, codes lacking=101 -> cycle lacks 101
+   word   000000110011 (length 12): repetition periodic=False, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> NOT a cycle that lacks 101
+   word   000010011001 (length 12): repetition periodic=False, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> NOT a cycle that lacks 101
+   word   001100111111 (length 12): repetition periodic=False, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> NOT a cycle that lacks 101
+   word 0000001001111001 (length 16): repetition periodic=False, cycle length=6, codes lacking=101 -> NOT a cycle that lacks 101
+   word 00000000110010000111111000010011 (length 32): repetition periodic=False, cycle length=6, codes lacking=101 -> NOT a cycle that lacks 101
+   word 00000010010000001100111111110011 (length 32): repetition periodic=False, cycle length=6, codes lacking=101 -> NOT a cycle that lacks 101
+   word 00001111110011001001001100111111 (length 32): repetition periodic=False, cycle length=6, codes lacking=101 -> NOT a cycle that lacks 101
+

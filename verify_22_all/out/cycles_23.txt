@@ -1,0 +1,2 @@
+n=23 cycles=95 periodic_states=898 rich=94 poor_nonzero=0 max_transient=188 zero_basin=20081 zero_depth=14
+seed n=23 ends_on_zero=0 dist=4 cycle_len=8 mask=255

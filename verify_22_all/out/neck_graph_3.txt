@@ -1,0 +1,1 @@
+n=3 necklaces=4 classes=1 cycles=1 periodic_states=1 class_edges=0 R=1 max_distance_to_zero=0 K_classes=1 K_cycles=1 codes_on_K_mask=1 flips=3

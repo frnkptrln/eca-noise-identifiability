@@ -1,0 +1,4 @@
+n=31 count=2000 seed=1 nothing_to_do=1730 cycles_with_kinks_tried=270 reached_fewer_kinks=270 most_flips_used=4
+n=32 count=1500 seed=2 nothing_to_do=644 cycles_with_kinks_tried=856 reached_fewer_kinks=856 most_flips_used=13
+n=63 count=1000 seed=3 nothing_to_do=678 cycles_with_kinks_tried=322 reached_fewer_kinks=322 most_flips_used=9
+n=64 count=300 seed=4 nothing_to_do=96 cycles_with_kinks_tried=204 reached_fewer_kinks=204 most_flips_used=21
