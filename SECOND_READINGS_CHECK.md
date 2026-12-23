@@ -11,8 +11,8 @@
 > * C6: `date-released` in `CITATION.cff` is 2026-12-23 now. The release is not made yet; the date has to be looked at again when it is.
 > * C8: the run is finished and entered at the four places (03:20 to 05:21 CET; all 2621 stretches in one start of `proofs_45/scripts/verify64r.c`, no stretch differs, the link is verified again). The placeholder that the report names is gone;
 >   Section 4 of the report says what each place needed.
-> * C11: `paper/build.sh` now runs LaTeX once more as long as LaTeX asks for another run (at most three more passes; the build fails if it still asks). The final build has 50 pages, no overfull line, no undefined reference and no
->   request for another run; the PDF in `paper/` is from it.
+> * C11: `paper/build.sh` now runs LaTeX once more as long as LaTeX asks for another run (at most three more passes; the build fails if it still asks). The build after these changes (commit 57aeb00) had 50 pages, no overfull line, no undefined reference and no
+>   request for another run. The PDF in `paper/` is from the last build of that day, after the second readings of two parts of the paper itself (51 pages; `paper/TRACE.md`, Part O).
 > * Section 5 says that no test reads the changed sentences of the paper. One new test in `paper/test_paper.py` now reads the four changed sentences of the text, not the two new paragraphs of the statement on the use of AI.
 > * What was changed after this reading (the points above, the texts on the run at n = 64, the two new tests, the change of `paper/build.sh`, the words "statement by statement" for three of the second readings, this head) was read by no separate session. The program of the run at n = 64 was read by a further
 >   session (`second_reading_45/verify64r_check/REPORT.md`).

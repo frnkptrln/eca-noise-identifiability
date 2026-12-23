@@ -1112,7 +1112,7 @@ cells $2k+p$ and $2k+p+1$ both equal $v_k$ ($k$ mod $h$); $P_h$ is the set of pe
 $v\mapsto v+\tau v$ on $\{0,1\}^h$, where $(\tau v)_k=v_{k+1}$.
 
 \paragraph{Idea.}
-An occurrence of $\code{101}$ never changes, so the frozen set can only grow along an orbit and is constant on a
+Let $n\ge5$. An occurrence of $\code{101}$ never changes, so the frozen set can only grow along an orbit and is constant on a
 cycle; the fully frozen states are the block words, which are fixed points
 (Lemmas~\ref{94:lem:freeze}, \ref{94:lem:block}). In a state that is not fully frozen, the flip of a suitable cell
 creates a new occurrence (Lemma~\ref{94:lem:growth}), so every cycle has a path in $\Gone$ to a block word.
@@ -1411,10 +1411,11 @@ quantity;
 \item one-flip moves, from a periodic state to a periodic state or to a state whose orbit ends on a cycle with
 another value of the quantity, that change the quantity by a fixed amount.
 \end{enumerate}
-By Lemma~\ref{lem:edge} the moves of (3) are edges of $\Gone$, in both directions when both states are periodic. They
+By Lemma~\ref{lem:edge} a flip of (3) that leads to another cycle gives an edge of $\Gone$, in both directions when both states are periodic; a flip that
+leaves the quantity unchanged can also stay on its cycle. Swap and split of rule 94 consist of two such flips each, through a cycle of period $2$. The moves
 lead every cycle to an extreme or distinguished value of the quantity, and the arithmetic of $n$ enters through the
 set of cycles with that value: whether it is a set that no single flip leaves, so that it is selected by
-Theorem~\ref{thm:A}, or is joined in both directions to cycles that carry the missing codes. Table~\ref{tab:mech}
+Theorem~\ref{thm:A} (for rule 94, where it is the set of the block words with $a=0$ and consists of three closed classes, together with Lemma~\ref{lem:sym}), or is joined in both directions to cycles that carry the missing codes. Table~\ref{tab:mech}
 lists the three ingredients for each rule and says where the scheme is met only in part.
 
 The arithmetic enters as follows. For rules 43 and 142 the value $n/2$ of the number of walls is taken by a
@@ -1441,7 +1442,7 @@ flip of an interior cell: $w+2$; of an isolated cell: $w-2$; slides: $w$ unchang
 154, $n$ even & having ones on both parity classes: $F(M)\subseteq M$ and $F(E\cup O)\subseteq E\cup O$
 (Lemmas~\ref{154:lem:rule90}, \ref{154:lem:invariant}) &
 all: the states of $M$, and the periodic states of rule 90 in $E\cup O$ (Lemma~\ref{154:lem:periodic}) &
-deleting a one of the parity class with fewer ones: that number drops by $1$; inside $M$ every flip joins two
+deleting a one of the parity class with fewer ones: that number drops by $1$; inside $M$ a flip stays on its cycle or joins two
 cycles in both directions (Lemma~\ref{154:lem:moves}) \\
 26 & number $\chi(x)$ of odd distances between consecutive ones, for even $n$ the number of parity changes, and number $p(x)$ of short domains;
 neither can increase (Lemmas~\ref{26:lem:chi}, \ref{26:lem:noincrease}) &
@@ -1458,7 +1459,8 @@ $a-3$; split, $a+3$ (Lemmas~\ref{94:lem:growth}, \ref{94:lem:refreeze}, \ref{94:
 \end{tabular}
 \caption{The three ingredients of Section~\ref{sec:mechanism} in the four proofs. For rule 94 the quantity is a set
 and ``cannot increase'' refers to inclusion; the flips that enlarge the frozen set add at least one cell, not a fixed
-number. For rule 154 the quantity has two values only; the number that the moves lower, the number of ones on the
+number; on the block words, the states whose frozen set is the whole ring, a second number takes over, the number $a$ of
+short blocks, and for $3\mid n$, $n\ge6$, the set that no single flip leaves consists of the block words with $a=0$. For rule 154 the quantity has two values only; the number that the moves lower, the number of ones on the
 parity class with fewer ones, is not that quantity and need not be constant on a cycle.}
 \label{tab:mech}
 \end{table}
@@ -1480,8 +1482,8 @@ $E\cup O$} if each of its states lies in $E$ or in $O$; a cycle \emph{contains} 
 \emph{Moving frame.} $U=\sigma F$. $U$ commutes with $F$ and $\sigma^n=1$, so a state is periodic under $F$ iff it is
 periodic under $U$. Statements about codes, about $\chi$ and about the existence of flips are invariant under rotation,
 so they can be read in either frame.
-\emph{The quantity $\chi$.} List the ones of $x$ in cyclic order. $\chi(x)$ is the number of cyclically consecutive
-pairs of ones whose cells have different parity ($\chi(x)=0$ if $x$ has fewer than two ones). $\chi(x)$ is even, and
+\emph{The quantity $\chi$.} List the ones of $x$ in cyclic order. $\chi(x)$ is the number of ones of $x$ whose next one in cyclic order
+lies on a cell of the other parity ($\chi(x)=0$ if $x$ has fewer than two ones, and $\chi(x)=2$ if $x$ has exactly two ones, on cells of different parity). $\chi(x)$ is even, and
 $\chi(x)=0$ iff $x\in E\cup O$.
 \emph{Groups, sources.} For $x\in M$ the cyclic sequence of ones splits into $\chi(x)$ maximal runs of ones of equal
 parity, the \emph{groups}; consecutive groups have different parity. The first one of a group (in cyclic order) is its
@@ -2666,6 +2668,12 @@ overtaken, references to an earlier form of this paper, a quotation with a wrong
 Claude, in the conversation in which these readings were started and in a copy of it, worked the findings of both sets in; two arguments that readers added of their own were not taken over, as the heads of their reports say
 (\texttt{paper/TRACE.md}, Part~O). A separate session on the same model then read every changed place (\texttt{SECOND\_READINGS\_CHECK.md}): it found no error in the mathematics of the changes, and twelve points on the record and on
 wording, which are handled as the head of its report says; what was changed after that no one has read again.
+Later on that day two further sessions on the same model read a second time two parts of this paper that are proved in its own text and are not formalized in Lean:
+Section~\ref{sec:94} with Appendix~\ref{app:94}, and Section~\ref{sec:26even} with the part of Appendix~\ref{app:26} that belongs to it
+(\texttt{SECOND\_READING\_paper\_94.md}, \texttt{SECOND\_READING\_paper\_26\_even.md}); the third such part, Section~\ref{sec:26all} with the rest of Appendix~\ref{app:26}, had been read in its proof document. Neither session found a false statement or a gap in a proof. Their six findings concern the wording of
+Section~\ref{sec:mechanism} with its table, of the paragraph ``Idea'' of Section~\ref{sec:94} and of Definition~\ref{26:def}, and two steps of the proof of Lemma~\ref{94:lem:empty} that had been left to the reader.
+Claude, in the conversation in which the readings were started, changed these places (\texttt{paper/TRACE.md}, Part~O), and a further session read the changes (\texttt{SECOND\_READINGS\_CHECK\_paper.md}): it found the changed places right, and seven further points,
+among them an entry of Table~\ref{tab:mech} with the fault of the sentence that had just been corrected. They are handled as the head of its report says; what was changed after that no one has read again.
 
 The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
 changes of wording and notation. Nothing in this paper has been through peer review. The author selected the question,
@@ -2913,14 +2921,15 @@ $v$.
 
 For every $v$, using $f(a,b,b)=a+b$ and $f(a,a,b)=a+b$ (mod $2$), $F(\Delta_0(v))=\Delta_1(v')$ with
 $v'_k=v_k+v_{k+1}$, and $F(\Delta_1(v))=\Delta_0(v'')$ with $v''_{k+1}=v_k+v_{k+1}$. So on doubled words $F^2$ is
-conjugate to an invertible shift composed with $(1+\tau)^2$, and $\Delta_p(v)$ is periodic if and only if $v$ is a
+conjugate to an invertible shift composed with $(1+\tau)^2$ (the shift commutes with $1+\tau$ and has finite order, so some power of the composed map
+is a power of $1+\tau$), and $\Delta_p(v)$ is periodic if and only if $v$ is a
 periodic point of $1+\tau$, i.e.\ $v\in P_h$. Doubled words contain no $\code{101}$.
 
 In $\mathrm{GF}(2)[\tau]/(\tau^h-1)$, $h=2^eq$, we have $\tau^h-1=(\tau^q-1)^{2^e}$, and $1+\tau$ divides
 $\tau^q-1$ exactly once; so the kernel of $(1+\tau)^j$ has dimension $\min(j,2^e)$, and $P_h$, the image of
 $(1+\tau)^{2^e}$, has dimension $h-2^e$. The only constant vectors are $0$ and the all-ones vector, which lies in
 the kernel of $1+\tau$; so a non-zero $v\in P_h$ is not constant, and $\Delta_0(v)$, $\Delta_1(v')$ are different
-states for non-zero $v,v'\in P_h$.
+states for non-zero $v,v'\in P_h$ (a state that is doubled for both values of $p$ has equal neighbouring cells throughout and is constant).
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{94:lem:refreeze}]

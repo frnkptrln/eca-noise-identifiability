@@ -1,0 +1,15 @@
+no return found within 2^19 steps n 94 a 0
+no return found within 2^19 steps n 94 a 1
+no return found within 2^19 steps n 98 a 0
+no return found within 2^19 steps n 98 a 1
+no return found within 2^19 steps n 106 a 0
+no return found within 2^19 steps n 106 a 1
+no return found within 2^19 steps n 110 a 0
+no return found within 2^19 steps n 110 a 1
+no return found within 2^19 steps n 118 a 0
+no return found within 2^19 steps n 118 a 1
+no return found within 2^19 steps n 122 a 0
+no return found within 2^19 steps n 122 a 1
+y periodic, cases: 104
+intermediate states all domain states: 98001
+Prop. indices steps ok, k=3..12

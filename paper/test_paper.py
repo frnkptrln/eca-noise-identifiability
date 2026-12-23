@@ -1672,7 +1672,9 @@ def test_pdf_builds(tmp_path):
 
 def test_sentences_changed_after_the_second_readings():
     """The four sentences of the text that were changed on 23 December 2026 (paper/TRACE.md, Part O), and the two values of
-    data/fw_sweep.csv that made two of the old sentences false as they were written."""
+    data/fw_sweep.csv that made two of the old sentences false as they were written; then four of the places that were changed
+    after the second readings of Sections 3.3 and 5.1 of the paper and after the reading of these changes, with the examples for the sentence of
+    Section 4 and for the entry of Table 2 on rule 154."""
     text = " ".join(re.sub(r"(?<!\\)%.*", "", _read("ring_size_paper.tex")).split())
     for new in (r"Computed for $8\le n\le\ExtNmax$, $\kst=0$ at $n={}$\KzeroThirtySeven.",
                 r"\item If $4\mid n$ and $n\ge8$: $\kst=1$ if $n$ is a power of two, and $\kst=0$ otherwise.",
@@ -1685,3 +1687,24 @@ def test_sentences_changed_after_the_second_readings():
     sweep = {(int(r["rule"]), int(r["n"])): int(r["kstar"]) for r in _csv("data/fw_sweep.csv")}
     assert sweep[37, 6] == 0 and sweep[37, 7] == 0      # class 37: k* = 0 below n = 8 as well, so the sentence needs its lower end
     assert sweep[22, 4] == 1                            # rule 22: k* = 1 at n = 4, so part (iii) of Proposition 22:prop:cond starts at n = 8
+    for new in (r"a flip of (3) that leads to another cycle gives an edge of $\Gone$, in both directions when both states are periodic; a flip that leaves the quantity unchanged can also stay on its cycle.",
+                r"(for rule 94, where it is the set of the block words with $a=0$ and consists of three closed classes, together with Lemma~\ref{lem:sym})",
+                r"inside $M$ a flip stays on its cycle or joins two cycles in both directions",
+                r"\paragraph{Idea.} Let $n\ge5$. An occurrence of",
+                r"$\chi(x)$ is the number of ones of $x$ whose next one in cyclic order lies on a cell of the other parity"):
+        assert new in text, new
+    for old in (r"the moves of (3) are edges of $\Gone$", r"\paragraph{Idea.} An occurrence of",
+                r"is the number of cyclically consecutive pairs of ones", r"inside $M$ every flip joins two cycles"):
+        assert old not in text, old
+    step = lambda x, rule=26: tuple((rule >> (x[i - 1] << 2 | x[i] << 1 | x[(i + 1) % len(x)])) & 1 for i in range(len(x)))
+    x = (1, 0, 0, 1, 0, 0, 0, 0, 0, 0)                  # a domain state on ten cells with the sources 0 and 3; cell 7 is a free cell
+    orbit = [x]
+    for _ in range(20):
+        orbit.append(step(orbit[-1]))
+    assert orbit[20] == x and x not in orbit[1:20]      # its cycle has length 20,
+    assert orbit[10] == tuple(b ^ (i == 7) for i, b in enumerate(x))   # and the flip of cell 7 is a state of that cycle: this move is no edge of G_1
+    y = (1, 1, 0, 0)                                    # rule 154 on four cells: 1100 and its flip 1110 have ones on both parity classes
+    cyc = [y]
+    for _ in range(3):
+        cyc.append(step(cyc[-1], 154))
+    assert step(cyc[-1], 154) == y and (1, 1, 1, 0) in cyc    # and lie on one cycle of length 4: a flip inside M that stays on its cycle

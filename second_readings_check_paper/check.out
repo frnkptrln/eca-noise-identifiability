@@ -1,0 +1,60 @@
+chi: n=4..14 even, violations 0
+43 3 const True flips that return to their cycle 0 of these to a periodic state 0 with changed quantity 0
+43 4 const True flips that return to their cycle 16 of these to a periodic state 0 with changed quantity 0
+43 5 const True flips that return to their cycle 40 of these to a periodic state 20 with changed quantity 0
+43 6 const True flips that return to their cycle 24 of these to a periodic state 0 with changed quantity 0
+43 7 const True flips that return to their cycle 98 of these to a periodic state 28 with changed quantity 0
+43 8 const True flips that return to their cycle 64 of these to a periodic state 0 with changed quantity 0
+43 9 const True flips that return to their cycle 288 of these to a periodic state 72 with changed quantity 0
+43 10 const True flips that return to their cycle 320 of these to a periodic state 0 with changed quantity 0
+43 11 const True flips that return to their cycle 660 of these to a periodic state 88 with changed quantity 0
+43 12 const True flips that return to their cycle 816 of these to a periodic state 0 with changed quantity 0
+142 3 const True flips that return to their cycle 12 of these to a periodic state 12 with changed quantity 0
+142 4 const True flips that return to their cycle 16 of these to a periodic state 0 with changed quantity 0
+142 5 const True flips that return to their cycle 40 of these to a periodic state 20 with changed quantity 0
+142 6 const True flips that return to their cycle 48 of these to a periodic state 0 with changed quantity 0
+142 7 const True flips that return to their cycle 140 of these to a periodic state 56 with changed quantity 0
+142 8 const True flips that return to their cycle 96 of these to a periodic state 0 with changed quantity 0
+142 9 const True flips that return to their cycle 252 of these to a periodic state 36 with changed quantity 0
+142 10 const True flips that return to their cycle 360 of these to a periodic state 0 with changed quantity 0
+142 11 const True flips that return to their cycle 770 of these to a periodic state 132 with changed quantity 0
+142 12 const True flips that return to their cycle 912 of these to a periodic state 0 with changed quantity 0
+26 3 const True flips that return to their cycle 12 of these to a periodic state 12 with changed quantity 0
+26 4 const True flips that return to their cycle 4 of these to a periodic state 0 with changed quantity 0
+26 5 const True flips that return to their cycle 80 of these to a periodic state 70 with changed quantity 0
+26 6 const True flips that return to their cycle 6 of these to a periodic state 0 with changed quantity 0
+26 7 const True flips that return to their cycle 140 of these to a periodic state 84 with changed quantity 0
+26 8 const True flips that return to their cycle 40 of these to a periodic state 16 with changed quantity 0
+26 9 const True flips that return to their cycle 594 of these to a periodic state 468 with changed quantity 0
+26 10 const True flips that return to their cycle 310 of these to a periodic state 180 with changed quantity 0
+26 11 const True flips that return to their cycle 1056 of these to a periodic state 726 with changed quantity 0
+26 12 const True flips that return to their cycle 756 of these to a periodic state 384 with changed quantity 0
+94 3 const True flips that return to their cycle 3 of these to a periodic state 0 with changed quantity 0
+94 4 const True flips that return to their cycle 4 of these to a periodic state 0 with changed quantity 0
+94 5 const True flips that return to their cycle 5 of these to a periodic state 0 with changed quantity 0
+94 6 const True flips that return to their cycle 24 of these to a periodic state 0 with changed quantity 0
+94 7 const True flips that return to their cycle 35 of these to a periodic state 0 with changed quantity 0
+94 8 const True flips that return to their cycle 32 of these to a periodic state 0 with changed quantity 0
+94 9 const True flips that return to their cycle 99 of these to a periodic state 0 with changed quantity 0
+94 10 const True flips that return to their cycle 100 of these to a periodic state 0 with changed quantity 0
+94 11 const True flips that return to their cycle 297 of these to a periodic state 0 with changed quantity 0
+94 12 const True flips that return to their cycle 372 of these to a periodic state 0 with changed quantity 0
+154 4 const True flips that return to their cycle 12 of these to a periodic state 8 with changed quantity 0
+154 6 const True flips that return to their cycle 36 of these to a periodic state 36 with changed quantity 0
+154 8 const True flips that return to their cycle 24 of these to a periodic state 16 with changed quantity 0
+154 10 const True flips that return to their cycle 800 of these to a periodic state 780 with changed quantity 0
+154 12 const True flips that return to their cycle 792 of these to a periodic state 792 with changed quantity 0
+94 n 3 block=fully frozen True allones in Z False a0 cycles 3 with leaving edge 3 all reach block word False swaps 0 single-edge 0 splits 0 single-edge 0
+94 n 4 block=fully frozen True allones in Z False a0 cycles 0 with leaving edge 0 all reach block word True swaps 0 single-edge 0 splits 0 single-edge 0
+94 n 5 block=fully frozen True allones in Z False a0 cycles 0 with leaving edge 0 all reach block word True swaps 5 single-edge 0 splits 0 single-edge 0
+94 n 6 block=fully frozen True allones in Z False a0 cycles 3 with leaving edge 0 all reach block word True swaps 0 single-edge 0 splits 0 single-edge 0
+94 n 7 block=fully frozen True allones in Z False a0 cycles 0 with leaving edge 0 all reach block word True swaps 7 single-edge 0 splits 0 single-edge 0
+94 n 8 block=fully frozen True allones in Z False a0 cycles 0 with leaving edge 0 all reach block word True swaps 8 single-edge 0 splits 8 single-edge 0
+94 n 9 block=fully frozen True allones in Z False a0 cycles 3 with leaving edge 0 all reach block word True swaps 9 single-edge 0 splits 0 single-edge 0
+94 n 10 block=fully frozen True allones in Z False a0 cycles 0 with leaving edge 0 all reach block word True swaps 20 single-edge 0 splits 10 single-edge 0
+94 n 11 block=fully frozen True allones in Z False a0 cycles 0 with leaving edge 0 all reach block word True swaps 22 single-edge 0 splits 11 single-edge 0
+94 n 12 block=fully frozen True allones in Z False a0 cycles 3 with leaving edge 0 all reach block word True swaps 36 single-edge 0 splits 12 single-edge 0
+94 n 13 block=fully frozen True allones in Z False a0 cycles 0 with leaving edge 0 all reach block word True swaps 52 single-edge 0 splits 26 single-edge 0
+94 n 14 block=fully frozen True allones in Z False a0 cycles 0 with leaving edge 0 all reach block word True swaps 70 single-edge 0 splits 28 single-edge 0
+F^10 x = x+e_7: True
+period 20

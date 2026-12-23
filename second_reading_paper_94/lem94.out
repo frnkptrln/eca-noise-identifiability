@@ -1,0 +1,54 @@
+n=3 m=4 periodic=4 blockwords=3 emptyFz periodic=1 windows=0 refreeze flips=0
+  closed classes=1: [cycles 1 states 1 codes 01 zero 1 emptyFz-cycles 1]
+  swap=0 merge=0 split=0 cut=0 FAILURES=0
+n=4 m=3 periodic=3 blockwords=2 emptyFz periodic=1 windows=4 refreeze flips=0
+  closed classes=1: [cycles 2 states 2 codes 24 zero 0 emptyFz-cycles 0]
+  swap=0 merge=0 split=0 cut=8 FAILURES=0
+n=5 m=11 periodic=16 blockwords=5 emptyFz periodic=1 windows=10 refreeze flips=10
+  closed classes=1: [cycles 11 states 16 codes ff zero 1 emptyFz-cycles 1]
+  swap=5 merge=0 split=0 cut=40 FAILURES=0
+n=6 m=9 periodic=12 blockwords=5 emptyFz periodic=7 windows=30 refreeze flips=0
+  closed classes=3: [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0]
+  swap=0 merge=6 split=0 cut=108 FAILURES=0
+n=7 m=22 periodic=43 blockwords=7 emptyFz periodic=1 windows=70 refreeze flips=28
+  closed classes=1: [cycles 22 states 43 codes ff zero 1 emptyFz-cycles 1]
+  swap=7 merge=0 split=0 cut=406 FAILURES=0
+n=8 m=27 periodic=43 blockwords=10 emptyFz periodic=1 windows=160 refreeze flips=32
+  closed classes=1: [cycles 27 states 43 codes ff zero 1 emptyFz-cycles 1]
+  swap=8 merge=8 split=8 cut=1232 FAILURES=0
+n=9 m=31 periodic=58 blockwords=12 emptyFz periodic=1 windows=360 refreeze flips=36
+  closed classes=3: [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0]
+  swap=9 merge=9 split=0 cut=3564 FAILURES=0
+n=10 m=73 periodic=158 blockwords=17 emptyFz periodic=31 windows=800 refreeze flips=120
+  closed classes=1: [cycles 67 states 127 codes ff zero 0 emptyFz-cycles 0]
+  swap=20 merge=10 split=10 cut=11080 FAILURES=0
+n=11 m=78 periodic=144 blockwords=22 emptyFz periodic=1 windows=1760 refreeze flips=110
+  closed classes=1: [cycles 77 states 143 codes ff zero 0 emptyFz-cycles 0]
+  swap=22 merge=22 split=11 cut=31394 FAILURES=0
+n=12 m=147 periodic=348 blockwords=29 emptyFz periodic=31 windows=3840 refreeze flips=360
+  closed classes=3: [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0]
+  swap=36 merge=24 split=12 cut=91776 FAILURES=0
+n=13 m=209 periodic=404 blockwords=39 emptyFz periodic=1 windows=8320 refreeze flips=442
+  closed classes=1: [cycles 208 states 403 codes ff zero 0 emptyFz-cycles 0]
+  swap=52 merge=39 split=26 cut=264498 FAILURES=0
+n=14 m=320 periodic=871 blockwords=51 emptyFz periodic=127 windows=17920 refreeze flips=868
+  closed classes=1: [cycles 317 states 842 codes ff zero 0 emptyFz-cycles 7]
+  swap=70 merge=56 split=28 cut=0 FAILURES=0
+n=15 m=509 periodic=1189 blockwords=68 emptyFz periodic=1 windows=38400 refreeze flips=1620
+  closed classes=3: [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0]
+  swap=105 merge=75 split=45 cut=0 FAILURES=0
+n=16 m=747 periodic=1723 blockwords=90 emptyFz periodic=1 windows=81920 refreeze flips=2240
+  closed classes=1: [cycles 746 states 1722 codes ff zero 0 emptyFz-cycles 0]
+  swap=144 merge=112 split=64 cut=0 FAILURES=0
+n=17 m=1191 periodic=3112 blockwords=119 emptyFz periodic=1 windows=174080 refreeze flips=4692
+  closed classes=1: [cycles 1190 states 3111 codes ff zero 0 emptyFz-cycles 0]
+  swap=204 merge=153 split=85 cut=0 FAILURES=0
+n=18 m=1881 periodic=4998 blockwords=158 emptyFz periodic=511 windows=368640 refreeze flips=6804
+  closed classes=3: [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0]
+  swap=288 merge=216 split=126 cut=0 FAILURES=0
+n=19 m=2832 periodic=7677 blockwords=209 emptyFz periodic=1 windows=778240 refreeze flips=12578
+  closed classes=1: [cycles 2831 states 7676 codes ff zero 0 emptyFz-cycles 0]
+  swap=399 merge=304 split=171 cut=0 FAILURES=0
+n=20 m=4513 periodic=12498 blockwords=277 emptyFz periodic=511 windows=1638400 refreeze flips=20840
+  closed classes=1: [cycles 4477 states 12107 codes ff zero 0 emptyFz-cycles 10]
+  swap=560 merge=420 split=240 cut=0 FAILURES=0

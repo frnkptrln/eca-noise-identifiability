@@ -1069,7 +1069,31 @@ A separate session of Claude Opus 5.6 that had made none of the changes then rea
 it was read by no separate session: these twelve points, the texts on the run at n = 64 (the program of that run was read by a further session, see "Rule 45, O2" above), the two new tests, the change of `build.sh`, and this paragraph. Last of all, "line by line" became "statement by statement" in the new paragraph of the statement on the use of AI and in the last sections of S73, S37 and S45:
 the reports on rules 26 and 30 say of themselves that they read line by line; the three others give a verdict for each statement and do not use these words.
 
-Build: 50 pages (as before), no overfull line, no undefined reference. `build.sh` now runs LaTeX once more as long as LaTeX asks for another run, at most three more times, and fails if it still asks: with the new text its three
+Later on 23 December 2026, after the commit of all this (57aeb00), two further sessions of Claude Opus 5.6 read a second time two parts of the paper that are proved in its own text and are not formalized in Lean: Section 3.3 with
+Appendix A (rule 94; `SECOND_READING_paper_94.md`, programs and outputs in `second_reading_paper_94/`), and Section 5.1 with Lemmas B.1 to B.7 of Appendix B (rule 26 on even rings; `SECOND_READING_paper_26_even.md`,
+`second_reading_paper_26_even/`). The third such part, Section 5.2 with Lemmas B.8 to B.10 and the other proofs of Appendix B, had been read in its proof document (`SECOND_READING_26_all.md`). Each gave a verdict for every
+numbered statement of its part (for rule 94: Lemma 3.29 to Theorem 3.43, Remark 3.44 and Proposition A.1; of Propositions 3.45 to 3.47 it read the statements only), tested the lemmas on all states of small rings with programs of its own, and compared the sentences on its rule in the abstract, the
+introduction and Section 4 with what is proved. Neither found a false statement or a gap in a proof; the proof of Lemma 3.36 left two steps to the reader. They have six findings (4 and 2), all on wording or minor. No numbered
+statement was changed but Definition 5.1, in its wording. Changed places of the paper:
+
+| finding | place | before | now |
+|---|---|---|---|
+| rule 26, O1 | Section 4, after the list | "By Lemma 2.3 the moves of (3) are edges of G_1": Lemma 2.3 needs two different cycles, and a flip of a free cell of a domain state can stay on its cycle (n = 10, x = 1001000000: F^10 x = x + e_7) | "a flip of (3) that leads to another cycle gives an edge of G_1, in both directions when both states are periodic; a flip that leaves the quantity unchanged can also stay on its cycle. Swap and split of rule 94 consist of two such flips each, through a cycle of period 2." (the second sentence and "flip" for "move": point E3 of the reading of the changes) |
+| rule 94, O2 | Section 4, the same paragraph | "so that it is selected by Theorem 2.8" | "(for rule 94, where it is the set of the block words with a = 0 and consists of three closed classes, together with Lemma 2.4)" added, as in Step 5 of the proof of Theorem 3.43 (the words on the block words: point E4) |
+| rule 94, O1 | caption of Table 2 | the number a of short blocks was not named as a second quantity | one clause added: on the block words a second number takes over, the number a of short blocks, and for 3 \| n, n >= 6, the set that no single flip leaves consists of the block words with a = 0 |
+| rule 94, O4 | Section 3.3, paragraph "Idea" | no range; two of its sentences are false at n = 3 | begins with "Let n >= 5." |
+| rule 94, O3 | Appendix A, proof of Lemma 3.36 | two steps left to the reader | two clauses in brackets: why periodicity under the composed map is periodicity under 1 + tau, and why a state that is doubled for both p is constant |
+| rule 26, O2 | Definition 5.1 | "the number of cyclically consecutive pairs of ones whose cells have different parity": for exactly two ones this could be read as 1 | "the number of ones of x whose next one in cyclic order lies on a cell of the other parity", with the case of exactly two ones named |
+| point E1 of the reading of the changes | Table 2, row of rule 154 | "inside M every flip joins two cycles in both directions": such a flip can stay on its cycle (n = 4: 1100 and 1110), as Lemma 3.8(a) says | "inside M a flip stays on its cycle or joins two cycles in both directions" |
+| - | statement on the use of AI | - | the sentences on these two readings, after the paragraph on the second readings of the documents |
+
+Other files for this: `README.md` (an entry in the list of version 0.7, and a sentence in its statement on the use of AI), `.zenodo.json` (one clause), and `test_paper.py`: `test_sentences_changed_after_the_second_readings`
+now also reads the new words at five of these places, that the old words are gone at four of them, and computes the examples at n = 10 (rule 26) and n = 4 (rule 154). Claude made the changes in the conversation that started the readings. A separate session of Claude Opus 5.6 then read these changes (`SECOND_READINGS_CHECK_paper.md`, programs in `second_readings_check_paper/`):
+every changed place is right as mathematics, and the six findings are handled as the heads of the two reports say. It has seven points of its own: the entry of Table 2 for rule 154, which had the fault of the sentence of Section 4 that
+had just been corrected (E1, row above); a sentence of the record that forgot Section 5.2 (E2); two on the wording of Section 4 (E3, E4); and three on the record (E5 to E7). The head of its report says how each was handled. What was
+changed after it was read by no separate session.
+
+Build: 51 pages (50 before; the changes after the second readings of Sections 3.3 and 5.1 add the page), no overfull line, no undefined reference. `build.sh` now runs LaTeX once more as long as LaTeX asks for another run, at most three more times, and fails if it still asks: with the new text its three
 passes left one page reference behind (point C11 of the reading of the changes). The PDF in `paper/` is from this build.
 
 Claude

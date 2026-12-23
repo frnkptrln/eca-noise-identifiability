@@ -1,0 +1,6 @@
+n=21 m=6927 periodic=18988 blockwords=367 emptyFz periodic=1 windows=3440640 refreeze flips=33726
+  closed classes=3: [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0] [cycles 1 states 1 codes 68 zero 0 emptyFz-cycles 0]
+  swap=777 merge=588 split=336 cut=0 FAILURES=0
+n=22 m=10827 periodic=33388 blockwords=486 emptyFz periodic=2047 windows=7208960 refreeze flips=60192
+  closed classes=1: [cycles 10793 states 31341 codes ff zero 0 emptyFz-cycles 0]
+  swap=1078 merge=814 split=462 cut=0 FAILURES=0

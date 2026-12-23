@@ -1,0 +1,10 @@
+rule 154 n 4 flips inside M 24 stay on their cycle 8 example (cells 0..n-1), flipped cell ('1100', 2)
+rule 154 n 6 flips inside M 252 stay on their cycle 36 example (cells 0..n-1), flipped cell ('110000', 5)
+rule 154 n 8 flips inside M 1680 stay on their cycle 16 example (cells 0..n-1), flipped cell ('11111100', 6)
+rule 154 n 10 flips inside M 9300 stay on their cycle 780 example (cells 0..n-1), flipped cell ('1100000000', 5)
+rule 154 n 12 flips inside M 46872 stay on their cycle 792 example (cells 0..n-1), flipped cell ('110000000000', 9)
+rule 26 n 6 pairs (domain state, free cell) 24 stay 0
+rule 26 n 8 pairs (domain state, free cell) 192 stay 0
+rule 26 n 10 pairs (domain state, free cell) 960 stay 160
+rule 26 n 12 pairs (domain state, free cell) 4032 stay 384
+test body passes

@@ -1,0 +1,6 @@
+n=6: end-chi drop 2: 12, 4: 0, 6: 0  example x=0 j=0
+n=8: end-chi drop 2: 96, 4: 8, 6: 0  example x=27 j=2
+n=10: end-chi drop 2: 140, 4: 30, 6: 0  example x=e7 j=0
+n=12: end-chi drop 2: 456, 4: 0, 6: 0  example x=0 j=0
+n=14: end-chi drop 2: 1862, 4: 42, 6: 0  example x=927 j=2
+n=16: end-chi drop 2: 5984, 4: 560, 6: 0  example x=24e7 j=0

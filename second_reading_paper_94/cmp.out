@@ -1,0 +1,2 @@
+fw_sweep n=4..20: cycles, number selected, codes on them, kstar>0; rows that differ: 0
+gamma_min, k_v, kstar from the definitions, n=4..11: rows that differ: 0

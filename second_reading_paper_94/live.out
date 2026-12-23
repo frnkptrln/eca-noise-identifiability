@@ -1,0 +1,22 @@
+l=1 live orbits=0
+l=2 live orbits=1 {len 2: 00 11}
+l=3 live orbits=0
+l=4 live orbits=1 {len 3: 0000 1001 1111}
+l=5 live orbits=1 {len 2: 11100 00111}
+l=6 live orbits=0
+l=7 live orbits=0
+l=8 live orbits=1 {len 2: 00111100 11100111}
+l=9 live orbits=0
+l=10 live orbits=0
+l=11 live orbits=1 {len 2: 11100111100 00111100111}
+l=12 live orbits=0
+l=13 live orbits=0
+l=14 live orbits=1 {len 2: 00111100111100 11100111100111}
+l=15 live orbits=0
+l=16 live orbits=0
+l=17 live orbits=1 {len 2: 11100111100111100 00111100111100111}
+l=18 live orbits=0
+l=19 live orbits=0
+l=20 live orbits=1 {len 2: 00111100111100111100 11100111100111100111}
+l=21 live orbits=0
+l=22 live orbits=0
