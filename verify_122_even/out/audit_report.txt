@@ -1,0 +1,36 @@
+ok      9909  <- basin_34.txt classes
+ok      336568  <- basin_34.txt states
+ok      774615  <- basin_42.txt classes
+ok      32500492  <- basin_42.txt states
+ok      1045274  <- basin_50.txt classes
+ok      52250392  <- basin_50.txt states
+ok      201617175  <- basin_66.txt classes
+ok      13306501752  <- basin_66.txt states
+ok      10513282  <- basin_66.txt flips
+ok      181955  <- basin_50.txt flips
+ok      336906  <- basin_34_allflips.txt flips
+ok      32533830  <- basin_42_allflips.txt flips
+ok      52263700  <- basin_nf_50.txt flips
+ok      214242  <- full_26.txt basin of 0
+ok      111193  <- g1own_42.txt cycles
+ok      58402077  <- g1own_42.txt edges
+ok      32380  <- g1own_42.txt closed class
+ok      111193  <- g1own_rev_42.txt
+ok      1908881900  <- g1own_36.txt census classes
+ok      68719476736  <- g1own_36.txt census states
+ok      02:19:23  <- author_file_times.txt
+ok      01:43:23  <- author_file_times.txt
+ok      01:50:17  <- author_file_times.txt
+ok      02:16:25  <- author_file_times.txt
+ok      01:46:09  <- author_file_times.txt
+ok      02:02:46  <- author_file_times.txt
+ok      4, 2, 8, 25, 19, 2, 38, 99, 287  <- fw_sweep.csv n_stable, even n = 4..20
+ok      1, 1, 0, 1, 0, 1, 0, 1, 0  <- fw_sweep.csv kstar, even n = 4..20
+ok      61 ring sizes  <- thm2.txt
+ok      n = 104, 116, 120  <- thm2.txt
+ok      1283 lines  <- check_witness.txt
+ok      The 18 tests pass  <- author_pytest.txt
+ok      33 seconds  <- run_basin.log
+ok      04:12:58  <- run_g1own.log
+ok      282 seconds  <- run_basin.log
+numbers missing in the report: 0

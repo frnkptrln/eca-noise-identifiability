@@ -1,0 +1,8 @@
+0 cb 0 0 14
+1 zero 2aaa 0 14
+2 zero 21e7 0 144
+3 zero 261f 0 182
+4 zero 27e1 0 182
+5 zero 3bdd 1 18
+6 zero 3bb9 0 22
+7 zero 3b9d 1 16

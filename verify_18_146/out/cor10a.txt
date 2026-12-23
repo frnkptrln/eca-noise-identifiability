@@ -1,0 +1,7 @@
+n=3 rule=18 states_with_one_kink=6 all_reach_zero=1 longest_orbit_to_zero=2 periodic_states=1 least_number_of_kinks_on_cycles_other_than_0_and_1=None
+n=3 rule=146 states_with_one_kink=6 all_reach_zero=1 longest_orbit_to_zero=2 periodic_states=2 least_number_of_kinks_on_cycles_other_than_0_and_1=None
+n=7 rule=18 states_with_one_kink=56 all_reach_zero=1 longest_orbit_to_zero=4 periodic_states=1 least_number_of_kinks_on_cycles_other_than_0_and_1=None
+n=7 rule=146 states_with_one_kink=56 all_reach_zero=1 longest_orbit_to_zero=4 periodic_states=2 least_number_of_kinks_on_cycles_other_than_0_and_1=None
+n=15 rule=18 states_with_one_kink=1920 all_reach_zero=1 longest_orbit_to_zero=8 periodic_states=101 least_number_of_kinks_on_cycles_other_than_0_and_1=3
+n=15 rule=146 states_with_one_kink=1920 all_reach_zero=1 longest_orbit_to_zero=8 periodic_states=102 least_number_of_kinks_on_cycles_other_than_0_and_1=3
+failures: 0

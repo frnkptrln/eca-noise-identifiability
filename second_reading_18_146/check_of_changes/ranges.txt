@@ -1,0 +1,35 @@
+big18 n=4..32: path for all, edge leaves zero iff not special: True
+necklace: True True
+g1ring files: 52 4 29
+rule=18
+n=29
+cycles=4564
+periodic_states=86131
+edges=747858
+sccs=4
+closed_classes=1
+closed_class_0: scc=0 size=2447 codes=0123456
+special_zero: periodic=1 cycle=0 len=1 closed=1
+special_ones: periodic=0 cycle=0 len=1 closed=1
+
+rule=18
+n=16
+cycles=79
+periodic_states=557
+edges=1284
+sccs=8
+closed_classes=1
+closed_class_0: scc=0 size=1 codes=0
+special_zero: periodic=1 cycle=0 len=1 closed=1
+special_ones: periodic=0 cycle=0 len=1 closed=1
+special_cb_odd: periodic=0 cycle=0 len=1 closed=1
+special_cb_even: periodic=0 cycle=0 len=1 closed=1
+
+direct.c: {'18': (4, 17, 14), '146': (4, 17, 14)}
+fw_sweep: 34 [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+fw k*=2 at [('18', '4'), ('146', '4'), ('18', '7'), ('146', '7'), ('18', '8'), ('146', '8'), ('18', '15'), ('146', '15'), ('18', '16'), ('146', '16')] {'0-0-0-0-0-0-0-1', '0-1-1-1-1-1-1-2', '0-0-0-1-0-0-1-1'}
+files in out: 119
+seeds now e2c338185d05cbac
+Lemma5->4,6->5 81695610d922cb5d old becdee92e9b3e5cf
+only Lemmas: f08758fdc396635d
+[(2, 'rule 90 that Lemmas 5 and 6 of PROOF_18_146.md prove.'), (11, 'special           1 iff n is a power of two or one less than a power of two        (Lemma 5: seed = special)'), (13, 'dspecial          1 iff n is even and n + 2 is a power of two                      (Lemma 6: dseed = dspecial for even n)'), (17, '                            the cells 0 and n/2 + 1 deleted and the two halves glued as in Lemma 6;'), (18, '                    n odd:  F18^t(e_0) is F90^t(e_0) on n + 1 cells with the cell (n+1)/2 deleted (Lemma 5);'), (76, '        # e_0 + e_1 on n cells and rule 90 on N = n + 2 cells, Lemma 6(b): x_i = u_i (1 <= i <= L), x_(1-i) = u_i')]

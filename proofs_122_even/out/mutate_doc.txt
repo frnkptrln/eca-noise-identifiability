@@ -1,0 +1,45 @@
+Section 8, sample: start states: 2000 -> 2001: test_numbers_of_the_document
+Section 8, sample: orbits that end on {0}: 1623 -> 1624: test_numbers_of_the_document
+Section 8, sample: rotation classes: 341 -> 342: test_numbers_of_the_document
+Section 8, sample: largest period: 13454 -> 13455: test_numbers_of_the_document
+Section 8, sample: classes with an edge: 341 -> 342: test_numbers_of_the_document
+Section 8, sample: classes by odd runs: 116 -> 117: test_lists_in_prose
+Section 8, sample: classes by odd runs: 218 -> 219: test_lists_in_prose
+Section 8, sample: classes by odd runs: 7 -> 8: test_lists_in_prose
+row (a) and Section 7.4, sample, place 1 of 2: 2000 -> 2001: test_numbers_of_the_document
+row (a) and Section 7.4, sample, place 1 of 2: 1623 -> 1624: test_numbers_of_the_document
+row (a) and Section 7.4, sample, place 1 of 2: 341 -> 342: test_numbers_of_the_document
+row (a) and Section 7.4, sample, place 2 of 2: 2000 -> 2001: test_numbers_of_the_document
+row (a) and Section 7.4, sample, place 2 of 2: 1623 -> 1624: test_numbers_of_the_document
+row (a) and Section 7.4, sample, place 2 of 2: 341 -> 342: test_numbers_of_the_document
+Section 8, cycle of T: ring sizes found: 56 -> 57: test_numbers_of_the_document
+Section 8, cycle of T: ring sizes not found: 92 -> 93: test_numbers_of_the_document, test_lists_in_prose
+Section 8, cycle of T: ring sizes not found: 104 -> 105: test_numbers_of_the_document, test_lists_in_prose
+Section 8, cycle of T: ring sizes not found: 116 -> 117: test_numbers_of_the_document, test_lists_in_prose
+Section 8, cycle of T: ring sizes not found: 120 -> 121: test_numbers_of_the_document, test_lists_in_prose
+n = 42: closed class and cycles: 32380 -> 32381: test_prose_numbers_at_42
+n = 42: closed class and cycles: 111193 -> 111194: test_prose_numbers_at_42
+n = 42: periodic states: 5163517 -> 5163518: test_prose_numbers_at_42
+n = 42: basin of zero: 32500492 -> 32500493: test_prose_numbers_at_42
+n = 42: basin of zero: 774615 -> 774616: test_prose_numbers_at_42
+n = 42: all-state program: 36694794 -> 36694795: test_prose_numbers_at_42
+n = 42: all-state program: 4194302 -> 4194303: test_prose_numbers_at_42
+n = 50: all-state program: 119359254 -> 119359255: test_prose_numbers_at_50
+n = 50: all-state program: 5967962700 -> 5967962701: test_prose_numbers_at_50
+row C1: the n with k* = 1: 4 -> 5: test_lists_in_prose
+row C1: the n with k* = 1: 6 -> 7: test_lists_in_prose
+row C1: the n with k* = 1: 10 -> 11: test_lists_in_prose
+row C1: the n with k* = 1: 14 -> 15: test_lists_in_prose
+row C1: the n with k* = 1: 18 -> 19: test_lists_in_prose
+row C1: the n with k* = 1: 30 -> 31: test_lists_in_prose
+row C1: the n with k* = 1: 34 -> 35: test_lists_in_prose
+row C1: the n with k* = 1: 42 -> 43: test_lists_in_prose
+Section 7.3: the n with Z(n): 10 -> 11: test_lists_in_prose
+Section 7.3: the n with Z(n): 18 -> 19: test_lists_in_prose
+Section 7.3: the n with Z(n): 34 -> 35: test_lists_in_prose
+Section 7.3: the n with Z(n): 42 -> 43: test_lists_in_prose
+Section 7.3: the n with Z(n): 50 -> 51: test_lists_in_prose
+Section 7.3: the n with Z(n): 66 -> 67: test_lists_in_prose
+changes tried: 42
+changes that no test noticed: 0
+tests that fail on the unchanged document: 0

@@ -1,0 +1,12 @@
+word=00001001111 p=11 D=8  t'= rotation of t by 4 cells: 11110000100
+edges=2961367
+remaining_edges=1481 remaining_nodes=1366 differ_at_centre=229 differ_at_any_of_three=325
+RESULT D=8 word=00001001111: some remaining edge differs from t'
+word=00001001111 p=11 D=9  t'= rotation of t by 4 cells: 11110000100
+edges=11836153
+remaining_edges=2041 remaining_nodes=1879 differ_at_centre=224 differ_at_any_of_three=299
+RESULT D=9 word=00001001111: some remaining edge differs from t'
+word=00001001111 p=11 D=10  t'= rotation of t by 4 cells: 11110000100
+edges=47357267
+remaining_edges=2403 remaining_nodes=2214 differ_at_centre=0 differ_at_any_of_three=0
+RESULT D=10 word=00001001111: every two-sided walk has F^D(w) = t'

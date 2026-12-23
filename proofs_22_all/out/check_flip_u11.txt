@@ -1,0 +1,38 @@
+j  cells_that_differ_after_10_steps  all_inside_j-10..j+10  F^10(z)_is_a_state_of_type_U11_or_U11'
+0 10 True False
+1 8 True False
+2 10 True False
+3 7 True False
+4 8 True False
+5 10 True False
+6 10 True False
+7 7 True False
+8 7 True False
+9 5 True False
+10 8 True False
+flips whose effect has not disappeared after 10 steps: j = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+n  j  the orbit of s + e_j ends: in the zero state / on a cycle of type U11 or U11' / on another cycle (number of rotations of its states)
+44 0 another cycle (44 rotations)
+44 1 zero state
+44 2 another cycle (44 rotations)
+44 3 another cycle (44 rotations)
+44 4 another cycle (44 rotations)
+44 5 another cycle (44 rotations)
+44 6 another cycle (44 rotations)
+44 7 another cycle (44 rotations)
+44 8 another cycle (44 rotations)
+44 9 another cycle (44 rotations)
+44 10 another cycle (44 rotations)
+55 0 another cycle (55 rotations)
+55 1 another cycle (55 rotations)
+55 2 another cycle (55 rotations)
+55 3 another cycle (55 rotations)
+55 4 another cycle (55 rotations)
+55 5 another cycle (55 rotations)
+55 6 another cycle (55 rotations)
+55 7 another cycle (55 rotations)
+55 8 another cycle (55 rotations)
+55 9 another cycle (55 rotations)
+55 10 another cycle (55 rotations)
+no orbit ends on a cycle of type U11 or U11': True

@@ -1,0 +1,174 @@
+n 4 states_with_111 5 states_without_111 11 necklace_starts 4 steps 7 longest_walk 3
+cycles_rule18 3 periodic_states_rule18 5 rotation_classes_rule18 2
+rule 18 classes_with_kinks 1 descent_holds 1 corollary10_holds 1
+rule 18 cycles 3 classes 2 class_edges 1 cycles_with_path_to_zero 3 classes_with_path_to_zero 2 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+rule 146 classes_with_kinks 1 descent_holds 1 corollary10_holds 1
+rule 146 cycles 4 classes 3 class_edges 2 cycles_with_path_to_zero 4 classes_with_path_to_zero 3 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+n 5 states_with_111 11 states_without_111 21 necklace_starts 5 steps 5 longest_walk 3
+cycles_rule18 6 periodic_states_rule18 11 rotation_classes_rule18 2
+rule 18 classes_with_kinks 1 descent_holds 1 corollary10_holds 1
+rule 18 cycles 6 classes 2 class_edges 2 cycles_with_path_to_zero 6 classes_with_path_to_zero 2 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 6 classes_reached_from_zero 2 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 1 descent_holds 1 corollary10_holds 1
+rule 146 cycles 7 classes 3 class_edges 3 cycles_with_path_to_zero 7 classes_with_path_to_zero 3 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 6 classes_reached_from_zero 2 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 6 states_with_111 25 states_without_111 39 necklace_starts 9 steps 19 longest_walk 4
+cycles_rule18 4 periodic_states_rule18 7 rotation_classes_rule18 2
+rule 18 classes_with_kinks 0 descent_holds 1 corollary10_holds 1
+rule 18 cycles 4 classes 2 class_edges 2 cycles_with_path_to_zero 4 classes_with_path_to_zero 2 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 4 classes_reached_from_zero 2 codes_reached_from_zero_mask 55 ones_reached_from_zero 0
+rule 146 classes_with_kinks 0 descent_holds 1 corollary10_holds 1
+rule 146 cycles 5 classes 3 class_edges 3 cycles_with_path_to_zero 5 classes_with_path_to_zero 3 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 4 classes_reached_from_zero 2 codes_reached_from_zero_mask 55 ones_reached_from_zero 0
+n 7 states_with_111 57 states_without_111 71 necklace_starts 11 steps 35 longest_walk 5
+cycles_rule18 1 periodic_states_rule18 1 rotation_classes_rule18 1
+rule 18 classes_with_kinks 0 descent_holds 1 corollary10_holds 1
+rule 18 cycles 1 classes 1 class_edges 0 cycles_with_path_to_zero 1 classes_with_path_to_zero 1 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+rule 146 classes_with_kinks 0 descent_holds 1 corollary10_holds 1
+rule 146 cycles 2 classes 2 class_edges 1 cycles_with_path_to_zero 2 classes_with_path_to_zero 2 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+n 8 states_with_111 125 states_without_111 131 necklace_starts 19 steps 49 longest_walk 13
+cycles_rule18 7 periodic_states_rule18 29 rotation_classes_rule18 3
+rule 18 classes_with_kinks 2 descent_holds 1 corollary10_holds 1
+rule 18 cycles 7 classes 3 class_edges 2 cycles_with_path_to_zero 7 classes_with_path_to_zero 3 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+rule 146 classes_with_kinks 2 descent_holds 1 corollary10_holds 1
+rule 146 cycles 8 classes 4 class_edges 3 cycles_with_path_to_zero 8 classes_with_path_to_zero 4 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+n 9 states_with_111 271 states_without_111 241 necklace_starts 29 steps 45 longest_walk 13
+cycles_rule18 19 periodic_states_rule18 73 rotation_classes_rule18 3
+rule 18 classes_with_kinks 2 descent_holds 1 corollary10_holds 1
+rule 18 cycles 19 classes 3 class_edges 3 cycles_with_path_to_zero 19 classes_with_path_to_zero 3 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 10 classes_reached_from_zero 2 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 2 descent_holds 1 corollary10_holds 1
+rule 146 cycles 20 classes 4 class_edges 4 cycles_with_path_to_zero 20 classes_with_path_to_zero 4 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 10 classes_reached_from_zero 2 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 10 states_with_111 581 states_without_111 443 necklace_starts 48 steps 102 longest_walk 13
+cycles_rule18 26 periodic_states_rule18 81 rotation_classes_rule18 5
+rule 18 classes_with_kinks 3 descent_holds 1 corollary10_holds 1
+rule 18 cycles 26 classes 5 class_edges 13 cycles_with_path_to_zero 26 classes_with_path_to_zero 5 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 26 classes_reached_from_zero 5 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 3 descent_holds 1 corollary10_holds 1
+rule 146 cycles 27 classes 6 class_edges 12 cycles_with_path_to_zero 27 classes_with_path_to_zero 6 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 16 classes_reached_from_zero 4 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 11 states_with_111 1233 states_without_111 815 necklace_starts 75 steps 225 longest_walk 26
+cycles_rule18 25 periodic_states_rule18 89 rotation_classes_rule18 5
+rule 18 classes_with_kinks 4 descent_holds 1 corollary10_holds 1
+rule 18 cycles 25 classes 5 class_edges 10 cycles_with_path_to_zero 25 classes_with_path_to_zero 5 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 25 classes_reached_from_zero 5 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 4 descent_holds 1 corollary10_holds 1
+rule 146 cycles 26 classes 6 class_edges 11 cycles_with_path_to_zero 26 classes_with_path_to_zero 6 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 25 classes_reached_from_zero 5 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 12 states_with_111 2597 states_without_111 1499 necklace_starts 132 steps 540 longest_walk 99
+cycles_rule18 20 periodic_states_rule18 191 rotation_classes_rule18 7
+rule 18 classes_with_kinks 4 descent_holds 1 corollary10_holds 1
+rule 18 cycles 20 classes 7 class_edges 20 cycles_with_path_to_zero 20 classes_with_path_to_zero 7 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 18 classes_reached_from_zero 6 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 4 descent_holds 1 corollary10_holds 1
+rule 146 cycles 21 classes 8 class_edges 23 cycles_with_path_to_zero 21 classes_with_path_to_zero 8 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 18 classes_reached_from_zero 6 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 13 states_with_111 5435 states_without_111 2757 necklace_starts 213 steps 868 longest_walk 102
+cycles_rule18 29 periodic_states_rule18 287 rotation_classes_rule18 5
+rule 18 classes_with_kinks 4 descent_holds 1 corollary10_holds 1
+rule 18 cycles 29 classes 5 class_edges 12 cycles_with_path_to_zero 29 classes_with_path_to_zero 5 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 16 classes_reached_from_zero 4 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 4 descent_holds 1 corollary10_holds 1
+rule 146 cycles 30 classes 6 class_edges 13 cycles_with_path_to_zero 30 classes_with_path_to_zero 6 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 16 classes_reached_from_zero 4 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 14 states_with_111 11313 states_without_111 5071 necklace_starts 369 steps 2408 longest_walk 29
+cycles_rule18 45 periodic_states_rule18 197 rotation_classes_rule18 7
+rule 18 classes_with_kinks 3 descent_holds 1 corollary10_holds 1
+rule 18 cycles 45 classes 7 class_edges 19 cycles_with_path_to_zero 45 classes_with_path_to_zero 7 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 10 classes_reached_from_zero 4 codes_reached_from_zero_mask 55 ones_reached_from_zero 0
+rule 146 classes_with_kinks 3 descent_holds 1 corollary10_holds 1
+rule 146 cycles 46 classes 8 class_edges 17 cycles_with_path_to_zero 46 classes_with_path_to_zero 8 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 10 classes_reached_from_zero 4 codes_reached_from_zero_mask 55 ones_reached_from_zero 0
+n 15 states_with_111 23441 states_without_111 9327 necklace_starts 627 steps 6300 longest_walk 19
+cycles_rule18 51 periodic_states_rule18 101 rotation_classes_rule18 5
+rule 18 classes_with_kinks 4 descent_holds 1 corollary10_holds 1
+rule 18 cycles 51 classes 5 class_edges 14 cycles_with_path_to_zero 51 classes_with_path_to_zero 5 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+rule 146 classes_with_kinks 4 descent_holds 1 corollary10_holds 1
+rule 146 cycles 52 classes 6 class_edges 5 cycles_with_path_to_zero 52 classes_with_path_to_zero 6 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+n 16 states_with_111 48381 states_without_111 17155 necklace_starts 1083 steps 8916 longest_walk 29
+cycles_rule18 79 periodic_states_rule18 557 rotation_classes_rule18 10
+rule 18 classes_with_kinks 9 descent_holds 1 corollary10_holds 1
+rule 18 cycles 79 classes 10 class_edges 39 cycles_with_path_to_zero 79 classes_with_path_to_zero 10 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+rule 146 classes_with_kinks 9 descent_holds 1 corollary10_holds 1
+rule 146 cycles 80 classes 11 class_edges 40 cycles_with_path_to_zero 80 classes_with_path_to_zero 11 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+n 17 states_with_111 99519 states_without_111 31553 necklace_starts 1857 steps 12330 longest_walk 29
+cycles_rule18 120 periodic_states_rule18 1123 rotation_classes_rule18 8
+rule 18 classes_with_kinks 7 descent_holds 1 corollary10_holds 1
+rule 18 cycles 120 classes 8 class_edges 30 cycles_with_path_to_zero 120 classes_with_path_to_zero 8 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 103 classes_reached_from_zero 7 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 7 descent_holds 1 corollary10_holds 1
+rule 146 cycles 121 classes 9 class_edges 31 cycles_with_path_to_zero 121 classes_with_path_to_zero 9 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 103 classes_reached_from_zero 7 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 18 states_with_111 204109 states_without_111 58035 necklace_starts 3244 steps 20522 longest_walk 29
+cycles_rule18 166 periodic_states_rule18 1231 rotation_classes_rule18 16
+rule 18 classes_with_kinks 10 descent_holds 1 corollary10_holds 1
+rule 18 cycles 166 classes 16 class_edges 125 cycles_with_path_to_zero 166 classes_with_path_to_zero 16 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 103 classes_reached_from_zero 12 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 10 descent_holds 1 corollary10_holds 1
+rule 146 cycles 167 classes 17 class_edges 120 cycles_with_path_to_zero 167 classes_with_path_to_zero 17 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 103 classes_reached_from_zero 12 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 19 states_with_111 417545 states_without_111 106743 necklace_starts 5619 steps 57879 longest_walk 44
+cycles_rule18 229 periodic_states_rule18 1293 rotation_classes_rule18 13
+rule 18 classes_with_kinks 12 descent_holds 1 corollary10_holds 1
+rule 18 cycles 229 classes 13 class_edges 73 cycles_with_path_to_zero 229 classes_with_path_to_zero 13 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 96 classes_reached_from_zero 6 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 12 descent_holds 1 corollary10_holds 1
+rule 146 cycles 230 classes 14 class_edges 48 cycles_with_path_to_zero 230 classes_with_path_to_zero 14 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 96 classes_reached_from_zero 6 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 20 states_with_111 852245 states_without_111 196331 necklace_starts 9844 steps 89937 longest_walk 125
+cycles_rule18 288 periodic_states_rule18 2985 rotation_classes_rule18 24
+rule 18 classes_with_kinks 18 descent_holds 1 corollary10_holds 1
+rule 18 cycles 288 classes 24 class_edges 224 cycles_with_path_to_zero 288 classes_with_path_to_zero 24 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 286 classes_reached_from_zero 23 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 18 descent_holds 1 corollary10_holds 1
+rule 146 cycles 289 classes 25 class_edges 192 cycles_with_path_to_zero 289 classes_with_path_to_zero 25 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 116 classes_reached_from_zero 14 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 21 states_with_111 1736043 states_without_111 361109 necklace_starts 17205 steps 119640 longest_walk 125
+cycles_rule18 379 periodic_states_rule18 5335 rotation_classes_rule18 19
+rule 18 classes_with_kinks 18 descent_holds 1 corollary10_holds 1
+rule 18 cycles 379 classes 19 class_edges 190 cycles_with_path_to_zero 379 classes_with_path_to_zero 19 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 358 classes_reached_from_zero 18 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 18 descent_holds 1 corollary10_holds 1
+rule 146 cycles 380 classes 20 class_edges 165 cycles_with_path_to_zero 380 classes_with_path_to_zero 20 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 232 classes_reached_from_zero 12 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 22 states_with_111 3530121 states_without_111 664183 necklace_starts 30229 steps 230431 longest_walk 125
+cycles_rule18 465 periodic_states_rule18 4313 rotation_classes_rule18 31
+rule 18 classes_with_kinks 27 descent_holds 1 corollary10_holds 1
+rule 18 cycles 465 classes 31 class_edges 422 cycles_with_path_to_zero 465 classes_with_path_to_zero 31 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 364 classes_reached_from_zero 24 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 27 descent_holds 1 corollary10_holds 1
+rule 146 cycles 466 classes 32 class_edges 419 cycles_with_path_to_zero 466 classes_with_path_to_zero 32 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 320 classes_reached_from_zero 22 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 23 states_with_111 7166985 states_without_111 1221623 necklace_starts 53115 steps 772865 longest_walk 196
+cycles_rule18 509 periodic_states_rule18 2301 rotation_classes_rule18 25
+rule 18 classes_with_kinks 24 descent_holds 1 corollary10_holds 1
+rule 18 cycles 509 classes 25 class_edges 225 cycles_with_path_to_zero 509 classes_with_path_to_zero 25 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 231 classes_reached_from_zero 11 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 24 descent_holds 1 corollary10_holds 1
+rule 146 cycles 510 classes 26 class_edges 185 cycles_with_path_to_zero 510 classes_with_path_to_zero 26 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 231 classes_reached_from_zero 11 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 24 states_with_111 14530301 states_without_111 2246915 necklace_starts 93701 steps 3225713 longest_walk 253
+cycles_rule18 640 periodic_states_rule18 4511 rotation_classes_rule18 43
+rule 18 classes_with_kinks 35 descent_holds 1 corollary10_holds 1
+rule 18 cycles 640 classes 43 class_edges 395 cycles_with_path_to_zero 640 classes_with_path_to_zero 43 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 130 classes_reached_from_zero 19 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 35 descent_holds 1 corollary10_holds 1
+rule 146 cycles 641 classes 44 class_edges 297 cycles_with_path_to_zero 641 classes_with_path_to_zero 44 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 130 classes_reached_from_zero 19 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 25 states_with_111 29421711 states_without_111 4132721 necklace_starts 165313 steps 5466245 longest_walk 3622
+cycles_rule18 899 periodic_states_rule18 16861 rotation_classes_rule18 55
+rule 18 classes_with_kinks 54 descent_holds 1 corollary10_holds 1
+rule 18 cycles 899 classes 55 class_edges 667 cycles_with_path_to_zero 899 classes_with_path_to_zero 55 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 244 classes_reached_from_zero 28 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 54 descent_holds 1 corollary10_holds 1
+rule 146 cycles 900 classes 56 class_edges 532 cycles_with_path_to_zero 900 classes_with_path_to_zero 56 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 244 classes_reached_from_zero 28 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 26 states_with_111 59507605 states_without_111 7601259 necklace_starts 292464 steps 3565867 longest_walk 1569
+cycles_rule18 1505 periodic_states_rule18 31305 rotation_classes_rule18 95
+rule 18 classes_with_kinks 89 descent_holds 1 corollary10_holds 1
+rule 18 cycles 1505 classes 95 class_edges 2916 cycles_with_path_to_zero 1505 classes_with_path_to_zero 95 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 1362 classes_reached_from_zero 89 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 89 descent_holds 1 corollary10_holds 1
+rule 146 cycles 1506 classes 96 class_edges 2837 cycles_with_path_to_zero 1506 classes_with_path_to_zero 96 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 842 classes_reached_from_zero 68 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 27 states_with_111 120236833 states_without_111 13980895 necklace_starts 517831 steps 7373644 longest_walk 3181
+cycles_rule18 2332 periodic_states_rule18 47323 rotation_classes_rule18 106
+rule 18 classes_with_kinks 105 descent_holds 1 corollary10_holds 1
+rule 18 cycles 2332 classes 106 class_edges 4071 cycles_with_path_to_zero 2332 classes_with_path_to_zero 106 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 1837 classes_reached_from_zero 87 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 105 descent_holds 1 corollary10_holds 1
+rule 146 cycles 2333 classes 107 class_edges 4010 cycles_with_path_to_zero 2333 classes_with_path_to_zero 107 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 1567 classes_reached_from_zero 77 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 28 states_with_111 242720581 states_without_111 25714875 necklace_starts 918578 steps 12554358 longest_walk 3307
+cycles_rule18 3681 periodic_states_rule18 77761 rotation_classes_rule18 206
+rule 18 classes_with_kinks 178 descent_holds 1 corollary10_holds 1
+rule 18 cycles 3681 classes 206 class_edges 15762 cycles_with_path_to_zero 3681 classes_with_path_to_zero 206 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 2496 classes_reached_from_zero 160 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 178 descent_holds 1 corollary10_holds 1
+rule 146 cycles 3682 classes 207 class_edges 15719 cycles_with_path_to_zero 3682 classes_with_path_to_zero 207 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 2426 classes_reached_from_zero 157 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 29 states_with_111 489573883 states_without_111 47297029 necklace_starts 1630933 steps 23765942 longest_walk 3352
+cycles_rule18 4564 periodic_states_rule18 86131 rotation_classes_rule18 168
+rule 18 classes_with_kinks 167 descent_holds 1 corollary10_holds 1
+rule 18 cycles 4564 classes 168 class_edges 8395 cycles_with_path_to_zero 4564 classes_with_path_to_zero 168 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 2447 classes_reached_from_zero 95 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+rule 146 classes_with_kinks 167 descent_holds 1 corollary10_holds 1
+rule 146 cycles 4565 classes 169 class_edges 8119 cycles_with_path_to_zero 4565 classes_with_path_to_zero 169 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 2447 classes_reached_from_zero 95 codes_reached_from_zero_mask 127 ones_reached_from_zero 0
+n 30 states_with_111 986749025 states_without_111 86992799 necklace_starts 2900109 steps 55120635 longest_walk 61
+cycles_rule18 5197 periodic_states_rule18 79587 rotation_classes_rule18 261
+rule 18 classes_with_kinks 181 descent_holds 1 corollary10_holds 1
+rule 18 cycles 5197 classes 261 class_edges 10153 cycles_with_path_to_zero 5197 classes_with_path_to_zero 261 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 1112 classes_reached_from_zero 80 codes_reached_from_zero_mask 55 ones_reached_from_zero 0
+rule 146 classes_with_kinks 181 descent_holds 1 corollary10_holds 1
+rule 146 cycles 5198 classes 262 class_edges 9750 cycles_with_path_to_zero 5198 classes_with_path_to_zero 262 every_cycle_has_path_to_zero 1 edge_leaves_zero 1 cycles_reached_from_zero 1112 classes_reached_from_zero 80 codes_reached_from_zero_mask 55 ones_reached_from_zero 0
+n 31 states_with_111 1987478945 states_without_111 160004703 necklace_starts 5161443 steps 134725939 longest_walk 976
+cycles_rule18 8540 periodic_states_rule18 170563 rotation_classes_rule18 290
+rule 18 classes_with_kinks 289 descent_holds 1 corollary10_holds 1
+rule 18 cycles 8540 classes 290 class_edges 16255 cycles_with_path_to_zero 8540 classes_with_path_to_zero 290 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+rule 146 classes_with_kinks 289 descent_holds 1 corollary10_holds 1
+rule 146 cycles 8541 classes 291 class_edges 15818 cycles_with_path_to_zero 8541 classes_with_path_to_zero 291 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+n 32 states_with_111 4000672765 states_without_111 294294531 necklace_starts 9197251 steps 219830980 longest_walk 3487
+cycles_rule18 17185 periodic_states_rule18 417997 rotation_classes_rule18 770
+rule 18 classes_with_kinks 769 descent_holds 1 corollary10_holds 1
+rule 18 cycles 17185 classes 770 class_edges 131907 cycles_with_path_to_zero 17185 classes_with_path_to_zero 770 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0
+rule 146 classes_with_kinks 769 descent_holds 1 corollary10_holds 1
+rule 146 cycles 17186 classes 771 class_edges 132646 cycles_with_path_to_zero 17186 classes_with_path_to_zero 771 every_cycle_has_path_to_zero 1 edge_leaves_zero 0 cycles_reached_from_zero 1 classes_reached_from_zero 1 codes_reached_from_zero_mask 1 ones_reached_from_zero 0

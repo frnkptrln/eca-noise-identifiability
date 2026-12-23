@@ -1,0 +1,2 @@
+n=61 samples=300000 samples_ending_in_zero=277489 classes_met_other_than_zero=269 classes_with_a_flip_to_zero=269 classes_without_one_within_100000_flips=0 flips_tried=331 longest_run_steps=65595
+n=62 samples=300000 samples_ending_in_zero=245165 classes_met_other_than_zero=660 classes_with_a_flip_to_zero=660 classes_without_one_within_100000_flips=0 flips_tried=930 longest_run_steps=429667

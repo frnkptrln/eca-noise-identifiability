@@ -1,0 +1,9 @@
+n=208 word=00000011 j=6 UNDECIDED after 1200000000 steps
+n=208 word=00001001 j=0 UNDECIDED after 1200000000 steps
+n=208 word=00001001 j=1 UNDECIDED after 1200000000 steps
+n=208 word=00001001 j=4 UNDECIDED after 1200000000 steps
+n=208 word=00001001 j=5 UNDECIDED after 1200000000 steps
+n=208 word=00111111 j=0 UNDECIDED after 1200000000 steps
+n=208 word=00111111 j=2 UNDECIDED after 1200000000 steps
+n=208 word=00111111 j=3 UNDECIDED after 1200000000 steps
+n=208 word=00111111 j=4 CYCLE length=6 codes_mask=223 POOR rotations_of_a_state=8 steps=13

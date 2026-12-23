@@ -1,0 +1,24 @@
+n=30 rule=18 mode=2 count=261 seed=1
+  samples_ending_on_zero=1
+  samples_over_the_step_limit=0
+  samples_on_a_class_seen_before=0
+  classes_searched=260
+  of_length_2=88
+  of_other_length_up_to_n=172
+  longer=0
+  longest=30
+  depth_1=259
+  depth_2=1
+  no_path_found=0
+n=30 rule=146 mode=2 count=262 seed=1
+  samples_ending_on_zero=1
+  samples_over_the_step_limit=0
+  samples_on_a_class_seen_before=0
+  classes_searched=261
+  of_length_2=88
+  of_other_length_up_to_n=173
+  longer=0
+  longest=30
+  depth_1=260
+  depth_2=1
+  no_path_found=0

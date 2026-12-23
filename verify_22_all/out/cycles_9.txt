@@ -1,0 +1,2 @@
+n=9 cycles=10 periodic_states=37 rich=9 poor_nonzero=0 max_transient=9 zero_basin=53 zero_depth=2
+seed n=9 ends_on_zero=0 dist=5 cycle_len=4 mask=255

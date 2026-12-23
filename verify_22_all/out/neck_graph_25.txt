@@ -1,0 +1,1 @@
+n=25 necklaces=1342184 classes=12 cycles=132 periodic_states=3651 class_edges=83 R=1 max_distance_to_zero=1 K_classes=11 K_cycles=107 codes_on_K_mask=255 flips=3675

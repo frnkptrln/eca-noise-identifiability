@@ -1,0 +1,10 @@
+rule=146
+n=7
+cycles=2
+periodic_states=2
+edges=1
+sccs=2
+closed_classes=1
+closed_class_0: scc=0 size=1 codes=0
+special_zero: periodic=1 cycle=0 len=1 closed=1
+special_ones: periodic=1 cycle=1 len=1 closed=0

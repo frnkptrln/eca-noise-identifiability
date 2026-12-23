@@ -1,0 +1,2 @@
+n=18 necklaces=14602 classes=8 cycles=84 periodic_states=669 class_edges=23 R=1 max_distance_to_zero=2 K_classes=7 K_cycles=82 codes_on_K_mask=255 flips=738
+poor n=18 word=01 cycles=2 len=1 lacks=000,001,011,100,110,111, dist=2 inK=0

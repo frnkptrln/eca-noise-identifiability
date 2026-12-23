@@ -1,0 +1,6 @@
+0 cb 0 0 12
+3 zero b39 1 22
+3 cb 38 4 2
+4 zero 8fd 5 12
+5 zero 37e 3 12
+7 zero ddd 0 24

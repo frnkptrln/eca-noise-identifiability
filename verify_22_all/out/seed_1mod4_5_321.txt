@@ -1,0 +1,80 @@
+n=5 RETURN time=5
+n=9 CYCLE length=4 transient=5 codes_mask=255 rich
+n=13 CYCLE length=5 transient=4 codes_mask=255 rich
+n=17 CYCLE length=12 transient=9 codes_mask=255 rich
+n=21 CYCLE length=8 transient=30 codes_mask=255 rich
+n=25 CYCLE length=55 transient=19 codes_mask=255 rich
+n=29 CYCLE length=30 transient=2 codes_mask=255 rich
+n=33 CYCLE length=28 transient=17 codes_mask=255 rich
+n=37 CYCLE length=24 transient=45 codes_mask=255 rich
+n=41 CYCLE length=116 transient=8 codes_mask=255 rich
+n=45 CYCLE length=16 transient=143 codes_mask=255 rich
+n=49 CYCLE length=162 transient=72 codes_mask=255 rich
+n=53 CYCLE length=56 transient=284 codes_mask=255 rich
+n=57 CYCLE length=461 transient=2 codes_mask=255 rich
+n=61 RETURN time=78
+n=65 CYCLE length=60 transient=33 codes_mask=255 rich
+n=69 CYCLE length=56 transient=77 codes_mask=255 rich
+n=73 CYCLE length=2044 transient=218 codes_mask=255 rich
+n=77 CYCLE length=48 transient=151 codes_mask=255 rich
+n=81 CYCLE length=252 transient=499 codes_mask=255 rich
+n=85 CYCLE length=248 transient=325 codes_mask=255 rich
+n=89 CYCLE length=32 transient=114 codes_mask=255 rich
+n=93 CYCLE length=32 transient=1422 codes_mask=255 rich
+n=97 CYCLE length=4092 transient=289 codes_mask=255 rich
+n=101 CYCLE length=504 transient=910 codes_mask=255 rich
+n=105 CYCLE length=2044 transient=3098 codes_mask=255 rich
+n=109 CYCLE length=112 transient=2870 codes_mask=255 rich
+n=113 CYCLE length=65532 transient=331 codes_mask=255 rich
+n=117 CYCLE length=120 transient=4149 codes_mask=255 rich
+n=121 RETURN time=4437
+n=125 RETURN time=142
+n=129 CYCLE length=124 transient=65 codes_mask=255 rich
+n=133 CYCLE length=120 transient=141 codes_mask=255 rich
+n=137 CYCLE length=16380 transient=15194 codes_mask=255 rich
+n=141 CYCLE length=112 transient=45457 codes_mask=255 rich
+n=145 CYCLE length=349524 transient=42483 codes_mask=255 rich
+n=149 CYCLE length=4088 transient=6064 codes_mask=255 rich
+n=153 CYCLE length=96 transient=16389 codes_mask=255 rich
+n=157 CYCLE length=96 transient=13667 codes_mask=255 rich
+n=161 CYCLE length=4092 transient=3472 codes_mask=255 rich
+n=165 CYCLE length=504 transient=13564 codes_mask=255 rich
+n=169 CYCLE length=496 transient=26084 codes_mask=255 rich
+n=173 CYCLE length=496 transient=69494 codes_mask=255 rich
+n=177 CYCLE length=16380 transient=62812 codes_mask=255 rich
+n=181 CYCLE length=16376 transient=69031 codes_mask=255 rich
+n=185 CYCLE length=33554428 transient=27440 codes_mask=255 rich
+n=189 CYCLE length=64 transient=32925 codes_mask=255 rich
+n=193 CYCLE length=8388604 transient=224433 codes_mask=255 rich
+n=197 CYCLE length=8184 transient=27054 codes_mask=255 rich
+n=201 CYCLE length=1020 transient=627349 codes_mask=255 rich
+n=205 CYCLE length=1008 transient=545448 codes_mask=255 rich
+n=209 CYCLE length=268435452 transient=238153 codes_mask=255 rich
+n=213 CYCLE length=4088 transient=647547 codes_mask=255 rich
+n=217 CYCLE length=1398100 transient=218 codes_mask=255 rich
+n=221 CYCLE length=224 transient=918299 codes_mask=255 rich
+n=225 CYCLE length=2044 transient=17406 codes_mask=255 rich
+n=229 CYCLE length=131064 transient=490735 codes_mask=255 rich
+n=233 CYCLE length=240 transient=179090 codes_mask=255 rich
+n=237 CYCLE length=248 transient=4734720 codes_mask=255 rich
+n=241 RETURN time=1303564
+n=245 CYCLE length=252 transient=609118 codes_mask=255 rich
+n=249 CYCLE length=252 transient=588607 codes_mask=255 rich
+n=253 RETURN time=270
+n=257 CYCLE length=252 transient=129 codes_mask=255 rich
+n=261 CYCLE length=248 transient=269 codes_mask=255 rich
+n=265 CYCLE length=240 transient=3308456 codes_mask=255 rich
+n=269 CYCLE length=240 transient=3993168 codes_mask=255 rich
+n=273 CYCLE length=16777212 transient=8684012 codes_mask=255 rich
+n=277 CYCLE length=32760 transient=2454087 codes_mask=255 rich
+n=281 CYCLE length=224 transient=24226558 codes_mask=255 rich
+n=285 CYCLE length=224 transient=80099926 codes_mask=255 rich
+n=289 CYCLE length=2044 transient=63007455 codes_mask=255 rich
+n=293 CYCLE length=699048 transient=205037536 codes_mask=255 rich
+n=297 CYCLE length=8176 transient=10358361 codes_mask=255 rich
+n=301 CYCLE length=8176 transient=165414543 codes_mask=255 rich
+n=305 UNDECIDED after 1500000000 steps
+n=309 CYCLE length=32760 transient=72249336 codes_mask=255 rich
+n=313 CYCLE length=192 transient=237583846 codes_mask=255 rich
+n=317 CYCLE length=192 transient=174211141 codes_mask=255 rich
+n=321 CYCLE length=536870908 transient=62116657 codes_mask=255 rich

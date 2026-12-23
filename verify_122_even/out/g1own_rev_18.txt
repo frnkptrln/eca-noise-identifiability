@@ -1,0 +1,20 @@
+rule=122
+n=18
+cycles=167
+periodic_states=1233
+edges=5671
+all_periodic_states_without_010_except_CB=1
+sccs=7
+closed_classes=1
+closed_class: size=99 codes=0134567 zero_in=0 cb_in=0
+in_degree_of_zero=0
+cycles_with_path_to_zero=1
+in_degree_of_cb=1
+out_degree_of_zero=1
+out_degree_of_cb=9
+zero_in_closed=0 cb_in_closed=0
+cycles_with_path_to_one_cycle_of_a_closed_class=167 (all cycles: 167)
+rotation_classes_of_cycles=17
+start_states=1398
+max_brent_steps=29
+max_steps_of_a_single_flip_to_a_stored_state=21

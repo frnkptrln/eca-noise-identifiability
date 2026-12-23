@@ -1,0 +1,242 @@
+Theorem 1 and the facts F1-F4: for every q and every time t <= TMAX = 1200
+q  n=4q  F1-F4  n=4q-1:restriction,return  n=4q-2:restriction,return   (return = first time with the zero state, or '-')
+1 4 True True 2 n/a n/a return on Z_N: 2 OK
+2 8 True True 4 True 4 return on Z_N: 4 OK
+3 12 True True - True - return on Z_N: - OK
+4 16 True True 8 True 8 return on Z_N: 8 OK
+5 20 True True - True - return on Z_N: - OK
+6 24 True True - True - return on Z_N: - OK
+7 28 True True - True - return on Z_N: - OK
+8 32 True True 16 True 16 return on Z_N: 16 OK
+9 36 True True - True - return on Z_N: - OK
+10 40 True True - True - return on Z_N: - OK
+11 44 True True - True - return on Z_N: - OK
+12 48 True True - True - return on Z_N: - OK
+13 52 True True - True - return on Z_N: - OK
+14 56 True True - True - return on Z_N: - OK
+15 60 True True - True - return on Z_N: - OK
+16 64 True True 32 True 32 return on Z_N: 32 OK
+17 68 True True - True - return on Z_N: - OK
+18 72 True True - True - return on Z_N: - OK
+19 76 True True - True - return on Z_N: - OK
+20 80 True True - True - return on Z_N: - OK
+21 84 True True - True - return on Z_N: - OK
+22 88 True True - True - return on Z_N: - OK
+23 92 True True - True - return on Z_N: - OK
+24 96 True True - True - return on Z_N: - OK
+25 100 True True - True - return on Z_N: - OK
+26 104 True True - True - return on Z_N: - OK
+27 108 True True - True - return on Z_N: - OK
+28 112 True True - True - return on Z_N: - OK
+29 116 True True - True - return on Z_N: - OK
+30 120 True True - True - return on Z_N: - OK
+31 124 True True - True - return on Z_N: - OK
+32 128 True True 64 True 64 return on Z_N: 64 OK
+33 132 True True - True - return on Z_N: - OK
+34 136 True True - True - return on Z_N: - OK
+35 140 True True - True - return on Z_N: - OK
+36 144 True True - True - return on Z_N: - OK
+37 148 True True - True - return on Z_N: - OK
+38 152 True True - True - return on Z_N: - OK
+39 156 True True - True - return on Z_N: - OK
+40 160 True True - True - return on Z_N: - OK
+41 164 True True - True - return on Z_N: - OK
+42 168 True True - True - return on Z_N: - OK
+43 172 True True - True - return on Z_N: - OK
+44 176 True True - True - return on Z_N: - OK
+45 180 True True - True - return on Z_N: - OK
+46 184 True True - True - return on Z_N: - OK
+47 188 True True - True - return on Z_N: - OK
+48 192 True True - True - return on Z_N: - OK
+49 196 True True - True - return on Z_N: - OK
+50 200 True True - True - return on Z_N: - OK
+51 204 True True - True - return on Z_N: - OK
+52 208 True True - True - return on Z_N: - OK
+53 212 True True - True - return on Z_N: - OK
+54 216 True True - True - return on Z_N: - OK
+55 220 True True - True - return on Z_N: - OK
+56 224 True True - True - return on Z_N: - OK
+57 228 True True - True - return on Z_N: - OK
+58 232 True True - True - return on Z_N: - OK
+59 236 True True - True - return on Z_N: - OK
+60 240 True True - True - return on Z_N: - OK
+61 244 True True - True - return on Z_N: - OK
+62 248 True True - True - return on Z_N: - OK
+63 252 True True - True - return on Z_N: - OK
+64 256 True True 128 True 128 return on Z_N: 128 OK
+all checks passed: True
+
+Lemma 3: codes on the cycle of the seed, n = 4q-2, 4q-1, 4q with 4q not a power of two; the cycle is followed until all eight codes and the state with two ones have been seen
+n  mu  lambda  all_eight_codes  contains_the_two_ones_state
+10 2 4 True True
+11 2 4 True True
+12 2 4 True True
+18 2 12 True True
+19 2 12 True True
+20 2 12 True True
+22 4 8 True True
+23 4 8 True True
+24 4 8 True True
+26 2 28 True True
+27 2 28 True True
+28 2 28 True True
+34 2 28 True True
+35 2 28 True True
+36 2 28 True True
+38 4 24 True True
+39 4 24 True True
+40 4 24 True True
+42 2 124 True True
+43 2 124 True True
+44 2 124 True True
+46 8 16 True True
+47 8 16 True True
+48 8 16 True True
+50 2 252 True True
+51 2 252 True True
+52 2 252 True True
+54 4 56 True True
+55 4 56 True True
+56 4 56 True True
+58 2 60 True True
+59 2 60 True True
+60 2 60 True True
+66 2 60 True True
+67 2 60 True True
+68 2 60 True True
+70 4 56 True True
+71 4 56 True True
+72 4 56 True True
+74 2 2044 True True
+75 2 2044 True True
+76 2 2044 True True
+78 8 48 True True
+79 8 48 True True
+80 8 48 True True
+82 2 252 True True
+83 2 252 True True
+84 2 252 True True
+86 4 248 True True
+87 4 248 True True
+88 4 248 True True
+90 2 8188 True True
+91 2 8188 True True
+92 2 8188 True True
+94 16 32 True True
+95 16 32 True True
+96 16 32 True True
+98 2 4092 True True
+99 2 4092 True True
+100 2 4092 True True
+102 4 504 True True
+103 4 504 True True
+104 4 504 True True
+106 2 2044 True True
+107 2 2044 True True
+108 2 2044 True True
+110 8 112 True True
+111 8 112 True True
+112 8 112 True True
+114 2 65532 True True
+115 2 65532 True True
+116 2 65532 True True
+118 4 120 True True
+119 4 120 True True
+120 4 120 True True
+122 2 124 True True
+123 2 124 True True
+124 2 124 True True
+130 2 124 True True
+131 2 124 True True
+132 2 124 True True
+134 4 120 True True
+135 4 120 True True
+136 4 120 True True
+138 2 16380 True True
+139 2 16380 True True
+140 2 16380 True True
+142 8 112 True True
+143 8 112 True True
+144 8 112 True True
+146 2 349524 True True
+147 2 349524 True True
+148 2 349524 True True
+150 4 4088 True True
+151 4 4088 True True
+152 4 4088 True True
+154 2 16380 True True
+155 2 16380 True True
+156 2 16380 True True
+158 16 96 True True
+159 16 96 True True
+160 16 96 True True
+162 2 4092 True True
+163 2 4092 True True
+164 2 4092 True True
+166 4 504 True True
+167 4 504 True True
+168 4 504 True True
+170 2 508 True True
+171 2 508 True True
+172 2 508 True True
+174 8 496 True True
+175 8 496 True True
+176 8 496 True True
+178 2 16380 True True
+179 2 16380 True True
+180 2 16380 True True
+182 4 16376 True True
+183 4 16376 True True
+184 4 16376 True True
+186 cycle longer than the limit, not checked
+187 cycle longer than the limit, not checked
+188 cycle longer than the limit, not checked
+190 32 64 True True
+191 32 64 True True
+192 32 64 True True
+194 cycle longer than the limit, not checked
+195 cycle longer than the limit, not checked
+196 cycle longer than the limit, not checked
+198 4 8184 True True
+199 4 8184 True True
+200 4 8184 True True
+202 2 1020 True True
+203 2 1020 True True
+204 2 1020 True True
+206 8 1008 True True
+207 8 1008 True True
+208 8 1008 True True
+210 cycle longer than the limit, not checked
+211 cycle longer than the limit, not checked
+212 cycle longer than the limit, not checked
+214 4 4088 True True
+215 4 4088 True True
+216 4 4088 True True
+218 cycle longer than the limit, not checked
+219 cycle longer than the limit, not checked
+220 cycle longer than the limit, not checked
+222 16 224 True True
+223 16 224 True True
+224 16 224 True True
+226 2 2044 True True
+227 2 2044 True True
+228 2 2044 True True
+230 4 131064 True True
+231 4 131064 True True
+232 4 131064 True True
+234 cycle longer than the limit, not checked
+235 cycle longer than the limit, not checked
+236 cycle longer than the limit, not checked
+238 8 240 True True
+239 8 240 True True
+240 8 240 True True
+242 cycle longer than the limit, not checked
+243 cycle longer than the limit, not checked
+244 cycle longer than the limit, not checked
+246 4 248 True True
+247 4 248 True True
+248 4 248 True True
+250 2 252 True True
+251 2 252 True True
+252 2 252 True True
+Lemma 3 checks passed: True

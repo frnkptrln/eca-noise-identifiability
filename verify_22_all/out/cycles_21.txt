@@ -1,0 +1,4 @@
+n=21 cycles=114 periodic_states=981 rich=111 poor_nonzero=2 max_transient=109 zero_basin=41553 zero_depth=47
+seed n=21 ends_on_zero=0 dist=30 cycle_len=8 mask=255
+poor n=21 len=7 lacks=111, max_preimages=1 tree_height=0 basin=7 words=0001101
+poor n=21 len=7 lacks=111, max_preimages=1 tree_height=0 basin=7 words=0001011

@@ -1,0 +1,4 @@
+word=00001111001 p=11 D=10  t'= rotation of t by 7 cells: 11110010000
+edges=47357267
+remaining_edges=2403 remaining_nodes=2214 differ_at_centre=0 differ_at_any_of_three=0
+RESULT D=10 word=00001111001: every two-sided walk has F^D(w) = t'

@@ -1,0 +1,5 @@
+ring sizes in both files: 944 (expected 944); decided in both: 10; disagreements: []
+returns in mine: {509: 526, 1021: 1038, 2045: 2062, 4093: 4110}
+returns in the author's: {509: 526, 1021: 1038, 2045: 2062, 4093: 4110}
+closed without return in mine: [513, 517, 1025, 1029, 2049, 2053] ; in the author's: [513, 517, 1025, 1029, 2049, 2053]
+decided in mine only: [] ; in the author's only: []

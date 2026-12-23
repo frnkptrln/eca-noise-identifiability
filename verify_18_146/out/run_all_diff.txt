@@ -1,0 +1,2 @@
+diff exit 0
+run_all.sh of the author on a private copy (mktemp -d), started after the restart at 03:16, ended with exit status 0; files in out/ of the author: 119; files written by the run: 119; diff -r between the two trees: see above (empty = identical)

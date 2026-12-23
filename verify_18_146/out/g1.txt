@@ -1,0 +1,322 @@
+rule 18 n 4 cycles 3 periodic_states 5 classes 2 edges 2
+Z 1 reachable_from_zero 1 out_edges_of_zero 0 closed_class_is_zero_alone 1
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 1 one_parity_classes 1 one_parity_closed 1 one_parity_equals_reachable_from_zero 1
+descent_cycles 2 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 1 with_edge_to_zero 1 without_edge_to_fewer_kinks 0 kappa_hist 2:1 no_edge_to_zero_by_kappa
+
+rule 146 n 4 cycles 4 periodic_states 6 classes 3 edges 3
+Z 1 reachable_from_zero 1 out_edges_of_zero 0 closed_class_is_zero_alone 1
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 1 one_parity_classes 1 one_parity_closed 1 one_parity_equals_reachable_from_zero 1
+descent_cycles 2 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 1 with_edge_to_zero 1 without_edge_to_fewer_kinks 0 kappa_hist 2:1 no_edge_to_zero_by_kappa
+
+rule 18 n 5 cycles 6 periodic_states 11 classes 2 edges 30
+Z 1 reachable_from_zero 6 out_edges_of_zero 5 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 5 descent_holds 1 edges_without_111_that_raise_kappa 5
+classes_other 1 with_edge_to_zero 1 without_edge_to_fewer_kinks 0 kappa_hist 1:1 no_edge_to_zero_by_kappa
+
+rule 146 n 5 cycles 7 periodic_states 12 classes 3 edges 35
+Z 1 reachable_from_zero 6 out_edges_of_zero 5 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 5 descent_holds 1 edges_without_111_that_raise_kappa 5
+classes_other 1 with_edge_to_zero 1 without_edge_to_fewer_kinks 0 kappa_hist 1:1 no_edge_to_zero_by_kappa
+
+rule 18 n 6 cycles 4 periodic_states 7 classes 2 edges 12
+Z 1 reachable_from_zero 4 out_edges_of_zero 3 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 4 one_parity_classes 2 one_parity_closed 1 one_parity_equals_reachable_from_zero 1
+descent_cycles 0 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 1 with_edge_to_zero 1 without_edge_to_fewer_kinks 1 kappa_hist 0:1 no_edge_to_zero_by_kappa
+
+rule 146 n 6 cycles 5 periodic_states 8 classes 3 edges 13
+Z 1 reachable_from_zero 4 out_edges_of_zero 3 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 4 one_parity_classes 2 one_parity_closed 1 one_parity_equals_reachable_from_zero 1
+descent_cycles 0 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 1 with_edge_to_zero 1 without_edge_to_fewer_kinks 1 kappa_hist 0:1 no_edge_to_zero_by_kappa
+
+rule 18 n 7 cycles 1 periodic_states 1 classes 1 edges 0
+Z 1 reachable_from_zero 1 out_edges_of_zero 0 closed_class_is_zero_alone 1
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 0 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 0 with_edge_to_zero 0 without_edge_to_fewer_kinks 0 kappa_hist no_edge_to_zero_by_kappa
+
+rule 146 n 7 cycles 2 periodic_states 2 classes 2 edges 1
+Z 1 reachable_from_zero 1 out_edges_of_zero 0 closed_class_is_zero_alone 1
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 0 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 0 with_edge_to_zero 0 without_edge_to_fewer_kinks 0 kappa_hist no_edge_to_zero_by_kappa
+
+rule 18 n 8 cycles 7 periodic_states 29 classes 3 edges 20
+Z 1 reachable_from_zero 1 out_edges_of_zero 0 closed_class_is_zero_alone 1
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 1 one_parity_classes 1 one_parity_closed 1 one_parity_equals_reachable_from_zero 1
+descent_cycles 6 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 2 with_edge_to_zero 1 without_edge_to_fewer_kinks 0 kappa_hist 2:1 4:1 no_edge_to_zero_by_kappa 4:1
+
+rule 146 n 8 cycles 8 periodic_states 30 classes 4 edges 25
+Z 1 reachable_from_zero 1 out_edges_of_zero 0 closed_class_is_zero_alone 1
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 1 one_parity_classes 1 one_parity_closed 1 one_parity_equals_reachable_from_zero 1
+descent_cycles 6 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 2 with_edge_to_zero 1 without_edge_to_fewer_kinks 0 kappa_hist 2:1 4:1 no_edge_to_zero_by_kappa 4:1
+
+rule 18 n 9 cycles 19 periodic_states 73 classes 3 edges 171
+Z 1 reachable_from_zero 10 out_edges_of_zero 9 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 18 descent_holds 1 edges_without_111_that_raise_kappa 9
+classes_other 2 with_edge_to_zero 1 without_edge_to_fewer_kinks 0 kappa_hist 1:1 3:1 no_edge_to_zero_by_kappa 3:1
+
+rule 146 n 9 cycles 20 periodic_states 74 classes 4 edges 162
+Z 1 reachable_from_zero 10 out_edges_of_zero 9 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 18 descent_holds 1 edges_without_111_that_raise_kappa 9
+classes_other 2 with_edge_to_zero 1 without_edge_to_fewer_kinks 0 kappa_hist 1:1 3:1 no_edge_to_zero_by_kappa 3:1
+
+rule 18 n 10 cycles 26 periodic_states 81 classes 5 edges 280
+Z 1 reachable_from_zero 26 out_edges_of_zero 5 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 6 one_parity_classes 2 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 20 descent_holds 1 edges_without_111_that_raise_kappa 30
+classes_other 4 with_edge_to_zero 2 without_edge_to_fewer_kinks 1 kappa_hist 0:1 2:3 no_edge_to_zero_by_kappa 2:2
+
+rule 146 n 10 cycles 27 periodic_states 82 classes 6 edges 255
+Z 1 reachable_from_zero 16 out_edges_of_zero 5 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 6 one_parity_classes 2 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 20 descent_holds 1 edges_without_111_that_raise_kappa 30
+classes_other 4 with_edge_to_zero 2 without_edge_to_fewer_kinks 1 kappa_hist 0:1 2:3 no_edge_to_zero_by_kappa 2:2
+
+rule 18 n 11 cycles 25 periodic_states 89 classes 5 edges 330
+Z 1 reachable_from_zero 25 out_edges_of_zero 11 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 24 descent_holds 1 edges_without_111_that_raise_kappa 33
+classes_other 4 with_edge_to_zero 1 without_edge_to_fewer_kinks 1 kappa_hist 1:2 3:2 no_edge_to_zero_by_kappa 1:1 3:2
+
+rule 146 n 11 cycles 26 periodic_states 90 classes 6 edges 319
+Z 1 reachable_from_zero 25 out_edges_of_zero 11 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 24 descent_holds 1 edges_without_111_that_raise_kappa 33
+classes_other 4 with_edge_to_zero 1 without_edge_to_fewer_kinks 1 kappa_hist 1:2 3:2 no_edge_to_zero_by_kappa 1:1 3:2
+
+rule 18 n 12 cycles 20 periodic_states 191 classes 7 edges 220
+Z 1 reachable_from_zero 18 out_edges_of_zero 6 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 10 one_parity_classes 3 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 10 descent_holds 1 edges_without_111_that_raise_kappa 36
+classes_other 6 with_edge_to_zero 3 without_edge_to_fewer_kinks 2 kappa_hist 0:2 2:3 6:1 no_edge_to_zero_by_kappa 0:1 2:2
+
+rule 146 n 12 cycles 21 periodic_states 192 classes 8 edges 239
+Z 1 reachable_from_zero 18 out_edges_of_zero 6 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 10 one_parity_classes 3 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 10 descent_holds 1 edges_without_111_that_raise_kappa 36
+classes_other 6 with_edge_to_zero 3 without_edge_to_fewer_kinks 2 kappa_hist 0:2 2:3 6:1 no_edge_to_zero_by_kappa 0:1 2:2
+
+rule 18 n 13 cycles 29 periodic_states 287 classes 5 edges 329
+Z 1 reachable_from_zero 16 out_edges_of_zero 13 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 28 descent_holds 1 edges_without_111_that_raise_kappa 13
+classes_other 4 with_edge_to_zero 4 without_edge_to_fewer_kinks 0 kappa_hist 1:3 5:1 no_edge_to_zero_by_kappa
+
+rule 146 n 13 cycles 30 periodic_states 288 classes 6 edges 368
+Z 1 reachable_from_zero 16 out_edges_of_zero 13 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 28 descent_holds 1 edges_without_111_that_raise_kappa 13
+classes_other 4 with_edge_to_zero 4 without_edge_to_fewer_kinks 0 kappa_hist 1:3 5:1 no_edge_to_zero_by_kappa
+
+rule 18 n 14 cycles 45 periodic_states 197 classes 7 edges 277
+Z 1 reachable_from_zero 10 out_edges_of_zero 7 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 10 one_parity_classes 4 one_parity_closed 1 one_parity_equals_reachable_from_zero 1
+descent_cycles 35 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 6 with_edge_to_zero 6 without_edge_to_fewer_kinks 3 kappa_hist 0:3 4:3 no_edge_to_zero_by_kappa
+
+rule 146 n 14 cycles 46 periodic_states 198 classes 8 edges 222
+Z 1 reachable_from_zero 10 out_edges_of_zero 7 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 10 one_parity_classes 4 one_parity_closed 1 one_parity_equals_reachable_from_zero 1
+descent_cycles 35 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 6 with_edge_to_zero 6 without_edge_to_fewer_kinks 3 kappa_hist 0:3 4:3 no_edge_to_zero_by_kappa
+
+rule 18 n 15 cycles 51 periodic_states 101 classes 5 edges 230
+Z 1 reachable_from_zero 1 out_edges_of_zero 0 closed_class_is_zero_alone 1
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 50 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 4 with_edge_to_zero 4 without_edge_to_fewer_kinks 0 kappa_hist 3:4 no_edge_to_zero_by_kappa
+
+rule 146 n 15 cycles 52 periodic_states 102 classes 6 edges 51
+Z 1 reachable_from_zero 1 out_edges_of_zero 0 closed_class_is_zero_alone 1
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 50 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 4 with_edge_to_zero 4 without_edge_to_fewer_kinks 0 kappa_hist 3:4 no_edge_to_zero_by_kappa
+
+rule 18 n 16 cycles 79 periodic_states 557 classes 10 edges 1284
+Z 1 reachable_from_zero 1 out_edges_of_zero 0 closed_class_is_zero_alone 1
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 1 one_parity_classes 1 one_parity_closed 1 one_parity_equals_reachable_from_zero 1
+descent_cycles 78 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 9 with_edge_to_zero 8 without_edge_to_fewer_kinks 0 kappa_hist 2:7 4:1 8:1 no_edge_to_zero_by_kappa 8:1
+
+rule 146 n 16 cycles 80 periodic_states 558 classes 11 edges 1189
+Z 1 reachable_from_zero 1 out_edges_of_zero 0 closed_class_is_zero_alone 1
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 1 one_parity_classes 1 one_parity_closed 1 one_parity_equals_reachable_from_zero 1
+descent_cycles 78 descent_holds 1 edges_without_111_that_raise_kappa 0
+classes_other 9 with_edge_to_zero 8 without_edge_to_fewer_kinks 0 kappa_hist 2:7 4:1 8:1 no_edge_to_zero_by_kappa 8:1
+
+rule 18 n 17 cycles 120 periodic_states 1123 classes 8 edges 4896
+Z 1 reachable_from_zero 103 out_edges_of_zero 17 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 119 descent_holds 1 edges_without_111_that_raise_kappa 136
+classes_other 7 with_edge_to_zero 1 without_edge_to_fewer_kinks 4 kappa_hist 1:5 3:1 7:1 no_edge_to_zero_by_kappa 1:4 3:1 7:1
+
+rule 146 n 17 cycles 121 periodic_states 1124 classes 9 edges 5117
+Z 1 reachable_from_zero 103 out_edges_of_zero 17 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 119 descent_holds 1 edges_without_111_that_raise_kappa 136
+classes_other 7 with_edge_to_zero 1 without_edge_to_fewer_kinks 4 kappa_hist 1:5 3:1 7:1 no_edge_to_zero_by_kappa 1:4 3:1 7:1
+
+rule 18 n 18 cycles 166 periodic_states 1231 classes 16 edges 5814
+Z 1 reachable_from_zero 103 out_edges_of_zero 9 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 40 one_parity_classes 6 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 126 descent_holds 1 edges_without_111_that_raise_kappa 873
+classes_other 15 with_edge_to_zero 2 without_edge_to_fewer_kinks 5 kappa_hist 0:5 2:6 6:4 no_edge_to_zero_by_kappa 0:4 2:5 6:4
+
+rule 146 n 18 cycles 167 periodic_states 1232 classes 17 edges 6129
+Z 1 reachable_from_zero 103 out_edges_of_zero 9 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 40 one_parity_classes 6 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 126 descent_holds 1 edges_without_111_that_raise_kappa 873
+classes_other 15 with_edge_to_zero 2 without_edge_to_fewer_kinks 5 kappa_hist 0:5 2:6 6:4 no_edge_to_zero_by_kappa 0:4 2:5 6:4
+
+rule 18 n 19 cycles 229 periodic_states 1293 classes 13 edges 8417
+Z 1 reachable_from_zero 96 out_edges_of_zero 19 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 228 descent_holds 1 edges_without_111_that_raise_kappa 19
+classes_other 12 with_edge_to_zero 1 without_edge_to_fewer_kinks 4 kappa_hist 1:5 5:7 no_edge_to_zero_by_kappa 1:4 5:7
+
+rule 146 n 19 cycles 230 periodic_states 1294 classes 14 edges 8512
+Z 1 reachable_from_zero 96 out_edges_of_zero 19 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 228 descent_holds 1 edges_without_111_that_raise_kappa 19
+classes_other 12 with_edge_to_zero 1 without_edge_to_fewer_kinks 4 kappa_hist 1:5 5:7 no_edge_to_zero_by_kappa 1:4 5:7
+
+rule 18 n 20 cycles 288 periodic_states 2985 classes 24 edges 10200
+Z 1 reachable_from_zero 286 out_edges_of_zero 10 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 46 one_parity_classes 6 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 242 descent_holds 1 edges_without_111_that_raise_kappa 960
+classes_other 23 with_edge_to_zero 2 without_edge_to_fewer_kinks 5 kappa_hist 0:5 2:3 4:14 10:1 no_edge_to_zero_by_kappa 0:4 2:2 4:14 10:1
+
+rule 146 n 20 cycles 289 periodic_states 2986 classes 25 edges 9930
+Z 1 reachable_from_zero 116 out_edges_of_zero 10 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 46 one_parity_classes 6 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 242 descent_holds 1 edges_without_111_that_raise_kappa 960
+classes_other 23 with_edge_to_zero 2 without_edge_to_fewer_kinks 5 kappa_hist 0:5 2:3 4:14 10:1 no_edge_to_zero_by_kappa 0:4 2:2 4:14 10:1
+
+rule 18 n 21 cycles 379 periodic_states 5335 classes 19 edges 21357
+Z 1 reachable_from_zero 358 out_edges_of_zero 21 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 378 descent_holds 1 edges_without_111_that_raise_kappa 4263
+classes_other 18 with_edge_to_zero 1 without_edge_to_fewer_kinks 2 kappa_hist 1:3 3:14 9:1 no_edge_to_zero_by_kappa 1:2 3:14 9:1
+
+rule 146 n 21 cycles 380 periodic_states 5336 classes 20 edges 21252
+Z 1 reachable_from_zero 232 out_edges_of_zero 21 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 378 descent_holds 1 edges_without_111_that_raise_kappa 4263
+classes_other 18 with_edge_to_zero 1 without_edge_to_fewer_kinks 2 kappa_hist 1:3 3:14 9:1 no_edge_to_zero_by_kappa 1:2 3:14 9:1
+
+rule 18 n 22 cycles 465 periodic_states 4313 classes 31 edges 27038
+Z 1 reachable_from_zero 364 out_edges_of_zero 11 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 34 one_parity_classes 4 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 431 descent_holds 1 edges_without_111_that_raise_kappa 5016
+classes_other 30 with_edge_to_zero 2 without_edge_to_fewer_kinks 5 kappa_hist 0:3 2:20 6:2 8:5 no_edge_to_zero_by_kappa 0:2 2:19 6:2 8:5
+
+rule 146 n 22 cycles 466 periodic_states 4314 classes 32 edges 27511
+Z 1 reachable_from_zero 320 out_edges_of_zero 11 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 34 one_parity_classes 4 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 431 descent_holds 1 edges_without_111_that_raise_kappa 5016
+classes_other 30 with_edge_to_zero 2 without_edge_to_fewer_kinks 5 kappa_hist 0:3 2:20 6:2 8:5 no_edge_to_zero_by_kappa 0:2 2:19 6:2 8:5
+
+rule 18 n 23 cycles 509 periodic_states 2301 classes 25 edges 21988
+Z 1 reachable_from_zero 231 out_edges_of_zero 23 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 508 descent_holds 1 edges_without_111_that_raise_kappa 23
+classes_other 24 with_edge_to_zero 1 without_edge_to_fewer_kinks 9 kappa_hist 1:10 5:2 7:12 no_edge_to_zero_by_kappa 1:9 5:2 7:12
+
+rule 146 n 23 cycles 510 periodic_states 2302 classes 26 edges 22701
+Z 1 reachable_from_zero 231 out_edges_of_zero 23 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 508 descent_holds 1 edges_without_111_that_raise_kappa 23
+classes_other 24 with_edge_to_zero 1 without_edge_to_fewer_kinks 9 kappa_hist 1:10 5:2 7:12 no_edge_to_zero_by_kappa 1:9 5:2 7:12
+
+rule 18 n 24 cycles 640 periodic_states 4511 classes 43 edges 20228
+Z 1 reachable_from_zero 130 out_edges_of_zero 12 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 70 one_parity_classes 8 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 570 descent_holds 1 edges_without_111_that_raise_kappa 192
+classes_other 42 with_edge_to_zero 2 without_edge_to_fewer_kinks 7 kappa_hist 0:7 2:1 4:10 6:23 12:1 no_edge_to_zero_by_kappa 0:6 4:10 6:23 12:1
+
+rule 146 n 24 cycles 641 periodic_states 4512 classes 44 edges 19749
+Z 1 reachable_from_zero 130 out_edges_of_zero 12 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 70 one_parity_classes 8 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 570 descent_holds 1 edges_without_111_that_raise_kappa 192
+classes_other 42 with_edge_to_zero 2 without_edge_to_fewer_kinks 7 kappa_hist 0:7 2:1 4:10 6:23 12:1 no_edge_to_zero_by_kappa 0:6 4:10 6:23 12:1
+
+rule 18 n 25 cycles 899 periodic_states 16861 classes 55 edges 26838
+Z 1 reachable_from_zero 244 out_edges_of_zero 25 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 898 descent_holds 1 edges_without_111_that_raise_kappa 1899
+classes_other 54 with_edge_to_zero 1 without_edge_to_fewer_kinks 4 kappa_hist 1:5 3:21 5:27 11:1 no_edge_to_zero_by_kappa 1:4 3:21 5:27 11:1
+
+rule 146 n 25 cycles 900 periodic_states 16862 classes 56 edges 23503
+Z 1 reachable_from_zero 244 out_edges_of_zero 25 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 0 one_parity_classes 0 one_parity_closed 1 one_parity_equals_reachable_from_zero 0
+descent_cycles 898 descent_holds 1 edges_without_111_that_raise_kappa 1899
+classes_other 54 with_edge_to_zero 1 without_edge_to_fewer_kinks 4 kappa_hist 1:5 3:21 5:27 11:1 no_edge_to_zero_by_kappa 1:4 3:21 5:27 11:1
+
+rule 18 n 26 cycles 1505 periodic_states 31305 classes 95 edges 179162
+Z 1 reachable_from_zero 1362 out_edges_of_zero 13 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 66 one_parity_classes 6 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 1439 descent_holds 1 edges_without_111_that_raise_kappa 18174
+classes_other 94 with_edge_to_zero 6 without_edge_to_fewer_kinks 5 kappa_hist 0:5 2:41 4:42 10:6 no_edge_to_zero_by_kappa 0:4 2:40 4:40 10:4
+
+rule 146 n 26 cycles 1506 periodic_states 31306 classes 96 edges 179353
+Z 1 reachable_from_zero 842 out_edges_of_zero 13 closed_class_is_zero_alone 0
+kappa_constant_on_cycles 1 periodic_state_with_111_other_than_one 0 cor10 1
+one_parity_cycles 66 one_parity_classes 6 one_parity_closed 0 one_parity_equals_reachable_from_zero 0
+descent_cycles 1439 descent_holds 1 edges_without_111_that_raise_kappa 18174
+classes_other 94 with_edge_to_zero 6 without_edge_to_fewer_kinks 5 kappa_hist 0:5 2:41 4:42 10:6 no_edge_to_zero_by_kappa 0:4 2:40 4:40 10:4
+

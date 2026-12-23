@@ -1,0 +1,15 @@
+HIT b=1000111000011110000111 j=3 z=1001111000011110000111
+HIT b=1111101111110011111100 j=4 z=1111001111110011111100
+HIT b=0110010110011110011000 j=6 z=0110011110011110011000
+HIT b=0111000111100001111000 j=4 z=0111100111100001111000
+HIT b=1101111100111111001111 j=3 z=1100111100111111001111
+n=22
+rotation_classes_of_basin=275
+states_of_basin=5997
+flips_tested=443 (by the even-run criterion 12, by the orbit 431)
+undecided=0
+max_orbit_steps=15
+hits=6
+stopped_at_first_hit=0
+allflips=0
+verdict: a periodic state other than 0 has a single flip in the basin of 0: an edge into {0} exists

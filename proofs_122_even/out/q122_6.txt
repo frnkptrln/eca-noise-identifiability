@@ -1,0 +1,21 @@
+rule=122
+n=6
+cycles=5
+periodic_states=9
+edges=5
+sccs=4
+closed_classes=1
+closed_class_0: size=2 codes=025
+special_zero: periodic=1 len=1 closed=1
+special_cb: periodic=1 len=2 closed=1
+cycles_with_path_to_zero=5
+in_degree_of_zero=4
+cycles_with_path_to_cb=5
+in_degree_of_cb=1
+out_degree_of_zero=1
+out_degree_of_cb=1
+out_neighbour_of_cb: class=0 period=1 orbit=1 codes=0 closed=1
+rotation_classes_of_cycles=3
+start_states=8
+distinct_images=3
+max_brent_length=4

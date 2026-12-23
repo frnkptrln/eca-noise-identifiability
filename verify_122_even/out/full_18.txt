@@ -1,0 +1,46 @@
+rule=122
+n=18
+cycles=167
+periodic_states=1233
+CHECK F(c_odd)=c_even,CB 2-cycle   ok 
+CHECK Lemma1(a)                    ok 
+CHECK Lemma1(b)                    ok 
+CHECK Lemma1(c)                    ok 
+CHECK Lemma1(d)                    ok 
+CHECK Prop4(a)                     ok states ending on CB=1022, 2^(m+1)-2=1022
+CHECK Lemma11                      ok states without 010: 24914
+CHECK Theorem2 (t<=8n)             ok 
+CHECK Cor3(a)                      ok 
+CHECK Cor3(b)                      ok reaches 0: 0, first time -1, m=9
+CHECK Cor3(c)                      ok a=2 threshold=1
+CHECK Cor3(d)                      ok 
+CHECK Lemma8                       ok 
+CHECK Lemma8 periodic (m odd)      ok 
+edges=5671
+sccs=7
+closed_classes=1
+closed_class: size=99 codes=0134567 zero_in=0 cb_in=0
+in_degree_of_zero=0
+cycles_with_path_to_zero=1
+in_degree_of_cb=1
+out_degree_of_zero=1
+out_degree_of_cb=9
+zero_in_closed=0 cb_in_closed=0
+rotation_classes_of_cycles=17
+CHECK Prop4(b)                     ok rotations of Omega: 9, out-degree of CB: 9
+CHECK Prop4(c)                     ok in-degree of CB: 1
+CHECK Prop5                        ok 
+CHECK Thm7(b)                      ok 
+CHECK Thm7(c) via Thm A            ok unique closed class: kstar=1 cb_selected=0 zero_selected=0
+CHECK Thm6 via Thm A               ok unique closed class: kstar=1 cb_selected=0 zero_selected=0
+CHECK Thm7(d) via Thm A            ok unique closed class: kstar=1 cb_selected=0 zero_selected=0
+kstar_by_theorem_A=1
+NOTE Thm7(e): hypothesis fails (not every cycle has a path to {0})
+CHECK Dichotomy (conjectured)      ok second case: no edge into {0}
+CHECK Cor10                        ok Z(n) holds
+Z(n)=1
+cycles_by_kappa: 0:39 2:63 6:63
+CHECK Cor13 (kappa constant; n+kappa not 2^j) ok 
+kinks:  0: 0/1020  2: 36/10476  4: 0/11034  6: 15/2259  8: 0/72
+basin_of_zero_states=569
+FAILS=0

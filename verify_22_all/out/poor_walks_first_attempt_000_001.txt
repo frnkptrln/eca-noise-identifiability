@@ -1,0 +1,24 @@
+code 000: L= 3 words on closed walks=      7 edges=     13 components=   1 all simple cycles=False
+code 000: L= 5 words on closed walks=     11 edges=     15 components=   1 all simple cycles=False
+code 000: L= 7 words on closed walks=      6 edges=      6 components=   2 all simple cycles=True
+code 000: stopped at L=7, all components simple cycles: True
+   word             01 (length  2): repetition periodic=True, cycle length=1, codes lacking=000,001,011,100,110,111 -> cycle lacks 000
+   word           0011 (length  4): repetition periodic=True, cycle length=2, codes lacking=000,010,101,111 -> cycle lacks 000
+
+code 001: L= 3 words on closed walks=      6 edges=      9 components=   2 all simple cycles=False
+code 001: L= 5 words on closed walks=     12 edges=     16 components=   3 all simple cycles=False
+code 001: L= 7 words on closed walks=     22 edges=     31 components=   3 all simple cycles=False
+code 001: L= 9 words on closed walks=     44 edges=     63 components=   3 all simple cycles=False
+code 001: L=11 words on closed walks=     91 edges=    132 components=   3 all simple cycles=False
+code 001: L=13 words on closed walks=    192 edges=    280 components=   3 all simple cycles=False
+code 001: L=15 words on closed walks=    409 edges=    598 components=   3 all simple cycles=False
+code 001: L=17 words on closed walks=    875 edges=   1281 components=   3 all simple cycles=False
+code 001: L=19 words on closed walks=   1876 edges=   2748 components=   3 all simple cycles=False
+code 001: L=21 words on closed walks=   4026 edges=   5899 components=   3 all simple cycles=False
+code 001: L=23 words on closed walks=   8644 edges=  12667 components=   3 all simple cycles=False
+code 001: L=25 words on closed walks=  18563 edges=  27204 components=   3 all simple cycles=False
+code 001: L=27 words on closed walks=  39868 edges=  58428 components=   3 all simple cycles=False
+code 001: L=29 words on closed walks=  85629 edges= 125494 components=   3 all simple cycles=False
+code 001: L=31 words on closed walks= 183919 edges= 269545 components=   3 all simple cycles=False
+code 001: L=33 words on closed walks= 395036 edges= 578952 components=   3 all simple cycles=False
+code 001: L=35 words on closed walks= 848494 edges=1243527 components=   3 all simple cycles=False

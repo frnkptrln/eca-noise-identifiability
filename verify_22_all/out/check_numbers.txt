@@ -1,0 +1,29 @@
+ok        R(n) = 1 in every stored g1neck22_N.txt, N = 3..39 
+ok        largest distance to {0} at most 2 {31: 1, 32: 1, 33: 2, 34: 2, 35: 2, 36: 2, 37: 2, 38: 2, 39: 2}
+ok        K = {{0}} exactly at 3,4,5,6,7,8,14,15,16,30,31,32 [3, 4, 5, 6, 7, 8, 14, 15, 16, 30, 31, 32]
+ok        all codes on K at the other n 
+ok        table of 9.1, row classes, n = 31..39 
+ok        table of 9.1, row cycles, n = 31..39 
+ok        table of 9.1, row periodic_states, n = 31..39 
+ok        table of 9.1, row max_distance_to_zero, n = 31..39 
+ok        table of 9.1, row K_cycles, n = 31..39 
+ok        classes22_N / edges22_N: counts of classes, edges, cycles, periodic states equal those of g1neck22_N.txt 
+ok        R(n) recomputed from the stored edge files: every class has a path to the class of {0}, N = 3..39 
+ok        distances and K recomputed from the stored edge files equal the stored columns 
+ok        cycles and periodic states equal proofs_open_c/out/g1/g1_22_N.txt, N = 8..30 
+ok        fw_sweep.csv, n = 4..20: cycles, number of selected cycles = K_cycles, k* = 1 iff zero alone 
+ok        fw_sweep.csv: every k_v of rule 22 is 0 or 1, n = 4..20; k*(4) = 1 k* by n: {4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 1, 15: 1, 16: 1, 17: 0, 18: 0, 19: 0, 20: 0}
+ok        9.2: list of returning n 
+ok        9.2: 27 undecided, 21 of them not 1 (mod 4), the six others 209, 293, 301, 305, 313, 317 
+ok        9.2: 218 decided ring sizes that are not 1 (mod 4) 
+ok        9.2: return times at n = 1 (mod 4) 
+ok        9.2: second file: n = 1 (mod 4), 321..4093; returns only at 509, 1021, 2045, 4093 at times 2^k + 14 
+ok        9.3: first file 127 pairs, 18 Z, 109 R, longest 134547133 at n = 161 (U7) 
+ok        9.3: second file 78 pairs, 54 found; none for U11 at 165,...,253 (9), U8a at 192, 208, U4/U7 at 13 
+ok        9.3: n = 40..256: returns at 14, no return at 203; Theorem 8(b) at 162, 8(c) at 40, unsettled 208 (U8a) returns 14, no return 203, (b) 162, (c) 40, unsettled [(208, ['U8a'])]
+ok        multiples of 11 in 40..256 not divisible by 8 or 10 are all >= 44 (Lemma II applies) 
+timing logs (for the sentence '2 s at n = 30, 8 minutes at n = 38, 18 minutes at n = 39'):
+    done 30 01:06:20 seconds=2
+    done 38 01:22:21 seconds=449
+    done 39 02:19:20 seconds=1110
+ALL OK

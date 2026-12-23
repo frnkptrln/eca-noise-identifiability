@@ -1,0 +1,11 @@
+rule=122
+n=62
+samples=2000
+starts_ending_on_zero=1623
+search_not_ended=0
+distinct_rotation_classes_of_cycles_other_than_zero=341
+classes_with_an_edge_into_zero_found=341
+classes_without_such_an_edge_found=0
+of_these_not_searched_completely=0
+largest_period_met=13454
+classes_by_number_of_odd_runs=0:116 4:218 6:7 

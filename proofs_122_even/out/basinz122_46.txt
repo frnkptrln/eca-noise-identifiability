@@ -1,0 +1,15 @@
+rule=122
+n=46
+truncated=0
+stopped_at_first_hit=1
+rotation_classes_in_basin_of_zero=1157496
+states_in_basin_of_zero=53242771
+max_depth=48
+classes_per_depth=1,1,2,5,13,54,576,5775,6079,20978,38433,58519,123503,208651,125689,118858,88104,40467,36656,43137,19235,25877,15117,8091,7453,6171,5267,4000,944,1085,2290,8692,10784,11875,6697,5625,7518,7842,8359,7563,12612,16840,15522,11844,10793,2314,754,711,120
+testflips=1
+single_flips_tested=53244809
+periodicity_tests=221193
+periodic_states_outside_P_next_to_basin_of_zero=1
+witness_b=00000000000000000000263ec3f30f1f
+witness_j=38
+no_edge_into_zero=0

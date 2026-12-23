@@ -1,0 +1,6 @@
+word=0001011 p=7 D=0 L=3 allowed_edges=29 remaining_nodes=7 remaining_edges=7 violations=0
+word=00000101 p=8 D=1 L=5 allowed_edges=148 remaining_nodes=36 remaining_edges=40 violations=16
+word=00000101 p=8 D=2 L=7 allowed_edges=572 remaining_nodes=26 remaining_edges=29 violations=0
+word=00011011 p=8 D=2 L=7 allowed_edges=512 remaining_nodes=44 remaining_edges=48 violations=0
+word=00001001111 p=11 D=9 L=21 allowed_edges=11836153 remaining_nodes=1879 remaining_edges=2041 violations=299
+word=00001001111 p=11 D=10 L=23 allowed_edges=47357267 remaining_nodes=2214 remaining_edges=2403 violations=0

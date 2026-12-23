@@ -1,0 +1,34 @@
+n=6: classes 2, classes without kinks 2, all of them and no others reached from zero under both rules: 1
+n=14: classes 7, classes without kinks 4, all of them and no others reached from zero under both rules: 1
+n=30: classes 261, classes without kinks 80, all of them and no others reached from zero under both rules: 1
+construct.py: every state of every cycle with kinks, n = 4 .. 17 , states started from: 5092 , most flips used: 8 ; one state per class with kinks, n = 18 .. 32 , classes: 1976 , most flips used: 10
+n = 7, 8, 15, 16 (the ring sizes at which the author used shared scratch files), outputs of this folder:
+  n=7 rule=18: cycles 1, periodic states 1, classes 1, edges of G1 0 (direct.c: 0), class edges 0, Z 1, k 0-1-1-1-1-1-1-2
+  n=7 rule=146: cycles 2, periodic states 2, classes 2, edges of G1 1 (direct.c: 1), class edges 1, Z 1, k 0-1-1-1-1-1-1-2
+  n=8 rule=18: cycles 7, periodic states 29, classes 3, edges of G1 20 (direct.c: 20), class edges 2, Z 1, k 0-1-1-1-1-1-1-2
+  n=8 rule=146: cycles 8, periodic states 30, classes 4, edges of G1 25 (direct.c: 25), class edges 3, Z 1, k 0-1-1-1-1-1-1-2
+  n=15 rule=18: cycles 51, periodic states 101, classes 5, edges of G1 230 (direct.c: 230), class edges 14, Z 1, k 0-1-1-1-1-1-1-2
+  n=15 rule=146: cycles 52, periodic states 102, classes 6, edges of G1 51 (direct.c: 51), class edges 5, Z 1, k 0-1-1-1-1-1-1-2
+  n=16 rule=18: cycles 79, periodic states 557, classes 10, edges of G1 1284 (direct.c: 1284), class edges 39, Z 1, k 0-1-1-1-1-1-1-2
+  n=16 rule=146: cycles 80, periodic states 558, classes 11, edges of G1 1189 (direct.c: 1189), class edges 40, Z 1, k 0-1-1-1-1-1-1-2
+checks made, by kind:
+  big18 against g1.c: 46
+  big18 summary lines against necklace.c: 725
+  class lines (8 fields each): 17496
+  class lists (keys): 29
+  construct.py: 59
+  direct_check.txt against direct.c (n = 4..11): 40
+  g1.c against direct.c at n = 7, 8, 15, 16: 8
+  g1.c: Lemma 8(c), Lemma 1(d), Corollary 10, descent of Theorem 12: 46
+  g1.c: Proposition 11: 4
+  g1ring (cycles, periodic states, edges of G1) against g1.c: 184
+  internal consistency: 435
+  k_by_theorem against direct.c (n = 4..17): 28
+  kinks.txt (n = 7, 8, 15, 16, 31, 32, both rules): 12
+  necklace.c: Proposition 11 at n = 6, 14, 30: 3
+  necklace.c: descent of Theorem 12 and Corollary 10 (n = 4..32): 58
+  numbers of the document: 31
+  pattern: 145
+  table of the document: 72
+ring sizes with necklace.c: 4 .. 32 ; with g1.c: 4 .. 26 ; with direct.c: 4 .. 17
+disagreements: 0

@@ -1,0 +1,138 @@
+code 001: L= 3 words=     3 components=  2 all simple cycles=True
+code 001: L= 5 words=     3 components=  2 all simple cycles=True
+code 001: L= 7 words=     3 components=  2 all simple cycles=True
+code 001: L= 9 words=     3 components=  2 all simple cycles=True
+code 001: L=11 words=     3 components=  2 all simple cycles=True
+code 001: L=13 words=     3 components=  2 all simple cycles=True
+code 001: L=15 words=     3 components=  2 all simple cycles=True
+code 001: sweeps=2
+code 001: at L=3 (below LMAX=15) all components are simple cycles; their words:
+   word            0: repetition periodic=True, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> zero state
+   word           01: repetition periodic=True, cycle length=1, codes lacking=000,001,011,100,110,111 -> cycle lacks 001
+
+code 100: L= 3 words=     3 components=  2 all simple cycles=True
+code 100: L= 5 words=     3 components=  2 all simple cycles=True
+code 100: L= 7 words=     3 components=  2 all simple cycles=True
+code 100: L= 9 words=     3 components=  2 all simple cycles=True
+code 100: L=11 words=     3 components=  2 all simple cycles=True
+code 100: L=13 words=     3 components=  2 all simple cycles=True
+code 100: L=15 words=     3 components=  2 all simple cycles=True
+code 100: sweeps=2
+code 100: at L=3 (below LMAX=15) all components are simple cycles; their words:
+   word            0: repetition periodic=True, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> zero state
+   word           01: repetition periodic=True, cycle length=1, codes lacking=000,001,011,100,110,111 -> cycle lacks 100
+
+code 011: L= 3 words=     3 components=  2 all simple cycles=True
+code 011: L= 5 words=     3 components=  2 all simple cycles=True
+code 011: L= 7 words=     3 components=  2 all simple cycles=True
+code 011: L= 9 words=     3 components=  2 all simple cycles=True
+code 011: L=11 words=     3 components=  2 all simple cycles=True
+code 011: L=13 words=     3 components=  2 all simple cycles=True
+code 011: L=15 words=     3 components=  2 all simple cycles=True
+code 011: sweeps=2
+code 011: at L=3 (below LMAX=15) all components are simple cycles; their words:
+   word            0: repetition periodic=True, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> zero state
+   word           01: repetition periodic=True, cycle length=1, codes lacking=000,001,011,100,110,111 -> cycle lacks 011
+
+code 110: L= 3 words=     3 components=  2 all simple cycles=True
+code 110: L= 5 words=     3 components=  2 all simple cycles=True
+code 110: L= 7 words=     3 components=  2 all simple cycles=True
+code 110: L= 9 words=     3 components=  2 all simple cycles=True
+code 110: L=11 words=     3 components=  2 all simple cycles=True
+code 110: L=13 words=     3 components=  2 all simple cycles=True
+code 110: L=15 words=     3 components=  2 all simple cycles=True
+code 110: sweeps=2
+code 110: at L=3 (below LMAX=15) all components are simple cycles; their words:
+   word            0: repetition periodic=True, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> zero state
+   word           01: repetition periodic=True, cycle length=1, codes lacking=000,001,011,100,110,111 -> cycle lacks 110
+
+code 010: L= 3 words=     5 components=  1 all simple cycles=False
+code 010: L= 5 words=     5 components=  2 all simple cycles=True
+code 010: L= 7 words=     5 components=  2 all simple cycles=True
+code 010: L= 9 words=     5 components=  2 all simple cycles=True
+code 010: L=11 words=     5 components=  2 all simple cycles=True
+code 010: L=13 words=     5 components=  2 all simple cycles=True
+code 010: L=15 words=     5 components=  2 all simple cycles=True
+code 010: sweeps=2
+code 010: at L=5 (below LMAX=15) all components are simple cycles; their words:
+   word            0: repetition periodic=True, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> zero state
+   word         0011: repetition periodic=True, cycle length=2, codes lacking=000,010,101,111 -> cycle lacks 010
+
+code 000: L= 3 words=     6 components=  1 all simple cycles=False
+code 000: L= 5 words=     6 components=  2 all simple cycles=True
+code 000: L= 7 words=     6 components=  2 all simple cycles=True
+code 000: L= 9 words=     6 components=  2 all simple cycles=True
+code 000: L=11 words=     6 components=  2 all simple cycles=True
+code 000: L=13 words=     6 components=  2 all simple cycles=True
+code 000: L=15 words=     6 components=  2 all simple cycles=True
+code 000: L=17 words=     6 components=  2 all simple cycles=True
+code 000: L=19 words=     6 components=  2 all simple cycles=True
+code 000: L=21 words=     6 components=  2 all simple cycles=True
+code 000: L=23 words=     6 components=  2 all simple cycles=True
+code 000: L=25 words=     6 components=  2 all simple cycles=True
+code 000: L=27 words=     6 components=  2 all simple cycles=True
+code 000: L=29 words=     6 components=  2 all simple cycles=True
+code 000: L=31 words=     6 components=  2 all simple cycles=True
+code 000: L=33 words=     6 components=  2 all simple cycles=True
+code 000: L=35 words=     6 components=  2 all simple cycles=True
+code 000: sweeps=2
+code 000: at L=5 (below LMAX=35) all components are simple cycles; their words:
+   word           01: repetition periodic=True, cycle length=1, codes lacking=000,001,011,100,110,111 -> cycle lacks 000
+   word         0011: repetition periodic=True, cycle length=2, codes lacking=000,010,101,111 -> cycle lacks 000
+
+code 111: L= 3 words=     7 components=  1 all simple cycles=False
+code 111: L= 5 words=    21 components=  1 all simple cycles=False
+code 111: L= 7 words=    33 components=  4 all simple cycles=False
+code 111: L= 9 words=    37 components=  5 all simple cycles=False
+code 111: L=11 words=    37 components=  7 all simple cycles=True
+code 111: L=13 words=    37 components=  7 all simple cycles=True
+code 111: L=15 words=    37 components=  7 all simple cycles=True
+code 111: L=17 words=    37 components=  7 all simple cycles=True
+code 111: L=19 words=    37 components=  7 all simple cycles=True
+code 111: L=21 words=    37 components=  7 all simple cycles=True
+code 111: L=23 words=    37 components=  7 all simple cycles=True
+code 111: L=25 words=    37 components=  7 all simple cycles=True
+code 111: L=27 words=    37 components=  7 all simple cycles=True
+code 111: L=29 words=    37 components=  7 all simple cycles=True
+code 111: L=31 words=    37 components=  7 all simple cycles=True
+code 111: L=33 words=    37 components=  7 all simple cycles=True
+code 111: L=35 words=    37 components=  7 all simple cycles=True
+code 111: sweeps=2
+code 111: at L=11 (below LMAX=35) all components are simple cycles; their words:
+   word            0: repetition periodic=True, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> zero state
+   word           01: repetition periodic=True, cycle length=1, codes lacking=000,001,011,100,110,111 -> cycle lacks 111
+   word         0011: repetition periodic=True, cycle length=2, codes lacking=000,010,101,111 -> cycle lacks 111
+   word      0001011: repetition periodic=True, cycle length=7, codes lacking=111 -> cycle lacks 111
+   word      0001101: repetition periodic=True, cycle length=7, codes lacking=111 -> cycle lacks 111
+   word     00000101: repetition periodic=True, cycle length=4, codes lacking=111 -> cycle lacks 111
+   word     00011011: repetition periodic=True, cycle length=4, codes lacking=111 -> cycle lacks 111
+
+code 101: L= 3 words=     7 components=  1 all simple cycles=False
+code 101: L= 5 words=    19 components=  1 all simple cycles=False
+code 101: L= 7 words=    43 components=  1 all simple cycles=False
+code 101: L= 9 words=    61 components=  3 all simple cycles=False
+code 101: L=11 words=    69 components=  7 all simple cycles=False
+code 101: L=13 words=    71 components=  8 all simple cycles=False
+code 101: L=15 words=    71 components=  9 all simple cycles=True
+code 101: L=17 words=    71 components=  9 all simple cycles=True
+code 101: L=19 words=    71 components=  9 all simple cycles=True
+code 101: L=21 words=    71 components=  9 all simple cycles=True
+code 101: L=23 words=    71 components=  9 all simple cycles=True
+code 101: L=25 words=    71 components=  9 all simple cycles=True
+code 101: L=27 words=    71 components=  9 all simple cycles=True
+code 101: L=29 words=    71 components=  9 all simple cycles=True
+code 101: L=31 words=    71 components=  9 all simple cycles=True
+code 101: L=33 words=    71 components=  9 all simple cycles=True
+code 101: L=35 words=    71 components=  9 all simple cycles=True
+code 101: sweeps=2
+code 101: at L=15 (below LMAX=35) all components are simple cycles; their words:
+   word            0: repetition periodic=True, cycle length=1, codes lacking=001,010,011,100,101,110,111 -> zero state
+   word         0011: repetition periodic=True, cycle length=2, codes lacking=000,010,101,111 -> cycle lacks 101
+   word     00000011: repetition periodic=True, cycle length=6, codes lacking=101 -> cycle lacks 101
+   word     00001001: repetition periodic=True, cycle length=6, codes lacking=101 -> cycle lacks 101
+   word     00111111: repetition periodic=True, cycle length=6, codes lacking=101 -> cycle lacks 101
+   word   0000001001: repetition periodic=True, cycle length=4, codes lacking=101 -> cycle lacks 101
+   word   0000111111: repetition periodic=True, cycle length=4, codes lacking=101 -> cycle lacks 101
+   word  00001001111: repetition periodic=True, cycle length=11, codes lacking=101 -> cycle lacks 101
+   word  00001111001: repetition periodic=True, cycle length=11, codes lacking=101 -> cycle lacks 101
+

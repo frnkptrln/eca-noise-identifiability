@@ -1,0 +1,4 @@
+n=18 cycles=84 periodic_states=669 rich=81 poor_nonzero=2 max_transient=56 zero_basin=3743 zero_depth=11
+seed n=18 ends_on_zero=0 dist=2 cycle_len=12 mask=255
+poor n=18 len=1 lacks=000,001,011,100,110,111, max_preimages=1 tree_height=0 basin=1 words=01
+poor n=18 len=1 lacks=000,001,011,100,110,111, max_preimages=1 tree_height=0 basin=1 words=01

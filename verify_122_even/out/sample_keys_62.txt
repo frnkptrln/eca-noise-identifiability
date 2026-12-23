@@ -1,0 +1,10 @@
+n=62
+samples=2000
+starts_ending_on_zero=1623
+starts_ending_on_other_cycles=377
+of_these_on_cycles_with_more_than_4096_states=6
+largest_period_met=13454
+classes_counted_as_in_sample122=341
+classes_counted_exactly=341
+classes_with_a_single_flip_that_leads_to_the_all_ones_state=341
+classes_without_one_found=0

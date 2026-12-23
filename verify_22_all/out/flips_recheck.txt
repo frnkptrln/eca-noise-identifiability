@@ -1,0 +1,182 @@
+n=12 word=0011 j=0 ZERO time=7
+n=14 word=0001011 j=0 ZERO time=15
+n=16 word=0011 j=0 CYCLE length=14 codes_mask=255 rich rotations_of_a_state=16 steps=29
+n=16 word=00000011 j=0 CYCLE length=14 codes_mask=255 rich rotations_of_a_state=16 steps=29
+n=16 word=00000101 j=0 CYCLE length=12 codes_mask=255 rich rotations_of_a_state=16 steps=27
+n=20 word=0011 j=0 CYCLE length=24 codes_mask=255 rich rotations_of_a_state=20 steps=55
+n=20 word=0000001001 j=0 CYCLE length=4 codes_mask=255 rich rotations_of_a_state=20 steps=35
+n=21 word=0001011 j=0 CYCLE length=8 codes_mask=255 rich rotations_of_a_state=21 steps=71
+n=22 word=00001001111 j=0 CYCLE length=22 codes_mask=255 rich rotations_of_a_state=22 steps=85
+n=24 word=0011 j=0 CYCLE length=80 codes_mask=255 rich rotations_of_a_state=24 steps=207
+n=24 word=00000011 j=1 CYCLE length=24 codes_mask=255 rich rotations_of_a_state=24 steps=87
+n=24 word=00000101 j=0 CYCLE length=80 codes_mask=255 rich rotations_of_a_state=24 steps=207
+n=28 word=0011 j=0 CYCLE length=30 codes_mask=255 rich rotations_of_a_state=28 steps=61
+n=28 word=0001011 j=0 ZERO time=35
+n=30 word=0000001001 j=0 ZERO time=224
+n=32 word=0011 j=0 ZERO time=101
+n=32 word=00000011 j=0 CYCLE length=30 codes_mask=255 rich rotations_of_a_state=32 steps=93
+n=32 word=00000101 j=0 ZERO time=201
+n=33 word=00001001111 j=0 ZERO time=126
+n=35 word=0001011 j=0 CYCLE length=28 codes_mask=255 rich rotations_of_a_state=35 steps=155
+n=36 word=0011 j=0 CYCLE length=54 codes_mask=255 rich rotations_of_a_state=36 steps=181
+n=40 word=0011 j=0 ZERO time=59
+n=40 word=00000011 j=0 CYCLE length=24 codes_mask=255 rich rotations_of_a_state=20 steps=535
+n=40 word=00000101 j=0 CYCLE length=24 codes_mask=255 rich rotations_of_a_state=20 steps=1047
+n=40 word=0000001001 j=0 CYCLE length=124 codes_mask=255 rich rotations_of_a_state=40 steps=2171
+n=42 word=0001011 j=0 CYCLE length=124 codes_mask=255 rich rotations_of_a_state=42 steps=4219
+n=44 word=0011 j=0 CYCLE length=164 codes_mask=255 rich rotations_of_a_state=44 steps=419
+n=44 word=00001001111 j=0 CYCLE length=16 codes_mask=255 rich rotations_of_a_state=44 steps=1039
+n=48 word=0011 j=0 CYCLE length=104 codes_mask=255 rich rotations_of_a_state=48 steps=1127
+n=48 word=00000011 j=0 CYCLE length=104 codes_mask=255 rich rotations_of_a_state=48 steps=359
+n=48 word=00000101 j=0 CYCLE length=104 codes_mask=255 rich rotations_of_a_state=48 steps=2151
+n=49 word=0001011 j=0 CYCLE length=252 codes_mask=255 rich rotations_of_a_state=49 steps=2299
+n=50 word=0000001001 j=0 CYCLE length=252 codes_mask=255 rich rotations_of_a_state=50 steps=507
+n=52 word=0011 j=0 CYCLE length=1144 codes_mask=255 rich rotations_of_a_state=52 steps=3191
+n=55 word=00001001111 j=0 CYCLE length=56 codes_mask=255 rich rotations_of_a_state=55 steps=16439
+n=56 word=0011 j=0 CYCLE length=614 codes_mask=255 rich rotations_of_a_state=56 steps=1637
+n=56 word=0001011 j=0 CYCLE length=56 codes_mask=255 rich rotations_of_a_state=56 steps=567
+n=56 word=00000011 j=0 CYCLE length=614 codes_mask=255 rich rotations_of_a_state=56 steps=1637
+n=56 word=00000101 j=0 CYCLE length=60 codes_mask=255 rich rotations_of_a_state=56 steps=4155
+n=60 word=0011 j=0 CYCLE length=476 codes_mask=255 rich rotations_of_a_state=60 steps=2523
+n=60 word=0000001001 j=0 ZERO time=6180
+n=63 word=0001011 j=0 ZERO time=3086
+n=64 word=0011 j=0 CYCLE length=79 codes_mask=255 rich rotations_of_a_state=64 steps=590
+n=64 word=00000011 j=0 CYCLE length=79 codes_mask=255 rich rotations_of_a_state=64 steps=2126
+n=64 word=00000101 j=0 CYCLE length=60 codes_mask=255 rich rotations_of_a_state=64 steps=4155
+n=66 word=00001001111 j=0 CYCLE length=60 codes_mask=255 rich rotations_of_a_state=66 steps=32827
+n=68 word=0011 j=0 CYCLE length=56 codes_mask=255 rich rotations_of_a_state=68 steps=1079
+n=70 word=0001011 j=0 CYCLE length=56 codes_mask=255 rich rotations_of_a_state=70 steps=65591
+n=70 word=0000001001 j=0 CYCLE length=56 codes_mask=255 rich rotations_of_a_state=70 steps=8247
+n=72 word=0011 j=0 CYCLE length=1103 codes_mask=255 rich rotations_of_a_state=72 steps=3150
+n=72 word=00000011 j=0 CYCLE length=1740 codes_mask=255 rich rotations_of_a_state=72 steps=5835
+n=72 word=00000101 j=0 CYCLE length=56 codes_mask=255 rich rotations_of_a_state=72 steps=4151
+n=76 word=0011 j=0 CYCLE length=48 codes_mask=255 rich rotations_of_a_state=76 steps=4143
+n=77 word=0001011 j=0 CYCLE length=48 codes_mask=255 rich rotations_of_a_state=77 steps=131119
+n=77 word=00001001111 j=0 CYCLE length=48 codes_mask=255 rich rotations_of_a_state=77 steps=65583
+n=80 word=0011 j=0 CYCLE length=1910 codes_mask=255 rich rotations_of_a_state=80 steps=10101
+n=80 word=00000011 j=0 CYCLE length=1910 codes_mask=255 rich rotations_of_a_state=80 steps=18293
+n=80 word=00000101 j=0 CYCLE length=1910 codes_mask=255 rich rotations_of_a_state=80 steps=34677
+n=80 word=0000001001 j=0 CYCLE length=252 codes_mask=255 rich rotations_of_a_state=80 steps=262395
+n=84 word=0011 j=0 CYCLE length=6090 codes_mask=255 rich rotations_of_a_state=84 steps=14281
+n=84 word=0001011 j=0 CYCLE length=6090 codes_mask=255 rich rotations_of_a_state=84 steps=22473
+n=88 word=0011 j=0 CYCLE length=32 codes_mask=255 rich rotations_of_a_state=88 steps=4127
+n=88 word=00000011 j=0 CYCLE length=61 codes_mask=255 rich rotations_of_a_state=88 steps=8252
+n=88 word=00000101 j=0 CYCLE length=32 codes_mask=255 rich rotations_of_a_state=88 steps=262175
+n=88 word=00001001111 j=0 CYCLE length=32 codes_mask=255 rich rotations_of_a_state=88 steps=524319
+n=90 word=0000001001 j=0 CYCLE length=32 codes_mask=255 rich rotations_of_a_state=90 steps=131103
+n=91 word=0001011 j=0 CYCLE length=372554 codes_mask=255 rich rotations_of_a_state=91 steps=896841
+n=92 word=0011 j=0 CYCLE length=16312 codes_mask=255 rich rotations_of_a_state=92 steps=32695
+n=96 word=0011 j=0 CYCLE length=53585 codes_mask=255 rich rotations_of_a_state=96 steps=119120
+n=96 word=00000011 j=0 CYCLE length=53585 codes_mask=255 rich rotations_of_a_state=96 steps=119120
+n=96 word=00000101 j=0 CYCLE length=32 codes_mask=255 rich rotations_of_a_state=96 steps=2097183
+n=98 word=0001011 j=0 CYCLE length=100254 codes_mask=255 rich rotations_of_a_state=98 steps=231325
+n=99 word=00001001111 j=0 CYCLE length=202554 codes_mask=255 rich rotations_of_a_state=99 steps=2299705
+n=100 word=0011 j=0 CYCLE length=11644 codes_mask=255 rich rotations_of_a_state=100 steps=44411
+n=100 word=0000001001 j=0 CYCLE length=4092 codes_mask=255 rich rotations_of_a_state=100 steps=528379
+n=104 word=0011 j=0 CYCLE length=60196 codes_mask=255 rich rotations_of_a_state=104 steps=125731
+n=104 word=00000011 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=104 steps=16495
+n=104 word=00000101 j=0 CYCLE length=504 codes_mask=255 rich rotations_of_a_state=104 steps=4194807
+n=105 word=0001011 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=105 steps=33554543
+n=108 word=0011 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=108 steps=16495
+n=110 word=0000001001 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=110 steps=4194415
+n=110 word=00001001111 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=110 steps=2097263
+n=112 word=0011 j=0 CYCLE length=120 codes_mask=255 rich rotations_of_a_state=112 steps=131191
+n=112 word=0001011 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=112 steps=2097263
+n=112 word=00000011 j=0 CYCLE length=120 codes_mask=255 rich rotations_of_a_state=112 steps=65655
+n=112 word=00000101 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=112 steps=524399
+n=116 word=0011 j=0 ZERO time=20066
+n=119 word=0001011 j=0 ZERO time=76292
+n=120 word=0011 j=0 CYCLE length=124 codes_mask=255 rich rotations_of_a_state=120 steps=16507
+n=120 word=00000011 j=0 ZERO time=7854
+n=120 word=00000101 j=0 CYCLE length=124 codes_mask=255 rich rotations_of_a_state=120 steps=1048699
+n=120 word=0000001001 j=0 ZERO time=1973401
+n=121 word=00001001111 j=0 ZERO time=125865
+n=124 word=0011 j=0 ZERO time=23925
+n=126 word=0001011 j=0 ZERO time=4072182
+n=128 word=0011 j=0 CYCLE length=124 codes_mask=255 rich rotations_of_a_state=128 steps=65659
+n=128 word=00000011 j=0 CYCLE length=124 codes_mask=255 rich rotations_of_a_state=128 steps=65659
+n=128 word=00000101 j=0 ZERO time=16272984
+n=130 word=0000001001 j=0 CYCLE length=120 codes_mask=255 rich rotations_of_a_state=130 steps=8388727
+n=132 word=0011 j=0 CYCLE length=120 codes_mask=255 rich rotations_of_a_state=132 steps=262263
+n=132 word=00001001111 j=0 CYCLE length=120 codes_mask=255 rich rotations_of_a_state=132 steps=33554551
+n=133 word=0001011 j=0 CYCLE length=120 codes_mask=255 rich rotations_of_a_state=133 steps=16777335
+n=136 word=0011 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=136 steps=65647
+n=136 word=00000011 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=136 steps=262255
+n=136 word=00000101 j=0 CYCLE length=120 codes_mask=255 rich rotations_of_a_state=136 steps=67108983
+n=140 word=0011 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=140 steps=131183
+n=140 word=0001011 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=140 steps=16777327
+n=140 word=0000001001 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=140 steps=134217839
+n=143 word=00001001111 j=0 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=143 steps=134217839
+n=144 word=0011 j=0 CYCLE length=732944 codes_mask=255 rich rotations_of_a_state=144 steps=4927247
+n=144 word=00000011 j=0 CYCLE length=732944 codes_mask=255 rich rotations_of_a_state=144 steps=2830095
+n=144 word=00000101 j=1 CYCLE length=112 codes_mask=255 rich rotations_of_a_state=144 steps=623
+n=147 word=0001011 j=0 CYCLE length=25690014 codes_mask=255 rich rotations_of_a_state=147 steps=59244445
+n=148 word=0011 j=0 CYCLE length=96 codes_mask=255 rich rotations_of_a_state=148 steps=1048671
+n=150 word=0000001001 j=2 CYCLE length=4088 codes_mask=255 rich rotations_of_a_state=150 steps=20471
+n=152 word=0011 j=0 CYCLE length=96 codes_mask=255 rich rotations_of_a_state=152 steps=524383
+n=152 word=00000011 j=0 CYCLE length=96 codes_mask=255 rich rotations_of_a_state=152 steps=262239
+n=152 word=00000101 j=0 CYCLE length=4088 codes_mask=255 rich rotations_of_a_state=152 steps=33558519
+n=154 word=0001011 j=1 CYCLE length=96 codes_mask=255 rich rotations_of_a_state=154 steps=67108959
+n=154 word=00001001111 j=0 CYCLE length=96 codes_mask=255 rich rotations_of_a_state=154 steps=67108959
+n=156 word=0011 j=0 CYCLE length=96 codes_mask=255 rich rotations_of_a_state=156 steps=131167
+n=160 word=0011 j=0 CYCLE length=504 codes_mask=255 rich rotations_of_a_state=160 steps=2097655
+n=160 word=00000011 j=0 CYCLE length=504 codes_mask=255 rich rotations_of_a_state=160 steps=4194807
+n=160 word=00000101 j=1 CYCLE length=96 codes_mask=255 rich rotations_of_a_state=160 steps=607
+n=160 word=0000001001 j=2 CYCLE length=504 codes_mask=255 rich rotations_of_a_state=160 steps=2097655
+n=161 word=0001011 j=1 CYCLE length=329406 codes_mask=255 rich rotations_of_a_state=161 steps=134547133
+n=164 word=0011 j=0 CYCLE length=504 codes_mask=255 rich rotations_of_a_state=164 steps=131575
+n=168 word=0011 j=0 CYCLE length=508 codes_mask=255 rich rotations_of_a_state=168 steps=524795
+n=168 word=00000011 j=0 CYCLE length=496 codes_mask=255 rich rotations_of_a_state=168 steps=2097647
+n=168 word=00000101 j=1 CYCLE length=504 codes_mask=255 rich rotations_of_a_state=168 steps=1015
+n=170 word=0000001001 j=2 CYCLE length=508 codes_mask=255 rich rotations_of_a_state=170 steps=1049083
+n=172 word=0011 j=0 CYCLE length=496 codes_mask=255 rich rotations_of_a_state=172 steps=1049071
+n=176 word=0011 j=0 CYCLE length=32 codes_mask=255 rich rotations_of_a_state=88 steps=8388639
+n=176 word=00000011 j=0 CYCLE length=64 codes_mask=255 rich rotations_of_a_state=176 steps=16777279
+n=176 word=00000101 j=1 CYCLE length=496 codes_mask=255 rich rotations_of_a_state=176 steps=2543
+n=180 word=0011 j=0 CYCLE length=64 codes_mask=255 rich rotations_of_a_state=180 steps=4194367
+n=180 word=0000001001 j=2 CYCLE length=64 codes_mask=255 rich rotations_of_a_state=180 steps=4194367
+n=184 word=0011 j=0 CYCLE length=64 codes_mask=255 rich rotations_of_a_state=184 steps=1048639
+n=184 word=00000011 j=0 CYCLE length=64 codes_mask=255 rich rotations_of_a_state=184 steps=1048639
+n=184 word=00000101 j=1 CYCLE length=64 codes_mask=255 rich rotations_of_a_state=184 steps=319
+n=188 word=0011 j=0 CYCLE length=64 codes_mask=255 rich rotations_of_a_state=188 steps=8388671
+n=189 word=0001011 j=4 CYCLE length=64 codes_mask=255 rich rotations_of_a_state=189 steps=33554495
+n=190 word=0000001001 j=2 CYCLE length=64 codes_mask=255 rich rotations_of_a_state=190 steps=262207
+n=192 word=0011 j=2 CYCLE length=64 codes_mask=255 rich rotations_of_a_state=192 steps=32831
+n=192 word=00000101 j=1 CYCLE length=64 codes_mask=255 rich rotations_of_a_state=192 steps=1087
+n=196 word=0011 j=0 CYCLE length=1020 codes_mask=255 rich rotations_of_a_state=196 steps=1049595
+n=200 word=0011 j=0 CYCLE length=1020 codes_mask=255 rich rotations_of_a_state=200 steps=4195323
+n=200 word=00000011 j=0 CYCLE length=1020 codes_mask=255 rich rotations_of_a_state=200 steps=132091
+n=200 word=00000101 j=1 CYCLE length=1020 codes_mask=255 rich rotations_of_a_state=200 steps=2043
+n=200 word=0000001001 j=2 CYCLE length=1008 codes_mask=255 rich rotations_of_a_state=200 steps=16778223
+n=204 word=0011 j=0 CYCLE length=1008 codes_mask=255 rich rotations_of_a_state=204 steps=4195311
+n=208 word=0011 j=2 CYCLE length=1008 codes_mask=255 rich rotations_of_a_state=208 steps=66543
+n=208 word=00000101 j=1 CYCLE length=1008 codes_mask=255 rich rotations_of_a_state=208 steps=3055
+n=210 word=0000001001 j=2 CYCLE length=4088 codes_mask=255 rich rotations_of_a_state=210 steps=2101239
+n=212 word=0011 j=0 CYCLE length=4088 codes_mask=255 rich rotations_of_a_state=212 steps=8392695
+n=216 word=0011 j=0 CYCLE length=224 codes_mask=255 rich rotations_of_a_state=216 steps=33554655
+n=216 word=00000011 j=0 CYCLE length=224 codes_mask=255 rich rotations_of_a_state=216 steps=16777439
+n=216 word=00000101 j=1 CYCLE length=4088 codes_mask=255 rich rotations_of_a_state=216 steps=12279
+n=220 word=0011 j=0 CYCLE length=224 codes_mask=255 rich rotations_of_a_state=220 steps=33554655
+n=220 word=0000001001 j=2 CYCLE length=224 codes_mask=255 rich rotations_of_a_state=220 steps=2097375
+n=224 word=0011 j=0 CYCLE length=2044 codes_mask=255 rich rotations_of_a_state=224 steps=16779259
+n=224 word=00000011 j=0 CYCLE length=240 codes_mask=255 rich rotations_of_a_state=224 steps=8388847
+n=224 word=00000101 j=1 CYCLE length=2044 codes_mask=255 rich rotations_of_a_state=224 steps=4091
+n=228 word=0011 j=2 CYCLE length=240 codes_mask=255 rich rotations_of_a_state=228 steps=524527
+n=230 word=0000001001 j=2 CYCLE length=240 codes_mask=255 rich rotations_of_a_state=230 steps=8388847
+n=232 word=00000011 j=0 CYCLE length=240 codes_mask=255 rich rotations_of_a_state=232 steps=16777455
+n=232 word=00000101 j=1 CYCLE length=240 codes_mask=255 rich rotations_of_a_state=232 steps=751
+n=236 word=0011 j=2 CYCLE length=248 codes_mask=255 rich rotations_of_a_state=236 steps=262391
+n=240 word=0011 j=0 CYCLE length=248 codes_mask=255 rich rotations_of_a_state=240 steps=8388855
+n=240 word=00000011 j=0 CYCLE length=248 codes_mask=255 rich rotations_of_a_state=240 steps=8388855
+n=240 word=00000101 j=1 CYCLE length=240 codes_mask=255 rich rotations_of_a_state=240 steps=1263
+n=240 word=0000001001 j=2 CYCLE length=248 codes_mask=255 rich rotations_of_a_state=240 steps=1048823
+n=244 word=0011 j=0 CYCLE length=248 codes_mask=255 rich rotations_of_a_state=244 steps=2097399
+n=248 word=0011 j=0 CYCLE length=252 codes_mask=255 rich rotations_of_a_state=248 steps=16777467
+n=248 word=00000011 j=0 ZERO time=27297970
+n=248 word=00000101 j=1 ZERO time=344
+n=250 word=0000001001 j=2 CYCLE length=248 codes_mask=255 rich rotations_of_a_state=250 steps=4194551
+n=252 word=0011 j=0 ZERO time=2631792
+n=256 word=0011 j=2 CYCLE length=252 codes_mask=255 rich rotations_of_a_state=256 steps=2097403
+n=256 word=00000011 j=0 CYCLE length=252 codes_mask=255 rich rotations_of_a_state=256 steps=4194555
+n=256 word=00000101 j=1 CYCLE length=248 codes_mask=255 rich rotations_of_a_state=256 steps=1271
+n=192 word=00000011 j=0 CYCLE length=171954268 codes_mask=255 rich rotations_of_a_state=192 steps=440389723

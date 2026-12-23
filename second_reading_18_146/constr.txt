@@ -1,0 +1,15 @@
+Lemmas 5, 6(b), n<=66: bad 0
+n 4 classes 1 start states (both rules) 4 bad 0 linear 0 most flips 1
+n 5 classes 1 start states (both rules) 4 bad 0 linear 0 most flips 2
+n 6 classes 1 start states (both rules) 0 bad 0 linear 0 most flips 0
+n 7 classes 0 start states (both rules) 0 bad 0 linear 0 most flips 0
+n 8 classes 2 start states (both rules) 16 bad 0 linear 0 most flips 3
+n 9 classes 2 start states (both rules) 16 bad 0 linear 0 most flips 4
+n 10 classes 4 start states (both rules) 16 bad 0 linear 0 most flips 4
+n 11 classes 4 start states (both rules) 56 bad 0 linear 0 most flips 4
+n 12 classes 6 start states (both rules) 176 bad 0 linear 0 most flips 5
+n 13 classes 4 start states (both rules) 188 bad 0 linear 0 most flips 6
+n 14 classes 6 start states (both rules) 12 bad 0 linear 0 most flips 1
+n 15 classes 4 start states (both rules) 16 bad 0 linear 0 most flips 1
+n 16 classes 9 start states (both rules) 140 bad 0 linear 0 most flips 7
+n 17 classes 7 start states (both rules) 132 bad 0 linear 0 most flips 8

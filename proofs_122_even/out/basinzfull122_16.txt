@@ -1,0 +1,15 @@
+rule=122
+n=16
+truncated=0
+stopped_at_first_hit=0
+rotation_classes_in_basin_of_zero=1498
+states_in_basin_of_zero=23878
+max_depth=23
+classes_per_depth=1,1,2,7,3,3,9,14,26,43,91,131,137,125,85,152,176,122,145,115,52,28,24,6
+testflips=1
+single_flips_tested=23968
+periodicity_tests=3464
+periodic_states_outside_P_next_to_basin_of_zero=210
+witness_b=0000000000000000000000000000ffff
+witness_j=0
+no_edge_into_zero=0

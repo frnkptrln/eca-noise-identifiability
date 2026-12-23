@@ -1,0 +1,10 @@
+n=42
+rotation_classes_of_basin=774615
+states_of_basin=32500492
+flips_tested=32533830 (by the even-run criterion 0, by the orbit 32533830)
+undecided=0
+max_orbit_steps=251
+hits=0
+stopped_at_first_hit=0
+allflips=1
+verdict: no cycle other than {0} has an edge of G1 into {0}

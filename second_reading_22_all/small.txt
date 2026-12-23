@@ -1,0 +1,16 @@
+n=3 cycles=1 R(n)=1 closed_classes=1 |K|=1 k0codes=01 k<=1codes=97 kstar=>=2 seed_returns=1 theorem5_bad=0 lemmaI_bad=0 types:
+n=4 cycles=5 R(n)=1 closed_classes=1 |K|=1 k0codes=01 k<=1codes=ff kstar=1 seed_returns=1 theorem5_bad=0 lemmaI_bad=0 types: U2:2 U4:2
+n=5 cycles=1 R(n)=1 closed_classes=1 |K|=1 k0codes=01 k<=1codes=ff kstar=1 seed_returns=1 theorem5_bad=0 lemmaI_bad=0 types:
+n=6 cycles=3 R(n)=1 closed_classes=1 |K|=1 k0codes=01 k<=1codes=ff kstar=1 seed_returns=1 theorem5_bad=0 lemmaI_bad=0 types: U2:2
+n=7 cycles=3 R(n)=1 closed_classes=1 |K|=1 k0codes=01 k<=1codes=ff kstar=1 seed_returns=1 theorem5_bad=0 lemmaI_bad=0 types: U7:1 U7':1
+n=8 cycles=13 R(n)=1 closed_classes=1 |K|=1 k0codes=01 k<=1codes=ff kstar=1 seed_returns=1 theorem5_bad=0 lemmaI_bad=0 types: U2:2 U4:2 U8a:4 U8b:4
+n=9 cycles=10 R(n)=1 closed_classes=1 |K|=10 k0codes=ff k<=1codes=ff kstar=0 seed_returns=0 theorem5_bad=0 lemmaI_bad=0 types:
+n=10 cycles=28 R(n)=1 closed_classes=1 |K|=26 k0codes=ff k<=1codes=ff kstar=0 seed_returns=0 theorem5_bad=0 lemmaI_bad=0 types: U2:2 U10:5
+n=11 cycles=25 R(n)=1 closed_classes=1 |K|=25 k0codes=ff k<=1codes=ff kstar=0 seed_returns=0 theorem5_bad=0 lemmaI_bad=0 types: U11:1 U11':1
+n=12 cycles=23 R(n)=1 closed_classes=1 |K|=19 k0codes=ff k<=1codes=ff kstar=0 seed_returns=0 theorem5_bad=0 lemmaI_bad=0 types: U2:2 U4:2
+n=13 cycles=14 R(n)=1 closed_classes=1 |K|=14 k0codes=ff k<=1codes=ff kstar=0 seed_returns=0 theorem5_bad=0 lemmaI_bad=0 types:
+n=14 cycles=19 R(n)=1 closed_classes=1 |K|=1 k0codes=01 k<=1codes=ff kstar=1 seed_returns=1 theorem5_bad=0 lemmaI_bad=0 types: U2:2 U7:1 U7':1
+n=15 cycles=7 R(n)=1 closed_classes=1 |K|=1 k0codes=01 k<=1codes=ff kstar=1 seed_returns=1 theorem5_bad=0 lemmaI_bad=0 types:
+n=16 cycles=45 R(n)=1 closed_classes=1 |K|=1 k0codes=01 k<=1codes=ff kstar=1 seed_returns=1 theorem5_bad=0 lemmaI_bad=0 types: U2:2 U4:2 U8a:4 U8b:4
+n=17 cycles=52 R(n)=1 closed_classes=1 |K|=35 k0codes=ff k<=1codes=ff kstar=0 seed_returns=0 theorem5_bad=0 lemmaI_bad=0 types:
+n=18 cycles=84 R(n)=1 closed_classes=1 |K|=82 k0codes=ff k<=1codes=ff kstar=0 seed_returns=0 theorem5_bad=0 lemmaI_bad=0 types: U2:2

@@ -1,0 +1,11 @@
+rule=122
+n=10
+truncated=0
+basin_states=104
+basin_of_zero=42
+basin_of_cb=62
+max_depth=5
+single_flips_tested=1040
+periodicity_tests=80
+periodic_states_outside_P_next_to_basin=0
+pair_is_source=1

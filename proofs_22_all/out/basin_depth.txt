@@ -1,0 +1,18 @@
+type  n  states_on_the_cycles_of_the_type  states_that_end_on_them  largest_number_of_steps  complete
+U8b 8 16 40 2 True
+U8b 16 16 88 2 True
+U8b 24 16 232 2 True
+U8b 32 16 536 2 True
+U8b 40 16 1320 2 True
+U11 11 11 264 9 True
+U11 22 11 660 9 True
+U11 33 11 2244 10 True
+U11 44 11 3828 9 True
+U11 55 11 10659 9 True
+U8a 8 24 56 2 True
+U8a 16 24 232 4 True
+U8a 24 24 more than 300000 at least 30 False
+U8a 32 24 6184 8 True
+U10 10 20 390 7 True
+U10 20 20 86290 45 True
+U10 30 20 15090 11 True
