@@ -1847,7 +1847,8 @@ $F^{r+1}=\sigma^{d-r-1}=\sigma^r$ on these states and on their rotations.
 \end{proof}
 
 \noindent
-The conditions in (a) and (b) are necessary, not sufficient: $a=0$, $\ell=2$, $p=6$ satisfy them at $n=12$, where no cycle contains $\code{111}$. For $a=0$ the long
+The conditions in (a) and (b) are necessary, not sufficient: $a=0$, $\ell=2$, $p=6$ are the only values that satisfy them at $n=12$, but~\eqref{26:eq:lap} also gives
+$p\,2^a\le\ell(2^a+1)$, which they violate; so no cycle contains $\code{111}$ there. For $a=0$ the long
 domains have length $3$ and $F^2=\sigma$. The cycles of the carrier words (Lemma~\ref{26:lem:carrier}) are of this kind, but not every cycle of this kind passes
 through a carrier word: at $n=11$ one of two does. At $n=22$ there are cycles with $a=1$, $\ell=4$ and $p=2$, that is, with $\chi=6$, four long domains, of length $5$, and $F^3=\sigma^2$. Figure~\ref{fig:26} shows two larger examples.
 
@@ -2046,7 +2047,8 @@ further ring sizes.
 then a bijection, being the mirror image of rule 154 with the output negated (compare Lemma~\ref{154:lem:collisions}), and for a bijection $\kst=0$~\cite{PeterleinNote}. The computed values agree:
 $\kst\ge1$ at $n=\KposFortyFive$ and $\kst=0$ at the other $n$ with $\OpenNmin\le n\le\ExtNmax$ ($n=\FortyFiveNotComputed$ was computed only in the verification of the proof,
 \texttt{verify\_45/out/graph45.txt}). For $n=2^k$ the index is $0$ or $1$; it is $0$ if one of the
-orbits of $e_0$ and of $\one+e_0$ does not end on the cycle $\{\zero,\one\}$. By computation both end on it for $n=4$ and $n=8$, and there $\kst=1$; neither does for $n=16$ and $n=32$, and the orbit of $\one+e_0$ does not for $n=64$, so at these three ring sizes $\kst=0$. For $n=2^k\ge128$ the value is open.
+orbits of $e_0$ and of $\one+e_0$ does not end on the cycle $\{\zero,\one\}$. By computation both end on it for $n=4$ and $n=8$, and there $\kst=1$; neither does for $n=16$ and $n=32$, and the orbit of $\one+e_0$ does not for $n=64$, so at these three ring sizes $\kst=0$ (the orbits are in \texttt{proofs\_45/out/}; at $n=64$ the orbit was followed until a state that is not constant recurred up to a rotation,
+as the document on rule 45 describes). For $n=2^k\ge128$ the value is open.
 \item Class 122: for rule 122 itself, $\kst=1$ for every odd $n\ge3$, and $\kst$ is $0$ or $1$ for every even $n\ge4$
 (Theorem~\ref{122:thm:kst}). At which even $n$ it is $0$ is open. For this it is necessary that the cycle $\mathit{CB}$
 of the two checkerboard states is selected (Corollary~\ref{122:cor:k}(ii)). Computed for the even
@@ -2460,7 +2462,10 @@ other side of the ring; in every case a state with at most $\lfloor n/6\rfloor$ 
 $n\equiv0$ and $n\equiv5$ one flip of a suitable quiet state gives an explicit state that three steps move by three cells; its cycle contains all eight codes.
 
 For (b): if a quiet state has $k\ge1$ runs of ones and $6k<n$, single flips can move the $n-6k$ spare cells from run to run, and moving one of them once around the ring rotates the state by one cell. So any two cycles of quiet states with the same $k$ are joined by
-paths in both directions; and if at least seven cells are spare, one flip leads to a cycle of quiet states with $k+1$ runs of ones. So there is a cycle that can be reached from every cycle, and the cycles of quiet states with $\lfloor n/6\rfloor$ runs of ones can be reached from it. Theorem~\ref{thm:A} and
+paths in both directions; and if at least seven cells are spare, one flip leads to a cycle of quiet states with $k+1$ runs of ones; one flip of $\zero$ leads to a cycle of quiet states with one run of ones. If $6\ndiv n$, every cycle therefore has a path to the cycles of quiet states with $\lfloor n/6\rfloor$ runs of ones, and these are joined with one another.
+If $n=6m$, a quiet state with $m-1$ runs of ones has only six spare cells and one with $m$ runs has none. Here one flip leads from every quiet state with $m$ runs to the cycle of a rotation of the explicit state of the preceding paragraph, and one
+flip of that state to the cycle of a quiet state with $m-1$ runs; in the other direction one flip leads from a suitable quiet state with $m-1$ runs to the cycle of the explicit state, and one flip of that state to the cycle of a quiet state with $m$ runs.
+So in both cases there is a cycle that can be reached from every cycle, and the cycles of quiet states with $\lfloor n/6\rfloor$ runs of ones can be reached from it. Theorem~\ref{thm:A} and
 Lemma~\ref{lem:kzero} give the rest. For the corollary, the complement conjugates rule 37 to rule 91, preserves the resistances and exchanges $\code{010}$ and $\code{101}$; rule 37 is its own mirror image, so the class has no further rule.
 
 \noindent\emph{Full proof and verification.}
@@ -2674,6 +2679,12 @@ Section~\ref{sec:94} with Appendix~\ref{app:94}, and Section~\ref{sec:26even} wi
 Section~\ref{sec:mechanism} with its table, of the paragraph ``Idea'' of Section~\ref{sec:94} and of Definition~\ref{26:def}, and two steps of the proof of Lemma~\ref{94:lem:empty} that had been left to the reader.
 Claude, in the conversation in which the readings were started, changed these places (\texttt{paper/TRACE.md}, Part~O), and a further session read the changes (\texttt{SECOND\_READINGS\_CHECK\_paper.md}): it found the changed places right, and seven further points,
 among them an entry of Table~\ref{tab:mech} with the fault of the sentence that had just been corrected. They are handled as the head of its report says; what was changed after that no one has read again.
+Last, two sessions on the same model read further parts of this paper in its own words, most of which had so far been read a second time in the documents: Section~\ref{sec:26all} with the rest of Appendix~\ref{app:26}; and
+Propositions~\ref{94:prop:three} and~\ref{94:prop:four} with Corollary~\ref{94:cor:all}, Section~\ref{sec:open}, and the statements and outlines of Section~\ref{sec:later}
+(\texttt{SECOND\_READING\_paper\_26\_all.md}, \texttt{SECOND\_READING\_paper\_rest.md}). They found no false statement and no gap in a proof, and every numbered statement of Section~\ref{sec:later} to be one that its
+document proves. Their three findings are minor: the reason for a remark after Theorem~\ref{26:thm:waves}, a case that the outline for Theorem~\ref{37:thm:main} had left out, and the place of the computed orbits for the class of rule~45.
+These places are changed, and a further session read the changes (the second part of \texttt{SECOND\_READINGS\_CHECK\_paper.md}): it found them right and has eight points, two of them on the same outline and the others on the
+record and on wording. They are handled as the head of that part says; what was changed after that no one has read again.
 
 The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
 changes of wording and notation. Nothing in this paper has been through peer review. The author selected the question,

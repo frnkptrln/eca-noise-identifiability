@@ -1,0 +1,9 @@
+states of cycles with 111, n=5..15, (n,r,l,p): number of states followed {(5, 1, 1, 2): 5, (8, 1, 2, 2): 16, (10, 1, 2, 4): 5, (11, 2, 2, 1): 33, (11, 1, 3, 2): 33, (13, 2, 2, 3): 13, (13, 1, 3, 4): 26, (14, 1, 4, 2): 56, (15, 1, 3, 6): 5}
+constructed states followed: {(25, 1, 7, 4): 382, (33, 1, 9, 6): 84, (22, 2, 4, 2): 815, (33, 2, 6, 3): 223, (35, 2, 6, 5): 19, (24, 2, 4, 4): 48, (37, 4, 4, 1): 3000, (39, 4, 4, 3): 68, (74, 4, 8, 2): 368, (111, 4, 12, 3): 58}
+n=8: flips of 0 and of the orbit of e_0: 40, largest p after the flip 1, p at the end 0
+n=16: flips of 0 and of the orbit of e_0: 144, largest p after the flip 1, p at the end 0
+n=32: flips of 0 and of the orbit of e_0: 544, largest p after the flip 1, p at the end 0
+n=64: flips of 0 and of the orbit of e_0: 2112, largest p after the flip 1, p at the end 0
+n=128: flips of 0 and of the orbit of e_0: 8320, largest p after the flip 1, p at the end 0
+states x of the proof of k_111<=1, n<300: True
+n=12: [(0, 2, 6, False)]

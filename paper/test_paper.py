@@ -987,8 +987,8 @@ def test_rule_26_statements():
 def test_rule_26_on_all_states():
     """Section 5.2 on the whole state space, 3 <= n <= 13: one step, chi and p, flips, all cycles, the one-flip graph."""
     text = " ".join(_body().split())
-    assert (r"The conditions in (a) and (b) are necessary, not sufficient: $a=0$, $\ell=2$, $p=6$ satisfy them at $n=12$, where no cycle "
-            r"contains $\code{111}$") in text
+    assert (r"The conditions in (a) and (b) are necessary, not sufficient: $a=0$, $\ell=2$, $p=6$ are the only values that satisfy them at $n=12$, "
+            r"but~\eqref{26:eq:lap} also gives $p\,2^a\le\ell(2^a+1)$, which they violate; so no cycle contains $\code{111}$ there") in text
     assert "not every cycle of this kind passes through a carrier word: at $n=11$ one of two does" in text
     carrier = lambda w: any(re.fullmatch(r"(?:11100|100)*11100", w[i:] + w[:i]) for i in range(len(w)))     # Section 5.1
     for n in range(3, 14):
@@ -1507,7 +1507,8 @@ def test_section_on_open_cases():
                            _source("verify_45/out/graph45.txt"))),
             (r"For $n=2^k$ the index is $0$ or $1$; it is $0$ if one of the orbits of $e_0$ and of $\one+e_0$ does not end on the cycle "
              r"$\{\zero,\one\}$. By computation both end on it for $n=4$ and $n=8$, and there $\kst=1$; neither does for $n=16$ and $n=32$, and the orbit "
-             r"of $\one+e_0$ does not for $n=64$, so at these three ring sizes $\kst=0$. For $n=2^k\ge128$ the value is open",
+             r"of $\one+e_0$ does not for $n=64$, so at these three ring sizes $\kst=0$ (the orbits are in \texttt{proofs\_45/out/}; at $n=64$ the orbit was "
+             r"followed until a state that is not constant recurred up to a rotation, as the document on rule 45 describes). For $n=2^k\ge128$ the value is open",
              _kstar()[(45, 4)] == _kstar()[(45, 8)] == 1 and _covers(45, 16)),   # the orbits: test_rule_45
             (r"Class 73: $\kst=0$ for every $n\ge10$ (Theorem~\ref{73:thm:main} and Corollary~\ref{73:cor:class}); in the range of the study, "
              r"$\kst\ge1$ at $n=\KposSeventyThree$ only",
@@ -1674,7 +1675,8 @@ def test_sentences_changed_after_the_second_readings():
     """The four sentences of the text that were changed on 23 December 2026 (paper/TRACE.md, Part O), and the two values of
     data/fw_sweep.csv that made two of the old sentences false as they were written; then four of the places that were changed
     after the second readings of Sections 3.3 and 5.1 of the paper and after the reading of these changes, with the examples for the sentence of
-    Section 4 and for the entry of Table 2 on rule 154."""
+    Section 4 and for the entry of Table 2 on rule 154; last the three places that were changed after the readings of Section 5.2 and of Sections 6.2 and 6.3,
+    with the triples that pass (a) and (b) of the theorem on the cycles with 111 at n = 12."""
     text = " ".join(re.sub(r"(?<!\\)%.*", "", _read("ring_size_paper.tex")).split())
     for new in (r"Computed for $8\le n\le\ExtNmax$, $\kst=0$ at $n={}$\KzeroThirtySeven.",
                 r"\item If $4\mid n$ and $n\ge8$: $\kst=1$ if $n$ is a power of two, and $\kst=0$ otherwise.",
@@ -1703,6 +1705,17 @@ def test_sentences_changed_after_the_second_readings():
         orbit.append(step(orbit[-1]))
     assert orbit[20] == x and x not in orbit[1:20]      # its cycle has length 20,
     assert orbit[10] == tuple(b ^ (i == 7) for i, b in enumerate(x))   # and the flip of cell 7 is a state of that cycle: this move is no edge of G_1
+    for new in (r"are the only values that satisfy them at $n=12$, but~\eqref{26:eq:lap} also gives $p\,2^a\le\ell(2^a+1)$, which they violate; so no cycle contains $\code{111}$ there.",
+                r"If $n=6m$, a quiet state with $m-1$ runs of ones has only six spare cells and one with $m$ runs has none.",
+                r"(the orbits are in \texttt{proofs\_45/out/}; at $n=64$ the orbit was followed until a state that is not constant recurred up to a rotation,",
+                r"one flip leads from every quiet state with $m$ runs to the cycle of a rotation of the explicit state of the preceding paragraph",
+                r"one flip of $\zero$ leads to a cycle of quiet states with one run of ones."):
+        assert new in text, new
+    for old in (r"satisfy them at $n=12$, where no cycle contains", r"runs of ones. So there is a cycle that can be reached from every cycle"):
+        assert old not in text, old
+    triples = [(a, l, p) for a in range(4) for l in range(1, 13) for p in range(1, 13) if p + l * (2 ** (a + 1) + 1) == 12
+               and (p % 2 == 0 if a == 0 else l % 2 ** a == 0 and (l // 2 ** a - p) % 2 == 0)]
+    assert triples == [(0, 2, 6)] and 6 * 2 ** 0 > 2 * (2 ** 0 + 1)   # n = 12: one triple passes (a) and (b) of the theorem on the cycles with 111, and it violates p 2^a <= l (2^a + 1)
     y = (1, 1, 0, 0)                                    # rule 154 on four cells: 1100 and its flip 1110 have ones on both parity classes
     cyc = [y]
     for _ in range(3):

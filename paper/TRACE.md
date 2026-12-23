@@ -1093,7 +1093,26 @@ every changed place is right as mathematics, and the six findings are handled as
 had just been corrected (E1, row above); a sentence of the record that forgot Section 5.2 (E2); two on the wording of Section 4 (E3, E4); and three on the record (E5 to E7). The head of its report says how each was handled. What was
 changed after it was read by no separate session.
 
-Build: 51 pages (50 before; the changes after the second readings of Sections 3.3 and 5.1 add the page), no overfull line, no undefined reference. `build.sh` now runs LaTeX once more as long as LaTeX asks for another run, at most three more times, and fails if it still asks: with the new text its three
+Last on that day, after the commit of these changes (177d1fb), two further sessions of Claude Opus 5.6 read further parts of the paper in its own words, most of which had so far been read a second time in the documents. One read Section 5.2 with
+the second part of Appendix B, that is, rule 26 for every ring size (`SECOND_READING_paper_26_all.md`, `second_reading_paper_26_all/`): every numbered statement from Definition 5.10 to Theorem 5.16 and Lemmas B.8 to B.10 is
+right for its range, and every printed proof is complete. The other read Remark 3.44, Propositions 3.45 and 3.46 with their proofs, Corollary 3.47, Section 6.2 and the statements and outlines of Section 6.3
+(`SECOND_READING_paper_rest.md`, `second_reading_paper_rest/`): the two proofs are complete, the corollary leaves out no n, every numbered statement of Section 6.3 is a statement that its document proves, with the same range
+and the same hypotheses, and the computed values of Section 6.2 that it compared agree with the data (not compared: the value at n = 64; the report lists what else it did not check). They have three findings, all minor. Changed places of the paper:
+
+| finding | place | before | now |
+|---|---|---|---|
+| Section 5.2, O1 | the remark after Theorem 5.14 | "a = 0, l = 2, p = 6 satisfy them at n = 12, where no cycle contains 111", without a reason | "are the only values that satisfy them at n = 12, but (7) also gives p 2^a <= l (2^a + 1), which they violate; so no cycle contains 111 there" (S26, in brackets after its formula (6)) |
+| the rest, O1 | Section 6.3, outline for Theorem 6.13(b) | "So there is a cycle that can be reached from every cycle ...": the steps before it cover only the n that 6 does not divide | the two cases are separated; for n = 6m the two flips through the cycle of the explicit state, in each direction, as in the proof of Theorem 1(c) of S37 (computed again at n = 12, 18, 24). With points G2 and G3 of the reading of these changes: the flip of the zero state, "every quiet state with m runs", "a rotation of the explicit state", "a suitable quiet state with m - 1 runs" |
+| the rest, O2 | Section 6.2, "Class 45" | no place named for the orbits at n = 4, 8, 16, 32, 64 | one bracket: the orbits are in `proofs_45/out/`; at n = 64 the orbit was followed until a state that is not constant recurred up to a rotation ("that is not constant": point G8) |
+| - | statement on the use of AI | - | the sentences on these two readings |
+
+No numbered statement was changed. Other files for this: `README.md` (the entry in the list of version 0.7 and the sentence in its statement on the use of AI), `.zenodo.json` (one clause), and `test_paper.py`
+(`test_sentences_changed_after_the_second_readings` reads the new words of the three places, that the old words of the first two are gone, and computes the bound at n = 12). A separate session of Claude Opus 5.6 then read these changes (`SECOND_READINGS_CHECK_paper.md`, second part;
+programs in `second_readings_check_paper/part2/`): the three changed places are right as mathematics, and the three findings are handled as the heads of the two reports say. It has eight points: a wrong sentence in the head of a
+report (G1); two on the new sentences of the outline for Theorem 6.13(b) (G2, G3, row above); three on what the record says of these readings (G4 to G6); the docstring of the test and the build (G7); and the words "that is
+not constant" (G8). The head of that part says how each was handled. What was changed after it was read by no separate session.
+
+Build: 51 pages (50 before; the changes after the second readings of the paper's own text add the page), no overfull line, no undefined reference. `build.sh` now runs LaTeX once more as long as LaTeX asks for another run, at most three more times, and fails if it still asks: with the new text its three
 passes left one page reference behind (point C11 of the reading of the changes). The PDF in `paper/` is from this build.
 
 Claude

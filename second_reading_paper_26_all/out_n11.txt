@@ -1,0 +1,3 @@
+period 33 domain lengths [1, 5] carrier word: False
+period 11 domain lengths [1, 3] carrier word: False
+period 22 domain lengths [1, 3] carrier word: True

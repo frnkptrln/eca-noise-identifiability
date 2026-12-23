@@ -1,0 +1,1 @@
+rule 30 n 48 e0 period 3035918676 ends_on_constant 0 first_constant_at -1 spatial_period 48
