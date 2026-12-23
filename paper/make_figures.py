@@ -22,7 +22,8 @@ OUT = os.path.join(HERE, "figures")
 PREVIEW = os.environ.get("FIG_PREVIEW_DIR")       # optional: also write PNG copies there
 
 BASE, SMALL, TICK = 8, 7, 6          # three font sizes: labels and titles, annotations, ticks
-FLIP = "#D55E00"                      # the flipped cell (the only colour besides black and white)
+FLIP = "#D55E00"                      # the flipped cell
+SHORT = "#0072B2"                     # rule 26: the ones that are a domain of one cell
 
 plt.rcParams.update({
     "font.size": BASE, "axes.titlesize": BASE, "axes.labelsize": BASE,
@@ -165,7 +166,54 @@ def fig_zero_154(n_a=16, n_b=12):
     return out
 
 
+def short_domains(x):
+    """Rule 26: the cells s of x such that {s} is a domain of length 1, and all domain lengths (Section 5.2 of the paper)."""
+    n, ones = len(x), np.flatnonzero(x)
+    gap = [(ones[i] - ones[i - 1] - 1) % n + 1 for i in range(len(ones))]
+    src = [int(ones[i]) for i in range(len(ones)) if gap[i] % 2]
+    length = [(src[(i + 1) % len(src)] - src[i] - 1) % n + 1 for i in range(len(src))]
+    return [s for s, d in zip(src, length) if d == 1], length
+
+
+def fig_wave_26():
+    """Rule 26 in the moving frame U = sigma F: the orbit of a domain state in which one cell is flipped, on 42 cells (two short
+    domains, a = 1, ell = 8) and on 31 cells (one short domain, a = 1, ell = 6); the states of Proposition 26:prop:exist."""
+    out = {}
+    fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.2), constrained_layout=True)
+    for ax, n, p, yl in ((axes[0], 42, 2, True), (axes[1], 31, 1, False)):
+        r, d = 2, 5
+        M = (n - p) // d                                             # number of long domains, ell in the paper
+        y = np.zeros(n, dtype=int)
+        y[:p] = 1
+        for i in range(1, M + 1):
+            s, N = p + (i - 1) * d, (M - i) * (r + 1)
+            y[s] = 1
+            for k in range(1, r + 1):
+                y[s + 2 * k] = int(N & k == k)                       # binomial(N, k) mod 2
+        x = y.copy(); x[p - 1] ^= 1
+        assert short_domains(x)[0] == [] and min(short_domains(x)[1]) >= 3                 # x is a domain state
+        rows = [y]
+        for _ in range(M * (r + 1)):                                 # one lap of a short domain
+            rows.append(np.roll(step(26, rows[-1]), 1))              # U = sigma F
+        rows = np.array(rows)
+        assert all((rows[t + r + 1] == np.roll(rows[t], d)).all() for t in range(len(rows) - r - 1))
+        assert all(len(short_domains(u)[0]) == p and set(short_domains(u)[1]) == {1, d} for u in rows)
+        colour = rows.copy()
+        for t, u in enumerate(rows):
+            colour[t, short_domains(u)[0]] = 2
+        draw(ax, rows, p - 1, f"$n={n}$: {'two short domains' if p == 2 else 'one short domain'}", ylabel=yl)
+        ax.images[0].set_data(colour)
+        ax.images[0].set_cmap(ListedColormap(["white", "black", SHORT]))
+        ax.images[0].set_clim(0, 2)
+        out[n] = {"short": p, "long": M, "steps shown": len(rows) - 1}
+    check_layout(fig)
+    save(fig, "fig_wave_26")
+    plt.close(fig)
+    return out
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     print("fig_crystal_43:", fig_crystal_43())
     print("fig_zero_154:", fig_zero_154())
+    print("fig_wave_26:", fig_wave_26())

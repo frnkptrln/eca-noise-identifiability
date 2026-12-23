@@ -7,6 +7,9 @@ Tags: [proved] = the argument covers every n in the stated range and uses no com
 addition Theorem A of the report (Section 4) is used as given; [computed for n = ...] = seen in enumeration only;
 [attempted (gap: ...)] = not proved, the gap is named.
 
+Note of 22 December 2026, added by Claude: the gap of Section 7 is closed in `proofs_26_all/PROOF_26_all.md`, which describes the cycles that contain
+111 and determines k* for every n >= 3, even and odd. The text below is unchanged.
+
 ## 0. Result in brief
 
 | item | statement | status | where |

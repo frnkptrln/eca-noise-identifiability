@@ -613,8 +613,8 @@ New and changed statements. Columns as in Part A; "tag" is the status word of th
 | Theorem 6.6(c) | `94:thm:emptyK` | P94, Section 2, Theorem R(b), l. 58-60; proof l. 62-184 | PROVED; no result of the paper is used | V, Section 2.1 (Steps 1 to 6), finding V1; Section 4.3 (31 ring sizes by simulation, 162 by algebra) | Statement and outline only. "Stab = {0, n/2}" -> "sigma^i C_Z = C_Z iff n/2 divides i"; "n = 6k + 2" -> "n = 2 (mod 6)". Theorem R(a) (C_Z = {**0**} for a power of two) is contained in the last sentence of part (b), which was there before. The variable x of the polynomials is z in the outline (as in the proof of Lemma 3.4). |
 | Theorem 6.6(d) | `94:thm:emptyK` | P94, Corollary R, l. 186-193 | PROVED, given Theorem D (= 6.6(a), (b)), which rests on Theorem 3.43(ii) | V, Section 2.1, finding V3; Section 4.1 (n = 8..29) | "2^m with m odd" -> "2^k with k odd" (m is the number of cycles). The sentence after the theorem says which parts rest on Theorem 3.43(ii). |
 | Theorem 6.10 | `122:thm:kst` | P122, Section 3, Theorem 122.3, l. 88-91; proof l. 93-120, with Lemma 122.1 (l. 51-75) and Lemma 122.2 (l. 77-84) | PROVED, n >= 3 | V, Section 2.3, finding V11; Section 4.2 (definitions, n = 3..16); Section 4.1 (every cycle, n = 3..30) | Statement and outline only. Lemmas 122.1 and 122.2 are not numbered statements of the paper: the outline states them in the form in which it uses them, without the list of the four codes of the cycles of (1110)^(n/4). |
-| Theorem 6.11 | `26:thm:six` | P26, Section 2, Theorem 26.1, l. 59-60; proof l. 62-77 | PROVED, given Proposition 5.9 and Lemmas 5.4, B.3, 2.3, 2.2 (all proved in the paper) | V, Section 1 and Section 2.2, finding V5; Section 4.4 (every n = 6s + 2 <= 62) | Statement and outline only. "n even" is contained in "n = 2 (mod 6)". |
-| Proposition 6.12 | `26:prop:red` | P26, Section 3: (a) Lemma 26.2, l. 85-92; (b) Lemma 26.3, l. 94-117; (c) Lemma 26.4, the sentence "Consequently", l. 119-131 | PROVED, given results proved in the paper | V, Section 2.2, findings V6, V7 | Three lemmas -> one proposition with three parts, statements and outline only. The first two sentences of Lemma 26.4 (chi rises by at most 2 along an edge; the bounds for domain cycles and for the cycles of (i)) are in the outline. |
+| Theorem 6.11 | `26:thm:six` | P26, Section 2, Theorem 26.1, l. 59-60; proof l. 62-77 | PROVED, given Proposition 5.9 and Lemmas 5.4, B.3, 2.3, 2.2 (all proved in the paper) | V, Section 1 and Section 2.2, finding V5; Section 4.4 (every n = 6s + 2 <= 62) | Statement and outline only. "n even" is contained in "n = 2 (mod 6)". Gone since Part J (a case of Theorem 5.16). |
+| Proposition 6.12 | `26:prop:red` | P26, Section 3: (a) Lemma 26.2, l. 85-92; (b) Lemma 26.3, l. 94-117; (c) Lemma 26.4, the sentence "Consequently", l. 119-131 | PROVED, given results proved in the paper | V, Section 2.2, findings V6, V7 | Three lemmas -> one proposition with three parts, statements and outline only. The first two sentences of Lemma 26.4 (chi rises by at most 2 along an edge; the bounds for domain cycles and for the cycles of (i)) are in the outline. Gone since Part J. |
 
 Sentences that are not numbered statements:
 
@@ -772,5 +772,98 @@ k >= 6); `lean/README.md`, sections on Section 2 and on rules 43 and 142 (both r
 `code/ring_size/report_template.md`, Section 7 (a note on the results of 15 December).
 
 Build: 39 pages, no overfull line, no undefined reference. `test_paper.py`: 25 passed.
+
+Claude
+
+## Part J. Section 5.2: rule 26 at every ring size (22 December 2026)
+
+Written by Claude, the reader outside the sessions, who also found the proofs (21 December 2026, after the check of version 3) and wrote the source
+document. Source: S26 = `proofs_26_all/PROOF_26_all.md`, in the form that it has after its verification. Verification: V26 =
+`VERIFICATION_26_all.md`, by a separate session that had not written the proofs. The numbers in S26 are its own (Lemma 1, ...); the table gives both.
+
+**Numbers of the statements.** No statement of version 2 moved. New are 5.10 to 5.16 at the end of Section 5 and B.8 to B.10 at the end of Appendix B, four
+numbered equations (4) to (7) and Figure 3. The two statements on rule 26 that Part I placed at the end of Section 6.3 (Theorem 6.11, Proposition 6.12) are gone:
+6.11 is a case of 5.16; what 6.12 said is used, with proofs, in the proof of 5.16 and in B.9, and its part (c) is not needed any more. They were in the
+repository (commit 51bddf2), but are in no archived version. Section 5 is divided into 5.1 (the text of version 2) and 5.2.
+
+| no. | label | source | tag | verification | changes |
+|---|---|---|---|---|---|
+| Definition 5.10 | `26:def:gaps` | S26, Section 2 | none (definitions) | V26 | none |
+| Lemma 5.11 | `26:lem:step` | S26, Lemma 1 and the corollary after it | PROVED | V26 | the corollary is part (c); "the state contains 111 when a source is killed", in S26 a remark after Lemma 1, stands in (b) |
+| Lemma 5.12 | `26:lem:noincrease` | S26, Lemma 2 | PROVED | V26 | statement (4) of S26 is the last sentence of the lemma |
+| Lemma 5.13 | `26:lem:flips` | S26, Lemma 3 | PROVED | V26 | stated for the cycle on which the orbit ends; the proof (Appendix B) shows p(Uy) <= 2 and p(y) <= 1 as in S26 |
+| Theorem 5.14 | `26:thm:waves` | S26, Theorem 4 | PROVED | V26, findings R2, R3 | the number of long domains, M in S26, is written with the letter ell, because M is a set in Section 3.1 and in Section 5.1; so also below |
+| Proposition 5.15 | `26:prop:exist` | S26, Proposition 5 | PROVED | V26 | (a), (b), (c) in one sentence; proof in Appendix B |
+| Theorem 5.16 | `26:thm:all` | S26, Theorem 6 | PROVED | V26 | proof in Appendix B; the clause "it contains every cycle that does not contain 111" is from S26, Lemma 9 (odd n), and Proposition 5.9 (even n) |
+| Lemma B.8 | `26:lem:arith` | S26, Lemma 7 | PROVED | V26, finding R12 | none |
+| Lemma B.9 | `26:lem:edges111` | S26, Lemma 8 | PROVED | V26 | none |
+| Lemma B.10 | `26:lem:odd` | S26, Lemma 9 | PROVED | V26 | "every cycle outside K contains 111" -> "K contains every cycle that does not contain 111" |
+| Theorem 3.1(d) | `thm:main` | S26, Theorem 6 | PROVED | V26 | new part (d) |
+
+Sentences that are not numbered statements:
+
+* Abstract: "four rules" -> "five rules"; "and describe the selected cycles" -> "..., for rule 26 in part"; the sentence on rule 26 is new.
+* Introduction: "for two reasons" -> "for three reasons", with two sentences on the third; "four of these classes ... and part of it for a fifth" -> "five of these classes"; the
+  passage on rule 26 in "Results" is new; in "Status of the proofs" the report on S26, the false sentence in a remark of S26 (R1), the two sessions that checked the present version, and that
+  there is no Lean proof of 3.1(d); one clause in "Changes since version 2".
+* Section 3, the paragraph after Theorem 3.1: part (d), and that for rule 26 the selected set is not described completely.
+* Table 1: the second row for rule 26 has a value in every cell, so the entries "1/2", ">= 1" and "--" and their explanation in the caption are gone.
+* Section 4: one sentence on the second way in which the arithmetic of n enters for rule 26; the row for rule 26 of the table.
+* Section 5, opening, and the paragraph "Computed values": before, "Computed values and the open case". Dropped, because the gap is closed: what is proved about the
+  cycles that contain 111 at n = 2^k, the condition chi >= (n + 8)/3 and the values of chi at n = 22.
+* After Proposition 5.9: one sentence with the pointer to 5.16; before, "For those of these n with n = 2 (mod 6) such a cycle exists ... Odd n is not treated: ...".
+* Section 5.2, first paragraph: what of Section 5.1 holds for every n (S26, Section 1 and V26, finding R18).
+* After Theorem 5.14: S26, the remark after formula (6) (the conditions are not sufficient, n = 12) and the last paragraph of Section 6 (carrier words; the example is n = 11,
+  where version 2 had n = 16).
+* After Theorem 5.16: the first moduli, the list to 130 and the Fermat form (S26, Section 0); "Computations" (V26, Section 4, and S26, Section 9).
+* Section 6.1: item (v) of "What was not found"; the two searches of 21 December 2026 (recorded in S26, Section 10); the paper of Aguiar and Severino was read in part on that
+  day, in a text extracted from the PDF.
+* Section 6.2, "Rule 26": before, two open questions with the computations at n = 64. Dropped with them: the random and the exhaustive search at n = 64
+  (`proofs_open_c/PROOF_26.md`, C26.7 and C26.8). They agree with Theorem 5.16, which says that there is nothing to find at n = 64.
+* Section 6.3: the paragraph on rule 26 is gone.
+* Statement on the use of AI: one paragraph; "Code and data"; Appendix B (opening).
+
+Numbers. New macros: `WLemmaTop`, `WCycleTop`, `WDefTop`, `WWaveTop`, `WLowTop` (the ranges of the tests, from the output files of the verification, `verify_26_all/out/`; S26, Section 9, has the smaller
+ranges of its own runs), `WListTop`, `WNotTwoModThree` (evaluated from (W2) and (W3)). Gone: `TwentySixSixteenCarrier`, `TwentySixTwentyTwoChi`, `TwentySixEvenZero`,
+`TwentySixEvenPos`, `SixtyFourSeedStates`, `SixtyFourRandomFlips`, `SixtyFourTwoDomainFlips`, `TableCells`, `TableCompared`. `TableAgree` is 95: every cell of Table 1 has the value of a
+theorem. New claim: `26_theorem_and_one_flip_graph` (n = 8..30, the graphs of 15 December); gone: four claims on rule 26.
+
+`test_paper.py`: the test of 6.11 and 6.12 is replaced by five tests: the words of the statements 5.10 to 5.16 and B.8 to B.10; all of them on the whole state space for
+n = 3..13, with the case of equality in 5.12, the remark on n = 12 and the count of the carrier words at n = 11; the states of 5.15 for all admissible n <= 130; the set W, computed from the
+conditions of 5.15, against the congruences, the Fermat form, the data files (n = 4..22), the verified one-flip graphs (n = 3..30) and k_v from the definitions (n = 3, 4, 5, 7, 9); the sentences on rule 26 outside these statements.
+
+Figure 3 is new (`make_figures.py`, function `fig_wave_26`); the files of the two older figures are not changed.
+
+### After the check of Part J (22 December 2026)
+
+Two separate sessions read the text of commit 297181d: the one that had verified S26 compared Section 5.2, Appendix B from the proof of 5.13 on, 3.1(d) and the passages on rule 26 with S26
+(`VERIFICATION_26_all.md`, Section 9: R15 to R23); the one that had checked version 3 read everything else that had changed (`VERIFICATION_paper_v3.md`, Section 13: W17 to W29). Neither found a
+false statement in a theorem, proposition or lemma. No numbered statement was changed after it. Changed places:
+
+| finding | place | before | now |
+|---|---|---|---|
+| R18, W24 | Section 5.2, first paragraph | only "Lemma 5.2 and its proof hold for every n >= 3" | also what Definition 5.1 says about the moving frame and the carrier words, and Lemma B.3 (the one gap: Section 5.2 uses this for odd n) |
+| R20, W17 | introduction, third reason | "which is possible for certain n only" | cycles that contain 111 exist for almost every n; for certain n only those with one or two short domains, the only ones that a single flip can enter from a cycle without 111 |
+| R19 | Table 2, row 26, column (3) | "flips from domain states into cycles that contain 111: chi + 2" | the flip of Proposition 5.15 (others can leave chi as it is) |
+| R21, W25 | Section 4 | "must come back to a long domain at times that are odd multiples of 2^(b-1) (Theorem 5.14)" | the time between two consecutive jumps over the same long domain; Lemma 5.13 named for "one or two" |
+| R22 | Table 2, row 26, columns (1), (3) | chi only; "singleton group" | also p; "for odd n a short domain", Lemma B.10 |
+| R23 | proof of 5.14 and the text after it | - | one reference (Step 1), the meaning of "a jump at time T" (Step 3), one half-sentence of the reason (Step 4), summation index Q (Step 5, (7)), "four long domains, of length 5" |
+| W18 | `test_paper.py` | 30 of 38 changes of the text were not noticed | a fifth test for rule 26; the 38 changes were repeated in a copy: all are noticed |
+| W19 | "Changes since version 2" | "Parts H and I" | "Parts H to J" |
+| W20 | paragraph on Lean | "part (d) of Theorem 3.1" | "parts (c) and (d)" |
+| W21 | "Code and data" | "contains the results of the earlier document" | "replaces the earlier document ... and answers the questions that the earlier one leaves open" |
+| W22 | four places | "rule 26" or "Section 5" where only the first part is meant | "Section 5.1", "rule 26 on even rings"; "Sections 5 and 5.2" -> "Section 5.2" (introduction) |
+| W23 | statement on the use of AI | "into the present version"; no date for what was done on 22 December | "into a first form of the present version, still without Section 5.2"; "All this was done on 21 and 22 December 2026" |
+| W26 | "Computations" | "whose orbits end on a cycle that contains 111 exactly for the n in W" | "some of their orbits ... exactly if n is in W"; what the runs over all states do not reach (a >= 2), the run for one and two short domains (new macro `WLowTop`), and that only chosen or random states were examined beyond it |
+| W27 | Section 6.1 | - | the wording of the two new queries is not recorded either |
+| W28, W29 | this file; a comment in `make_numbers.py` | - | corrected above; corrected |
+| remarks | Section 6.1; after Theorem 3.1; README | "proves nothing"; "For the other rules ... all indices k_v"; rule 26 not mentioned in "In plain words" | "states no theorem"; all k_v are determined for rule 26 too; one paragraph |
+
+The session that wrote Section 13 read these changes too (hand-back of 22 December 2026, 01:26, not part of its report) and gave eight more points, all applied: two sentences of the paper (W26: "only" the states
+of 5.15 beyond n = 42; W23: the order of the work), and wording in this file, in the tests, in S26 and in the README; the time between two jumps is now computed in `test_rule_26_on_all_states`.
+
+R15 to R17 concern S26 (its Section 12). Of the remarks in Section 13 of the report, the letters with a second meaning (m, v, f) are not changed: no sentence is ambiguous.
+
+Build: 45 pages (39 in the state of Part I), no overfull line, no undefined reference. `test_paper.py`: 29 passed.
 
 Claude

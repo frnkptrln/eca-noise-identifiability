@@ -25,22 +25,10 @@
    "where": "smallest n of the file"
   },
   {
-   "macro": "TableCells",
-   "value": "95",
-   "file": "-",
-   "where": "cells of Table 1"
-  },
-  {
-   "macro": "TableCompared",
-   "value": "81",
-   "file": "table",
-   "where": "cells for which the theorems give a value"
-  },
-  {
    "macro": "TableAgree",
-   "value": "81",
+   "value": "95",
    "file": "table",
-   "where": "of these, cells whose computed value is admitted by the theorems"
+   "where": "cells, all of them: the computed value is the one that the theorem gives"
   },
   {
    "macro": "TwentySixFourCycles",
@@ -85,52 +73,52 @@
    "where": "n=16, field cycles_with_111_reachable_from_T2"
   },
   {
-   "macro": "TwentySixSixteenCarrier",
-   "value": "2",
-   "file": "proofs_94_26/out/g1_26.jsonl",
-   "where": "n=16, field cycles_with_111_through_a_carrier_word"
-  },
-  {
-   "macro": "TwentySixTwentyTwoChi",
-   "value": "6 and 10",
-   "file": "proofs_94_26/out/g1_26.jsonl",
-   "where": "n=22, field c_of_cycles_with_111"
-  },
-  {
    "macro": "ExtNmax",
    "value": "30",
    "file": "proofs_open_c/out/g1",
    "where": "largest n with an output file for each of the rules 22, 26, 37, 45, 73, 94, 122"
   },
   {
-   "macro": "TwentySixEvenZero",
-   "value": "14, 20, 22, 26",
-   "file": "proofs_open_c/out/r26/analyze26_nN.txt",
-   "where": "even N in 6..30 not a power of two, line RESULT, cycle_with_111_in_closed_class=True"
+   "macro": "WLemmaTop",
+   "value": "27",
+   "file": "verify_26_all/out/lemmas_all.txt",
+   "where": "last n; no failure at any n"
   },
   {
-   "macro": "TwentySixEvenPos",
-   "value": "6, 10, 12, 18, 24, 28, 30",
-   "file": "proofs_open_c/out/r26/analyze26_nN.txt",
-   "where": "even N in 6..30 not a power of two, line RESULT, cycle_with_111_in_closed_class=False"
+   "macro": "WCycleTop",
+   "value": "31",
+   "file": "verify_26_all/out/cycles.txt",
+   "where": "last n; no failure at any n"
   },
   {
-   "macro": "SixtyFourSeedStates",
-   "value": "2112",
-   "file": "proofs_open_c/out/r26/search64_seed2.txt",
-   "where": "line SUMMARY, field orbits"
+   "macro": "WDefTop",
+   "value": "19",
+   "file": "verify_26_all/out/kv.txt",
+   "where": "last n; every line agrees with the theorem"
   },
   {
-   "macro": "SixtyFourRandomFlips",
-   "value": "256\\,000\\,000",
-   "file": "proofs_open_c/out/r26/search64_domrand_s23.txt",
-   "where": "line SUMMARY, field orbits"
+   "macro": "WLowTop",
+   "value": "42",
+   "file": "verify_26_all/out/lowp.txt",
+   "where": "last n; every part of p = 1 and p = 2 at every n, no failure"
   },
   {
-   "macro": "SixtyFourTwoDomainFlips",
-   "value": "9\\,584\\,640",
-   "file": "proofs_open_c/out/r26/search64_dom2_f3.txt",
-   "where": "line SUMMARY, field orbits"
+   "macro": "WWaveTop",
+   "value": "1\\,300",
+   "file": "verify_26_all/out/waves_own.txt",
+   "where": "first line: the largest n"
+  },
+  {
+   "macro": "WListTop",
+   "value": "130",
+   "file": "-",
+   "where": "end of the list of the elements of W that are not 2 mod 3"
+  },
+  {
+   "macro": "WNotTwoModThree",
+   "value": "22, 31, 37, 42, 51, 82, 91, 102, 109, 111",
+   "file": "-",
+   "where": "evaluated from (W2) and (W3) of Theorem 26:thm:all, function in_w"
   },
   {
    "macro": "NinetyFourFourClosed",
@@ -321,32 +309,11 @@
  ],
  "claims": [
   {
-   "key": "26_n16_not_only_carriers",
+   "key": "26_theorem_and_one_flip_graph",
    "holds": true,
-   "file": "proofs_94_26/out/g1_26.jsonl",
-   "where": "n=16, fields cycles_by_kind and cycles_with_111_through_a_carrier_word",
-   "statement": "at n = 16 some cycle that contains 111 does not pass through a carrier word"
-  },
-  {
-   "key": "26_n22_chi_below_n_over_3",
-   "holds": true,
-   "file": "proofs_94_26/out/g1_26.jsonl",
-   "where": "n=22, field c_of_cycles_with_111",
-   "statement": "at n = 22 some cycle that contains 111 has chi < n/3"
-  },
-  {
-   "key": "26_n22_and_n10_same_residue",
-   "holds": true,
-   "file": "proofs_open_c/out/r26/analyze26_nN.txt",
-   "where": "N=10 and N=22, line RESULT",
-   "statement": "at n = 22 a cycle with 111 lies in the closed class, at n = 10 none does; both are 4 modulo 6"
-  },
-  {
-   "key": "26_n64_nothing_found",
-   "holds": true,
-   "file": "proofs_open_c/out/r26/search64_*.txt",
-   "where": "lines SUMMARY",
-   "statement": "at n = 64 none of the followed orbits ends on a cycle with 111; the first file has all states F^t(e_0) + e_j with t = 0..32, the second all 64 flips of each random domain state, the third all 64 flips of each domain state with two domains and at most 3 ones on free cells"
+   "file": "proofs_open_c/out/g1/g1_26_N.txt",
+   "where": "N = 8..30, codes of the closed class",
+   "statement": "for n = 8..30 the one-flip graph computed on 15 December 2026 has k* = 0 exactly where Theorem 26:thm:all says so"
   },
   {
    "key": "94_n4_class_is_block_words",
@@ -1145,7 +1112,7 @@
    "data": 2,
    "file": "data/fw_sweep.csv",
    "where": "rule=26, n=4, field kstar",
-   "theorem": "$\\ge$1",
+   "theorem": "2",
    "agree": true
   },
   {
@@ -1154,8 +1121,8 @@
    "data": 0,
    "file": "data/fw_sweep.csv",
    "where": "rule=26, n=5, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "0",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1163,8 +1130,8 @@
    "data": 1,
    "file": "data/fw_sweep.csv",
    "where": "rule=26, n=6, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "1",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1172,8 +1139,8 @@
    "data": 1,
    "file": "data/fw_sweep.csv",
    "where": "rule=26, n=7, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "1",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1190,8 +1157,8 @@
    "data": 1,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=9, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "1",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1199,8 +1166,8 @@
    "data": 1,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=10, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "1",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1208,8 +1175,8 @@
    "data": 0,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=11, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "0",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1217,8 +1184,8 @@
    "data": 1,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=12, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "1",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1226,8 +1193,8 @@
    "data": 1,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=13, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "1",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1244,8 +1211,8 @@
    "data": 1,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=15, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "1",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1253,7 +1220,7 @@
    "data": 2,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=16, field kstar",
-   "theorem": "1/2",
+   "theorem": "2",
    "agree": true
   },
   {
@@ -1262,8 +1229,8 @@
    "data": 0,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=17, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "0",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1271,8 +1238,8 @@
    "data": 1,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=18, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "1",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1280,8 +1247,8 @@
    "data": 1,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=19, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "1",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1298,8 +1265,8 @@
    "data": 1,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=21, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "1",
+   "agree": true
   },
   {
    "rule": 26,
@@ -1307,8 +1274,8 @@
    "data": 0,
    "file": "data/ring_size/mechanisms.csv",
    "where": "rule=26, n=22, field kstar",
-   "theorem": "--",
-   "agree": null
+   "theorem": "0",
+   "agree": true
   }
  ]
 }

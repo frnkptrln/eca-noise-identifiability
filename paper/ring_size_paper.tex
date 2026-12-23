@@ -65,12 +65,12 @@ statement on the use of AI at the end of the paper.}}
 An elementary cellular automaton on a ring of $n$ cells is perturbed by independent bit flips of small probability
 $\eps$. As $\eps\to0$ the stationary law concentrates on the cycles of least stochastic potential, the
 noise-selected cycles. An integer $\kst\ge0$ is defined from the potentials; $\kst=0$ iff the selected cycles
-contain all eight neighbourhood configurations. We determine $\kst$ and describe the selected cycles for
-four rules, for every ring size from a small bound on. For rule 154, $\kst=1$ if $n$ is a power of two and $\kst=0$
+contain all eight neighbourhood configurations. We determine $\kst$ for five rules, for every ring size from a small
+bound on, and describe the selected cycles, for rule 26 in part. For rule 154, $\kst=1$ if $n$ is a power of two and $\kst=0$
 otherwise ($n\ge3$). For rules 43 and 142, $\kst=1$ if $4$ divides $n$ and $\kst=0$ otherwise ($n\ge4$). For rule 94,
-$\kst=1$ if $3$ divides $n$ or $n=4$, and $\kst=0$ otherwise ($n\ge3$). For rule 26 on $2^k$ cells the zero state is
-the only selected cycle ($k\ge2$), $\kst$ is $1$ or $2$ for $k\ge3$, and $\kst=1$ for odd $k\ge3$; for even $k\ge6$ the
-value is open. The proofs use that the selected set is a union of closed classes of the graph of one-flip transitions
+$\kst=1$ if $3$ divides $n$ or $n=4$, and $\kst=0$ otherwise ($n\ge3$). For rule 26
+($n\ge3$), $\kst=2$ if $n$ is a power of $4$; $\kst=0$ if $n$ is not a power of two and lies in an explicit union of
+residue classes, the first of which are $2$ mod $3$ and $2$ and $11$ mod $20$; and $\kst=1$ otherwise. The proofs use that the selected set is a union of closed classes of the graph of one-flip transitions
 between cycles, a restatement of known results on stochastic stability, and they share one structure: a quantity that
 is conserved or monotone along orbits, a description of the periodic states, and one-flip moves that change it in a
 controlled way. For rule 35, $\kst=1$ if $3$ divides $n$ and $\kst=0$ otherwise ($n\ge3$); this proof is
@@ -89,13 +89,15 @@ flips it needs, and the cycles that carry weight in the limit are those of least
 over spanning trees of sums of resistances (Section~\ref{sec:setting}). We call them \emph{noise-selected}. The
 question of this paper is which cycles are noise-selected, as a function of $n$.
 
-For the rules treated here the answer depends on the arithmetic of $n$, for two reasons. A state that is periodic
+For the rules treated here the answer depends on the arithmetic of $n$, for three reasons. A state that is periodic
 in space with period $p$ exists on the ring only if $p$ divides $n$. For $4\mid n$, $n\ge4$, the cycle of
 $(\code{0011})^{n/4}$ under rules 43 and 142, and for $3\mid n$, $n\ge6$, each of the three rotations of
 $(\code{011})^{n/3}$ under rule 94, is left by no single flip, and every other cycle reaches it, or one of the three,
 by single flips; it is selected, alone or with its rotations. And on the states whose ones lie on cells of one
 parity, rules 154 and 26 act as the linear rule 90, which sends every state to the zero state exactly when $n$ is a
-power of two.
+power of two. Under rule 26, finally, the cycles that contain $\code{111}$ carry patterns that travel around the ring and must come back in step
+with what they left behind. A single flip leads from a cycle without $\code{111}$ into one with $\code{111}$ only if the latter carries one or two of these patterns, and
+such cycles exist for certain $n$ only (Lemma~\ref{26:lem:flips}, Theorem~\ref{26:thm:waves}, Lemma~\ref{26:lem:edges111}).
 
 We record the outcome by an integer $\kst\ge0$, defined in Section~\ref{sec:setting} from the potentials and
 resistances; $\kst=0$ iff the states of the noise-selected cycles jointly contain all eight codes, that is, all
@@ -105,8 +107,7 @@ perturbed automaton, and it was computed there for small rings. A study that acc
 for the \NumSwitching{} classes of rules for which it changes with $n$, for $n=\OpenNmin,\dots,\OpenNmax$ (data file
 \texttt{data/ring\_size/mechanisms.csv} of the repository named at the end; the value for rule 154 at $n=\OpenNmax$
 is in another file, see the caption of Table~\ref{tab:kstar}). The present paper proves the dependence
-on $n$ for four of these classes, for every $n$ from the bounds stated in Theorem~\ref{thm:main} on, and part of it
-for a fifth. For a sixth class it states the dependence on $n$, and for two more a part of it, with outlines of proofs
+on $n$ for five of these classes, for every $n$ from the bounds stated in Theorem~\ref{thm:main} on. For a sixth class it states the dependence on $n$, and for two more a part of it, with outlines of proofs
 that are given in full in the repository (Section~\ref{sec:later}).
 
 \paragraph{Results.}
@@ -117,17 +118,15 @@ $k_v$ behind $\kst$ are determined and the set of noise-selected cycles is descr
 (rule 154); the cycle of $(\code{0011})^{n/4}$, or the cycles on the two levels of the number of walls next to $n/2$
 (rules 43, 142); for rule 94, the three rotations of $(\code{011})^{n/3}$ if $3\mid n$ and $n\ge6$, one closed class
 that contains every cycle with an occurrence of $\code{101}$ if $3\ndiv n$ and $n\ge5$, the zero state if $n=3$, and
-the two checkerboards if $n=4$. For rule 26 on $n=2^k\ge4$ cells the
-zero state is the only noise-selected
-cycle (Theorem~\ref{26:thm:main}); for $k\ge3$, $\kst$ is $1$ or $2$, and $\kst=1$ if $k$ is odd
-(Proposition~\ref{26:prop:indices}, proved in Appendix~\ref{app:26}). For even $k$ the value is computed for $k=2$
-and $k=4$ ($\kst=\KstarTwentySixAtFour$ at $n=4$ and $\kst=\KstarTwentySixAtSixteen$ at $n=16$) and open for
-$k\ge6$. For even $n$ that
-is not a power of two it is proved that $\Gone$ has one closed class and that $\kst=0$ iff this class contains a cycle
-with the code $\code{111}$ (Proposition~\ref{26:prop:even}, proved in Appendix~\ref{app:26}); it does if
-$n\equiv2\pmod 6$ (Theorem~\ref{26:thm:six}, proof in outline), and for the other even $n$ whether it does is
-computed for $n\le\ExtNmax$ and open in general. Odd $n$ is not treated
-(Sections~\ref{sec:26} and~\ref{sec:open}). The general tool is Theorem~\ref{thm:A}: the noise-selected set is a
+the two checkerboards if $n=4$. For rule 26, $\kst=2$ if $n$ is a
+power of $4$, $\kst=0$ if $n$ is not a power of two and lies in the set $W$ of Theorem~\ref{26:thm:all}, and $\kst=1$ otherwise,
+for every $n\ge3$. $W$ is a union of residue classes: $n\equiv2\pmod3$, $n\equiv2$ or $11\pmod{20}$, $n\equiv37\pmod{72}$, and further
+ones with larger moduli; for even $n$, $n\in W$ iff $n-2$ is a positive multiple of $f(f-1)$ for some Fermat number $f$. On $2^k$ cells
+the zero state is the only noise-selected cycle (Theorem~\ref{26:thm:main}). For the other $n$ every cycle that does not
+contain $\code{111}$ is noise-selected, and $\kst=0$ iff some cycle that contains $\code{111}$ is noise-selected as well; which ones are, is not determined. The proof rests on a
+description of the cycles that contain $\code{111}$ (Theorem~\ref{26:thm:waves}): each of their states cuts the ring into short
+domains of one cell and long domains that all have the same length $2^b+1$, and the short domains move through the long ones at a common
+speed (Section~\ref{sec:26all}). The general tool is Theorem~\ref{thm:A}: the noise-selected set is a
 union of closed classes of the one-flip graph, whose edges are the transitions between cycles that need one flip.
 The proofs have a common structure, which Section~\ref{sec:mechanism} states once. Table~\ref{tab:kstar} compares
 the theorems with exact computations for $n\le\TableNmax$.
@@ -163,20 +162,22 @@ except that Proposition~\ref{prop:order} is quoted from the note~\cite{Peterlein
 computation. Section~\ref{sec:later} gives outlines only and names the documents with the full proofs. Nothing in this
 paper has been through peer review. The proofs were produced in the sessions described in the statement at the end of
 the paper, and each was read line by line by a separate session that had not written it: the source documents for
-rules 43 and 142, for rule 94 with $3\ndiv n$ and $n\ge5$, and for rule 26 (\texttt{VERIFICATION\_43\_142.md},
-\texttt{VERIFICATION\_94\_26.md}); the proofs of Section~\ref{sec:setting}, for rule 154, and for rule 94 with
+rules 43 and 142, for rule 94 with $3\ndiv n$ and $n\ge5$, and for Section~\ref{sec:26even} (\texttt{VERIFICATION\_43\_142.md},
+\texttt{VERIFICATION\_94\_26.md}); the source document of Section~\ref{sec:26all} (\texttt{VERIFICATION\_26\_all.md});
+the proofs of Section~\ref{sec:setting}, for rule 154, and for rule 94 with
 $3\mid n$ and $n\ge6$, in the text of this paper (\texttt{VERIFICATION\_paper.md}); the source document for rule 94 on
 three and four cells and the documents of Section~\ref{sec:later} (\texttt{VERIFICATION\_open\_c.md},
 \texttt{VERIFICATION\_open\_35\_22.md}, \texttt{VERIFICATION\_open\_94\_122.md}). The session that verified the paper
 also compared every numbered statement that the paper then had with its source and tested it,
 Proposition~\ref{prop:order} excepted, on small rings with code of its own. None of these reports records a false statement in a theorem,
-proposition, lemma or corollary as it stands here. What they found about statements and proofs is corrected: one false
-sentence without consequence in the source of Lemma~\ref{26:lem:domain}(c), one missing citation, proofs in which one step
+proposition, lemma or corollary as it stands here. What they found about statements and proofs is corrected: two false
+sentences without consequence, one in the source of Lemma~\ref{26:lem:domain}(c) and one in a remark of the source of Section~\ref{sec:26all}, one missing
+citation, proofs in which one step
 was not written, and sentences of the paper and of its sources that said too much or were inexact. Five remarks on
 notation and on the place of a lemma were not applied, or only in part, and one inexact sentence still stands in
 \texttt{report\_ring\_size.md}; the headers of the reports name them.
-What is new or changed in the present version was checked against its sources by a further separate session
-(\texttt{VERIFICATION\_paper\_v3.md}). The file \texttt{paper/TRACE.md} names
+What is new or changed in the present version was checked against its sources by two separate sessions
+(\texttt{VERIFICATION\_paper\_v3.md}; for the proofs of Section~\ref{sec:26all}, \texttt{VERIFICATION\_26\_all.md}). The file \texttt{paper/TRACE.md} names
 for every statement its source, its verification and the changes of wording. Every computed value in the text and in
 Table~\ref{tab:kstar} is taken by a script from a data file or an output file of the repository, or checked by it
 against such a file.
@@ -203,16 +204,18 @@ the paper says, with these exceptions, was checked by separate sessions that had
 \texttt{VERIFICATION\_\allowbreak lean\_\allowbreak 43\_142.md}); one clause that was added afterwards to the
 Lean form of Lemma~\ref{lem:sym} was not read again. There is no Lean proof of
 Proposition~\ref{prop:order}, so the Lean theorems are about the integers $k_v$ and $\kst$ and not about the stationary
-law; and there is none of any statement on rules 94 and 26 (Sections~\ref{sec:94} and~\ref{sec:26} and the appendices),
+law; and there is none of any statement on rules 94 and 26 (Sections~\ref{sec:94} and~\ref{sec:26} and the appendices; parts (c) and (d) of Theorem~\ref{thm:main}),
 of any statement of Section~\ref{sec:later}, or of any computed value.
 
 \paragraph{Changes since version 2.}
 Version~2 (24 November 2026) did not have Section~\ref{sec:later}, the rings of three and four cells for rule 94
 (Propositions~\ref{94:prop:three} and~\ref{94:prop:four} and Corollary~\ref{94:cor:all}, by which part (c) of
-Theorem~\ref{thm:main} now holds for every $n\ge3$), the computed values for $n>\OpenNmax$, and the paragraph on Lean.
+Theorem~\ref{thm:main} now holds for every $n\ge3$), Section~\ref{sec:26all} with the last part of Appendix~\ref{app:26} (by which
+$\kst$ is known for rule 26 at every $n\ge3$; version~2 had it for $n=2^k$ with $k=2$, $k=4$ and odd $k$) and part (d) of
+Theorem~\ref{thm:main}, the computed values for $n>\OpenNmax$, and the paragraph on Lean.
 Section~\ref{sec:open} is rewritten. No proof of version~2 is changed, none of its statements is withdrawn, and they
 keep their numbers. A first form of Section~\ref{sec:later} was already in the repository, in a text that still carried
-the date of version~2. Parts~H and~I of \texttt{paper/TRACE.md} list all changes.
+the date of version~2. Parts~H to~J of \texttt{paper/TRACE.md} list all changes.
 
 \section{Setting}\label{sec:setting}
 
@@ -385,11 +388,15 @@ not found in the sources read.
 \item \emph{Rule 154.} For every $n\ge3$: $\kst=1$ if $n$ is a power of two, and $\kst=0$ otherwise.
 \item \emph{Rules 43 and 142.} For every $n\ge4$: $\kst=1$ if $4\mid n$, and $\kst=0$ otherwise.
 \item \emph{Rule 94.} For every $n\ge3$: $\kst=1$ if $3\mid n$ or $n=4$, and $\kst=0$ otherwise.
+\item \emph{Rule 26.} For every $n\ge3$: $\kst=2$ if $n$ is a power of $4$; $\kst=0$ if $n$ is not a power of two and lies in the set $W$
+of Theorem~\ref{26:thm:all}, a union of residue classes; and $\kst=1$ otherwise.
 \end{enumerate}
 \end{theorem}
 
 Parts (a), (b) and (c) are Theorem~\ref{154:thm:main}, Theorem~\ref{43:thm:main} and Corollary~\ref{94:cor:all},
-proved in Sections~\ref{sec:154}, \ref{sec:43} and~\ref{sec:94}. The statements proved there also give the
+proved in Sections~\ref{sec:154}, \ref{sec:43} and~\ref{sec:94}. Part (d) is Theorem~\ref{26:thm:all}, proved in
+Section~\ref{sec:26all} and Appendix~\ref{app:26}; there and in Proposition~\ref{26:prop:indices} all indices $k_v$ are determined, and $\Sel$ is described except for the
+question which of the cycles that contain $\code{111}$ belong to it. For the other rules the statements proved in the sections named also give the
 noise-selected set and all indices $k_v$: Theorem~\ref{154:thm:main}; Corollaries~\ref{43:cor:div}
 and~\ref{43:cor:ndiv} for rules 43 and 142; for rule 94, Theorem~\ref{94:thm:main} for $n\ge5$ and
 Propositions~\ref{94:prop:three} and~\ref{94:prop:four} for $n=3$ and $n=4$, to which the theorem does not extend
@@ -402,10 +409,7 @@ the rule; they are treated together because they share the form of Lemma~\ref{43
 \caption{$\kst$ for $n=\TableNmin,\dots,\TableNmax$. Rows ``computed'': exact values from the data files of the
 repository~\cite{PeterleinStudy} ($n\ge\TableMechNmin$: \texttt{data/ring\_size/mechanisms.csv}; $n\le\TableSweepNmax$:
 \texttt{data/fw\_sweep.csv}; $^\dagger$: \texttt{verify\_ring\_size/phase2/out/v154\_n22.json}, the first file has no
-record for rule 154 at $n=22$). Second rows: the value given by the theorem or section named; ``1/2'' means that $\kst$ is $1$
-or $2$, ``$\ge$1'' that only $\kst\ge1$ follows (from $\Sel=\{\{\zero\}\}$ and Lemma~\ref{lem:kzero}), ``--'' that
-the paper states no proved value and no proved bound. The second rows have an entry in \TableCompared{} of the \TableCells{} cells; in \TableAgree{} of these the computed
-value is one of the values that the entry admits.}
+record for rule 154 at $n=22$). Second rows: the value given by the theorem named. The two agree in all \TableAgree{} cells.}
 \label{tab:kstar}
 \end{table}
 
@@ -1411,7 +1415,11 @@ periodic state iff $4\mid n$, and then by the four states of one cycle only (Lem
 the two even numbers next to $n/2$ are joined by flips in both directions (Lemma~\ref{43:lem:levels}). For rules 154
 and 26 the states without ones on both parity classes evolve under rule 90, which is nilpotent iff $n$ is a power of
 two (Lemmas~\ref{154:lem:nilpotent}, \ref{26:lem:parity}). For rule 94 the number $a$ of short blocks of a block
-word satisfies $2a+3b=n$, so $a=0$ is possible iff $3\mid n$, and merging reaches it.
+word satisfies $2a+3b=n$, so $a=0$ is possible iff $3\mid n$, and merging reaches it. For rule 26 the arithmetic of $n$ enters a second time: a
+cycle that contains $\code{111}$ and is entered by one flip from a cycle that does not contain it has one or two short domains (Definition~\ref{26:def:gaps},
+Lemma~\ref{26:lem:flips}); all its long
+domains have the same length $2^b+1$, and the time between two consecutive jumps of short domains over the same long domain is an odd multiple of $2^{b-1}$
+(Theorem~\ref{26:thm:waves} and its proof).
 
 \begin{table}[!htb]
 \centering\small
@@ -1428,11 +1436,13 @@ flip of an interior cell: $w+2$; of an isolated cell: $w-2$; slides: $w$ unchang
 all: the states of $M$, and the periodic states of rule 90 in $E\cup O$ (Lemma~\ref{154:lem:periodic}) &
 deleting a one of the parity class with fewer ones: that number drops by $1$; inside $M$ every flip joins two
 cycles in both directions (Lemma~\ref{154:lem:moves}) \\
-26, $n$ even & number of parity changes $\chi(x)$; cannot increase (Lemma~\ref{26:lem:chi}) &
+26 & number $\chi(x)$ of odd distances between consecutive ones, for even $n$ the number of parity changes, and number $p(x)$ of short domains;
+neither can increase (Lemmas~\ref{26:lem:chi}, \ref{26:lem:noincrease}) &
 the states with $\chi=0$ that are periodic under rule 90, and the domain states (Lemmas~\ref{26:lem:parity},
-\ref{26:lem:domain}); the cycles that contain $\code{111}$ are not described &
-deleting a singleton group: $\chi-2$; flips of free cells of domain states: $\chi$ unchanged
-(Lemmas~\ref{26:lem:singleton}, \ref{26:lem:domain}) \\
+\ref{26:lem:domain}, \ref{26:lem:step}); the cycles that contain $\code{111}$ (Theorem~\ref{26:thm:waves}) &
+deleting a singleton group, for odd $n$ a short domain: $\chi-2$; flips of free cells of domain states: $\chi$ unchanged
+(Lemmas~\ref{26:lem:singleton}, \ref{26:lem:domain}, \ref{26:lem:odd}); the flip of Proposition~\ref{26:prop:exist}, from a domain state into a cycle that contains
+$\code{111}$: $\chi+2$ \\
 94 & the set of cells that are not frozen, $\Zn\setminus\Fz(x)$; cannot increase (Lemma~\ref{94:lem:freeze}) &
 all (Proposition~\ref{94:prop:periodic}); for $3\mid n$ only the block words are needed &
 growth and freezing flips: the frozen set grows; on block words with $a$ short blocks: swap, $a$ unchanged; merge,
@@ -1449,8 +1459,13 @@ parity class with fewer ones, is not that quantity and need not be constant on a
 
 \section{Rule 26}\label{sec:26}
 
-In this section $n\ge 4$ is even and $F$ is the global map of rule 26: $f(a,b,c)=1$ exactly for
-$abc\in\{\code{001},\code{011},\code{100}\}$. Rule 90, with local rule $a+c$, differs from rule 26 on the code
+In this section $F$ is the global map of rule 26: $f(a,b,c)=1$ exactly for
+$abc\in\{\code{001},\code{011},\code{100}\}$. Section~\ref{sec:26even} treats even $n$ with the parity of the cells.
+Section~\ref{sec:26all} describes the cycles that contain $\code{111}$ on every ring and determines $\kst$ for every $n\ge3$.
+
+\subsection{Even rings}\label{sec:26even}
+
+In this subsection $n\ge4$ is even. Rule 90, with local rule $a+c$, differs from rule 26 on the code
 $\code{110}$ only. $E$, $O$, $M$ are the parity classes of Section~\ref{sec:154}. A cycle is \emph{contained in
 $E\cup O$} if each of its states lies in $E$ or in $O$; a cycle \emph{contains} a code if one of its states does.
 
@@ -1624,32 +1639,14 @@ with $\gamma=m$; so $k_{\code{111}}=1$ and $\kst=1$.
 (Proof in Appendix~\ref{app:26}.)
 \end{proposition}
 
-\paragraph{Computed values and the open case.}
-For even $k\ge4$ the proposition gives (a) and (b) only; for $k=2$ it does not apply. Two ring sizes are covered by
-computation only (file \texttt{proofs\_94\_26/out/g1\_26.jsonl}; the same values are in the data files of
+\paragraph{Computed values.}
+For even $k$ the value of $\kst$ is $2$; this is proved in Theorem~\ref{26:thm:all}. For two ring sizes with even $k$ it was computed from the
+definitions before that proof was found (file \texttt{proofs\_94\_26/\allowbreak out/\allowbreak g1\_26.jsonl}; the same values are in the data files of
 Table~\ref{tab:kstar}). At $n=4$ the number of cycles is \TwentySixFourCycles{} (the zero
 state), and the indices $k_v$, for the codes in the order $\code{000},\code{001},\dots,\code{111}$, are
 \TwentySixFourKv; so $\kst=\KstarTwentySixAtFour$. At $n=16$, $k_{\code{111}}=\KsevenTwentySixAtSixteen$ and
 $\kst=\KstarTwentySixAtSixteen$: of the \TwentySixSixteenWith{} cycles that contain $\code{111}$,
 \TwentySixSixteenReach{} are reachable in $\Gone$ from a cycle $C_1$ with $V(\{\zero\},C_1)=2$.
-For even $k\ge6$ ($n=64,256,\dots$) the value of $\kst$ ($1$ or $2$) is not determined: by (b) and
-Theorem~\ref{26:thm:main}(d), $\kst=2$ iff no cycle that contains $\code{111}$ is reachable in $\Gone$ from a cycle
-$C_1$ with $V(\{\zero\},C_1)=2$, and this is open. Proposition~\ref{26:prop:red}(b) reduces the question to a finite
-check for each $n$ and to the edges of $\Gone$ that start at domain cycles; Section~\ref{sec:open} says what was
-computed at $n=64$. The gap is that the cycles that contain $\code{111}$ are not described. What is proved about such a cycle at $n=2^k$: $\chi$ is constant on it; each of its states lies in $M$ and
-is not a domain state (Lemmas~\ref{26:lem:parity}, \ref{26:lem:domain}(c)), so it contains adjacent ones as in
-Lemma~\ref{26:lem:domain}(a) and has a singleton group (Lemma~\ref{26:lem:singleton}); in one step $\code{111}$ arises
-only from $\code{10011}$ ($f=1$ only on $\code{001},\code{011},\code{100}$, and three consecutive overlapping codes
-from this set must be $\code{100},\code{001},\code{011}$). It is not shown how an occurrence of $\code{111}$ is related
-to patterns at earlier times. An edge of $\Gone$ raises $\chi$ by at most $2$ (Lemma~\ref{26:lem:chi}); the source
-document notes that with this $\kst=2$ would follow for every even $k$ if every cycle that contains $\code{111}$ on a
-ring of $n=4^j$ cells had $\chi\ge(n+8)/3$ (compare Proposition~\ref{26:prop:red}(c)), that carrier words satisfy this
-bound but are not the only cycles that contain $\code{111}$
-(at $n=16$, \TwentySixSixteenCarrier{} of the \TwentySixSixteenWith{} cycles that contain $\code{111}$ pass through
-a carrier word),
-and that at another even ring size a cycle that contains $\code{111}$ has $\chi<n/3$
-(at $n=22$ the values of $\chi$ on the cycles that contain $\code{111}$ are \TwentySixTwentyTwoChi). So a lower bound
-on $\chi$ for the cycles that contain $\code{111}$ at $n=2^k$ is not available.
 
 \begin{proposition}[even $n$ that is not a power of two]\label{26:prop:even}
 Let $n\ge6$ be even and not a power of two. Then $\Gone$ has exactly one closed class $K$. $K$ contains $\{\zero\}$,
@@ -1658,9 +1655,234 @@ other than $\code{111}$ occurs in a state of a cycle of $K$. Consequently $\Sel=
 code $v\ne\code{111}$, and $\kst=0$ iff some cycle that contains $\code{111}$ lies in $K$.
 (Proof in Appendix~\ref{app:26}.)
 \end{proposition}
-\noindent For those of these $n$ with $n\equiv2\pmod 6$ such a cycle exists, so $\kst=0$ (Theorem~\ref{26:thm:six}); for
-the others see Section~\ref{sec:open}. Odd $n$ is not treated: on an odd ring the parity of a cell is not defined and
-$\chi$ has no meaning.
+\noindent Theorem~\ref{26:thm:all} says for which of these $n$ this is the case.
+
+\subsection{The cycles that contain \texorpdfstring{$\code{111}$}{111}, and \texorpdfstring{$\kst$}{k*} for every ring size}\label{sec:26all}
+
+From here on $n\ge3$ is arbitrary, even or odd. On an odd ring the parity of a cell has no meaning. We use instead the
+parity of the distances between consecutive ones, which gives the notions of Section~\ref{sec:26even} for even $n$.
+What Definition~\ref{26:def} says about the moving frame $U=\sigma F$ and about carrier words, Lemma~\ref{26:lem:frame} and Lemma~\ref{26:lem:carrier} hold for every
+$n\ge3$, with the same proofs.
+
+\begin{definition}[gaps, sources, domains]\label{26:def:gaps}
+Let $x\ne\zero$. The \emph{gap} of a one of $x$ is the distance, a number from $1$ to $n$, from the preceding one in cyclic
+order to it; if $x$ has a single one, its gap is $n$. A one with an odd gap is a \emph{source}, and $\chi(x)$ is the number of
+sources; $\chi(\zero)=0$. Let $c=\chi(x)\ge1$ and let $s_1,\dots,s_c$ be the sources in cyclic order, with indices mod $c$. The
+\emph{domain} $D_i$ consists of the cells from $s_i$ up to the cell before $s_{i+1}$, of all $n$ cells if $c=1$; $d_i$ is its length.
+$D_i$ is \emph{short} if $d_i=1$ and \emph{long} if $d_i\ge3$. $p(x)$ is the number of short domains, and $p(x)=0$ if
+$\chi(x)=0$. A state with $\chi(x)\ge1$ and $p(x)=0$ is a \emph{domain state}.
+\end{definition}
+
+\noindent
+The gaps sum to $n$, so
+\begin{equation}\label{26:eq:parity}
+\chi(x)\equiv n\pmod 2\qquad\text{for every }x\ne\zero .
+\end{equation}
+All ones of $D_i$ other than $s_i$ have even gaps, and the gap of $s_{i+1}$ is odd. Hence the ones of $D_i$ lie on cells
+$s_i+2k$, and $d_i$ is odd, so there is no other case than short or long. Put $r_i=(d_i-1)/2$. The cells $s_i+2k$ with $1\le k\le r_i$
+are the \emph{free cells} of $D_i$; the cells $s_i+1,s_i+3,\dots,s_i+d_i-2$, the \emph{odd offsets}, carry $0$. The \emph{last cell} of
+$D_i$ is $s_{i+1}-1=s_i+2r_i$. Conversely, odd lengths that sum to $n$ and arbitrary values on the free cells define a state with these
+sources. For even $n$ all this agrees with Definition~\ref{26:def}: two consecutive ones lie on cells of different parity
+iff the gap of the second is odd, a source is the first one of its group, and $\chi(x)=0$ iff $x\in E\cup O$. For odd $n$, $\chi(x)\ge1$ for
+every $x\ne\zero$.
+
+\begin{lemma}[one step]\label{26:lem:step}
+Let $\chi(u)\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep,leftmargin=*]
+\item For $1\le k\le r_i$, $(Uu)_{s_i+2k}=u_{s_i+2k}+u_{s_i+2k-2}$. At the odd offsets of $D_i$, $Uu$ carries $0$.
+\item $(Uu)_{s_{i+1}}=0$ iff $D_i$ is short and $u_{s_i-1}=1$. In this case we say that the source $s_{i+1}$ is \emph{killed}. The state
+$u$ then contains $\code{111}$.
+\item $U$ maps the domain states with given sources bijectively onto themselves; so every domain state is periodic. A domain state
+does not contain $\code{111}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We use Lemma~\ref{26:lem:frame}. (a) The attacker of $s_i+2k$ is $s_i+2k-2$, and the cell in between is an odd offset, which carries
+$0$; so the attack is effective. An odd offset $s_i+2k+1$ with $k\ge1$ has the odd offset $s_i+2k-1$ as attacker, which carries $0$. The
+odd offset $s_i+1$ carries $0$, and the cell between it and its attacker is $s_i$, which carries $1$; so an attack has no effect.
+(b) The source $s_{i+1}$ carries $1$, so it becomes $0$ iff $s_{i+1}-2$ carries $1$. If $D_i$ is long, this cell is an odd offset of $D_i$
+and carries $0$. If $D_i$ is short, it is $s_i-1$, and if it carries $1$, the cells $s_i-1$, $s_i$ and $s_{i+1}=s_i+1$ carry $\code{111}$.
+(c) In a domain state no source is killed, so $Uu$ is a domain state with the same sources. The values $z_k=u_{s_i+2k}$ on the free cells
+of $D_i$ change by $z_k\mapsto z_k+z_{k-1}$, $z_0=1$, which can be solved for $z_1,z_2,\dots$ in this order; so $U$ is injective on
+the finite set of domain states with given sources. Two adjacent ones of a domain state are the last cell of a domain and the next source; the
+cells before and after them are odd offsets.
+\end{proof}
+
+\noindent
+The cell $s_i-1$ in (b) is the last cell of $D_{i-1}$. So $s_{i+1}$ is killed iff $D_i$ is short and $D_{i-1}$ either is short or carries $1$ on its
+last free cell.
+
+\begin{lemma}[$\chi$ and $p$ do not increase]\label{26:lem:noincrease}
+$\chi(Fx)\le\chi(x)$ and $p(Fx)\le p(x)$ for every state $x$; hence $\chi$ and $p$ are constant on every cycle. Suppose that
+$\chi(Uu)=\chi(u)\ge1$. Then each domain of $u$ contains exactly one source of $Uu$, namely the first one of $Uu$ in it. If moreover $p(Uu)=p(u)$ and $D_i$ is a short domain of $u$ such that $s_{i+1}$ is killed, then $D_{i+1}$ is
+long, and the only one of $Uu$ in $D_{i+1}$ is its last cell.
+\end{lemma}
+\begin{proof}
+$\chi$ and $p$ are invariant under rotation, so we may replace $F$ by $U$; let $u'=Uu$. If $\chi(u)=0$, then $u=\zero$, or $n$ is even and
+$u\in E\cup O$; then $u'\in E\cup O$ (Lemma~\ref{26:lem:parity}), and $\chi(u')=p(u')=0$. Let $\chi(u)=c\ge1$.
+
+\emph{$\chi$.} By Lemma~\ref{26:lem:step} every one of $u'$ lies in some $D_i$ at an even distance from $s_i$. Let $A_i$ be the set of
+the ones of $u'$ in $D_i$. The distance from a one in $A_i$ forward to a one in $A_j$ is, mod $2$, the sum of the odd lengths
+$d_i,\dots,d_{j-1}$, that is, the number of steps from $i$ to $j$. Hence a one of $A_j$ that is not the first one of $A_j$ has an even gap, and
+the first one of $A_j$ has an odd gap iff the number of steps to $j$ from the last index before it with a non-empty set is odd. So each
+non-empty $A_j$ contains at most one source of $u'$. This gives $\chi(u')\le c$; and if $\chi(u')=c$, then no $A_j$ is empty and the first one
+of each $A_j$ is a source.
+
+\emph{$p$.} Let a short domain of $u'$ be given: two adjacent sources $q$ and $q+1$ of $u'$. Let $q$ lie in $D_i$. As $D_i$ contains at
+most one source of $u'$, $q$ is the last cell of $D_i$, and $q+1=s_{i+1}$ is not killed. As $q$ is a source of $u'$, it is the first
+one of $A_i$; as it is the last cell of $D_i$, $A_i=\{q\}$. We assign to the given domain a short domain of $u$: if $D_i$ is short, $D_i$; if
+$D_i$ is long, then $s_i\notin A_i$, so $s_i$ is killed, $D_{i-1}$ is short by Lemma~\ref{26:lem:step}(b), and we assign $D_{i-1}$. A
+short domain $D_i$ of $u$ is assigned at most once: it can come from the short domain of $u'$ that begins in $D_i$, and then
+$s_{i+1}$ is not killed, or from the one that begins in $D_{i+1}$, where $D_{i+1}$ is long, and then $s_{i+1}$ is killed. So $p(u')\le p(u)$.
+If $p(u')=p(u)$, every short domain $D_i$ of $u$ is assigned; if $s_{i+1}$ is killed, it is assigned in the second way, and this is the last
+statement.
+\end{proof}
+
+\begin{lemma}[flips]\label{26:lem:flips}
+Let $p(x)=0$ and let $j$ be a cell. Then $p\le2$ on the cycle on which the orbit of $x+e_j$ ends. If $n\ge4$ is even and
+$\chi(x)=0$, then $p\le1$ on this cycle.
+(Proof in Appendix~\ref{app:26}.)
+\end{lemma}
+
+\begin{theorem}[the cycles that contain $\code{111}$]\label{26:thm:waves}
+A cycle contains $\code{111}$ iff $p\ge1$ on it. Let $C$ be such a cycle, let $\chi$ and $p$ be its values, and let $\ell=\chi-p$ be the
+number of long domains. Then $\ell\ge1$, and there is an $a\ge0$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)},nosep,leftmargin=*]
+\item In every state of $C$ every long domain has length $2^{a+1}+1$. So $n=p+\ell(2^{a+1}+1)$.
+\item If $a=0$, then $p$ is even. If $a\ge1$, then $2^a\mid \ell$ and $\ell/2^a\equiv p\pmod 2$.
+\item $F^{2^a+1}x=\sigma^{2^a}x$ for every state $x$ of $C$.
+\end{enumerate}
+Consequently, if $n$ is even, then $p$ is even and $2^{a+1}\mid \ell$; if $n$ is odd, then either $a=0$, $p$ is even and $\ell$ is odd, or $a\ge1$ and
+$p$ and $\ell/2^a$ are odd.
+\end{theorem}
+\begin{proof}
+If $p=0$ on a cycle, each of its states is $\zero$, or lies in $E\cup O$ ($n$ even), where no two ones are adjacent, or is a domain state
+(Lemma~\ref{26:lem:step}(c)); so the cycle does not contain $\code{111}$. Let $p\ge1$ on $C$. Take a state $u(0)$ of $C$ and let
+$u(t)=U^tu(0)$ for $t\ge0$. This sequence is periodic; we extend it periodically to all integers $t$, so that $u(t+1)=Uu(t)$ for all $t$. The states $u(t)$ are
+rotations of states of $C$, and $\chi$ and $p$ are constant. ``At time $t$'' refers to $u(t)$, and ``to the right'' means towards larger cell numbers. We use the following fact on binomial coefficients, which follows from Lucas' theorem: if $2^v$ is the largest power of two that
+divides $N\ge1$, then
+\begin{equation}\label{26:eq:lucas}
+2^v\text{ is the smallest }k\ge1\text{ for which }\tbinom Nk\text{ is odd.}
+\end{equation}
+
+\emph{Step 1: how the domains move.} By Lemma~\ref{26:lem:noincrease} the domains of all $u(t)$ can be numbered by the same indices:
+$D_i(t+1)$ is the domain of $u(t+1)$ that begins in $D_i(t)$. Let $D_i(t)=\{s\}$ be short. The source $s$ is not killed in the step from
+$t$ to $t+1$: otherwise $D_{i-1}(t)$ would be short with its next source killed, and $D_i(t)$ would be long by
+Lemma~\ref{26:lem:noincrease}. So $D_i(t+1)$ begins at $s$. If the next source $s+1$ is not killed, then $D_i(t+1)=\{s\}$. If $s+1$ is killed,
+then $D_{i+1}(t)$ is long; let $d=2r+1$ be its length, so that its cells are $s+1,\dots,s+d$. Its only one at time $t+1$ is the last cell $s+d$ (Lemma~\ref{26:lem:noincrease}). So
+$D_{i+1}(t+1)$ begins at $s+d$, and it is short, because the source $s+d+1$ after the long domain $D_{i+1}(t)$ is not killed. $D_i(t+1)$ consists of the cells
+$s,\dots,s+d-1$; its free cells $s+2,s+4,\dots,s+2r$ are odd offsets of $D_{i+1}(t)$ and carry $0$ at time $t+1$. We say that the short
+domain \emph{jumps} over the long domain next to it on the right: the lengths $(1,d)$ of the neighbours $D_i$, $D_{i+1}$ become $(d,1)$, the long
+domain has moved one cell to the left, and the short one $d$ cells to the right. Finally, if $D_i(t)$ is long and its source is not
+killed, $D_i(t+1)$ consists of the same cells, because $s_{i+1}(t)$ is not killed either. So in a step some short domains, or none, jump, and
+nothing else changes in the cyclic sequence of the lengths. Jumps in the same step concern disjoint pairs of neighbours. Therefore we can
+follow each of the $p$ short and each of the $\ell$ long domains through time; the cyclic order of the short domains among
+themselves does not change, nor does that of the long ones, and a long domain keeps its length, and between two jumps over it also its cells.
+$\ell\ge1$, because otherwise $u(t)=\one$, and $F\one=\zero$.
+
+\emph{Step 2: every short domain jumps again and again.} Suppose that a short domain $\{s\}$ does not jump from some time $t_0$ on. Then the
+cell $s-1$ carries $0$ at all times $t\ge t_0$ (Lemma~\ref{26:lem:step}(b)). It is the last cell of the domain before $\{s\}$; so this domain is
+never short from $t_0$ on, hence no short domain jumps over it, and it keeps its cells. Its values $z_k$ on the free cells satisfy
+$z_k(t+1)=z_k(t)+z_{k-1}(t)$ with $z_0=1$ (Lemma~\ref{26:lem:step}(a)). As the last of them is $0$ for all $t\ge t_0$, so is the one
+before it, and so on down to $z_0=1$, a contradiction. In particular a source is killed at some time, and $C$ contains
+$\code{111}$ (Lemma~\ref{26:lem:step}(b)). As $u(t)$ is periodic, the time until the next jump is bounded; so every short domain has also jumped before any
+given time.
+
+\emph{Step 3: a short domain that jumps at time $T$ over a long domain of length $2r+1$ jumps next at time $T+r+1$.} A jump at time $T$ is
+one that is made in the step from $T-1$ to $T$. Let $S$ be the short and $X$ the long domain. At time $T$ the free cells of $X$ carry $0$, and by
+Lemma~\ref{26:lem:step}(a) and Pascal's rule, as long as $X$ keeps its cells, their values are
+\begin{equation}\label{26:eq:pascal}
+z_k(T+t)\equiv\tbinom tk\pmod 2,\qquad 0\le k\le r.
+\end{equation}
+Let $T'>T$ be the time of the next jump over $X$, if there is one. Formula~\eqref{26:eq:pascal} gives the values on the old free cells of $X$ also at
+time $T'$, because Lemma~\ref{26:lem:step}(a) holds for a domain whose source is killed as well; and by Lemma~\ref{26:lem:noincrease} these
+values are $0,\dots,0,1$. In particular $\binom{T'-T}r$ is odd, so $T'-T\ge r$. Let $S=\{s\}$ at time $T$. As long as $S$ has not jumped
+again, consider the cell $s-1$. It is the last free cell of $X$ up to time $T'-1$, and at time $T'$ its value is still given by~\eqref{26:eq:pascal}. So
+it carries $\binom tr\equiv0$ at time $T+t$ for $0\le t<r$, and $1$ at time $T+r$. By Lemma~\ref{26:lem:step}(b) the source after $S$ is
+killed in the step from $T+r$ to $T+r+1$ and not earlier.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.98\textwidth]{figures/fig_wave_26.pdf}
+\caption{Rule 26 in the moving frame $U=\sigma F$: the orbits of the states $y$ of Proposition~\ref{26:prop:exist} for $a=1$, that is, of a domain state in which one cell
+is flipped (outlined); time runs downwards, black and blue cells carry $1$. A blue cell is a short domain. All long domains have length $5$, and every short domain jumps over one of them every
+three steps; a source that is not killed keeps its place. Left, $n=42=2+8\cdot5$; right, $n=31=1+6\cdot5$. Simulated by \texttt{make\_figures.py}.}
+\label{fig:26}
+\end{figure}
+
+\emph{Step 4: the time between two jumps over the same long domain.} Let $S$ jump over $X$ at time $T$, and let $S'$ be the next short
+domain to the left of $S$ in the cyclic order of the short domains ($S'=S$ if $p=1$). The next jump over $X$ is made by $S'$, at a time $T'>T$
+(Step 2). Put $L=T'-T$. By~\eqref{26:eq:pascal} and Lemma~\ref{26:lem:noincrease}, $\binom Lk$ is even for $1\le k<r$ and
+$\binom Lr$ is odd; so by~\eqref{26:eq:lucas} $r$ is the largest power of two that divides $L$. Let $X^+$ be the next long domain to the right of
+$X$ ($X^+=X$ if $\ell=1$). The next jump of $S$ after $T$ is made over $X^+$, at time $T+r+1$, and the next jump of $S'$ after $T'$ also, at time $T'+r+1$
+(Step 3). Between these two times no short domain jumps over $X^+$: its jump before that one would be over $X$ and $r+1$ steps earlier (Step 3), hence between $T$
+and $T'$, but $T'$ is the time of the next jump over $X$ after $T$. So the time between these two consecutive jumps over $X^+$ is $L$ again, and if $2r^++1$ is the length of $X^+$,
+then $r^+$ is also the largest power of two that divides $L$. Going on around the ring we reach every long domain. So all long domains have the same
+length $2r+1$, and $r=2^a$; this is (a). Every short domain $S$ has its number $L=L_S$, and for each of them $2^a$ is the largest power of two that divides $L_S$.
+
+\emph{Step 5: one lap.} Let $S$ jump over $X$ at time $T$. The next jumps over $X$ are made by the short domains to the left of $S$, one after the other, and
+the $p$-th of them is again made by $S$, at time $T+\sum_QL_Q$, the sum over all $p$ short domains $Q$. On the other hand $S$ jumps every
+$r+1$ steps, over the $\ell$ long domains in turn; so it jumps over $X$ again at time $T+\ell(r+1)$. Hence
+\begin{equation}\label{26:eq:lap}
+\ell(2^a+1)=\sum_QL_Q,\qquad\text{a sum of $p$ odd multiples of $2^a$.}
+\end{equation}
+For $a=0$ this gives $2\ell\equiv p\pmod2$. For $a\ge1$, $2^a+1$ is odd, so $2^a\mid \ell$, and division of~\eqref{26:eq:lap} by $2^a$ gives
+$\ell/2^a\equiv p\pmod 2$. This is (b). With $\ell+p=\chi\equiv n\pmod2$, which is~\eqref{26:eq:parity}, the last sentence of the theorem follows.
+
+\emph{Step 6: \textup{(c)}.} Let $r=2^a$ and $d=2r+1$. By Step 3 every short domain jumps exactly once between the times $t$ and $t+r+1$, and it is then
+$d$ cells further to the right. The number of long domains between two consecutive short domains is the same at both times, as both have jumped
+once, and all long domains have length $d$; so the domains of $u(t+r+1)$ are those of $u(t)$ rotated by $d$ cells. The $m$-th long domain to the left of a
+short domain $S$, with no other short domain in between, was jumped over by $S$ in its $m$-th last jump and by no other since. If $T_S$ is the time of the last jump of $S$ up to time $t$, then by~\eqref{26:eq:pascal} the
+free cells of this long domain carry $\binom{t-T_S+(m-1)(r+1)}k$ mod $2$. At time $t+r+1$ the last jump of $S$ was at $T_S+r+1$, so the $m$-th long domain to the left of $S$ carries the same
+values. Hence $u(t+r+1)=\sigma^du(t)$, that is, $U^{r+1}=\sigma^d$ on the states $u(t)$; and as $U=\sigma F$,
+$F^{r+1}=\sigma^{d-r-1}=\sigma^r$ on these states and on their rotations.
+\end{proof}
+
+\noindent
+The conditions in (a) and (b) are necessary, not sufficient: $a=0$, $\ell=2$, $p=6$ satisfy them at $n=12$, where no cycle contains $\code{111}$. For $a=0$ the long
+domains have length $3$ and $F^2=\sigma$. The cycles of the carrier words (Lemma~\ref{26:lem:carrier}) are of this kind, but not every cycle of this kind passes
+through a carrier word: at $n=11$ one of two does. At $n=22$ there are cycles with $a=1$, $\ell=4$ and $p=2$, that is, with $\chi=6$, four long domains, of length $5$, and $F^3=\sigma^2$. Figure~\ref{fig:26} shows two larger examples.
+
+\begin{proposition}[cycles with one or two short domains]\label{26:prop:exist}
+Let $a\ge0$, $r=2^a$, $d=2r+1$, $p\in\{1,2\}$, $\ell\ge1$ and $n=p+\ell d$. Suppose that $a=0$ and $p=2$, or that $a\ge1$, $2^a\mid \ell$ and
+$\ell/2^a\equiv p\pmod2$. Let $y$ be the state on the ring of $n$ cells with the $p$ short domains $\{0\}$ and, if $p=2$, $\{1\}$, followed by long domains
+$X_1,\dots,X_\ell$ of length $d$, where $X_i$ begins at the cell $p+(i-1)d$ and its $k$-th free cell carries
+$\binom{(\ell-i)(r+1)}k$ mod $2$, $1\le k\le r$. Then $U^{r+1}y=\sigma^dy$, so $y$ is periodic; its cycle contains $\code{111}$; and $y+e_{p-1}$ is a
+domain state. So $\Gone$ has an edge from the cycle of a domain state to a cycle that contains $\code{111}$.
+(Proof in Appendix~\ref{app:26}.)
+\end{proposition}
+
+\begin{theorem}[rule 26, every $n\ge3$]\label{26:thm:all}
+Let $W$ be the set of all $n\ge3$ that have one of the following properties:
+\begin{enumerate}[label=\textup{(W\arabic*)},nosep,leftmargin=3em]
+\item $n\equiv2\pmod3$ and $n\ge5$;
+\item $n\equiv2\pmod B$ and $n>2$, for some $B=2^b(2^b+1)$ with $b\ge2$;
+\item $n\equiv1+B/2\pmod B$, for some $B=2^b(2^b+1)$ with $b\ge2$.
+\end{enumerate}
+Then for rule 26 on a ring of $n\ge3$ cells
+\[
+\kst=\begin{cases}2&\text{if $n$ is a power of $4$,}\\0&\text{if $n\in W$ and $n$ is not a power of two,}\\1&\text{otherwise.}\end{cases}
+\]
+If $n$ is not a power of two, $\Sel$ is the unique closed class of $\Gone$, it contains every cycle that does not contain $\code{111}$, and $k_v=0$ for
+every code $v\ne\code{111}$. If $n=2^k\ge8$, then $\kst=k_{\code{111}}$ is $1$ for odd $k$ and $2$ for even $k$.
+(Proof in Appendix~\ref{app:26}.)
+\end{theorem}
+
+\noindent
+The first moduli are $B=20$, $72$ and $272$: (W2) and (W3) give $n\equiv2,11\pmod{20}$, $n\equiv2,37\pmod{72}$ and $n\equiv2,137\pmod{272}$. The
+$n\le\WListTop$ in $W$ with $n\not\equiv2\pmod 3$ are $\WNotTwoModThree$. For even $n$ there is a shorter form (Lemma~\ref{26:lem:arith}): $n\in W$ iff $n-2$ is
+a positive multiple of $f(f-1)$ for some Fermat number $f=2^{2^e}+1$, $e\ge0$, that is, of $6$, $20$, $272$, $65\,792$ or a later one of these numbers. For
+$n$ that is not a power of two Theorem~\ref{26:thm:all} says which cycles without $\code{111}$ are selected, namely all; which of the cycles that contain
+$\code{111}$ lie in the closed class if $n\in W$ is not determined here.
+
+\paragraph{Computations.}
+They are tests; no proof uses them. The ranges given here are those of the verification, which used programs of its own
+(\texttt{verify\_26\_all/}, files in \texttt{out/}); the proof document has smaller ones. All $2^n$ states were examined: for $3\le n\le\WLemmaTop$ for
+Lemmas~\ref{26:lem:step} to~\ref{26:lem:flips}, and for $3\le n\le\WCycleTop$ for Theorem~\ref{26:thm:waves} on every cycle and for the single flips of all states with
+$p=0$; some of their orbits end on a cycle that contains $\code{111}$ exactly if $n\in W$. In these ranges only $a\le1$ occurs in Theorem~\ref{26:thm:waves}; $a=2$ begins
+at $n=37$. For $n\le\WLowTop$ all states with one or two short domains were examined; for larger $n$ only chosen or random states, among them those of
+Proposition~\ref{26:prop:exist} for all admissible $n\le\WWaveTop$. From the definitions of Section~\ref{sec:setting}, $k_v$ was computed for
+$3\le n\le\WDefTop$ and all codes; the study~\cite{PeterleinStudy} has $\kst$ for $\TableMechNmin\le n\le\OpenNmax$; and one-flip graphs computed before the
+theorem was found (\texttt{proofs\_open\_c/out/g1/}) decide for $\TableMechNmin\le n\le\ExtNmax$ whether $\kst=0$. All agree with Theorem~\ref{26:thm:all}.
 
 \section{Related work and open cases}\label{sec:relopen}
 
@@ -1738,12 +1960,14 @@ classification of the periodic states, and the closed classes of $\Gone$;
 (iv)~for rules 43 and 142, the periodic states on a ring by run lengths (Lemma~\ref{43:lem:per}), the uniqueness of
 the cycle with $n/2$ walls, any role of $4\mid n$, and the periodic states of rules 184 and 226 in the form of
 Lemma~\ref{43:lem:pww};
-(v)~for rule 26, the quantity $\chi$, the domain states and the paths to the zero state;
+(v)~for rule 26, the quantity $\chi$, the domain states, the paths to the zero state, the description of the cycles that contain
+$\code{111}$ (Theorem~\ref{26:thm:waves}) and the ring sizes of the set $W$;
 (vi)~for any of the five rules, which cycles small noise selects as a function of $n$.
 These negatives are provisional. The searches were short; they are listed in the files
 \texttt{literature\_ring\_size.md} and \texttt{literature\_addendum.md} of the repository, except the two short
 searches for rule 26 and for rule 94 with $3\ndiv n$, which are recorded in the two proof documents of
-\texttt{proofs\_94\_26/}, without the wording of the queries. For rule 26 and for rule
+\texttt{proofs\_94\_26/}, without the wording of the queries, and two further searches for rule 26 on 21 December 2026, recorded in
+\texttt{proofs\_26\_all/\allowbreak PROOF\_26\_all.md}, also without the wording. For rule 26 and for rule
 94 with $3\ndiv n$ the searches were not checked by the verification of those proofs, and for rule 154 and for rule
 94 with $3\mid n$ no session searched after the statements were proved, except to look up sources named by a search
 outside the sessions; that search, reported to have found no prior statement, was not repeated.
@@ -1760,8 +1984,8 @@ reader outside the sessions named in the statement on the use of AI: \cite{ZhuRi
 list of references says. The session that read \cite{Young1993}, on 24 November 2026, also tried to obtain the seven
 texts named above as not read or as seen in abstract or excerpts only, and reached none of them. Two further versions that this subsection names were not read and are not in the list of
 references: the conference version of \cite{BagnoliBaiaMatteuzzi2025} and the journal version of \cite{Fuks2005b}.
-A further text that concerns rule 154 or rule 26 on finite rings was seen as a search excerpt only and is not used:
-a paper of Aguiar and Severino in Complex Systems 24.
+A further text on rules 26 and 154, a paper of Aguiar and Severino in Complex Systems 24 (2015), was read in part. For periodic boundary
+conditions it reports one simulated run of rule 26, on 100 cells, which ends on a cycle of period 200, and it states no theorem; it is not used here.
 
 \subsection{Open cases}\label{sec:open}
 
@@ -1820,29 +2044,15 @@ $\zero$; at every such $n\le\SeedOneTwentyTwoTop$ the orbit was computed, and it
 \end{itemize}
 
 \emph{Rule 26.}
-Two questions are open. The first is the value of $\kst$, which is $1$ or $2$, for $n=2^k$ with even $k\ge6$. By
-Proposition~\ref{26:prop:red}(b), $\kst=1$ iff one of two conditions (i), (ii) holds. For $n=64$ condition (i) was
-checked completely: the orbits of all \SixtyFourSeedStates{} states $F^t(e_0)+e_j$ with $0\le t\le n/2$ end on cycles
-without $\code{111}$, so (i) fails. Hence $\kst=1$ at $n=64$ iff (ii) holds, that is, iff $\Gone$ has an edge from a
-domain cycle to a cycle that contains $\code{111}$. A search found no such edge. It followed all single flips of
-randomly chosen domain states (\SixtyFourRandomFlips{} flips) and all single flips of the domain states with two
-domains, the first source at the cell $0$ and at most three ones on free cells (\SixtyFourTwoDomainFlips{} flips); the
-verification repeated it with code and a random sample of its own, with the same result. This is a sample of the domain
-states, and it proves nothing: the value at $n=64$ is open. Conjecture: $\kst=2$ for every
-$n=4^j$, $j\ge2$; of these only $n=16$ is computed.
-
-The second question is whether $\kst=0$, that is, whether a cycle that contains $\code{111}$ lies in the closed class
-of Proposition~\ref{26:prop:even}, for the even $n\not\equiv2\pmod 6$ that are not powers of two. Computed from all $2^n$
-states for the even $n\le\ExtNmax$ that are not powers of two: $\kst=0$ at $n={}$\TwentySixEvenZero{} and $\kst\ge1$ at
-$n={}$\TwentySixEvenPos. As $22\equiv4\pmod 6$, and $\kst\ge1$ at $n=10$, the residue of $n$ modulo $6$ does not decide
-the question. Odd $n$ is not treated.
+$\kst$ is known for every $n\ge3$ (Theorem~\ref{26:thm:all}). It is not determined which of the cycles that contain $\code{111}$ lie in the closed class
+if $n\in W$ is not a power of two.
 
 \emph{Rules 43 and 142.}
 The ring of three cells is not covered (see the end of Section~\ref{sec:43}).
 
 \subsection{Further statements, with proofs in the repository}\label{sec:later}
 
-This subsection states further results on rules 35, 22, 94, 122 and 26. For each rule it gives the statements with
+This subsection states further results on rules 35, 22, 94 and 122. For each rule it gives the statements with
 their hypotheses, an outline of the proofs, and a paragraph that names the document with the full proofs, the results of
 this paper on which they rest, and the report of their verification by a separate session. The outlines are not proofs.
 The documents use the definitions of Section~\ref{sec:setting}. They record no search of the literature for these
@@ -2138,56 +2348,6 @@ $\kst$ from the definitions on small rings with code of its own. The report \tex
 the proof of Theorem~\ref{122:thm:kst}, recomputed all $k_v$ from the definitions on small rings with code of its own,
 and found no error and no gap.
 
-\paragraph{Rule 26 on even rings.}
-Notation as in Section~\ref{sec:26}. For even $n\ge6$ that is not a power of two, $K$ is the closed class of
-Proposition~\ref{26:prop:even}; it contains every cycle that does not contain $\code{111}$.
-
-\begin{theorem}[rule 26, $n\equiv2\pmod 6$]\label{26:thm:six}
-Let $n\equiv2\pmod 6$ and not a power of two. Then the cycle of the carrier word
-$\code{11100}\,(\code{100})^{(n-5)/3}$ lies in $K$. Hence $k_v=0$ for every code $v$, and $\kst=0$.
-\end{theorem}
-
-\begin{proposition}[rule 26, reductions]\label{26:prop:red}
-\begin{enumerate}[label=\textup{(\alph*)},nosep,leftmargin=2.2em]
-\item Let $n\ge6$ be even and not a power of two. Some cycle that contains $\code{111}$ lies in $K$ iff $\Gone$ has an
-edge from a cycle that does not contain $\code{111}$ to a cycle that contains it.
-\item Let $n=2^k\ge8$. Then $k_{\code{111}}=1$ iff \textup{(i)} the orbit of some state $F^t(e_0)+e_j$, $0\le t\le n/2$,
-$j$ a cell, ends on a cycle that contains $\code{111}$, or \textup{(ii)} $\Gone$ has an edge from a domain cycle to a
-cycle that contains $\code{111}$. Otherwise $k_{\code{111}}=2$.
-\item Let $n\ge6$ be even, and suppose that $\chi>2\lfloor n/6\rfloor+2$ on every cycle that contains $\code{111}$. If
-$n$ is not a power of two, then no cycle that contains $\code{111}$ lies in $K$, and $\kst\ge1$. If $n=2^k\ge8$, then
-$\kst=k_{\code{111}}=2$.
-\end{enumerate}
-\end{proposition}
-
-\noindent\emph{Outline of the proofs.}
-Theorem~\ref{26:thm:six}: let $y$ be the carrier word of the theorem. It is periodic (Lemma~\ref{26:lem:carrier}) and
-contains $\code{111}$. The state $x=y+e_1=\code{10100}\,(\code{100})^{(n-5)/3}$ is a domain state with the sources
-$0,5,8,\dots,n-3$; so it is periodic, and its cycle does not contain $\code{111}$ (Lemma~\ref{26:lem:domain}(c)). By
-Lemma~\ref{lem:edge} there is an edge from the cycle of $x$ to the cycle of $y$. The first lies in $K$, because $K$
-contains every domain cycle, and no edge leaves $K$; so the second lies in $K$, and Proposition~\ref{26:prop:even} gives
-the indices. The same pair $x$, $y$ is used in the proof of Proposition~\ref{26:prop:indices}(c).
-Proposition~\ref{26:prop:red}(a): the starting cycle of such an edge lies in $K$, hence so does the cycle that the edge
-enters; conversely $\{\zero\}$ lies in $K$, and a path of $\Gone$ from $\{\zero\}$ to a cycle of $K$ that contains
-$\code{111}$ has a first cycle that contains it. For (b): by Proposition~\ref{26:prop:indices}(b) and
-Theorem~\ref{26:thm:main}(d), $k_{\code{111}}=1$ iff a cycle that contains $\code{111}$ is reachable in $\Gone$ from a
-cycle $C_1$ with $V(\{\zero\},C_1)=2$. Up to rotation these $C_1$ are the cycles on which the orbits of the states
-$F^t(e_0)+e_j$ of (i) end, $\{\zero\}$ excepted; on a path from a $C_1$ without $\code{111}$ to a cycle with
-$\code{111}$, the cycle before the first one with $\code{111}$ is not $\{\zero\}$, which no edge leaves, so it is a
-domain cycle (Lemma~\ref{26:lem:kinds}); and
-every domain cycle has $\gamma=m$ (Lemma~\ref{26:lem:domaingamma}). For (c): an edge of $\Gone$ raises $\chi$ by at most
-$2$ (Lemma~\ref{26:lem:chi}); a domain cycle has $\chi\le2\lfloor n/6\rfloor$, because the domains have odd lengths of
-at least $3$; and $\chi\le2$ on the cycles of (i). So the edges of (a) and the two conditions of (b) are excluded.
-
-\noindent\emph{Full proof and verification.}
-\texttt{proofs\_open\_c/PROOF\_26.md} (there Theorem 26.1 and Lemmas 26.2 to 26.4). Used from this paper:
-Lemmas~\ref{lem:kzero} and~\ref{lem:edge}; from Section~\ref{sec:26} and Appendix~\ref{app:26},
-Lemmas~\ref{26:lem:chi}, \ref{26:lem:domain}, \ref{26:lem:parity}, \ref{26:lem:kinds}, \ref{26:lem:carrier}
-and~\ref{26:lem:domaingamma}, Theorem~\ref{26:thm:main} and Propositions~\ref{26:prop:indices}
-and~\ref{26:prop:even}. The report \texttt{VERIFICATION\_open\_c.md} re-derived every step and found no error and no gap;
-with code of its own it recomputed the one-flip graph for every even $n$ with $6\le n\le\ExtNmax$ from all $2^n$ states
-and repeated the computations for $n=64$ that Section~\ref{sec:open} reports.
-
 \begin{sloppypar}
 \section*{Statement on the use of AI}
 This statement follows the form of the statement in \cite{PeterleinNote}. The proofs, the computations, the
@@ -2197,7 +2357,7 @@ The proofs for rule 154 and for rule 94 with $3\mid n$, $n\ge6$, were found on 1
 task was to verify that study; they were checked inside that session, with separate code, and had no verification
 by a separate session until the verification of this paper described below. The proofs for rules 43 and 142
 (17 November 2026) and for rule 94 with $3\ndiv n$, $n\ge5$, and
-rule 26 (18 November 2026) were each written in one session and then verified by a separate session that had not
+rule 26 on even rings (18 November 2026) were each written in one session and then verified by a separate session that had not
 seen the work; it read the proofs line by line and tested every lemma exhaustively on small rings with its own code.
 The verification of the second pair read the computed tables of the proof documents before it wrote its tests, and
 says so in its report. For rules 43 and 142 it found no false statement and no gap in a proof. For rule 94 with
@@ -2246,14 +2406,14 @@ and tested the statements on small rings with code of its own (\texttt{VERIFICAT
 Section~\ref{sec:later} from these documents, and a separate session compared it with them
 (\texttt{VERIFICATION\_paper\_update.md}) and found no mathematical error. The proofs of
 Propositions~\ref{94:prop:three} and~\ref{94:prop:four}, Theorem~\ref{94:thm:emptyK}(c), (d),
-Theorems~\ref{122:thm:kst} and~\ref{26:thm:six} and Proposition~\ref{26:prop:red}, and the computations up to
-$n=\ExtNmax$ and at $n=64$, were made on 15 December 2026 in
+Theorem~\ref{122:thm:kst}, and the computations up to
+$n=\ExtNmax$, were made on 15 December 2026 in
 one session and verified on the same day by a separate session that had not written them; it read the documents first,
 then checked every proof line by line and recomputed the stated values with code of its own
 (\texttt{VERIFICATION\_open\_c.md}), and it found no error and no gap. The three reports on these documents say what was
 read before the tests were written and what was not recomputed.
 
-On 21 December 2026 a session revised the text into the present version. It transferred the proofs of
+On 21 December 2026 a session revised the text into a first form of the present version, still without Section~\ref{sec:26all}. It transferred the proofs of
 Propositions~\ref{94:prop:three} and~\ref{94:prop:four} from the proof document of 15 December, extended
 Section~\ref{sec:later} by the other results of that day, rewrote Section~\ref{sec:open}, the abstract and parts of the
 introduction and of this statement, and added the paragraph on Lean, under the instruction to state only what the
@@ -2265,7 +2425,19 @@ proofs again and did not run Lean. It found no false statement in a theorem, pro
 the new proofs; its eleven findings concern a date, sentences about what is open, about sources and about the record of
 the work, and the tests. The reader named above worked them into the text. The session that had made them then read the
 changed places, and its five further points on wording were applied as it proposed. The header of that report says how
-each finding was handled. The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
+each finding was handled.
+
+On the same day, after that check, the reader named above took up, without a separate instruction, the two questions on rule~26 that
+Section~\ref{sec:open} still listed as open. It found the proofs of Section~\ref{sec:26all} and of Lemmas~\ref{26:lem:arith} to~\ref{26:lem:odd} and wrote them in
+\texttt{proofs\_26\_all/\allowbreak PROOF\_26\_all.md}. A separate session that had not written them derived the main steps for itself before it read their proofs, read the document line by line
+and tested every statement with code of its own (\texttt{VERIFICATION\_26\_all.md}). It found no false statement in a theorem, proposition or lemma. It
+found one false sentence in a remark that no proof uses, two places in the proof of Theorem~\ref{26:thm:waves} where a reason of one line was missing, and
+inexact wording. The reader worked these findings into the document and wrote Section~\ref{sec:26all}, the end of Appendix~\ref{app:26} and the
+sentences that go with them into this paper (\texttt{paper/TRACE.md}, Part~J). The session that had verified the document compared the proofs printed here with it, and the
+session that had checked the revised text read the other changes; the two reports say what they found and how it was handled. All this was done on
+21 and 22 December 2026.
+
+The file \texttt{paper/TRACE.md} maps every statement of the paper to its source and lists the
 changes of wording and notation. Nothing in this paper has been through peer review. The author selected the question,
 set the scope, and is responsible for the content.
 
@@ -2275,9 +2447,9 @@ Repository: \url{https://github.com/frnkptrln/eca-noise-identifiability}; archiv
 \href{https://doi.org/10.5281/zenodo.23399100}{doi:10.5281/zenodo.23399100} (all versions). The ring-size study, its report
 \texttt{report\_ring\_size.md}, the data files of Table~\ref{tab:kstar} and the proof documents for rule 154 and
 for rule 94 with $3\mid n$, $n\ge6$, are in version 0.3 of the repository~\cite{PeterleinStudy}; the proof documents for
-rules 43 and 142, for rule 94 with $3\ndiv n$, $n\ge5$, and for rule 26 (Section~\ref{sec:26}), their
+rules 43 and 142, for rule 94 with $3\ndiv n$, $n\ge5$, and for rule 26 on even rings (Section~\ref{sec:26even}), their
 output files and the folder \texttt{paper/} are in version 0.4, and version~2 of this paper is in
-version 0.5. The present version of this paper, the proof documents for Section~\ref{sec:later} and for
+version 0.5. The present version of this paper, the proof documents for Sections~\ref{sec:26all} and~\ref{sec:later} and for
 Propositions~\ref{94:prop:three} and~\ref{94:prop:four}, and the Lean files are in version 0.7. This paper is archived as
 a record of its own,
 \href{https://doi.org/10.5281/zenodo.24482169}{doi:10.5281/zenodo.24482169} (all versions). The folder \texttt{paper/} contains
@@ -2289,11 +2461,14 @@ between the two and what is not formalized, and says how to build them. The proo
 \texttt{verify\_ring\_size/part2\_154/PROOF\_154.md}, \texttt{verify\_ring\_size/part2\_94/PROOF\_94.md},
 \texttt{proofs\_43\_142/PROOF\_43\_142.md}, \texttt{proofs\_94\_26/PROOF\_94\_converse.md} and
 \texttt{proofs\_94\_26/PROOF\_26.md}; each comes with scripts that test its lemmas exhaustively on small rings.
-Propositions~\ref{94:prop:three} and~\ref{94:prop:four} are from \texttt{proofs\_open\_c/PROOF\_94.md}. The documents
+Propositions~\ref{94:prop:three} and~\ref{94:prop:four} are from \texttt{proofs\_open\_c/PROOF\_94.md}. Section~\ref{sec:26all} is from
+\texttt{proofs\_26\_all/PROOF\_26\_all.md}, with its scripts, tests and outputs in the same folder and the report and code of its verification in
+\texttt{VERIFICATION\_26\_all.md} and \texttt{verify\_26\_all/}; it replaces the earlier document
+\texttt{proofs\_open\_c/PROOF\_26.md} and answers the questions that the earlier one leaves open. The documents
 for Section~\ref{sec:later} are \texttt{proofs\_open\_35\_22/PROOF\_35.md},
 \texttt{proofs\_open\_35\_22/PROOF\_22.md}, \texttt{proofs\_open\_94\_122/PROOF\_94\_zero\_8.md},
-\texttt{proofs\_open\_94\_122/PROOF\_122.md}, \texttt{proofs\_open\_c/PROOF\_94.md},
-\texttt{proofs\_open\_c/PROOF\_26.md} and \texttt{proofs\_open\_c/PROOF\_122.md}; the computations up to $n=\ExtNmax$ are
+\texttt{proofs\_open\_94\_122/PROOF\_122.md}, \texttt{proofs\_open\_c/PROOF\_94.md} and
+\texttt{proofs\_open\_c/PROOF\_122.md}; the computations up to $n=\ExtNmax$ are
 described there and in \texttt{proofs\_open\_c/COMPUTED\_22\_37\_45\_73.md}. Scripts and outputs are in the same three
 folders, and the reports and code of their verification in \texttt{VERIFICATION\_open\_35\_22.md},
 \texttt{VERIFICATION\_open\_94\_122.md}, \texttt{VERIFICATION\_open\_c.md}, \texttt{verify\_open\_35\_22/},
@@ -2656,10 +2831,11 @@ in case 2 is that of Lemma~\ref{94:lem:empty}.
 
 \section{Proofs for rule 26}\label{app:26}
 
-Notation and standing assumptions as in Section~\ref{sec:26}: $n\ge4$ is even and $F$ is the global map of rule 26.
-This appendix proves Propositions~\ref{26:prop:indices} and~\ref{26:prop:even}. Its statements and proofs are those
+The first part of this appendix proves Propositions~\ref{26:prop:indices} and~\ref{26:prop:even}, with the notation and standing assumptions of
+Section~\ref{sec:26even}: $n\ge4$ is even and $F$ is the global map of rule 26. Its statements and proofs are those
 of the document \texttt{proofs\_94\_26/PROOF\_26.md}, in the notation of Section~\ref{sec:26}, with the changes listed
-in \texttt{paper/TRACE.md}.
+in \texttt{paper/TRACE.md}. The second part, for every $n\ge3$, proves the statements of Section~\ref{sec:26all} that are not proved there;
+it follows \texttt{proofs\_26\_all/PROOF\_26\_all.md}.
 
 \begin{lemma}[ancestors of $\code{111}$]\label{26:lem:ancestors}
 Let $r\ge0$ and let $u$ be a state with $u_j=u_{j+1}=1$ whose one preceding $j$ in cyclic order is at distance
@@ -2834,6 +3010,143 @@ $\code{001}$, $\code{010}$, $\code{011}$, $\code{100}$, $\code{101}$, $\code{110
 
 \emph{The last sentence of the proposition.} Theorem~\ref{thm:A} gives $\Sel=K$ and $\gmin=m-1$ for a unique closed
 class; $k_v=0$ iff a state of a selected cycle contains $v$ (Lemma~\ref{lem:kzero}).
+\end{proof}
+
+\medskip\noindent
+The rest of this appendix proves the statements of Section~\ref{sec:26all} that have no proof there; $n\ge3$ is arbitrary, with the notation of
+Definition~\ref{26:def:gaps}.
+
+\begin{proof}[Proof of Lemma~\ref{26:lem:flips}]
+Let $y=x+e_j$. By Lemma~\ref{26:lem:noincrease} it suffices to show $p(y)\le2$ or $p(Uy)\le2$, and $p(y)\le1$ for the second statement.
+
+\emph{$\chi(x)=0$.} If $x=\zero$, then $y=e_j$ has at most one source, and $p(y)=0$. Otherwise $n$ is even and all gaps of $x$ are even. If $x_j=1$, all
+gaps of $y$ are even and $p(y)=0$. If $x_j=0$, the new one splits an even gap into two parts. If both are even, $\chi(y)=0$. If both are odd, $y$
+has exactly two sources, and its two domains have lengths that sum to $n\ge4$, so at most one of them is short.
+
+Now let $x$ be a domain state with the sources $s_i$ and the lengths $d_i\ge3$.
+
+\emph{$j$ is a free cell.} Then $y$ is a domain state, and $p(y)=0$.
+
+\emph{$j=s_i$ is a source.} If $D_i$ has further ones, let $s_i+2k$ be the first of them. Its gap in $y$ is the odd gap of $s_i$ in $x$ plus $2k$, so
+it is a source of $y$, and the other gaps do not change. Only the domain that begins there can be short, and $p(y)\le1$. If $D_i$ has no further one,
+the gap of $s_{i+1}$ in $y$ is a sum of two odd numbers, so $s_{i+1}$ is no source of $y$; the domains $D_{i-1}$, $D_i$, $D_{i+1}$ become one domain
+of length at least $9$ (if $\chi(x)\le2$, $\chi(y)=0$), and $p(y)=0$.
+
+\emph{$j=s_i+o$ with $o$ odd, $1\le o\le d_i-2$.} The one before $j$ lies in $D_i$ at an even distance from $s_i$, so the gap of $j$ in $y$ is odd and $j$
+is a source of $y$. If $D_i$ has no one after $j$, the next one is $s_{i+1}$, and its gap becomes $d_i-o$, an even number. So $s_{i+1}$ is replaced
+by $j$ as a source, the domain that begins at $j$ has length at least $5$ (length $n$ if $\chi(x)=1$), and only the one that begins at $s_i$ can be short:
+$p(y)\le1$. If $D_i$ has a one after $j$, let $s_i+2k$ be the first of them. Its gap becomes $2k-o$, so it is a source of $y$, and the other
+gaps do not change. So $D_i$ is cut into three domains of the lengths $o$, $2k-o$ and $d_i-2k$, and the other domains stay. If one of the three is
+long, $p(y)\le2$. If all three are short, $d_i=3$ and the cells $t_1=s_i$, $t_2=s_i+1$, $t_3=s_i+2$ and $t_4=s_{i+1}=s_i+3$ are sources of $y$ (for $n=3$,
+$t_4=t_1$), and $p(y)=3$. The domain $\{t_2\}$ is short, and $t_2-1=t_1$ carries $1$; so $t_3$ is killed. In the assignment in the proof
+of Lemma~\ref{26:lem:noincrease}, the short domain $\{t_2\}$ of $y$ is not assigned: not from a short domain of $Uy$ that begins in $\{t_2\}$, because
+$t_3$ is killed, and not from one that begins in $\{t_3\}$, because $\{t_3\}$ is not long. So $p(Uy)\le2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{26:prop:exist}]
+Let $2^v$ be the largest power of two that divides $\ell(r+1)$. If $p=1$, then $a\ge1$, $r+1$ is odd and $\ell/2^a$ is odd, so $v=a$. If $p=2$, then
+$v\ge a+1$: for $a=0$, $r+1=2$; for $a\ge1$, $\ell/2^a$ is even. Let $u(t)=U^ty$.
+
+\emph{$p=1$.} Here $\ell\ge2$. The only source that can be killed is the cell $1$, the source of $X_1$, and it is killed in the step from $t$ to $t+1$ iff
+the cell $-1$, the last cell of $X_\ell$, carries $1$ at time $t$. As long as this has not happened, all domains keep their cells, and by Lemma~\ref{26:lem:step}(a) and
+Pascal's rule the $k$-th free cell of $X_i$ carries $\binom{(\ell-i)(r+1)+t}k$ mod $2$ at time $t$. For $i=\ell$ and $k=r$ this is $\binom tr$, which is odd
+for the first time at $t=r$. So the cell $1$ is killed in the step from $r$ to $r+1$. At time $r+1$ the old free cells of $X_1$ carry
+$\binom{\ell(r+1)}k$, $1\le k\le r$, and by~\eqref{26:eq:lucas} and $v=a$ these values are $0,\dots,0,1$. So at time $r+1$ there is a one at $0$; the
+cells $1,\dots,d-1$ carry $0$; there is a one at $d$, the last cell of $X_1$; and $X_2,\dots,X_\ell$ have the same cells as in $y$ and carry
+$\binom{(\ell-(i-1))(r+1)}k$. This is $\sigma^dy$: the domain $\{0\}$ of $y$ has become $\{d\}$; for $i<\ell$, $X_i$ has become the domain that begins at $1+id$, with
+the values of $X_i$; and $X_\ell$ has become the domain that begins at $1+\ell d\equiv0$, with zeros on its free cells.
+
+\emph{$p=2$.} In the step from $0$ to $1$ the source $2$ of $X_1$ is killed, since $\{1\}$ is short and the cell $0$ carries $1$; the source $1$ is not killed,
+since the cell $-1$, the last cell of $X_\ell$, carries $0$; the other sources follow long domains. At time $1$ the old free cells of $X_1$ carry
+$\binom{(\ell-1)(r+1)+1}k=\binom{\ell(r+1)-r}k$; as $v\ge a+1$ and $r=2^a$, the largest power of two that divides $\ell(r+1)-r$ is $2^a$, and
+by~\eqref{26:eq:lucas} these values are $0,\dots,0,1$. So at time $1$ the domains are $\{0\}$, then $X_1$ on the cells $1,\dots,d$ with zeros on its
+free cells, then the short domain $\{d+1\}$, then $X_2,\dots,X_\ell$ as before. In the steps from $t$ to $t+1$ with $1\le t\le r$ two sources can be
+killed: the cell $1$, iff the cell $-1$ carries $1$, and the cell $d+2$ after the short domain $\{d+1\}$, iff the cell $d$, the last cell of $X_1$, carries $1$. At time $t$ the
+cell $-1$ carries $\binom tr$ mod $2$ (if $\ell=1$, then $a=0$ and $n=5$, and the cell $-1=d+1$ carries $1$ at time $1=r$, as this formula says), and
+the cell $d$ carries $\binom{t-1}r\equiv0$. So the cell $d+2$ is not killed, and the cell $1$ is killed in the step from $r$ to $r+1$ and not
+earlier. At time $r+1$ the old free cells of $X_1$ carry $\binom rk$, $1\le k\le r$, which is $0,\dots,0,1$ mod $2$ by~\eqref{26:eq:lucas}. So at time $r+1$
+there is a one at $0$; the cells $1,\dots,d-1$ carry $0$; there are ones at $d$ and $d+1$; and $X_2,\dots,X_\ell$ have the same cells as at time $0$ and carry
+$\binom{(\ell-(i-1))(r+1)}k$. As before, this is $\sigma^dy$.
+
+$\sigma^d$ has finite order and commutes with $U$, so $y$ is periodic. As $p(y)\ge1$, its cycle contains $\code{111}$ (Theorem~\ref{26:thm:waves}).
+Let $x=y+e_{p-1}$. In $x$ the gap of the cell $p$, the source of $X_1$, is $1$ plus the odd gap of $p-1$ in $y$, so $p$ is no source of $x$; the other gaps do not
+change. If $p=2$, the sources of $x$ are $0$ and those of $X_2,\dots,X_\ell$, and the domain of $0$ has length $2+d$. If $p=1$, they are those of
+$X_2,\dots,X_\ell$, where $\ell\ge2$, and the domain that begins with $X_\ell$ has length $2d+1$. So $x$ is a domain state. Its cycle
+does not contain $\code{111}$, so $x$ and $y$ are periodic states on different cycles, and Lemma~\ref{lem:edge} gives the edge.
+\end{proof}
+
+\begin{lemma}[arithmetic]\label{26:lem:arith}
+Let $n\ge3$. There are $a$, $\ell$ and $p$ as in Proposition~\ref{26:prop:exist} with $n=p+\ell(2^{a+1}+1)$ iff $n\in W$. For even $n$ this holds iff $n-2$ is a positive
+multiple of $f(f-1)$ for some Fermat number $f=2^{2^e}+1$, $e\ge0$. For $n=2^k$, $k\ge2$, it holds iff $k$ is odd.
+\end{lemma}
+\begin{proof}
+For $a=0$ and $p=2$, $n=2+3\ell$ with $\ell\ge1$; this is (W1). Let $a\ge1$, $b=a+1$ and $B=2^b(2^b+1)$. For $p=2$, $\ell$ is a positive multiple of $2^b$ and
+$n=2+\ell(2^b+1)$; this is (W2). For $p=1$, $\ell=2^aq$ with $q$ odd and $n=1+qB/2$; this is (W3).
+Let $n$ be even. The numbers in (W3) are odd, and for even $n$ (W1) says that $6=2(2+1)$ divides $n-2>0$. So $n\in W$ iff $2^b(2^b+1)$ divides $n-2>0$ for some $b\ge1$. Write
+$b=2^eo$ with $o$ odd; then $2^{2^e}+1$ divides $2^b+1$, and $2^{2^e}$ divides $2^b$. So $f(f-1)$ with $f=2^{2^e}+1$ divides $2^b(2^b+1)$, and conversely
+$f(f-1)$ is of this form.
+Let $n=2^k$. For $k=2$, $n-2=2$ is smaller than all numbers $2^b(2^b+1)$, $b\ge1$. For $k\ge3$, $n-2=2(2^{k-1}-1)$ is not divisible by $4$, so only $b=1$ is possible, and $6\mid n-2$ iff
+$3\mid2^{k-1}-1$ iff $k-1$ is even.
+\end{proof}
+
+\begin{lemma}[edges into cycles that contain $\code{111}$]\label{26:lem:edges111}
+Let $n\ge3$. If $n\in W$, $\Gone$ has an edge from the cycle of a domain state to a cycle that contains $\code{111}$. If $n\notin W$, $\Gone$ has no edge from
+a cycle that does not contain $\code{111}$ to a cycle that contains it.
+\end{lemma}
+\begin{proof}
+The first statement is Lemma~\ref{26:lem:arith} with Proposition~\ref{26:prop:exist}. Let $C\to C'$ be an edge such that $C'$ contains $\code{111}$ and
+$C$ does not. By Lemma~\ref{lem:edge} the orbit of $x+e_j$ ends on $C'$ for some state $x$ of $C$ and some cell $j$. By Theorem~\ref{26:thm:waves}, $p(x)=0$, and
+$p\ge1$ on $C'$; by Lemma~\ref{26:lem:flips}, $p\in\{1,2\}$ on $C'$. By Theorem~\ref{26:thm:waves}(a), (b), $n=p+\ell(2^{a+1}+1)$ with the conditions of
+Proposition~\ref{26:prop:exist}; for $a=0$, $p$ is even, so $p=2$. So $n\in W$ by Lemma~\ref{26:lem:arith}.
+\end{proof}
+
+\begin{lemma}[odd $n$]\label{26:lem:odd}
+Let $n\ge3$ be odd. $\Gone$ has exactly one closed class $K$. $K$ contains every cycle that does not contain $\code{111}$, that is, $\{\zero\}$ and the
+cycles of the domain states. Every code other than $\code{111}$ occurs in a state of a cycle of $K$.
+\end{lemma}
+\begin{proof}
+As $\chi(x)\ge1$ for $x\ne\zero$, the states with $p=0$ are $\zero$ and the domain states; so the cycles that do not contain $\code{111}$ are those named
+(Theorem~\ref{26:thm:waves}). Let $x$ be a domain state. Delete its ones on free cells one after the other. Then delete one source: if there are three or more
+domains (their number is odd by~\eqref{26:eq:parity}), three of them become one domain, as in the proof of Lemma~\ref{26:lem:flips}. Repeat this until a
+single one is left, and delete it. All states on the way are domain states, and the last one is $\zero$; so all are periodic, and by Lemma~\ref{lem:edge} the
+cycles of consecutive ones are equal or joined by edges in both directions. So $\{\zero\}$ and the cycles of all domain states lie in one strongly
+connected component $K$ of $\Gone$.
+
+Let $C$ be another cycle. Then $p\ge1$ on $C$. Take a state $u$ of $C$ with a short domain $\{s_i\}$. As $\chi(u)$ is odd and a single domain has length $n$,
+$\chi(u)\ge3$. In $u+e_{s_i}$ the gap of $s_{i+1}$ is $1$ plus the odd gap of $s_i$; so $s_{i+1}$ is no source, and $\chi(u+e_{s_i})=\chi(u)-2$. By
+Lemma~\ref{26:lem:noincrease} the orbit of $u+e_{s_i}$ ends on a cycle with a smaller $\chi$ than $C$, and $\Gone$ has an edge from $C$ to it. Going on, we
+reach a cycle with $p=0$, which lies in $K$. So every cycle has a path into $K$. Hence no edge leaves $K$: from its end there would be a path back into $K$. And
+a closed class contains a cycle of $K$, hence equals $K$.
+
+The codes: $\zero$ contains $\code{000}$; the domain state $e_0$ contains $\code{010}$, $\code{100}$ and $\code{001}$; the domain state $e_0+e_{n-1}$ (gaps $1$
+and $n-1$) contains $\code{011}$ and $\code{110}$, and for $n=3$ also $\code{101}$; for $n\ge5$ the domain state $e_0+e_2$ contains $\code{101}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{26:thm:all}]
+\emph{$n$ is not a power of two.} By Lemma~\ref{26:lem:odd} for odd $n$ and by Proposition~\ref{26:prop:even} for even $n$, $\Gone$ has exactly one closed
+class $K$, it contains $\{\zero\}$ and every cycle that does not contain $\code{111}$, and every code other than $\code{111}$ occurs in a state of a cycle of $K$. By
+Theorem~\ref{thm:A}, $\Sel=K$; so $k_v=0$ for $v\ne\code{111}$ (Lemma~\ref{lem:kzero}) and $\kst=k_{\code{111}}$.
+If $n\in W$, an edge of $\Gone$ leads from the cycle of a domain state, which lies in $K$, to a cycle that contains $\code{111}$ (Lemma~\ref{26:lem:edges111});
+no edge leaves $K$, so this cycle lies in $K$ and $k_{\code{111}}=0$. Conversely, if $k_{\code{111}}=0$, a cycle of $K$ contains $\code{111}$, and on a path in
+$\Gone$ from $\{\zero\}$ to it some edge leads from a cycle that does not contain $\code{111}$ to one that does; so $n\in W$ by Lemma~\ref{26:lem:edges111}. Finally
+$k_{\code{111}}\le1$: let $x=e_0+e_2$ if $n$ is odd, and $x=e_0+e_2+e_3$ if $n$ is even, where $n\ge6$. In the first case the gap of $2$ is even and the gap of $0$ is
+$n-2$; in the second the sources are $0$ and $3$, with domains of the lengths $3$ and $n-3$. So $x$ is a domain state, its cycle lies in $K=\Sel$, and
+$x+e_1$ contains $\code{111}$; Lemma~\ref{lem:kzero} gives $k_{\code{111}}\le1$.
+
+\emph{$n=2^k\ge8$.} Let $m$ be the number of cycles. By Proposition~\ref{26:prop:indices}(a) and (b), $\kst=k_{\code{111}}$ is $1$ or $2$, and it is $1$ iff
+some cycle that contains $\code{111}$ has $\gamma=m$; by Theorem~\ref{26:thm:main}(d), $\gamma(C)=m$ for a cycle $C\ne\{\zero\}$ iff $C$ is reachable in $\Gone$ from a
+cycle $C_1$ with $V(\{\zero\},C_1)=2$. No such $C_1$ contains $\code{111}$: a path of resistance $2$ from $\{\zero\}$ to $C_1$ makes two single
+flips and otherwise follows $F$; let its last flip lead from $w$ to $w+e_j$ (if both flips belong to the same step, $w$ is the state after one of them). Then
+$w=\zero$, or $w$ lies on the orbit of some $e_i$, and $\chi(w)=0$, as $n$ is even (Lemma~\ref{26:lem:noincrease}); by Lemma~\ref{26:lem:flips}, $p\le1$ on $C_1$;
+and $p$ is even if $C_1$ contains $\code{111}$ (Theorem~\ref{26:thm:waves}). So $p=0$ on $C_1$. Now let $C$ contain $\code{111}$ and $\gamma(C)=m$. On a path in $\Gone$ from
+some $C_1$ to $C$ an edge leads from a cycle that does not contain $\code{111}$ to one that does, and $n\in W$ by Lemma~\ref{26:lem:edges111}. Conversely let $n\in W$.
+Lemma~\ref{26:lem:edges111} gives an edge from a domain cycle $C_x$ to a cycle $C_y$ that contains $\code{111}$. As $\gamma(C_x)=m$ (Lemma~\ref{26:lem:domaingamma}),
+$C_x$ is reachable from some $C_1$; hence so is $C_y$, and $\gamma(C_y)=m$. So $k_{\code{111}}=1$ iff $n\in W$, that is, iff $k$ is odd (Lemma~\ref{26:lem:arith}).
+
+\emph{$n=4$.} A domain state would need two odd lengths of at least $3$ with sum $4$; a cycle with $p\ge1$ would need $n\ge2+2\cdot3$ (Theorem~\ref{26:thm:waves} for even $n$); so $\{\zero\}$ is the only cycle
+(Lemma~\ref{26:lem:parity}), and $k_v=R(\{\zero\}\to\Dc{v})$. A path with at most one flip stays in $E\cup O$, so $k_v\ge2$ for the codes $\code{011}$, $\code{110}$ and
+$\code{111}$. Two flips suffice for every code: $e_0+e_1$ contains $\code{011}$ and $\code{110}$, $Fe_0+e_0=e_3+e_0+e_1$ contains $\code{111}$, and $\zero$, $e_0$ and $Fe_0$ contain
+the other codes. So $\kst=2$.
 \end{proof}
 
 \end{document}

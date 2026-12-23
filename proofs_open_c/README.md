@@ -27,7 +27,9 @@ statements"); results of the paper are cited by label and, in brackets, by their
 | `COMPUTED_22_37_45_73.md` | class 45: k* = 0 at every n = 9..30 (odd n proved); k* >= 1 only at n = 4, 8 among 4..30 | **COMPUTED** (even n); for all even n >= 10 **CONJECTURED** | n = 8..30 (n = 29 not computed) |
 | `COMPUTED_22_37_45_73.md` | class 73: k* = 0 at every n = 10..30; k* >= 1 only at n = 4, 6, 9 among 4..30 | **COMPUTED**; for all n >= 10 **CONJECTURED** | n = 8..30 |
 
-What remains open of the paper's list: rule 26 at n = 2^k with even k >= 6 and at even n = 0, 4 (mod 6) that are not
+Note of 22 December 2026, added by Claude: rule 26 is settled for every n >= 3 in `proofs_26_all/PROOF_26_all.md`.
+
+What remains open of the paper's list (state of 15 December 2026): rule 26 at n = 2^k with even k >= 6 and at even n = 0, 4 (mod 6) that are not
 powers of two (except computed n <= 30); class 122 at even n (selection of CB); classes 22, 37, 73 for all n, and
 class 45 for even n >= 10 (at odd n rule 45 is a bijection, so k* = 0 is proved there) (corrected after verification, VERIFICATION_open_c.md, finding V15).
 

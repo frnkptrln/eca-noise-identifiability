@@ -1,0 +1,15 @@
+n=5: cycles with p >= 1: 1, with a = 0: 1, of these through a carrier word: 1
+n=8: cycles with p >= 1: 1, with a = 0: 1, of these through a carrier word: 1
+n=10: cycles with p >= 1: 1, with a = 0: 1, of these through a carrier word: 1
+n=11: cycles with p >= 1: 3, with a = 0: 2, of these through a carrier word: 1; one that is not: 11011100100 (cell 0 first), lengths [1, 3, 1, 3, 3]
+n=13: cycles with p >= 1: 2, with a = 0: 1, of these through a carrier word: 1
+n=14: cycles with p >= 1: 2, with a = 0: 2, of these through a carrier word: 1; one that is not: 11011100100100 (cell 0 first), lengths [1, 3, 1, 3, 3, 3]
+n=15: cycles with p >= 1: 1, with a = 0: 1, of these through a carrier word: 1
+n=16: cycles with p >= 1: 3, with a = 0: 3, of these through a carrier word: 2; one that is not: 1101110011100100 (cell 0 first), lengths [1, 3, 1, 3, 1, 1, 3, 3]
+n=17: cycles with p >= 1: 3, with a = 0: 3, of these through a carrier word: 1; one that is not: 11011100100100100 (cell 0 first), lengths [1, 3, 1, 3, 3, 3, 3]
+n=18: cycles with p >= 1: 1, with a = 0: 1, of these through a carrier word: 1
+n=19: cycles with p >= 1: 5, with a = 0: 5, of these through a carrier word: 2; one that is not: 1101110011100100100 (cell 0 first), lengths [1, 3, 1, 3, 1, 1, 3, 3, 3]
+n=20: cycles with p >= 1: 4, with a = 0: 4, of these through a carrier word: 2; one that is not: 11011100100100100100 (cell 0 first), lengths [1, 3, 1, 3, 3, 3, 3, 3]
+n=21: cycles with p >= 1: 4, with a = 0: 4, of these through a carrier word: 2; one that is not: 110111001110011100100 (cell 0 first), lengths [1, 3, 1, 3, 1, 1, 3, 1, 1, 3, 3]
+n=22: cycles with p >= 1: 13, with a = 0: 10, of these through a carrier word: 3; one that is not: 1101110011100100100100 (cell 0 first), lengths [1, 3, 1, 3, 1, 1, 3, 3, 3, 3]
+n=22, cycles with chi = 6: 3 ; their classes under rotation: {'1010011000010100110000': 1, '1101011000010100110000': 2} ; lengths of the domains: [(1, 1, 5, 5, 5, 5)] ; periods: [33, 33, 33]

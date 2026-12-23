@@ -19,6 +19,11 @@
 >   W2) are now read by a test. The verifying session read these last changes as well and found them as proposed (text
 >   dcb60539db82a13d, `TRACE.md` 9005e0d7da4afa3c); it said so when it handed its work back, not in Section 12.
 
+> **Second part, added on 22 December 2026 by Claude.** On the evening of 21 December the proofs for rule 26 at every ring size were found; they are now in the paper (Section 5.2). The same
+> session then read the changes around them (Section 13, state of commit 297181d). W17 to W29 are applied as proposed, or reworded to the same content (W17 and W25 together with R20 and R21 of
+> `VERIFICATION_26_all.md`, W24 with R18). For W18 the 38 changes of the text were repeated: all are noticed now. Of the remarks at the end of Section 13, those on "proves nothing", on the indices
+> k_v of rule 26, on U = sigma F and on the README are followed; the letters m, v and f keep their second meaning. `paper/TRACE.md`, Part J, "After the check of Part J", has every changed place.
+
 Object: the working tree `/home/claude/eca-noise-identifiability`, branch `paper-v3`, uncommitted changes against commit
 a9d319b, in the state of 21 December 2026, 22:08 CET (file times); `git diff` was read against `git show HEAD:<file>` and
 against tag v0.5 of the full clone. Also the two release texts in `/home/claude/out/eca-release/`. Verified on 21 December
@@ -438,5 +443,128 @@ commands) before; the check of the changes is this Section 12.
 
 **Remark (no finding).** No test reads the new sentences of W1 and W2 in full: "does not reach" -> "reaches" and "it does not" -> "it
 does" are not noticed. Neither is one change each to 6.1(c), 6.3(b), 6.4(iii), 6.5(a), 6.7, 6.8(i) and 6.9; W11 had not named these.
+
+Claude
+
+## 13. The changes of 22 December 2026 (rule 26 at every ring size)
+
+22 December 2026, 00:49 to 01:07 CET by `date`, by the session that wrote Sections 0 to 12. Object: commit 297181d on the branch `rule-26-all` against
+51bddf2, which is the state that I read last (Section 12 and the changes of 21 December, 23:06). Read from the commits (`git diff`, `git archive`), not from the
+working tree, which was edited meanwhile. Not my task, and not done: the step-by-step comparison of the proofs in Section 5.2 and Appendix B with their source; the
+session that verified the source does that. S26 is `proofs_26_all/PROOF_26_all.md`, V26 is `VERIFICATION_26_all.md`. Line numbers without a file name are those of
+`paper/ring_size_paper.tex` at 297181d.
+
+First 16 digits of the sha256:
+
+| file | sha256 | file | sha256 |
+|---|---|---|---|
+| `paper/ring_size_paper.tex` | 9740b67810c4dc30 | `README.md` | 2edf53c9825a59b9 |
+| `paper/ring_size_paper.pdf` | 8b401d455ab044a4 | `.zenodo.json` | 301d67621c04d6fe |
+| `paper/TRACE.md` | aaee5508dca70fc9 | `report_ring_size.md` | cc014b68087f5f8f |
+| `paper/test_paper.py` | 8e7a4a4020f3042d | `code/ring_size/report_template.md` | a8888fc6f1abfb35 |
+| `paper/make_numbers.py` | 131fa139a344b3fb | `proofs_94_26/PROOF_26.md` | 61e0826ed8c5a9ca |
+| `paper/numbers.tex` | 0e6ac0b1eb46d3ca | `proofs_open_c/PROOF_26.md` | 52086556823e7367 |
+| `paper/table_kstar.tex` | 20c94725b5c8bb51 | `proofs_open_c/README.md` | 8e0b25b2ceaf6dbd |
+| `paper/make_figures.py` | 48cdd3d61cae5f84 | S26, V26 (as sources) | 0d6ef0c8c8b58c53, cc5f2516bb895581 |
+| `GITHUB_RELEASE_v0.7.md` (new) | 1943d6c2d048385f | `ZENODO_PAPER_V3.md` (new) | 86d0f6be05ca2f0f |
+
+### Verdict
+
+**The changes around Section 5.2 are right in substance. No false mathematical statement in a theorem, proposition or lemma, and no place that still treats the value of k* for
+rule 26 as open or counts four rules.** Thirteen findings: 2 ERROR (a pointer in the paper, a comment in a script; no mathematics), 1 GAP (tests), 1 OVERSTATEMENT, 9 IMPRECISION.
+W17 is the one that touches mathematics; it is a sentence of the introduction.
+
+| part | result |
+|---|---|
+| Section 5.2, read once as a reader | Notions are defined before they are used, and agree with Section 5.1 for even n; references right. W24, and two remarks (letters, U) |
+| Theorem 5.16 and Theorem 3.1(d) | Say the same. They agree with my own results, which I had fixed on 21 December, before the theorem existed: one-flip graphs at n = 3..30 (n = 25, 27, 29 added now with the same program), indices from the definitions at n = 3..14 and 16. W up to 130, the Fermat form for even n <= 10^6 and "n = 2^k lies in W iff k is odd" for k <= 60: recomputed, right |
+| Theorem 5.14 and the text after it | (a), (b), (c) and "contains 111 iff p >= 1": own program, every cycle, n = 3..30, 0 violations. "n = 12: none", "n = 11: one of two", "n = 22: a = 1, ell = 4, p = 2": right |
+| Abstract, introduction, Theorem 3.1, Table 1, Sections 4, 5, 6 | W17, W19, W20, W22, W25 to W27. The two rows for rule 26 in Table 1 are right in all 19 cells |
+| "No proof of version 2 is changed, none of its statements is withdrawn, and they keep their numbers" | True: all 65 proofs of v0.5 word for word; of 69 statements three differ (3.1, 3.43, 3.44); all 89 labels keep their numbers. Against 51bddf2: 6.11 and 6.12 gone, 5.10 to 5.16 and B.8 to B.10 new, nothing moved |
+| Statement on the use of AI, "Code and data" | What it says about V26 is what V26 says. W21, W22, W23 |
+| TRACE Part J, Part I (two pointers) | Rows, labels, numbers and macros right. W28 |
+| Numbers | Right; the six new macros agree with the files in `verify_26_all/out/`. W29 |
+| Build and tests, in a copy | PDF byte for byte (942 768 bytes, 45 pages), no overfull line, no undefined reference; 28 passed. What the tests do not read: W18 |
+| README, `.zenodo.json`, notes, release texts | True and in agreement with the paper, but for W19, where they are right and the paper is not. The abstract in the Zenodo text is that of the paper, word for word; `report_ring_size.md` is what its template generates |
+
+### Findings
+
+**W17. IMPRECISION (the reason given is not the reason).** l. 98-99, introduction: "Under rule 26, finally, the cycles that contain 111 carry patterns that travel around the ring and
+must come back in step with what they left behind, which is possible for certain n only (Theorem 5.14)."
+*What is wrong.* Cycles that contain 111 are nothing rare: they exist at n = 5, 8, 10, 11 and at every n from 13 to 30 (own count from all states), also where k* = 1. What exists for certain n only
+are those with one or two short domains, and only these can be entered by one flip from a cycle that does not contain 111 (Lemmas 5.13, B.9). Section 4, l. 1417, has it right.
+*Proposal.* "Under rule 26, finally, a cycle that contains $\code{111}$ carries patterns that travel around the ring and must come back in step with what they left behind. After one flip at most two
+of them are left, and cycles with one or two exist for certain $n$ only (Lemma~\ref{26:lem:flips}, Theorem~\ref{26:thm:waves})."
+
+**W18. GAP (tests, `paper/test_paper.py`).** The new part (d) of Theorem 3.1 is read by no test: "power of 4" -> "power of 8" and "n >= 3" -> "n >= 5" pass. Of 38 changes of text that I made in a copy, one at a
+time, 8 are noticed and 30 are not. Noticed: the rule in the abstract (two changes), 37 mod 72, 5.14(b), B.9, B.10, the first sentence on rule 26 in 6.2, "period 200". Not noticed, besides 3.1(d):
+abstract "five rules"; introduction "three reasons", "five of these classes", f(f - 1), "every cycle that does not contain 111", 2^b + 1; "Changes since version 2"; the sentence after Theorem 3.1; Section 4
+(two) and chi + 2 in Table 2; "For even k the value is 2"; Definition 5.10 (gap of a single one); equation (4); the last sentence of 5.14; p in {1, 2} in 5.15; the formula in B.8; the caption of
+Figure 3 (two); the text after 5.14 (two) and after 5.16 (two); 6.1(vi); the second sentence on rule 26 in 6.2; the opening of 6.3; the statement on AI. All 50 macros and the cells of Table 1 are guarded.
+*Proposal.* At least `_says("thm:main", ...)` with the words of all four parts next to `_theorem(rule, n)`; and phrases for the gap of a single one, equation (4), "Consequently, ..." in 5.14, "$p\in\{1,2\}$" in 5.15, the
+formula in B.8, "For even $k$ the value of $\kst$ is $2$", the Fermat form in "Results" and the second sentence on rule 26 in 6.2.
+
+**W19. ERROR (a pointer; no mathematics).** l. 217: "Parts H and I of `paper/TRACE.md` list all changes." The changes on rule 26 are in Part J. README l. 166 and the release text say "Parts H to J".
+*Proposal.* "Parts~H to~J of \texttt{paper/TRACE.md} list all changes."
+
+**W20. IMPRECISION.** l. 206, paragraph on Lean: no Lean proof of "any statement on rules 94 and 26 (Sections 3.3 and 5 and the appendices; part (d) of Theorem 3.1)". Part (c), on rule 94, has none either; naming
+only (d) suggests that it has. *Proposal.* "parts (c) and (d) of Theorem~\ref{thm:main}".
+
+**W21. OVERSTATEMENT.** l. 2460-2461, "Code and data": Section 5.2 "contains the results of the earlier document `proofs_open_c/PROOF_26.md`". It contains Theorem 26.1 as a case and makes Lemmas 26.2 and 26.3 superfluous; the
+criterion of Lemma 26.4 and the computed statements C26.5 to C26.9 are not in it. TRACE Part J says of the first of these "not needed any more".
+*Proposal.* "it replaces the earlier document \texttt{proofs\_open\_c/PROOF\_26.md} and answers the questions that this one leaves open".
+
+**W22. IMPRECISION (outdated references to "rule 26").** The section on rule 26 now has two parts with two sources, and four places still mean the first part by the whole. l. 2444: the proof document "for rule 26 (Section 5)"
+is in version 0.4, while l. 2446 has that for Section 5.2 in version 0.7. l. 164: "for rule 26 (... `VERIFICATION_94_26.md`)". l. 2354-2355: the proofs for "rule 26 (18 November 2026)", next to rule 94, where the range is given.
+l. 128: "(Sections 5 and 5.2)". *Proposal.* l. 2444 "for rule 26 on even rings (Section~\ref{sec:26even})"; l. 164 "and for Section~\ref{sec:26even}"; l. 2355 "rule 26 on even rings (18 November 2026)"; l. 128 "(Section~\ref{sec:26})".
+
+**W23. IMPRECISION (dates).** Statement on the use of AI. l. 2411: "On 21 December 2026 a session revised the text into the present version" is no longer so; the present version has Section 5.2, which that session did not write.
+l. 2425-2432: only "On the same day" is given, so everything after it reads as done on 21 December. S26 is "written on 21 and 22 December", V26 ended on 22 December at 00:48, the text was committed at 00:49 of that day, and this reading came after it.
+*Proposal.* l. 2411 "into a first form of version~3"; at the end of the new paragraph (l. 2432): "The proof document and its verification are of 21 and 22 December 2026, the two readings of the paper of 22 December."
+`DATES` in `test_paper.py` has to follow.
+
+**W24. IMPRECISION.** l. 1838-1839: "The cycles of the carrier words (Lemma B.3) are of this kind, but not every cycle of this kind passes through a carrier word: at n = 11 one of two does." Carrier words (Definition 5.1) and Lemma B.3
+stand where n is even; n = 11 is odd. The count is right, and the proof of Lemma B.3 does not use the parity, but the paper does not say so.
+*Proposal.* "at $n=14$ one of two does" (own count: two cycles that contain 111, both with a = 0, one through a carrier word), with the test changed; or, at l. 1661, "Lemma~\ref{26:lem:frame}, the definition of the carrier words and
+Lemma~\ref{26:lem:carrier}, with their proofs, hold for every $n\ge3$".
+
+**W25. IMPRECISION.** l. 1417-1419, Section 4: "a cycle that contains 111 and is entered by one flip from a cycle that does not has one or two short domains, ..., and the short domains must come back to a long domain at times that are odd
+multiples of 2^(b-1) (Theorem 5.14)". The first half is Lemma 5.13, not Theorem 5.14; "that does not has" is hard to read; "at times that are" has no starting point. Meant is the time between two consecutive jumps over the same long domain.
+*Proposal.* "a cycle that contains $\code{111}$ and is entered by one flip from a cycle that does not contain it has one or two short domains (Definition~\ref{26:def:gaps}, Lemma~\ref{26:lem:flips}); all its long domains have the same length $2^b+1$,
+and the time between two consecutive jumps over the same long domain is an odd multiple of $2^{b-1}$ (Theorem~\ref{26:thm:waves})."
+
+**W26. IMPRECISION.** l. 1875-1880, "Computations". (i) "the single flips of all states with p = 0, whose orbits end on a cycle that contains 111 exactly for the n in W" can be read as "all orbits"; at n = 31 it is 682 flips.
+(ii) The paragraph does not say what V26 (R6(v)) calls something "a reader should know": all cycles with 111 on n <= 31 cells have a = 0 or 1, and (W3) decides for the first time at n = 31. So the runs over all states do not test a >= 2.
+*Proposal.* (i) "some of whose orbits end on a cycle that contains $\code{111}$ exactly if $n\in W$". (ii) Add: "In these ranges only $a\le1$ occurs; $a=2$ begins at $n=37$. For $n\le42$ all states with exactly one or two short domains
+were examined (\texttt{lowp.txt}); for larger $n$ only chosen or random states."
+
+**W27. IMPRECISION.** l. 1962-1965, Section 6.1: the older two searches are recorded "without the wording of the queries, and two further searches ... recorded in `PROOF_26_all.md`". S26, Section 10, does not have the wording of the
+two new queries either. *Proposal.* "..., and two further searches for rule 26 on 21 December 2026, recorded in \texttt{proofs\_26\_all/\allowbreak PROOF\_26\_all.md}, also without the wording".
+
+**W28. IMPRECISION.** `paper/TRACE.md`, Part J. (i) l. 786-787, on 6.11 and 6.12: "They were never published." The text that has them (51bddf2) is merged into the main branch of the public repository.
+(ii) Not listed: the sentence after Proposition 5.9 (before: "For those of these n with n = 2 (mod 6) such a cycle exists ... Odd n is not treated"); the text after Theorem 5.16 (S26, Section 0) and the paragraph "Computations" (V26, Section 4);
+and in the row of Theorem 5.16 the clause "it contains every cycle that does not contain 111", which is not in Theorem 6 of S26 (it is Lemma 9 there and Proposition 5.9).
+*Proposal.* (i) "They are in no archived version." (ii) One item for each.
+
+**W29. ERROR (a comment; no effect).** `paper/make_numbers.py`, l. 22, in the list of the files that the script reads: "`proofs_26_all/out/*.txt`". It reads nothing there; it reads `verify_26_all/out/` (`lemmas_all.txt`, `cycles.txt`, `kv.txt`, `waves_own.txt`).
+*Proposal.* "verify_26_all/out/*.txt    rule 26, every n: the ranges of the tests of the verification".
+
+### Remarks that are no findings
+
+* l. 1982-1983 on Aguiar and Severino: right. I looked at the text (`core.ac.uk/download/154273291.pdf`, through a tool that answers questions on a page): one periodic run, 100 cells, period 200, no theorem and no proof in the paper. "proves nothing"
+  is harder than S26's "and no theorem" for a text that was "read in part".
+* Letters with a second meaning in Section 5.2 and its proofs: m (number of cycles; "the m-th long domain", l. 1829-1831), v (a code; an exponent, l. 1758), f (the local rule; a Fermat number). No sentence is ambiguous.
+* U = sigma F is defined in Section 5.1, where n is even; Section 5.2 uses it for every n and says so only through Lemma 5.2.
+* l. 398: "For the other rules the statements ... also give ... all indices k_v". For rule 26 all of them are known too (5.16, 5.8(a), and n = 4 in the proof of 5.16).
+* README, "In plain words", l. 47-57, does not mention rule 26: true, but behind the paper.
+
+### Commands, and what was not checked
+
+In `/home/claude/pruef_copy4` (outside the repository, since nothing else was to be written there): `git archive` of both commits; `bash paper/build.sh OUTDIR`; `python3 -m pytest -q paper/test_paper.py -p no:cacheprovider` (28 passed) and once
+`proofs_26_all/test_26_all.py` (10 passed); `./scan26 25 25`, `27 27`, `29 29` (the program of Section 4); `own_theorem26.py`; `./own111 3 30` (chi, p, the lengths, the conditions of 5.14 and F^(2^a+1) = sigma^(2^a) on every cycle that contains 111);
+`n11.py` (carrier words); `mutate26.py` (38 changes of text), `macros26.py` (50 macros, 3 cells).
+
+Not checked: the proofs of 5.11 to 5.16 and B.8 to B.10 against S26 (see above); Theorem 5.14 for a >= 2 and Proposition 5.15 by own computation; the programs in `verify_26_all/` and `proofs_26_all/scripts/`, which I did not run; the two new
+searches, which I did not repeat; the merge of #21, for which I have only the message that told me so; Lean, and the other limits of Section 9; the working tree after 297181d.
 
 Claude

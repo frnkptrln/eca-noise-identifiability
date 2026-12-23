@@ -1,0 +1,18 @@
+Proposition 5 (a), (b), 111 on the cycle, F^(r+1) = sigma^r: all 608 admissible (n, a, p) with n <= 1300; number by (a, p): {(0, 2): 432, (1, 1): 65, (1, 2): 64, (2, 1): 18, (2, 2): 18, (3, 1): 5, (3, 2): 4, (4, 1): 1, (4, 2): 1}
+Lemma 7: n <= 300000; the Fermat form for every even n in this range; 2^k for k < 200
+W, n <= 130, not 2 mod 3: [22, 31, 37, 42, 51, 82, 91, 102, 109, 111]
+W, n <= 30: [5, 8, 11, 14, 17, 20, 22, 23, 26, 29]
+n=22 a=1 p=2: y 1110100100011010110000; period of y 33, 111 on it True; x = y + e_1: lengths [5, 7], period 44, 111 on the followed part False
+n=31 a=1 p=1: y 1101011000010100100011010110000; period of y 93, 111 on it True; x = y + e_0: lengths [5, 11], period 248, 111 on the followed part False
+n=37 a=2 p=1: y 1101010101100010000101000001100000000; period of y 185, 111 on it True; x = y + e_0: lengths [9, 19], period 592, 111 on the followed part False
+n=42 a=1 p=2: y 111010010001101011000010100100011010110000; period of y 63, 111 on it True; x = y + e_1: lengths [5, 7], period 84, 111 on the followed part False
+n=51 a=1 p=1: y 110101100001010010001101011000010100100011010110000; period of y 153, 111 on it True; x = y + e_0: lengths [5, 11], period 408, 111 on the followed part False
+n=82 a=1 p=2: y 1110100100011010110000101001000110101100001010010001101011000010100100011010110000; period of y 123, 111 on it True; x = y + e_1: lengths [5, 7], period 164, 111 on the followed part False
+n=91 a=1 p=1: y ...; period of y 273, 111 on it True; x = y + e_0: lengths [5, 11], period 728, 111 on the followed part False
+n=109 a=2 p=1: y ...; period of y 545, 111 on it True; x = y + e_0: lengths [9, 19], period 1744, 111 on the followed part False
+n=137 a=3 p=1: y ...; period of y 1233, 111 on it True; x = y + e_0: lengths [17, 35], period 4384, 111 on the followed part False
+n=274 a=3 p=2: y ...; period of y 1233, 111 on it True; x = y + e_1: lengths [17, 19], period 2192, 111 on the followed part False
+n=62 a=1 p=2: y 11101001000110101100001010010001101011000010100100011010110000; period of y 93, 111 on it True; x = y + e_1: lengths [5, 7], period 124, 111 on the followed part False
+n=74 a=2 p=2: y 11101010100100010001101000000100000001101010101100010000101000001100000000; period of y 185, 111 on it True; x = y + e_1: lengths [9, 11], period 296, 111 on the followed part False
+n=529 a=4 p=1: y ...; period of y 8993, 111 on it True; x = y + e_0: lengths [33, 67], period 33856, 111 on the followed part False
+n=1058 a=4 p=2: y ...; period of y 8993, 111 on it True; x = y + e_1: lengths [33, 35], period 16928, 111 on the followed part False

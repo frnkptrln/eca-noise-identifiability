@@ -1,0 +1,164 @@
+n=3: cycles 2, periodic states 7, cycles with 111 0, jumps followed 0, failures 0
+   numbers L_S seen:
+   states with p=0: 7 (periodic 7); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 0, on the cycle 0; n in W: 0
+   total failures 0
+n=4: cycles 1, periodic states 1, cycles with 111 0, jumps followed 0, failures 0
+   numbers L_S seen:
+   states with p=0: 7 (periodic 1); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 1, one step later 1, on the cycle 0; n in W: 0
+   total failures 0
+n=5: cycles 3, periodic states 26, cycles with 111 1, jumps followed 13, failures 0
+   a=0 M=1 p=2 (chi 3): cycles 1, states 5, longest period 5; count n(r+1)/p*C(.,.) = 5
+   numbers L_S seen: 1(x2)
+   states with p=0: 21 (periodic 21); flips that end on a cycle with 111: 15 (from periodic states 15); max p after the flip 2, one step later 2, on the cycle 2; n in W: 1
+   first witness (cell 0 first): 11000, flip of cell 2
+   total failures 0
+n=6: cycles 7, periodic states 19, cycles with 111 0, jumps followed 0, failures 0
+   numbers L_S seen:
+   states with p=0: 27 (periodic 19); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 1, on the cycle 0; n in W: 0
+   total failures 0
+n=7: cycles 3, periodic states 57, cycles with 111 0, jumps followed 0, failures 0
+   numbers L_S seen:
+   states with p=0: 57 (periodic 57); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 2, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=8: cycles 10, periodic states 81, cycles with 111 1, jumps followed 19, failures 0
+   a=0 M=2 p=2 (chi 4): cycles 1, states 16, longest period 16; count n(r+1)/p*C(.,.) = 16
+   numbers L_S seen: 1(x1) 3(x1)
+   states with p=0: 95 (periodic 65); flips that end on a cycle with 111: 24 (from periodic states 24); max p after the flip 3, one step later 2, on the cycle 2; n in W: 1
+   first witness (cell 0 first): 11001000, flip of cell 7
+   total failures 0
+n=9: cycles 5, periodic states 169, cycles with 111 0, jumps followed 0, failures 0
+   numbers L_S seen:
+   states with p=0: 169 (periodic 169); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=10: cycles 19, periodic states 276, cycles with 111 1, jumps followed 38, failures 0
+   a=0 M=2 p=4 (chi 6): cycles 1, states 5, longest period 5; count n(r+1)/p*C(.,.) = 5
+   numbers L_S seen: 1(x4)
+   states with p=0: 303 (periodic 271); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=11: cycles 12, periodic states 595, cycles with 111 3, jumps followed 59, failures 0
+   a=1 M=2 p=1 (chi 3): cycles 1, states 33, longest period 33; count n(r+1)/p*C(.,.) = 33
+   a=0 M=3 p=2 (chi 5): cycles 2, states 33, longest period 22; count n(r+1)/p*C(.,.) = 33
+   numbers L_S seen: 1(x1) 3(x2) 5(x1) 6(x1)
+   states with p=0: 529 (periodic 529); flips that end on a cycle with 111: 154 (from periodic states 154); max p after the flip 3, one step later 2, on the cycle 2; n in W: 1
+   first witness (cell 0 first): 10100100000, flip of cell 6
+   total failures 0
+n=12: cycles 64, periodic states 847, cycles with 111 0, jumps followed 0, failures 0
+   numbers L_S seen:
+   states with p=0: 943 (periodic 847); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=13: cycles 27, periodic states 1704, cycles with 111 2, jumps followed 77, failures 0
+   a=1 M=2 p=3 (chi 5): cycles 1, states 13, longest period 13; count n(r+1)/p*C(.,.) = 13
+   a=0 M=3 p=4 (chi 7): cycles 1, states 26, longest period 26; count n(r+1)/p*C(.,.) = 26
+   numbers L_S seen: 1(x3) 2(x3) 3(x1)
+   states with p=0: 1665 (periodic 1665); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=14: cycles 76, periodic states 2871, cycles with 111 2, jumps followed 62, failures 0
+   a=0 M=4 p=2 (chi 6): cycles 2, states 56, longest period 28; count n(r+1)/p*C(.,.) = 56
+   numbers L_S seen: 1(x1) 3(x1) 5(x1) 7(x1)
+   states with p=0: 2943 (periodic 2815); flips that end on a cycle with 111: 42 (from periodic states 42); max p after the flip 3, one step later 2, on the cycle 2; n in W: 1
+   first witness (cell 0 first): 11001001001000, flip of cell 13
+   total failures 0
+n=15: cycles 68, periodic states 5222, cycles with 111 1, jumps followed 75, failures 0
+   a=0 M=3 p=6 (chi 9): cycles 1, states 5, longest period 5; count n(r+1)/p*C(.,.) = 5
+   numbers L_S seen: 1(x6)
+   states with p=0: 5217 (periodic 5217); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=16: cycles 552, periodic states 8785, cycles with 111 3, jumps followed 186, failures 0
+   a=0 M=4 p=4 (chi 8): cycles 3, states 80, longest period 32; count n(r+1)/p*C(.,.) = 80
+   numbers L_S seen: 1(x7) 3(x4) 5(x1)
+   states with p=0: 9215 (periodic 8705); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=17: cycles 148, periodic states 16406, cycles with 111 3, jumps followed 111, failures 0
+   a=0 M=5 p=2 (chi 7): cycles 3, states 85, longest period 34; count n(r+1)/p*C(.,.) = 85
+   numbers L_S seen: 1(x1) 3(x1) 5(x2) 7(x1) 9(x1)
+   states with p=0: 16321 (periodic 16321); flips that end on a cycle with 111: 51 (from periodic states 51); max p after the flip 3, one step later 2, on the cycle 2; n in W: 1
+   first witness (cell 0 first): 11001001001001000, flip of cell 16
+   total failures 0
+n=18: cycles 567, periodic states 28387, cycles with 111 1, jumps followed 93, failures 0
+   a=0 M=4 p=6 (chi 10): cycles 1, states 36, longest period 36; count n(r+1)/p*C(.,.) = 36
+   numbers L_S seen: 1(x5) 3(x1)
+   states with p=0: 28863 (periodic 28351); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=19: cycles 390, periodic states 51263, cycles with 111 5, jumps followed 370, failures 0
+   a=0 M=5 p=4 (chi 9): cycles 5, states 190, longest period 38; count n(r+1)/p*C(.,.) = 190
+   numbers L_S seen: 1(x10) 3(x6) 5(x3) 7(x1)
+   states with p=0: 51073 (periodic 51073); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=20: cycles 2816, periodic states 88956, cycles with 111 4, jumps followed 253, failures 0
+   a=0 M=6 p=2 (chi 8): cycles 3, states 120, longest period 40; count n(r+1)/p*C(.,.) = 120
+   a=0 M=4 p=8 (chi 12): cycles 1, states 5, longest period 5; count n(r+1)/p*C(.,.) = 5
+   numbers L_S seen: 1(x9) 3(x1) 5(x1) 7(x1) 9(x1) 11(x1)
+   states with p=0: 90367 (periodic 88831); flips that end on a cycle with 111: 60 (from periodic states 60); max p after the flip 3, one step later 2, on the cycle 2; n in W: 1
+   first witness (cell 0 first): 11001001001001001000, flip of cell 19
+   total failures 0
+n=21: cycles 1115, periodic states 160020, cycles with 111 4, jumps followed 444, failures 0
+   a=0 M=5 p=6 (chi 11): cycles 4, states 147, longest period 42; count n(r+1)/p*C(.,.) = 147
+   numbers L_S seen: 1(x17) 3(x6) 5(x1)
+   states with p=0: 159873 (periodic 159873); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=22: cycles 3695, periodic states 281315, cycles with 111 13, jumps followed 950, failures 0
+   a=0 M=6 p=4 (chi 10): cycles 10, states 385, longest period 44; count n(r+1)/p*C(.,.) = 385
+   a=1 M=4 p=2 (chi 6): cycles 3, states 99, longest period 33; count n(r+1)/p*C(.,.) = 99
+   numbers L_S seen: 1(x16) 2(x2) 3(x13) 5(x7) 6(x2) 7(x3) 9(x1) 10(x2)
+   states with p=0: 282879 (periodic 280831); flips that end on a cycle with 111: 66 (from periodic states 66); max p after the flip 3, one step later 2, on the cycle 2; n in W: 1
+   first witness (cell 0 first): 1101011000010100100000, flip of cell 17
+   total failures 0
+n=23: cycles 3142, periodic states 500688, cycles with 111 5, jumps followed 344, failures 0
+   a=0 M=7 p=2 (chi 9): cycles 4, states 161, longest period 46; count n(r+1)/p*C(.,.) = 161
+   a=0 M=5 p=8 (chi 13): cycles 1, states 46, longest period 46; count n(r+1)/p*C(.,.) = 46
+   numbers L_S seen: 1(x8) 3(x2) 5(x1) 7(x2) 9(x1) 11(x1) 13(x1)
+   states with p=0: 500481 (periodic 500481); flips that end on a cycle with 111: 69 (from periodic states 69); max p after the flip 3, one step later 2, on the cycle 2; n in W: 1
+   first witness (cell 0 first): 11001001001001001001000, flip of cell 22
+   total failures 0
+n=24: cycles 33606, periodic states 878343, cycles with 111 12, jumps followed 1410, failures 0
+   a=1 M=4 p=4 (chi 8): cycles 2, states 72, longest period 36; count n(r+1)/p*C(.,.) = 72
+   a=0 M=6 p=6 (chi 12): cycles 10, states 448, longest period 48; count n(r+1)/p*C(.,.) = 448
+   numbers L_S seen: 1(x37) 2(x6) 3(x17) 5(x5) 6(x2) 7(x1)
+   states with p=0: 885503 (periodic 877823); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=25: cycles 8772, periodic states 1567426, cycles with 111 15, jumps followed 1557, failures 0
+   a=0 M=7 p=4 (chi 11): cycles 14, states 700, longest period 50; count n(r+1)/p*C(.,.) = 700
+   a=0 M=5 p=10 (chi 15): cycles 1, states 5, longest period 5; count n(r+1)/p*C(.,.) = 5
+   numbers L_S seen: 1(x31) 3(x15) 5(x10) 7(x6) 9(x3) 11(x1)
+   states with p=0: 1566721 (periodic 1566721); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=26: cycles 28748, periodic states 2764230, cycles with 111 10, jumps followed 1170, failures 0
+   a=0 M=8 p=2 (chi 10): cycles 4, states 208, longest period 52; count n(r+1)/p*C(.,.) = 208
+   a=1 M=4 p=6 (chi 10): cycles 1, states 13, longest period 13; count n(r+1)/p*C(.,.) = 13
+   a=0 M=6 p=8 (chi 14): cycles 5, states 234, longest period 52; count n(r+1)/p*C(.,.) = 234
+   numbers L_S seen: 1(x32) 2(x6) 3(x9) 5(x2) 7(x1) 9(x1) 11(x1) 13(x1) 15(x1)
+   states with p=0: 2771967 (periodic 2763775); flips that end on a cycle with 111: 78 (from periodic states 78); max p after the flip 3, one step later 2, on the cycle 2; n in W: 1
+   first witness (cell 0 first): 11001001001001001001001000, flip of cell 25
+   total failures 0
+n=27: cycles 24417, periodic states 4905583, cycles with 111 22, jumps followed 3234, failures 0
+   a=0 M=7 p=6 (chi 13): cycles 22, states 1134, longest period 54; count n(r+1)/p*C(.,.) = 1134
+   numbers L_S seen: 1(x73) 3(x37) 5(x16) 7(x5) 9(x1)
+   states with p=0: 4904449 (periodic 4904449); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=28: cycles 164709, periodic states 8654031, cycles with 111 23, jumps followed 2635, failures 0
+   a=0 M=8 p=4 (chi 12): cycles 22, states 1176, longest period 56; count n(r+1)/p*C(.,.) = 1176
+   a=0 M=6 p=10 (chi 16): cycles 1, states 56, longest period 56; count n(r+1)/p*C(.,.) = 56
+   numbers L_S seen: 1(x38) 3(x23) 5(x16) 7(x11) 9(x6) 11(x3) 13(x1)
+   states with p=0: 8677375 (periodic 8652799); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=29: cycles 68885, periodic states 15353964, cycles with 111 20, jumps followed 3245, failures 0
+   a=0 M=9 p=2 (chi 11): cycles 5, states 261, longest period 58; count n(r+1)/p*C(.,.) = 261
+   a=0 M=7 p=8 (chi 15): cycles 15, states 870, longest period 58; count n(r+1)/p*C(.,.) = 870
+   numbers L_S seen: 1(x85) 3(x29) 5(x8) 7(x2) 9(x2) 11(x1) 13(x1) 15(x1) 17(x1)
+   states with p=0: 15352833 (periodic 15352833); flips that end on a cycle with 111: 87 (from periodic states 87); max p after the flip 3, one step later 2, on the cycle 2; n in W: 1
+   first witness (cell 0 first): 11001001001001001001001001000, flip of cell 28
+   total failures 0
+n=30: cycles 235767, periodic states 27133404, cycles with 111 43, jumps followed 7188, failures 0
+   a=0 M=8 p=6 (chi 14): cycles 42, states 2520, longest period 60; count n(r+1)/p*C(.,.) = 2520
+   a=0 M=6 p=12 (chi 18): cycles 1, states 5, longest period 5; count n(r+1)/p*C(.,.) = 5
+   numbers L_S seen: 1(x138) 3(x70) 5(x35) 7(x15) 9(x5) 11(x1)
+   states with p=0: 27163647 (periodic 27130879); flips that end on a cycle with 111: 0 (from periodic states 0); max p after the flip 3, one step later 2, on the cycle 0; n in W: 0
+   total failures 0
+n=31: cycles 197670, periodic states 48062711, cycles with 111 37, jumps followed 5151, failures 0
+   a=0 M=9 p=4 (chi 13): cycles 30, states 1860, longest period 62; count n(r+1)/p*C(.,.) = 1860
+   a=1 M=6 p=1 (chi 7): cycles 1, states 93, longest period 93; count n(r+1)/p*C(.,.) = 93
+   a=0 M=7 p=10 (chi 17): cycles 6, states 341, longest period 62; count n(r+1)/p*C(.,.) = 341
+   numbers L_S seen: 1(x85) 3(x38) 5(x22) 7(x15) 9(x10) 11(x6) 13(x3) 15(x1) 18(x1)
+   states with p=0: 48060417 (periodic 48060417); flips that end on a cycle with 111: 682 (from periodic states 682); max p after the flip 3, one step later 2, on the cycle 1; n in W: 1
+   first witness (cell 0 first): 1101001000110101100000100100000, flip of cell 30
+   total failures 0

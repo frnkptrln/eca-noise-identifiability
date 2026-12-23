@@ -12,21 +12,22 @@ What "every number" means here.  The text of ring_size_paper.tex contains three 
       every numeral of the source that is not of kind (a) and compares the list with the allowlist below, so that a
       number typed by hand into the text is noticed.
   (c) statements without a number that the text takes from a data file ("claims" of numbers.json): test 4.
-  (d) dates, the numbers that the statements have in the proof documents (Theorem 26.1, ...) and the version number of
+  (d) dates, the numbers that the statements have in the proof documents (Theorem 122.3, ...) and the version number of
       the repository.  They are not macros and not in the allowlist: test_dates_of_the_text compares every date with
       an exact list, and QUOTED_PHRASES admits the other ones inside given phrases only, each of which
       test_quoted_phrases_against_their_sources compares with the file it speaks of.
 
 The values up to 30 cells (Section 6.2) enter through make_numbers.py from the output files of proofs_open_c/.  Here they
 are recomputed from other files, those of the verification (verify_open_c/out/), whose code is separate.
-The numbered statements that are new in version 3 (3.45 to 3.47, 6.6(c), (d), 6.10 to 6.12) are tested on small rings
-with the code of section 7 of this file, written from the definitions of Section 2 of the paper, and against the same
-files.  These are tests, not proofs.
+The numbered statements that are new in version 3 (3.45 to 3.47, 5.10 to 5.16 with B.8 to B.10, 6.6(c), (d), 6.10) are
+tested on small rings with the code of section 7 of this file, written from the definitions of Section 2 of the paper,
+and against the same files.  These are tests, not proofs.
 """
 import collections
 import csv
 import itertools
 import json
+import math
 import os
 import re
 import shutil
@@ -81,6 +82,25 @@ def test_generated_files_are_fresh(tmp_path):
 
 # ---------------------------------------------------------------- 2. Table 1 against the data files
 
+def _in_W(n):
+    """n lies in the set W of Theorem 5.16.  Not evaluated from its congruences, as make_numbers.py does, but from the
+    conditions of Proposition 5.15: n = p + M (2^(a+1) + 1) with p = 1 or 2."""
+    for a in range(n.bit_length()):
+        d = 2 ** (a + 1) + 1
+        for p in (1, 2):
+            M, rest = divmod(n - p, d)
+            if M >= 1 and rest == 0 and ((a == 0 and p == 2) or (a >= 1 and M % 2 ** a == 0 and (M // 2 ** a - p) % 2 == 0)):
+                return True
+    return False
+
+
+def _kstar_26(n):
+    """Theorem 5.16."""
+    if n & (n - 1) == 0:
+        return 2 if n in (4, 16, 64, 256, 1024) else 1
+    return 0 if _in_W(n) else 1
+
+
 def _theorem(rule, n):
     """The statements of the paper, written out once more (not imported from make_numbers.py)."""
     pow2 = n & (n - 1) == 0
@@ -90,12 +110,8 @@ def _theorem(rule, n):
         return "1" if n % 4 == 0 else "0"
     if rule == 94:                                               # Corollary 3.47: every n >= 3
         return "1" if n % 3 == 0 or n == 4 else "0"
-    if rule == 26:
-        if pow2 and n >= 8:
-            return "1" if n in (8, 32, 128) else "1/2"          # 2^k with k odd / k even
-        if n == 4:
-            return r"$\ge$1"
-        return "0" if n in (14, 20) else "--"                    # Theorem 6.11: n = 2 (mod 6), not a power of two
+    if rule == 26:                                               # Theorem 5.16: every n >= 3
+        return str(_kstar_26(n))
     raise ValueError(rule)
 
 
@@ -107,7 +123,7 @@ def test_table_against_data_files():
     assert [c.strip(" \\") for c in rows[0].split("&")][2:] == [str(n) for n in range(4, 23)]
     body = rows[1:]
     assert len(body) == 10
-    compared = agree = 0
+    agree = 0
     for i, rule in enumerate((154, 43, 142, 94, 26)):
         data = [c.strip(" \\") for c in body[2 * i].split("&")]
         thm = [c.strip(" \\") for c in body[2 * i + 1].split("&")]
@@ -120,12 +136,8 @@ def test_table_against_data_files():
                 assert d == str(k[(rule, n)]), (rule, n)
                 value = k[(rule, n)]
             assert t == _theorem(rule, n), (rule, n, t)
-            if t != "--":
-                compared += 1
-                agree += value >= 1 if t == r"$\ge$1" else str(value) in t.split("/")
-    m = _macros()
-    assert (int(m["TableCompared"]), int(m["TableAgree"]), int(m["TableCells"])) == (compared, agree, 95)
-    assert compared == agree, "a computed value contradicts a theorem"
+            agree += str(value) == t
+    assert int(_macros()["TableAgree"]) == agree == 95, "a computed value contradicts a theorem"
 
 
 def test_overlap_of_the_two_data_files():
@@ -203,13 +215,30 @@ def _seed_122():
     return str(top)
 
 
+def _low_top():
+    """The largest n such that verify_26_all/out/lowp.txt covers all states with one and with two short domains for 5..n."""
+    parts = {}
+    with open(os.path.join(ROOT, "verify_26_all/out/lowp.txt")) as fh:
+        for line in fh:
+            head, _, rest = line.partition(":")
+            n, p, _, part = head.split()
+            i, of = map(int, part.split("/"))
+            assert rest.rstrip().endswith("failures 0"), head
+            parts.setdefault((int(n[2:]), int(p[2:])), {}).setdefault(of, set()).add(i)
+    complete = lambda n, p: any(got == set(range(of)) for of, got in parts.get((n, p), {}).items())
+    top = 4                                                                   # no state with p = 1 or 2 is periodic below 5
+    while complete(top + 1, 1) and complete(top + 1, 2):
+        top += 1
+    assert {n for n, _ in parts} == set(range(5, top + 1))
+    return top
+
+
 def test_every_number_against_data_files():
     m = _macros()
     k = _kstar()
     g26 = _jsonl("proofs_94_26/out/g1_26.jsonl")
     g94 = _jsonl("proofs_94_26/out/g1_classes_94.jsonl")
     mech = _csv("data/ring_size/mechanisms.csv")
-    pow2 = lambda n: n & (n - 1) == 0
     codes = ["000", "001", "010", "011", "100", "101", "110", "111"]
     doubled = []
     for n in (10, 14, 20, 22):
@@ -222,13 +251,15 @@ def test_every_number_against_data_files():
     assert all(_verified(r, n) for r in (22, 26, 37, 73, 94, 122) for n in range(3, top + 1))
     assert [n for n in range(8, top + 1) if not _verified(45, n)] == [25, 27, 29]
     assert all(_bijection_on_odd_rings_45(n) for n in (9, 11, 13)) and not _bijection_on_odd_rings_45(8)
-    # rule 26 on 64 cells: the numbers of the verification, from its output file
-    with open(os.path.join(ROOT, "verify_open_c/out/r26big.txt")) as fh:
-        big = fh.read()
-    seed = re.search(r"^seed2 n 64: .*: (\d+), ending on a cycle with 111: 0,", big, flags=re.M).group(1)
-    fam2, rand = (f"{int(re.search(p, big, flags=re.M).group(1)):,}".replace(",", r"\,") for p in (
-        r"^fam2 n 64 maxfree 3: .* flips (\d+), ending on a cycle with 111: 0,",
-        r"^rand n 64: \d+ random domain states, (\d+) flips, ending on a cycle with 111: 0,"))
+    # rule 26, Section 5.2: the ranges of the tests, from the files in verify_26_all/out/
+    def last(name, good):
+        with open(os.path.join(ROOT, "verify_26_all/out", name)) as fh:
+            lines = [l for l in fh.read().split("\n") if re.match(r"n=\d", l)]
+        assert [int(re.match(r"n=(\d+)", l).group(1)) for l in lines] == list(range(3, 3 + len(lines))), name
+        assert all(good in l for l in lines), name
+        return len(lines) + 2
+    with open(os.path.join(ROOT, "verify_26_all/out/waves_own.txt")) as fh:
+        waves = re.search(r"all \d+ admissible \(n, a, p\) with n <= (\d)(\d{3});", fh.readline())
     # the versions of Lean and Mathlib: from the README of lean/ and from the resolved manifest (make_numbers.py reads
     # lean-toolchain and lakefile.lean)
     with open(os.path.join(ROOT, "lean/README.md"), encoding="utf-8") as fh:
@@ -238,7 +269,6 @@ def test_every_number_against_data_files():
     expected = {
         "TableNmin": "4", "TableNmax": "22", "TableSweepNmax": "7",
         "TableMechNmin": str(min(int(r["n"]) for r in mech)),
-        "TableCells": "95",
         "NumSwitching": str(len({r["rule"] for r in mech})),
         "OpenNmin": str(min(int(r["n"]) for r in mech)), "OpenNmax": str(max(int(r["n"]) for r in mech)),
         "TwentySixFourCycles": str(g26[4]["cycles"]),
@@ -248,12 +278,12 @@ def test_every_number_against_data_files():
         "KstarTwentySixAtSixteen": str(k[(26, 16)]),
         "TwentySixSixteenWith": str(g26[16]["cycles_by_kind"]["with_111"]),
         "TwentySixSixteenReach": g26[16]["cycles_with_111_reachable_from_T2"].split(" of ")[0],
-        "TwentySixSixteenCarrier": str(g26[16]["cycles_with_111_through_a_carrier_word"]),
-        "TwentySixTwentyTwoChi": " and ".join(map(str, sorted(g26[22]["c_of_cycles_with_111"]))),
+        "WLemmaTop": str(last("lemmas_all.txt", "failures 0")),
+        "WCycleTop": str(last("cycles.txt", "failures 0")),
+        "WDefTop": str(last("kv.txt", " ok; k* = k_111: yes;")),
+        "WWaveTop": r"%s\,%s" % waves.groups(), "WLowTop": str(_low_top()),
+        "WListTop": "130", "WNotTwoModThree": _join(n for n in range(3, 131) if _in_W(n) and n % 3 != 2),
         "ExtNmax": str(top),
-        "TwentySixEvenZero": _join(n for n in range(6, top + 1, 2) if not pow2(n) and _covers(26, n)),
-        "TwentySixEvenPos": _join(n for n in range(6, top + 1, 2) if not pow2(n) and not _covers(26, n)),
-        "SixtyFourSeedStates": seed, "SixtyFourRandomFlips": rand, "SixtyFourTwoDomainFlips": fam2,
         "NinetyFourFourClosed": str(len(g94[4]["closed_classes"])),
         "NinetyFourFourClassSize": str(g94[4]["closed_classes"][0]),
         "NinetyFourFourCodes": " and ".join(r"$\code{%s}$" % codes[c] for c in g94[4]["codes_on_K"]),
@@ -278,7 +308,10 @@ def test_every_number_against_data_files():
         "SeedOneTwentyTwoTop": _seed_122(),
         "LeanVersion": lean_version, "MathlibRelease": mathlib["inputRev"],
     }
-    derived = {"TableCompared", "TableAgree",                           # checked in test_table_against_data_files
+    with open(os.path.join(ROOT, "verify_26_all/out/cycles.txt")) as fh:             # one range for both in the text
+        flips = [int(v) for v in re.findall(r"flips that end on a cycle with 111: (\d+)", fh.read())]
+    assert [v > 0 for v in flips] == [_in_W(n) for n in range(3, int(m["WCycleTop"]) + 1)]
+    derived = {"TableAgree",                                            # checked in test_table_against_data_files
                "ZRValues", "ZRBound", "ZRNmin", "ZRNmax"}               # checked in test_numbers_of_the_cited_text
     assert set(m) == set(expected) | derived, set(m) ^ (set(expected) | derived)
     for name, value in expected.items():
@@ -302,7 +335,6 @@ def test_every_number_against_data_files():
         pos = [n for n in range(8, 23) if k[(rule, n)] >= 1]
         assert pos == [8, 16] and len({k[(rule, n)] for n in pos}) == 1
         assert all(r["cycles"] == "1" for r in mech if r["rule"] == str(rule) and int(r["n"]) in pos)
-    # the abstract and the introduction quote these two values in words ("computed for k = 2 and k = 4")
     assert (m["KstarTwentySixAtFour"], m["KstarTwentySixAtSixteen"], m["KstarNinetyFourAtFour"]) == ("2", "2", "1")
 
 
@@ -331,7 +363,6 @@ def test_numbers_of_the_cited_text():
 
 def test_claims_against_data_files():
     claims = {c["key"]: c for c in json.loads(_read("numbers.json"))["claims"]}
-    g26 = _jsonl("proofs_94_26/out/g1_26.jsonl")
     g94 = _jsonl("proofs_94_26/out/g1_classes_94.jsonl")
     crystal = [r for r in _csv("data/ring_size/crystal_radius.csv") if r["rule"] == "94" and r["n"] == "3"]
     mech = _csv("data/ring_size/mechanisms.csv")
@@ -339,8 +370,6 @@ def test_claims_against_data_files():
     zr = json.load(open(os.path.join(ROOT, "proofs_43_142/out/zhu_richard_154.json")))
     with open(os.path.join(ROOT, "literature_addendum.md"), encoding="utf-8") as fh:
         addendum = " ".join(fh.read().split())
-    with open(os.path.join(ROOT, "verify_open_c/out/r26big.txt")) as fh:
-        big = fh.read()
 
     def only_zero(rule):
         rows = [r for r in mech if r["rule"] == str(rule) and k[(rule, int(r["n"]))] >= 1]
@@ -358,9 +387,6 @@ def test_claims_against_data_files():
             in addendum,
         "zr_values_agree_with_the_count": zr["quoted_values_agree"] is True and zr["all_lemma6_equal_direct"] is True
             and {int(n): str(v) for n, v in zr["quoted"].items()} == {22: "0.00048828", 24: "0.00045776"},
-        "26_n16_not_only_carriers":
-            g26[16]["cycles_with_111_through_a_carrier_word"] < g26[16]["cycles_by_kind"]["with_111"],
-        "26_n22_chi_below_n_over_3": min(g26[22]["c_of_cycles_with_111"]) < 22 / 3,
         "94_n4_class_is_block_words":
             g94[4]["block_words"] == g94[4]["closed_classes"][0] == 2 and g94[4]["block_words_all_in_K"],
         "94_n3_flip_leaves_crystal": len(crystal) == 1 and crystal[0]["radius_ge2"] == "0",
@@ -368,10 +394,7 @@ def test_claims_against_data_files():
             {n: g94[n]["cycles_without_101_in_K"] - int(g94[n]["zero_state_in_K"]) for n in (10, 14, 20, 22)}
             == {10: 0, 14: 7, 20: 10, 22: 0},
         # the next ones from the files of the verification of 15 December 2026
-        "26_n22_and_n10_same_residue": _covers(26, 22) and not _covers(26, 10) and (22 - 10) % 6 == 0,
-        "26_n64_nothing_found": (32 + 1) * 64 == 2112 and 30 * (1 + 31 + 465 + 4495) * 64 == 9584640
-            and all(re.search(rf"^{w} n 64\b.*ending on a cycle with 111: 0,", big, flags=re.M)
-                    for w in ("seed2", "fam2", "rand")),
+        "26_theorem_and_one_flip_graph": all(_covers(26, n) == (_kstar_26(n) == 0) for n in range(3, 31)),
         "22_R_holds": all(_verified(22, n)["not_reaching_zero"] == 0 for n in range(3, 31)),
         "22_returns_outside_the_families": _orbit_reaches_zero(22, 5),
         "37_residues": {n for n in range(8, 31) if _covers(37, n)} == {n for n in range(8, 31) if n % 6 in (0, 5)},
@@ -409,7 +432,8 @@ def test_other_classes_are_those_of_the_data_file():
     """The paragraph "Other classes that change with n" names exactly the classes of mechanisms.csv that the
     theorems do not treat, and its count is the macro derived from the file."""
     body = _body()
-    par = body[body.index(r"\emph{Other classes that change with $n$.}"):body.index(r"\emph{Rule 26.}")]
+    start = body.index(r"\emph{Other classes that change with $n$.}")
+    par = body[start:body.index(r"\emph{Rule 26.}", start)]
     named = re.findall(r"Class (\d+):", par)
     assert len(named) == len(set(named)), named
     classes = {int(r["rule"]) for r in _csv("data/ring_size/mechanisms.csv")}
@@ -458,12 +482,15 @@ ALLOWED = {
     "18", "22", "26", "35", "37", "43", "45", "60", "73", "90", "94", "122", "142", "154", "184", "226",
     # the other rules of class 35 (Corollary 6.2; test_rules_conjugate_to_rule_35 recomputes them from rule 35)
     "49", "59", "115",
-    # ring sizes and constants in statements, proofs and captions (16, 12, 24: the simulated rings of the figures;
+    # ring sizes and constants in statements, proofs and captions (12, 16, 24, 31, 42: the simulated rings of the figures;
     # 12, 14, 16, 17, 18, 20 also: ring sizes quoted from reader_checks/README.md in the statement on the use of AI,
-    # which test_ranges_of_the_reader_checks compares with that file; 10, 16 and 64 in Section 6.2: ring sizes whose
-    # computed values are the claims 26_n22_and_n10_same_residue and 26_n64_nothing_found of numbers.json and the
-    # macro KstarTwentySixAtSixteen)
-    "10", "12", "14", "16", "17", "20", "24", "64", "256",
+    # which test_ranges_of_the_reader_checks compares with that file; 11, 20, 72, 137, 272 and 65 792: the moduli and
+    # residues of the set W of Theorem 5.16, recomputed in test_rule_26_the_set_W)
+    "10", "11", "12", "14", "16", "17", "20", "24", "31", "42", "64", "72", "137", "272", "65", "792",
+    # the code 111 in the title of Section 5.2, as the bookmark of the PDF has it
+    "111",
+    # the simulated run that Aguiar and Severino report (Section 6.1): 100 cells, period 200; Complex Systems 24 (2015)
+    "100", "200", "2015",
     # bibliographic: pages, sections, statement and equation numbers of references, volumes (24: also the volume of
     # Complex Systems named in Section 6.1)
     "28", "29", "38", "3.3", "3.4", "3.5", "3.7", "6.2",
@@ -480,9 +507,8 @@ ALLOWED = {
 # and the version of the repository that this version of the paper belongs to.
 # test_quoted_phrases_against_their_sources compares each phrase with the file it speaks of, and
 # test_no_number_typed_by_hand fails if one of the numerals occurs anywhere else in the paper.
-SCOPED = {"26.1", "26.2", "26.4", "122.1", "122.2", "122.3", "0.7"}
+SCOPED = {"122.1", "122.2", "122.3", "0.7"}
 QUOTED_PHRASES = {
-    "26_document": r"\texttt{proofs\_open\_c/PROOF\_26.md} (there Theorem 26.1 and Lemmas 26.2 to 26.4)",
     "122_document": r"\texttt{proofs\_open\_c/\allowbreak PROOF\_122.md} (there Theorem 122.3, with Lemmas 122.1 and 122.2)",
     "version": r"and the Lean files are in version 0.7.",
 }
@@ -494,6 +520,7 @@ DATES = {
     "22 December 2026": (1, "paper/TRACE.md", "Part I. Version 3 (22 December 2026)"),            # this version
     "24 November 2026": (3, "literature_addendum.md", "## Update of 24 November 2026"),
     "20 November 2026": (3, "literature_addendum.md", "## Update of 20 November 2026"),
+    "21 December 2026": (2, "VERIFICATION_paper_v3.md", "in the state of 21 December 2026, 22:08 CET"),
     "13 and 14 November 2026": (1, "VERIFICATION_ring_size.md", "8d68e54 (2026-11-13 23:19:23)"),
     "14 November 2026": (1, "VERIFICATION_ring_size.md", "Date: 2026-11-14."),
     "17 November 2026": (1, None, None),                                                         # git log, c5dd793
@@ -502,8 +529,8 @@ DATES = {
     "8 December 2026": (2, "lean/README.md", "## Rules 43 and 142: Section 3.2 (8 December 2026)"),
     "14 December 2026": (1, "VERIFICATION_paper_update.md", "the paper update of 14 December 2026"),
     "15 December 2026": (1, "VERIFICATION_open_c.md", "Branch `open-cases-c`, 15 December 2026"),
-    "21 December 2026": (1, "VERIFICATION_paper_v3.md", "in the state of 21 December 2026, 22:08 CET"),
     "15 December": (1, "proofs_open_c/PROOF_94.md", "Date: 2026-12-15."),
+    "21 and 22 December 2026": (1, "proofs_26_all/PROOF_26_all.md", "Written on 21 and 22 December 2026"),
 }
 _DATE = r"(?<!\d)\d{1,2}(?: and \d{1,2})? (?:November|December)(?: 2026)?(?!\d)"
 
@@ -568,10 +595,7 @@ def test_dates_of_the_text():
 
 
 def test_quoted_phrases_against_their_sources():
-    p26, p122 = _source("proofs_open_c/PROOF_26.md"), _source("proofs_open_c/PROOF_122.md")
-    for words in ("**Theorem 26.1. PROVED.**", "**Lemma 26.2. PROVED.**", "**Lemma 26.3. PROVED.**",
-                  "**Lemma 26.4 (chi criterion). PROVED.**"):
-        assert words in p26, words
+    p122 = _source("proofs_open_c/PROOF_122.md")
     for words in ("**Lemma 122.1. PROVED, n >= 3.**", "**Lemma 122.2. PROVED, n >= 3.**", "**Theorem 122.3. PROVED.**"):
         assert words in p122, words
     assert "## Version 0.7" in _source("README.md")
@@ -881,69 +905,256 @@ def _ones(x, n):
     return [i for i in range(n) if x >> i & 1]
 
 
-def _chi(x, n):
-    """The number of cyclically consecutive pairs of ones on cells of different parity (n even)."""
+def _sources(x, n):
+    """Definition 5.10: the ones whose distance from the preceding one is odd (n for a single one)."""
     p = _ones(x, n)
-    return sum((a - b) % 2 for a, b in zip(p, p[1:] + p[:1])) if p else 0
+    return [b for a, b in zip(p[-1:] + p, p) if ((b - a - 1) % n + 1) % 2]
 
 
-def _is_domain_state(x, n):
-    """Definition 5.1: ones on both parity classes, consecutive sources at distance at least 3."""
-    p = _ones(x, n)
-    sources = [b for a, b in zip(p[-1:] + p, p) if (a - b) % 2]
-    return len(sources) > 0 and all((b - a) % n >= 3 for a, b in zip(sources, sources[1:] + sources[:1]))
+def _lengths(x, n):
+    """The lengths of the domains, in the order of the sources; empty if there is no source."""
+    s = _sources(x, n)
+    return [(b - a - 1) % n + 1 for a, b in zip(s, s[1:] + s[:1])]
 
 
-def test_rule_26_on_even_rings():
-    """Theorem 6.11: the two states of the outline.  Proposition 6.12 on the whole one-flip graph, n <= 16."""
-    _says("26:thm:six", r"Let $n\equiv2\pmod 6$ and not a power of two",
-          r"the carrier word $\code{11100}\,(\code{100})^{(n-5)/3}$ lies in $K$",
-          r"Hence $k_v=0$ for every code $v$, and $\kst=0$")
-    _says("26:prop:red", r"Let $n\ge6$ be even and not a power of two. Some cycle that contains $\code{111}$ lies in $K$ iff",
-          r"Let $n=2^k\ge8$. Then $k_{\code{111}}=1$ iff", r"$F^t(e_0)+e_j$, $0\le t\le n/2$, $j$ a cell",
-          r"Otherwise $k_{\code{111}}=2$",
-          r"Let $n\ge6$ be even, and suppose that $\chi>2\lfloor n/6\rfloor+2$ on every cycle that contains $\code{111}$",
-          r"no cycle that contains $\code{111}$ lies in $K$, and $\kst\ge1$. If $n=2^k\ge8$, then $\kst=k_{\code{111}}=2$")
-    def cycle_of(x, n):                                                      # None if x is not periodic
-        C, y = [x], _image(26, x, n)
-        while y != x and len(C) < 10 * n:
-            C.append(y)
-            y = _image(26, y, n)
-        return C if y == x else None
-    for n in (n for n in range(14, 63, 6) if n & (n - 1)):
-        y = int(("11100" + "100" * ((n - 5) // 3))[::-1], 2)
-        x = y ^ 2                                                            # y + e_1
-        assert _word(x, n).startswith("10100100") and _ones(x, n) == [0, 2] + list(range(5, n - 2, 3))
-        assert _is_domain_state(x, n) and 7 in _codes(y, n) and not _is_domain_state(y, n)
-        Cx, Cy = cycle_of(x, n), cycle_of(y, n)
-        assert Cx and Cy and all(_is_domain_state(z, n) and 7 not in _codes(z, n) for z in Cx), n
-    assert all(_covers(26, n) for n in (14, 20, 26))                          # k* = 0
-    k111 = {n: r["k_c_from_the_definition"][7] for n, r in _jsonl("proofs_94_26/out/g1_26.jsonl").items()
-            if n in (8, 16)}
-    assert k111 == {8: 1, 16: 2}
-    for n in (6, 8, 10, 12, 14, 16):
-        cycles, ends = _cycles(_step(26, n))
-        E = _one_flip_graph(cycles, ends, n)
-        (K,) = _closed_classes(E)
+def _wave(n, a, p):
+    """The state y of Proposition 5.15, with the binomial coefficients from math.comb."""
+    r, d = 2 ** a, 2 ** (a + 1) + 1
+    M = (n - p) // d
+    y = 2 ** p - 1
+    for i in range(1, M + 1):
+        s = p + (i - 1) * d
+        y |= 1 << s
+        for k in range(1, r + 1):
+            y |= (math.comb((M - i) * (r + 1), k) % 2) << (s + 2 * k)
+    return y
+
+
+def _rotate(x, k, n):                                                        # cell i -> i + k
+    k %= n
+    return (x << k | x >> (n - k)) & (1 << n) - 1
+
+
+def test_rule_26_statements():
+    """What the tests below compute is what the statements say."""
+    _says("26:def:gaps", r"A one with an odd gap is a \emph{source}, and $\chi(x)$ is the number of sources; $\chi(\zero)=0$",
+          r"$D_i$ is \emph{short} if $d_i=1$ and \emph{long} if $d_i\ge3$. $p(x)$ is the number of short domains",
+          r"A state with $\chi(x)\ge1$ and $p(x)=0$ is a \emph{domain state}")
+    _says("26:lem:step", r"For $1\le k\le r_i$, $(Uu)_{s_i+2k}=u_{s_i+2k}+u_{s_i+2k-2}$. At the odd offsets of $D_i$, $Uu$ carries $0$",
+          r"$(Uu)_{s_{i+1}}=0$ iff $D_i$ is short and $u_{s_i-1}=1$", r"every domain state is periodic. A domain state does not contain $\code{111}$")
+    _says("26:lem:noincrease", r"$\chi(Fx)\le\chi(x)$ and $p(Fx)\le p(x)$ for every state $x$",
+          r"If moreover $p(Uu)=p(u)$ and $D_i$ is a short domain of $u$ such that $s_{i+1}$ is killed, then $D_{i+1}$ is long, and the "
+          r"only one of $Uu$ in $D_{i+1}$ is its last cell")
+    _says("26:lem:flips", r"Let $p(x)=0$ and let $j$ be a cell. Then $p\le2$ on the cycle on which the orbit of $x+e_j$ ends. If $n\ge4$ is "
+          r"even and $\chi(x)=0$, then $p\le1$ on this cycle")
+    _says("26:thm:waves", r"A cycle contains $\code{111}$ iff $p\ge1$ on it", r"Then $\ell\ge1$",
+          r"every long domain has length $2^{a+1}+1$. So $n=p+\ell(2^{a+1}+1)$",
+          r"If $a=0$, then $p$ is even. If $a\ge1$, then $2^a\mid \ell$ and $\ell/2^a\equiv p\pmod 2$",
+          r"$F^{2^a+1}x=\sigma^{2^a}x$ for every state $x$ of $C$")
+    _says("26:prop:exist", r"Suppose that $a=0$ and $p=2$, or that $a\ge1$, $2^a\mid \ell$ and $\ell/2^a\equiv p\pmod2$",
+          r"$X_i$ begins at the cell $p+(i-1)d$ and its $k$-th free cell carries $\binom{(\ell-i)(r+1)}k$ mod $2$",
+          r"Then $U^{r+1}y=\sigma^dy$, so $y$ is periodic; its cycle contains $\code{111}$; and $y+e_{p-1}$ is a domain state")
+    _says("26:thm:all", r"$n\equiv2\pmod3$ and $n\ge5$", r"$n\equiv2\pmod B$ and $n>2$, for some $B=2^b(2^b+1)$ with $b\ge2$",
+          r"$n\equiv1+B/2\pmod B$, for some $B=2^b(2^b+1)$ with $b\ge2$",
+          r"\kst=\begin{cases}2&\text{if $n$ is a power of $4$,}\\0&\text{if $n\in W$ and $n$ is not a power of two,}\\1&\text{otherwise.}\end{cases}",
+          r"it contains every cycle that does not contain $\code{111}$, and $k_v=0$ for every code $v\ne\code{111}$. If $n=2^k\ge8$, then "
+          r"$\kst=k_{\code{111}}$ is $1$ for odd $k$ and $2$ for even $k$")
+    _says("26:lem:arith", r"for some Fermat number $f=2^{2^e}+1$, $e\ge0$. For $n=2^k$, $k\ge2$, it holds iff $k$ is odd")
+    _says("26:lem:edges111", r"If $n\in W$, $\Gone$ has an edge from the cycle of a domain state to a cycle that contains $\code{111}$. If "
+          r"$n\notin W$, $\Gone$ has no edge from a cycle that does not contain $\code{111}$ to a cycle that contains it")
+    _says("26:lem:odd", r"Let $n\ge3$ be odd. $\Gone$ has exactly one closed class $K$", r"Every code other than $\code{111}$ occurs")
+
+
+def test_rule_26_on_all_states():
+    """Section 5.2 on the whole state space, 3 <= n <= 13: one step, chi and p, flips, all cycles, the one-flip graph."""
+    text = " ".join(_body().split())
+    assert (r"The conditions in (a) and (b) are necessary, not sufficient: $a=0$, $\ell=2$, $p=6$ satisfy them at $n=12$, where no cycle "
+            r"contains $\code{111}$") in text
+    assert "not every cycle of this kind passes through a carrier word: at $n=11$ one of two does" in text
+    carrier = lambda w: any(re.fullmatch(r"(?:11100|100)*11100", w[i:] + w[:i]) for i in range(len(w)))     # Section 5.1
+    for n in range(3, 14):
+        F = _step(26, n)
+        cycles, ends = _cycles(F)
+        lengths = [_lengths(x, n) for x in range(1 << n)]
+        p = [l.count(1) for l in lengths]
+        for x in range(1 << n):
+            Ux = _rotate(F[x], 1, n)
+            assert len(lengths[Ux]) <= len(lengths[x]) and p[Ux] <= p[x], (n, x)                 # Lemma 5.12
+            if lengths[x] and len(lengths[Ux]) == len(lengths[x]):                                # its case of equality
+                new = _sources(Ux, n)
+                ones = [[(a + o) % n for o in range(d) if Ux >> (a + o) % n & 1] for a, d in zip(_sources(x, n), lengths[x])]
+                assert all([c for c in o if c in new] == o[:1] and o for o in ones), (n, x)
+                if p[Ux] == p[x]:
+                    for i, (a, d) in enumerate(zip(_sources(x, n), lengths[x])):
+                        j = (i + 1) % len(ones)
+                        b, e = _sources(x, n)[j], lengths[x][j]
+                        assert d > 1 or Ux >> b & 1 or (e > 1 and ones[j] == [(b + e - 1) % n]), (n, x)
+            assert x == 0 or (len(lengths[x]) - n) % 2 == 0                                       # equation (4)
+            s = _sources(x, n)                                                                    # Lemma 5.11
+            for i, (a, d) in enumerate(zip(s, lengths[x])):
+                assert all(x >> (a + o) % n & 1 == 0 == Ux >> (a + o) % n & 1 for o in range(1, d, 2))
+                assert all(Ux >> (a + 2 * k) % n & 1 == (x >> (a + 2 * k) % n ^ x >> (a + 2 * k - 2) % n) & 1
+                           for k in range(1, (d + 1) // 2))
+                killed = d == 1 and x >> (a - 1) % n & 1
+                assert Ux >> s[(i + 1) % len(s)] & 1 == (not killed) and (not killed or 7 in _codes(x, n))
         with111 = {c for c, C in enumerate(cycles) if any(7 in _codes(x, n) for x in C)}
-        entering = {(a, b) for a in range(len(E)) if a not in with111 for b in E[a] & with111}
-        chi = [_chi(C[0], n) for C in cycles]
-        assert all(chi[b] <= chi[a] + 2 for a in range(len(E)) for b in E[a]), n
-        domain = {c for c, C in enumerate(cycles) if all(_is_domain_state(x, n) for x in C)}
-        assert max(chi[c] for c in domain) <= 2 * (n // 6) and not domain & with111, n
-        high = all(chi[c] > 2 * (n // 6) + 2 for c in with111)
-        if n in (8, 16):
-            first, x = set(), 1                                               # (b), the states of condition (i)
-            for _ in range(n // 2 + 1):
-                first |= {ends[x ^ 1 << j] for j in range(n)}
-                x = _image(26, x, n)
-            holds = bool(first & with111) or any(a in domain for a, _ in entering)
-            assert (k111[n] == 1) == holds and not first & with111 and (not high or k111[n] == 2), n
-            assert cycles[min(K)] == [0] and len(K) == 1
+        assert with111 == {c for c, C in enumerate(cycles) if p[C[0]] >= 1}                       # Theorem 5.14
+        if n == 11:
+            of_kind_0 = [C for C in (cycles[c] for c in with111) if set(lengths[C[0]]) == {1, 3}]
+            assert [len(of_kind_0), sum(any(carrier(_word(x, n)) for x in C) for C in of_kind_0)] == [2, 1]
+        assert n != 12 or not with111
+        for c in with111:
+            for x in cycles[c]:
+                M = len(lengths[x]) - p[x]                                                        # the letter ell of the paper
+                (d,) = set(lengths[x]) - {1}
+                a = (d - 1).bit_length() - 2
+                assert d == 2 ** (a + 1) + 1 and n == p[x] + M * d and M % 2 ** a == 0
+                assert p[x] % 2 == 0 if a == 0 else (M // 2 ** a - p[x]) % 2 == 0
+                if n % 2 == 0:                                                                    # the last sentence of 5.14
+                    assert p[x] % 2 == 0 == M % 2 ** (a + 1)
+                else:
+                    assert (a == 0 and p[x] % 2 == 0 and M % 2) or (a >= 1 and p[x] % 2 and M // 2 ** a % 2)
+                u, s, jumps = x, _sources(x, n)[lengths[x].index(d)], []                          # Section 4: follow one long domain
+                for t in range(4 * M * (2 ** a + 1)):
+                    u = _rotate(F[u], 1, n)
+                    if not u >> s & 1:                                                            # its source is killed: a jump over it
+                        s, jumps = (s - 1) % n, jumps + [t]
+                assert len(jumps) == 4 * p[x] and {(j - i) % 2 ** (a + 1) for i, j in zip(jumps, jumps[1:])} == {2 ** a}, (n, x)
+                y = x
+                for _ in range(2 ** a + 1):
+                    y = F[y]
+                assert y == _rotate(x, 2 ** a, n)
+        for x in range(1 << n):                                                                   # Lemma 5.13
+            if p[x] == 0:
+                assert all(p[cycles[ends[x ^ 1 << j]][0]] <= (1 if n >= 4 and not lengths[x] else 2) for j in range(n))
+        E = _one_flip_graph(cycles, ends, n)                                                      # Lemma B.9, Theorem 5.16
+        assert _in_W(n) == any(E[c] & with111 for c in range(len(E)) if c not in with111), n
+        (K,) = _closed_classes(E)
+        if n & (n - 1):
+            assert set(range(len(E))) - with111 <= K and bool(K & with111) == _in_W(n)            # also Lemma B.10
+            assert set.union(*(_codes(x, n) for c in K for x in cycles[c])) >= set(range(7))
         else:
-            assert bool(K & with111) == bool(entering) and (not high or not K & with111), n       # (a) and (c)
-            assert set(range(len(cycles))) - K <= with111 and domain <= K
-            assert bool(K & with111) == _covers(26, n)
+            assert [cycles[c] for c in K] == [[0]]
+        domain = {c for c, C in enumerate(cycles) if lengths[C[0]] and p[C[0]] == 0}
+        assert all(lengths[x] and p[x] == 0 for c in domain for x in cycles[c])
+        assert all(x in cycles[ends[x]] for x in range(1 << n) if lengths[x] and p[x] == 0)       # domain states are periodic
+
+
+def test_rule_26_waves():
+    """Proposition 5.15 for all admissible n, a, p with n <= 130, and Figure 3 for n = 31 and 42."""
+    assert (r"the flip of Proposition~\ref{26:prop:exist}, from a domain state into a cycle that contains $\code{111}$: $\chi+2$"
+            in " ".join(_body().split()))
+    seen = set()
+    for n in range(3, 131):
+        for a in range(0, 7):
+            for p in (1, 2):
+                M, rest = divmod(n - p, 2 ** (a + 1) + 1)
+                if rest or M < 1 or not (a == 0 and p == 2 or a >= 1 and M % 2 ** a == 0 and (M // 2 ** a - p) % 2 == 0):
+                    continue
+                y, r, d = _wave(n, a, p), 2 ** a, 2 ** (a + 1) + 1
+                u, with111 = y, False
+                for _ in range(r + 1):
+                    with111 |= 7 in _codes(u, n)
+                    u = _rotate(_image(26, u, n), 1, n)
+                assert u == _rotate(y, d, n) and with111, (n, a, p)
+                x = y ^ 1 << (p - 1)
+                assert sorted(_lengths(y, n))[:p + 1] == [1] * p + [d] and min(_lengths(x, n)) >= 3, (n, a, p)
+                assert len(_lengths(y, n)) == len(_lengths(x, n)) + 2, (n, a, p)                  # Table 2, row 26, column (3)
+                seen.add(n)
+    assert seen == {n for n in range(3, 131) if _in_W(n)} and {31, 42} <= seen
+
+
+def test_rule_26_the_set_W():
+    """Lemma B.8 and the numbers that the text gives for W; k* from the definitions and in the data files."""
+    moduli = [2 ** b * (2 ** b + 1) for b in range(2, 9)]
+    by_congruences = lambda n: n % 3 == 2 and n >= 5 or any(n % B == 2 and n > 2 or n % B == 1 + B // 2 for B in moduli)
+    fermat = [2 ** 2 ** e + 1 for e in range(4)]
+    for n in range(3, 20000):
+        assert _in_W(n) == by_congruences(n), n
+        assert n % 2 or _in_W(n) == (n > 2 and any((n - 2) % (f * (f - 1)) == 0 for f in fermat)), n
+    assert moduli[:3] == [20, 72, 272] and [f * (f - 1) for f in fermat] == [6, 20, 272, 65792]
+    assert all(_in_W(2 ** k) == (k % 2 == 1) for k in range(2, 40))
+    text = " ".join(_body().split())
+    for words in (r"The first moduli are $B=20$, $72$ and $272$: (W2) and (W3) give $n\equiv2,11\pmod{20}$, $n\equiv2,37\pmod{72}$ and "
+                  r"$n\equiv2,137\pmod{272}$", r"that is, of $6$, $20$, $272$, $65\,792$ or a later one of these numbers",
+                  r"$W$ is a union of residue classes: $n\equiv2\pmod3$, $n\equiv2$ or $11\pmod{20}$, $n\equiv37\pmod{72}$, and further ones"):
+        assert words in text, words
+    assert (1 + 20 // 2, 1 + 72 // 2, 1 + 272 // 2) == (11, 37, 137)
+    assert 72 % 3 == 0 and 37 % 3 != 2                                        # 2 mod 72 is contained in 2 mod 3, 37 mod 72 is not
+    k = _kstar()
+    assert all(k[(26, n)] == _kstar_26(n) for n in range(4, 23))
+    assert all(_covers(26, n) == (_kstar_26(n) == 0) for n in range(3, 31))
+    for n in (3, 4, 5, 7, 9):                                                                    # at most 6 cycles
+        assert _from_the_definitions(26, n)[2] == ([0] * 7 + [_kstar_26(n)] if n != 4 else [0, 1, 1, 2, 1, 1, 2, 2]), n
+    assert sorted(_lengths(_wave(22, 1, 2), 22)) == [1, 1, 5, 5, 5, 5]        # "At n = 22 there are cycles with a = 1, ell = 4, p = 2"
+    assert 6 in _jsonl("proofs_94_26/out/g1_26.jsonl")[22]["c_of_cycles_with_111"]
+
+
+def test_rule_26_in_words():
+    """Sentences on rule 26 outside the numbered statements, and parts of statements that the tests above compute but do not read.
+    What they say is computed in test_table_against_data_files (the values), test_rule_26_on_all_states, test_rule_26_waves and
+    test_rule_26_the_set_W; what is computed only here stands next to the sentence."""
+    text = " ".join(_body().split())
+    rules = re.findall(r"\\item \\emph\{Rules? ([0-9]+)(?: and ([0-9]+))?\.\}", _statement("thm:main"))
+    assert [int(r) for pair in rules for r in pair if r] == [154, 43, 142, 94, 26]                     # five rules
+    _says("thm:main", r"\emph{Rule 154.} For every $n\ge3$: $\kst=1$ if $n$ is a power of two, and $\kst=0$ otherwise",
+          r"\emph{Rules 43 and 142.} For every $n\ge4$: $\kst=1$ if $4\mid n$, and $\kst=0$ otherwise",
+          r"\emph{Rule 94.} For every $n\ge3$: $\kst=1$ if $3\mid n$ or $n=4$, and $\kst=0$ otherwise",
+          r"\emph{Rule 26.} For every $n\ge3$: $\kst=2$ if $n$ is a power of $4$; $\kst=0$ if $n$ is not a power of two and lies in the set "
+          r"$W$ of Theorem~\ref{26:thm:all}, a union of residue classes; and $\kst=1$ otherwise")
+    _says("26:def:gaps", r"if $x$ has a single one, its gap is $n$")
+    _says("26:thm:waves", r"Consequently, if $n$ is even, then $p$ is even and $2^{a+1}\mid \ell$; if $n$ is odd, then either $a=0$, $p$ is even "
+          r"and $\ell$ is odd, or $a\ge1$ and $p$ and $\ell/2^a$ are odd")
+    _says("26:prop:exist", r"$p\in\{1,2\}$, $\ell\ge1$ and $n=p+\ell d$")
+    _says("26:lem:arith", r"with $n=p+\ell(2^{a+1}+1)$ iff $n\in W$", r"iff $n-2$ is a positive multiple of $f(f-1)$ for some Fermat number")
+    for words in (
+            # abstract, introduction, Section 3
+            r"We determine $\kst$ for five rules", r"on the arithmetic of $n$, for three reasons",
+            r"The present paper proves the dependence on $n$ for five of these classes",
+            r"A single flip leads from a cycle without $\code{111}$ into one with $\code{111}$ only if the latter carries one or two of these "
+            r"patterns, and such cycles exist for certain $n$ only",
+            r"for even $n$, $n\in W$ iff $n-2$ is a positive multiple of $f(f-1)$ for some Fermat number $f$",
+            r"For the other $n$ every cycle that does not contain $\code{111}$ is noise-selected, and $\kst=0$ iff some cycle that contains "
+            r"$\code{111}$ is noise-selected as well",
+            r"long domains that all have the same length $2^b+1$, and the short domains move through the long ones",
+            r"version~2 had it for $n=2^k$ with $k=2$, $k=4$ and odd $k$", r"Parts~H to~J of \texttt{paper/TRACE.md}",
+            r"the question which of the cycles that contain $\code{111}$ belong to it",
+            # Section 4
+            r"is entered by one flip from a cycle that does not contain it has one or two short domains",
+            r"the time between two consecutive jumps of short domains over the same long domain is an odd multiple of $2^{b-1}$",
+            # Section 5
+            r"For even $k$ the value of $\kst$ is $2$; this is proved in Theorem~\ref{26:thm:all}",
+            r"\chi(x)\equiv n\pmod 2\qquad\text{for every }x\ne\zero",
+            r"every short domain jumps over one of them every three steps", r"Left, $n=42=2+8\cdot5$; right, $n=31=1+6\cdot5$",
+            r"$k_v$ was computed for $3\le n\le\WDefTop$ and all codes",
+            r"some of their orbits end on a cycle that contains $\code{111}$ exactly if $n\in W$",
+            # Section 6
+            r"(vi)~for any of the five rules, which cycles small noise selects as a function of $n$",
+            r"It is not determined which of the cycles that contain $\code{111}$ lie in the closed class if $n\in W$ is not a power of two",
+            r"This subsection states further results on rules 35, 22, 94 and 122"):
+        assert words in text, words
+    # "At n = 22 there are cycles with ..."
+    assert (r"At $n=22$ there are cycles with $a=1$, $\ell=4$ and $p=2$, that is, with $\chi=6$, four long domains, of length $5$, and "
+            r"$F^3=\sigma^2$") in text
+    y = z = _wave(22, 1, 2)
+    for _ in range(3):
+        z = _image(26, z, 22)
+    assert sorted(_lengths(y, 22)) == [1, 1, 5, 5, 5, 5] and z == _rotate(y, 2, 22)
+    # "only a <= 1 occurs; a = 2 begins at n = 37"
+    assert r"In these ranges only $a\le1$ occurs in Theorem~\ref{26:thm:waves}; $a=2$ begins at $n=37$" in text
+    smallest = {a: min(p + l * (2 ** (a + 1) + 1) for l in range(2 ** a, 2 ** (a + 2), 2 ** a) for p in range(1, 9)
+                       if (l // 2 ** a - p) % 2 == 0) for a in range(1, 6)}
+    assert smallest[1] == 11 and smallest[2] == 37 and all(smallest[a] > 37 for a in range(3, 6))
+    with open(os.path.join(ROOT, "verify_26_all/out/cycles.txt")) as fh:
+        assert set(re.findall(r"^ +a=(\d+) M=", fh.read(), flags=re.M)) == {"0", "1"}
+    # what the statement on the use of AI says about the verification of the document, in the words of the report
+    report = _source("VERIFICATION_26_all.md")
+    for in_paper, in_report in (
+            ("It found no false statement in a theorem, proposition or lemma", "found no false statement on the way to it"),
+            ("found one false sentence in a remark that no proof uses", "**ERROR: one, in a remark that no proof uses**"),
+            (r"two places in the proof of Theorem~\ref{26:thm:waves} where a reason of one line was missing",
+             "**GAP: two, both in the proof of Theorem 4, each closed by one line**")):
+        assert in_paper in text and in_report in report, in_paper
 
 
 def _between(start, end):
@@ -972,10 +1183,11 @@ def test_results_in_the_abstract_and_the_introduction():
          r"For rule 35, $\kst=1$ if $3\mid n$ and $\kst=0$ otherwise, for every $n\ge3$"),
         (122, 3, lambda n: 1 if n % 2 else None, "",
          r"For rule 122, $\kst\le1$ for every $n\ge3$, and $\kst=1$ for every odd $n$"),
-        (26, 4, lambda n: (1 if n == 8 else None) if pow2(n) else 0 if n % 6 == 2 else None,
-         r"For rule 26 on $2^k$ cells the zero state is the only selected cycle ($k\ge2$), $\kst$ is $1$ or $2$ for $k\ge3$, and "
-         r"$\kst=1$ for odd $k\ge3$; for even $k\ge6$ the value is open",
-         r"for $k\ge3$, $\kst$ is $1$ or $2$, and $\kst=1$ if $k$ is odd"),
+        (26, 3, _kstar_26,
+         r"For rule 26 ($n\ge3$), $\kst=2$ if $n$ is a power of $4$; $\kst=0$ if $n$ is not a power of two and lies in an explicit union of "
+         r"residue classes, the first of which are $2$ mod $3$ and $2$ and $11$ mod $20$; and $\kst=1$ otherwise",
+         r"For rule 26, $\kst=2$ if $n$ is a power of $4$, $\kst=0$ if $n$ is not a power of two and lies in the set $W$ of "
+         r"Theorem~\ref{26:thm:all}, and $\kst=1$ otherwise, for every $n\ge3$"),
     ]
     abstract = _between(r"\begin{abstract}", r"\end{abstract}")
     results = _between(r"\paragraph{Results.}", r"\paragraph{What was known.}")
@@ -984,8 +1196,7 @@ def test_results_in_the_abstract_and_the_introduction():
         for n in range(max(start, 4), 23):
             if (rule, n) in k and value(n) is not None:
                 assert k[(rule, n)] == value(n), (rule, n)
-    assert all(k[(122, n)] <= 1 for n in range(4, 23)) and {k[(26, 4)], k[(26, 16)]} == {2}
-    assert r"it does if $n\equiv2\pmod 6$ (Theorem~\ref{26:thm:six}, proof in outline)" in results
+    assert all(k[(122, n)] <= 1 for n in range(4, 23))
 
 
 def test_section_on_open_cases():
@@ -1005,9 +1216,7 @@ def test_section_on_open_cases():
              all(not _covers(122, n) for n in range(3, top + 1, 2))),
             (r"at $n=3$ the zero state is the only cycle; at $n={}$\ZeroOnlyOneTwentyTwo{} it is computed that there is no other "
              r"closed class; for larger $k$ it is open", len(_cycles(_step(122, 3))[0]) == 1),
-            (r"As $22\equiv4\pmod 6$, and $\kst\ge1$ at $n=10$, the residue of $n$ modulo $6$ does not decide the question",
-             22 % 6 == 4 == 10 % 6 and _covers(26, 22) and not _covers(26, 10)),
-            (r"for the even $n\not\equiv2\pmod 6$ that are not powers of two", True),
+            (r"$\kst$ is known for every $n\ge3$ (Theorem~\ref{26:thm:all})", True),                 # test_rule_26_the_set_W
             (r"it is not proved whether the orbit of $e_0$ reaches $\zero$; at every such $n\le\SeedOneTwentyTwoTop$ the orbit was "
              r"computed, and it does not", _seed_122() == _macros()["SeedOneTwentyTwoTop"]),
             (r"For larger $n$ both are open, except that the zero state is not selected alone where the orbit of a single one "
@@ -1115,11 +1324,12 @@ def test_lean_paragraph():
 def test_figures_are_reproduced(tmp_path):
     """make_figures.py asserts the statements of its panel titles; here it runs into a temporary folder."""
     code = ("import sys; sys.dont_write_bytecode = True; sys.path.insert(0, %r); import make_figures as f; "
-            "f.OUT = %r; print(f.fig_crystal_43()); print(f.fig_zero_154())") % (HERE, str(tmp_path))
+            "f.OUT = %r; print(f.fig_crystal_43()); print(f.fig_zero_154()); print(f.fig_wave_26())") % (HERE, str(tmp_path))
     out = subprocess.run([sys.executable, "-c", code], check=True, capture_output=True, text=True,
                          env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}).stdout
     assert "'tau_left': 1, 'tau_right': 11" in out and "16: {'transient': 8, 'period': 1}" in out
-    for name in ("fig_crystal_43.pdf", "fig_zero_154.pdf"):
+    assert "42: {'short': 2, 'long': 8, 'steps shown': 24}, 31: {'short': 1, 'long': 6, 'steps shown': 18}" in out
+    for name in ("fig_crystal_43.pdf", "fig_zero_154.pdf", "fig_wave_26.pdf"):
         assert (tmp_path / name).stat().st_size > 1000
         assert os.path.exists(os.path.join(HERE, "figures", name)), f"figures/{name} is missing: run make_figures.py"
 

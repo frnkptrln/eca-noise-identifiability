@@ -1,0 +1,9 @@
+author's files: commit 4ecb8ea
+cycles.txt (cycles, with 111, (p, chi)): equal at n = 3..30
+Table A (cycles, with 111, chi): equal at n = [6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
+edges.txt (flips that end on a cycle with 111): equal at n = [5, 8, 11, 13, 14, 16, 17, 20, 22, 23, 24, 26, 28, 29, 30] ; 0 in both (own number from cycles.txt): True at n = [3, 4, 6, 7, 9, 10, 12, 15, 18, 19, 21, 25, 27]
+definitions.txt (cycles, selected, all k_v): equal at n = 3..15
+Theorem 6 = own k* from the definitions: True n = 3..19
+Theorem 6 = mechanisms.csv: True n = 8..22; = fw_sweep.csv: True n = 4..20
+waves.txt: number of admissible (n, a, p) with n < 1200: 561 own: 561 ; list of W to 130: True ; k* for n = 3..30: True
+document: list of the n <= 130 in W that are not 2 mod 3: True ; witnesses: True
