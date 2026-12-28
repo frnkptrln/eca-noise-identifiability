@@ -1,0 +1,10 @@
+classes, any start with a black cell at 0, last reading at step 1..8: [16, 199, 237, 237, 237, 237, 237, 237]
+classes with more than one rule: [[1, 51], [156, 157], [178, 179], [198, 199], [204, 205, 206, 207, 220, 221, 222, 223, 236, 237, 238, 239, 252, 253, 254, 255]]
+classes with at most 0..4 further black cells, last reading at step 3: [8, 162, 234, 236, 237]
+classes with at most 0..4 further black cells, last reading at step 6: [29, 181, 234, 236, 237]
+three readings per test, at most four further black cells (57 starts): fixed plan 9 tests, adaptive 4 tests
+three readings per test, any start (64 starts): fixed plan 9 tests, adaptive 4 tests
+rule 30, start 0111101 readings 001 classes left 24 
+rule 30, start 0001011 readings 101 classes left 3 [[30], [62], [117]]
+rule 30, start 0001101 readings 100 classes left 1 [[30]]
+rule 86, start 0111101 readings 010

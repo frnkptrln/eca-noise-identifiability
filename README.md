@@ -17,6 +17,8 @@ corrupted by independent bit flips with probability ε per cell and step.
 * `proofs_122_even/` — the document of 23 December 2026 on rule 122 on rings of even size, beyond Section 6.2 of the paper: the orbit of three adjacent ones is a doubled orbit of rule 90 on a ring with two more cells; from eight cells on, if the size is not of the form 2^k − 2, k* = 0 exactly if the cycle of the two checkerboard states is noise-selected; computed: the one-flip graph up to 44 cells, and k* = 1 at 42, 50 and 66 cells, so the pattern of the paper's computed range (k* = 1 exactly at 4 cells and at the sizes 2^k ± 2) does not continue; with scripts, tests and outputs; verified in `VERIFICATION_122_even.md`; read a second time by a session of Claude Opus 5.6 in `SECOND_READING_122_even.md`; not part of version 0.7
 * `proofs_open_35_22/`, `proofs_open_94_122/`, `proofs_open_c/` — the proof documents of 8 and 15 December 2026 for Section 6.3 of the paper and for rule 94 on three and four cells, and the computations up to 30 cells, with scripts and outputs; verified in `VERIFICATION_open_35_22.md`, `VERIFICATION_open_94_122.md` and `VERIFICATION_open_c.md`; the documents on classes 35 and 22 and on rules 94 and 122 read a second time by sessions of Claude Opus 5.6 in `SECOND_READING_35.md`, `SECOND_READING_22.md`, `SECOND_READING_94_zero_8.md`, `SECOND_READING_open_c_94.md` and `SECOND_READING_122.md`
 * `lean/` — Lean 4 proofs of the general theorem of the paper (Theorem 2.8) and of its results for rules 154, 43 and 142; `lean/README.md` lists the statements, the differences from the paper and what is not formalized
+* `anchored_cell/` — the other way round (1 December 2026, not part of version 0.7): no noise, one measuring cell instead of the whole trajectory, and starts that are chosen: the 256 rules fall into 237 classes that no experiment of this kind can split (proved in Lean), and nine fixed or four adaptive experiments identify the class (computed)
+* `rule30_islands/` — rule 30 from a single black cell (1 December 2026, not part of version 0.7): a family of periodic tails that its centre column cannot have, proved in Lean; a partial result on the first Rule 30 Prize problem, which stays open
 * `report_boundaries.md` — the same question on a row with walls instead of a ring (version 0.6): computed for rows up to 20 cells, proved for the additive rules 60, 90 and 150
 * `note/note_v0.2.pdf` — the note, version 0.2 (English, with all 88 rule classes tabulated in the appendix); `note/note.pdf` is version 0.1
 * `code/` — the computation (Python 3, NumPy, SciPy for one sparse matrix, pandas and matplotlib for tables and figures)
@@ -222,6 +224,16 @@ section of each document and was read by no separate session.
 The sentences of the paper on these cases (Section 6.2: the bracket on the classes of rules 18 and 146, and the items
 "Class 22" and "Class 122") are unchanged. They say what was known before these documents.
 
+## After version 0.7: one measuring cell, and the centre column of rule 30
+
+Two folders written before version 0.7, between 23 November and 1 December 2026, and added on 28 December. They are not
+part of that version, and neither the note nor the paper uses them. Each has a README with the statement, what is proved,
+what is computed and what was checked.
+
+* `anchored_cell/` — which rules can be told apart by someone who sees only one cell and may choose the start
+* `rule30_islands/` — four bits of the centre column of rule 30 fix its right neighbour while the column consists of the
+  words 11, 1011, 10011 and 11011 with at least nine zeros after each; so such a tail is never periodic
+
 ## Conventions
 
 States are integers 0..4095, bit i is cell i (indices mod 12). A rule is its Wolfram number:
@@ -267,3 +279,7 @@ of 8 and 15 December, on classes 35 and 22 and on rules 94 and 122. Of their 22 
 proof, and one an ambiguous wording that the paper shared (Proposition 6.4(iii)); the others concern remarks, summaries, references, entries that later documents had overtaken, and the record of tests and checks. They are worked in or
 handled as the heads of the reports say. A separate session then read all these changes (`SECOND_READINGS_CHECK.md`). Two further sessions of Claude Opus 5.6 read a second time two parts of the paper that are proved in its own text and are not formalized in Lean, Section 3.3 with Appendix A and Section 5.1 with its part of Appendix B (`SECOND_READING_paper_94.md`, `SECOND_READING_paper_26_even.md`): no false statement and no gap in a proof; their six findings, on wording and on two steps of a proof that were left to the reader, are worked in, and a separate session read these changes (`SECOND_READINGS_CHECK_paper.md`). Last, two such sessions read further parts of the paper in its own words, most of which had been read a second time in the documents: Section 5.2 with the rest of Appendix B, and Propositions 3.45 and 3.46, Corollary 3.47, Section 6.2 and the statements and outlines of Section 6.3 (`SECOND_READING_paper_26_all.md`, `SECOND_READING_paper_rest.md`): no false statement and no gap in a proof; their three minor findings are worked in, one of them in part, and a further session read these changes (second part of `SECOND_READINGS_CHECK_paper.md`). The Lean files were written by two sessions and by Claude in the conversation named above;
 separate sessions compared their statements with the paper (four reports). The paper has its own statement with the detail.
+
+The folders `anchored_cell/` and `rule30_islands/` were produced by Codex (OpenAI) in sessions directed by the author between
+23 November and 1 December 2026. On 28 December Claude recomputed their numbers with separate code, compiled the Lean
+proofs, read the Lean statements against the texts, and wrote the English README files after the German originals.
