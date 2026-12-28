@@ -37,7 +37,8 @@ Three bits would not be enough: directly after `11` the last four bits are 0011 
 The proof follows the six cells to the right of the centre. At first all 64 states are possible, and at every step the
 cell beyond them may be 0 or 1, so that every real development is included. At the beginnings of the words 28, 16 and
 then 11 states are left, and every further block of word and gap leads back into these 11. For gaps of arbitrary length
-a finite computation is enough: the nine zeros after each word lead into a set that one more zero maps into itself.
+a finite computation is enough: after nine zeros the six cells are in the set of that stage, and one more zero maps each
+of the three sets into itself.
 
 ## Why this excludes a period
 
