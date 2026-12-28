@@ -1,0 +1,11 @@
+minimum gap  6: states at the starts of the words [32, 22, 22], neighbour fixed by four centre bits: False
+minimum gap  7: states at the starts of the words [30, 20, 20], neighbour fixed by four centre bits: False
+minimum gap  8: states at the starts of the words [29, 18, 13, 13], neighbour fixed by four centre bits: False
+minimum gap  9: states at the starts of the words [28, 16, 11, 11], neighbour fixed by four centre bits: True
+minimum gap 10: states at the starts of the words [27, 13, 8, 8], neighbour fixed by four centre bits: True
+minimum gap 11: states at the starts of the words [27, 11, 7, 7], neighbour fixed by four centre bits: True
+minimum gap 12: states at the starts of the words [27, 8, 7, 7], neighbour fixed by four centre bits: True
+neighbour 0 after ['0001', '0010', '0101', '1001', '1011', '1101'] ; neighbour 1 after ['0000', '0011', '0100', '0110', '1000', '1100']
+three centre bits would be enough: False
+random right halves: 348117 comparisons, no difference
+single black cell, 400 steps: the left front is black, and each cell follows from its two right neighbours in time
